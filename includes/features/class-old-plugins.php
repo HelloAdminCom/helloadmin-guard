@@ -215,11 +215,13 @@ class Old_Plugins extends Feature {
 				$now[ $file ] = 'gone-once';
 			}
 		}
+		$mine = true;
 		if ( $now !== $known || $bad ) {
-			self::save_list( self::LIST_OPTION, $now );
+			$mine = self::claim_list( self::LIST_OPTION, $now );
 		}
-		if ( $bad ) {
+		if ( $bad || ! $mine ) {
 			// A changed list only means more plugins than usual could be reported; start again from what is there.
+			// Or a parallel request stored this check first and sends the e-mail.
 			return;
 		}
 		$new = array();

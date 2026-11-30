@@ -71,7 +71,7 @@ If hacked tab
 
 Before writing .htaccess the plugin keeps a copy of it and then opens your home page. If the page answers with a server error or goes round in redirects, the old file is put back and the settings stay off. Its rules sit between "# BEGIN HelloAdmin Guard" and "# END HelloAdmin Guard" and are removed when the plugin is deactivated.
 
-The plugin is available in English, Ukrainian and Russian.
+The plugin is available in English, Ukrainian and Russian. Want it in your language? Translate it on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/helloadmin-guard/).
 
 == Installation ==
 

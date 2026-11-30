@@ -380,6 +380,39 @@ abstract class Feature {
 	}
 
 	/**
+	 * Saves a watch list only if no parallel request saved it first, for the checks that send an e-mail about the
+	 * difference: two requests that see the same change at the same time would otherwise both e-mail it. One
+	 * UPDATE with the old value in its WHERE: exactly one request gets the row.
+	 *
+	 * @param string       $option Option name.
+	 * @param array<mixed> $items  List to store.
+	 * @return bool True if this request stored the list (so it sends the e-mail), false if another one did.
+	 */
+	protected static function claim_list( $option, array $items ) {
+		global $wpdb;
+		$new = maybe_serialize(
+			array(
+				'list' => $items,
+				'sig'  => self::sign_list( $option, $items ),
+			)
+		);
+		$raw = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $option ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- compare-and-swap, must hit the database.
+		if ( null === $raw ) {
+			self::save_list( $option, $items );
+			return true;
+		}
+		if ( $raw === $new ) {
+			return false; // Another request already stored exactly this.
+		}
+		$done = $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- see above.
+			$wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND option_value = %s", $new, $option, $raw )
+		);
+		wp_cache_delete( $option, 'options' );
+		wp_cache_delete( 'alloptions', 'options' );
+		return 1 === (int) $done;
+	}
+
+	/**
 	 * Reads a watch list stored by save_list().
 	 *
 	 * @param string $option Option name.

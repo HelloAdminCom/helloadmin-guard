@@ -46,6 +46,11 @@ class Mu_Plugins_Watch extends Feature {
 	const SCOPE_OPTION = 'helloadmin_guard_mu_scope';
 
 	/**
+	 * Transient with the card warnings and the file signature they were made for (warnings()).
+	 */
+	const WARNINGS_CACHE = 'helloadmin_guard_mu_warnings';
+
+	/**
 	 * Version of the watched file set: 1 = mu-plugins and drop-ins, 2 = also subfolders of mu-plugins and the
 	 * site files below.
 	 */
@@ -195,7 +200,35 @@ class Mu_Plugins_Watch extends Feature {
 			$warnings[] = __( 'Something on this site hides the Must-Use list on the Plugins screen. Malware does this to keep its files out of sight.', 'helloadmin-guard' );
 		}
 
-		$files = self::files();
+		// The file part is cached by a signature of every file's size and time (stat only, no read), so the settings
+		// page does not hash and read up to 2000 files on every view. A file edited in place changes its time and
+		// so the signature; the regular check (e-mails) always hashes, it never uses this cache.
+		$files = self::files( true );
+		$sig   = md5( (string) wp_json_encode( $files ) . '|' . ( self::$cut ? '1' : '0' ) . '|' . get_user_locale() );
+		$cache = get_transient( self::WARNINGS_CACHE );
+		if ( is_array( $cache ) && isset( $cache['sig'], $cache['warnings'] ) && $cache['sig'] === $sig ) {
+			return array_merge( $warnings, (array) $cache['warnings'] );
+		}
+		$found = $this->file_warnings( $files );
+		set_transient(
+			self::WARNINGS_CACHE,
+			array(
+				'sig'      => $sig,
+				'warnings' => $found,
+			),
+			DAY_IN_SECONDS
+		);
+		return array_merge( $warnings, $found );
+	}
+
+	/**
+	 * Warnings about the files themselves (more than the limit, hidden names, code decoded before it runs).
+	 *
+	 * @param array<string, string> $files Files as listed by files().
+	 * @return string[]
+	 */
+	private function file_warnings( array $files ) {
+		$warnings = array();
 		if ( self::$cut ) {
 			/* translators: %d: number of files. */
 			$warnings[] = sprintf( __( 'The subfolders of mu-plugins hold more than %d PHP files, so the plugin watches only the first ones. Files after them are not checked. Move libraries out of mu-plugins, or watch that folder with your host\'s tools.', 'helloadmin-guard' ), self::MAX_SUBFOLDER_FILES );
@@ -307,10 +340,12 @@ class Mu_Plugins_Watch extends Feature {
 		}
 
 		// Compared with what is stored, not with $known: files remembered after an update must be saved too.
+		$mine = true;
 		if ( $bad || $now !== $stored || ! self::list_is_signed( self::SNAPSHOT_OPTION ) ) {
-			self::save_list( self::SNAPSHOT_OPTION, $now );
+			$mine = self::claim_list( self::SNAPSHOT_OPTION, $now );
 		}
-		if ( $added || $changed || $bad ) {
+		// A parallel request that stored the same change first sends the e-mail.
+		if ( $mine && ( $added || $changed || $bad ) ) {
 			$this->send_alert( array_keys( $added ), array_keys( $changed ), $bad );
 		}
 	}
@@ -333,14 +368,16 @@ class Mu_Plugins_Watch extends Feature {
 	/**
 	 * Watched files: PHP files in mu-plugins (dot files too) and its subfolders, the drop-ins, and the site files.
 	 *
+	 * @param bool $stat Keep size and times instead of the SHA-256 (card warnings cache, see mark()).
 	 * @return array<string, string> "mu-plugins/name.php", "mu-plugins/folder/name.php", the drop-in name or
 	 *                               "site:wp-config.php" => SHA-256 of the content, sorted by path.
 	 */
-	public static function files() {
-		static $memo = null;
+	public static function files( $stat = false ) {
+		static $memo = array();
 		// The card warnings and the regular check may both ask in one request: scan and hash the files once.
-		if ( null !== $memo ) {
-			return $memo;
+		$mode = $stat ? 'stat' : 'hash';
+		if ( isset( $memo[ $mode ] ) ) {
+			return $memo[ $mode ];
 		}
 		$files = array();
 		$dir   = WPMU_PLUGIN_DIR;
@@ -358,27 +395,42 @@ class Mu_Plugins_Watch extends Feature {
 				continue;
 			}
 			if ( '.php' === substr( $name, -4 ) && is_file( $path ) ) {
-				$files[ $base . '/' . $name ] = (string) hash_file( 'sha256', $path );
+				$files[ $base . '/' . $name ] = self::mark( $path, $stat );
 			} elseif ( '.' !== $name && '..' !== $name && is_dir( $path ) && ! is_link( $path ) && ! in_array( $name, self::host_folders(), true ) ) {
 				// Not loaded by WordPress itself, but a loader file in mu-plugins can include anything from here.
-				self::scan_folder( $path, $base . '/' . $name, 1, $left, $files );
+				self::scan_folder( $path, $base . '/' . $name, 1, $left, $files, $stat );
 			}
 		}
 		foreach ( self::SITE_FILES as $name ) {
 			$path = self::site_file( $name );
 			if ( '' !== $path && is_file( $path ) ) {
-				$files[ 'site:' . $name ] = (string) hash_file( 'sha256', $path );
+				$files[ 'site:' . $name ] = self::mark( $path, $stat );
 			}
 		}
 		foreach ( self::DROPINS as $name ) {
 			$path = WP_CONTENT_DIR . '/' . $name;
 			if ( is_file( $path ) ) {
-				$files[ $name ] = (string) hash_file( 'sha256', $path );
+				$files[ $name ] = self::mark( $path, $stat );
 			}
 		}
 		ksort( $files );
-		$memo = $files;
+		$memo[ $mode ] = $files;
 		return $files;
+	}
+
+	/**
+	 * What files() keeps for one file: its SHA-256, or in stat mode only size, modification time and inode change
+	 * time (no read). touch can set the modification time back; the change time it cannot.
+	 *
+	 * @param string $path Full path.
+	 * @param bool   $stat Stat mode.
+	 * @return string
+	 */
+	private static function mark( $path, $stat ) {
+		if ( $stat ) {
+			return (string) @filesize( $path ) . ':' . (string) @filemtime( $path ) . ':' . (string) @filectime( $path ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- a file removed between the scan and here is just not marked.
+		}
+		return (string) hash_file( 'sha256', $path );
 	}
 
 	/**
@@ -403,9 +455,10 @@ class Mu_Plugins_Watch extends Feature {
 	 * @param int                   $depth Level of this folder.
 	 * @param int                   $left  Files that may still be read (shared by all folders).
 	 * @param array<string, string> $files List to add to.
+	 * @param bool                  $stat  Keep size and times instead of the SHA-256 (see mark()).
 	 * @return void
 	 */
-	private static function scan_folder( $dir, $key, $depth, &$left, array &$files ) {
+	private static function scan_folder( $dir, $key, $depth, &$left, array &$files, $stat = false ) {
 		$names = scandir( $dir );
 		foreach ( (array) $names as $name ) {
 			$name = (string) $name;
@@ -421,10 +474,10 @@ class Mu_Plugins_Watch extends Feature {
 				continue;
 			}
 			if ( '.php' === substr( $name, -4 ) && is_file( $path ) ) {
-				$files[ $key . '/' . $name ] = (string) hash_file( 'sha256', $path );
+				$files[ $key . '/' . $name ] = self::mark( $path, $stat );
 				--$left;
 			} elseif ( $depth < 3 && is_dir( $path ) ) {
-				self::scan_folder( $path, $key . '/' . $name, $depth + 1, $left, $files );
+				self::scan_folder( $path, $key . '/' . $name, $depth + 1, $left, $files, $stat );
 			}
 		}
 	}

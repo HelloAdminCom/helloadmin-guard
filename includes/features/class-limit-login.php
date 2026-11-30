@@ -62,10 +62,15 @@ class Limit_Login extends Feature {
 	private $strict_attempts = 50;
 
 	/**
-	 * Option with the strict mode counter: array( count, window start ). Not a transient: its expiry would
-	 * move with every write.
+	 * Option with the start of the strict mode window (time of its first failure), for the e-mail. Until 0.7.2 it
+	 * held array( count, start ); an old array is simply replaced.
 	 */
 	const ALL_OPTION = 'helloadmin_guard_login_all';
+
+	/**
+	 * Transient with the strict mode counter (bump(): atomic, expiry fixed from the first failure).
+	 */
+	const ALL_COUNTER = 'hag_login_all';
 
 	/**
 	 * Option with the time until which new devices are locked out.
@@ -476,13 +481,66 @@ class Limit_Login extends Feature {
 			$this->count_global_failure();
 		}
 		$window = $this->minutes * MINUTE_IN_SECONDS;
-		$count  = (int) get_transient( $this->key( 'count' ) ) + 1;
+		$count  = self::bump( $this->key( 'count' ), $window, true );
 		if ( $count >= $this->attempts ) {
 			set_transient( $this->key( 'lock' ), time() + $window, $window );
 			delete_transient( $this->key( 'count' ) );
-			return;
 		}
-		set_transient( $this->key( 'count' ), $count, $window );
+	}
+
+	/**
+	 * Adds one to a counter stored as a transient and returns the new value. Atomic, so parallel requests of one
+	 * bot (or of a bot network on the shared counter) cannot overwrite each other's count, which a plain
+	 * get_transient() + set_transient() allowed: ten parallel guesses could count as one.
+	 *
+	 * With a persistent object cache: wp_cache_add() + wp_cache_incr() in the transient group. Without one: one
+	 * INSERT ... ON DUPLICATE KEY UPDATE on the transient row. Either way get_transient() and delete_transient()
+	 * see the same value, and WordPress removes the expired rows as usual.
+	 *
+	 * @param string $name    Transient name.
+	 * @param int    $ttl     Seconds the counter lives.
+	 * @param bool   $sliding True: every new count moves the expiry (per address); false: fixed from the first.
+	 *                        With a persistent object cache the expiry is always fixed from the first count.
+	 * @return int The count after this one.
+	 */
+	private static function bump( $name, $ttl, $sliding ) {
+		if ( wp_using_ext_object_cache() ) {
+			// The expiry stays fixed from the first count here: setting it again would overwrite a parallel increment.
+			wp_cache_add( $name, 0, 'transient', $ttl );
+			$count = wp_cache_incr( $name, 1, 'transient' );
+			return false === $count ? 1 : (int) $count;
+		}
+		global $wpdb;
+		// HyperDB and LudicrousDB send SELECTs to replicas, which may lag behind the write.
+		if ( method_exists( $wpdb, 'send_reads_to_masters' ) ) {
+			$wpdb->send_reads_to_masters();
+		}
+		$value   = '_transient_' . $name;
+		$timeout = '_transient_timeout_' . $name;
+		// A counter whose time ran out but whose rows are still there starts again.
+		$until = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $timeout ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- atomic counter, must hit the database.
+		if ( null !== $until && (int) $until < time() ) {
+			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name IN (%s, %s)", $value, $timeout ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- see above.
+			$until = null;
+		}
+		// LAST_INSERT_ID(expr) hands the new value back on this connection: no second read that could see a replica.
+		// MySQL reports 2 affected rows for an update; anything else (an insert, or a proxy that counts rows its own
+		// way) reads the value back from the primary instead of assuming 1: a counter stuck at 1 would never lock.
+		$rows  = (int) $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- see above.
+			$wpdb->prepare( "INSERT INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, '1', 'no') ON DUPLICATE KEY UPDATE option_value = LAST_INSERT_ID(option_value + 1)", $value )
+		);
+		$count = 2 === $rows
+			? (int) $wpdb->insert_id
+			: (int) $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $value ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- see above.
+		if ( $sliding || null === $until ) {
+			$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- see above.
+				$wpdb->prepare( "INSERT INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'no') ON DUPLICATE KEY UPDATE option_value = VALUES(option_value)", $timeout, (string) ( time() + $ttl ) )
+			);
+		}
+		wp_cache_delete( $value, 'options' );
+		wp_cache_delete( $timeout, 'options' );
+		wp_cache_delete( 'notoptions', 'options' );
+		return max( 1, $count );
 	}
 
 	/**
@@ -494,17 +552,21 @@ class Limit_Login extends Feature {
 	private function count_global_failure() {
 		$window = $this->minutes * MINUTE_IN_SECONDS;
 		$now    = time();
-		$state  = get_option( self::ALL_OPTION, array() );
-		$count  = is_array( $state ) && isset( $state[0], $state[1] ) && (int) $state[1] > $now - $window ? (int) $state[0] : 0;
-		$start  = $count ? (int) $state[1] : $now;
-		++$count;
+		// Every address of a bot network writes this one counter at the same time: it must be atomic. The window is
+		// fixed from the first failure; its start is kept for the e-mail.
+		$count = self::bump( self::ALL_COUNTER, $window, false );
+		if ( 1 === $count ) {
+			update_option( self::ALL_OPTION, $now, false );
+		}
 		if ( $count < $this->strict_attempts ) {
-			update_option( self::ALL_OPTION, array( $count, $start ), false );
 			return;
 		}
+		$start = (int) get_option( self::ALL_OPTION, $now );
+		$start = $start > $now - $window ? $start : $now - $window;
 		// The lock starts, or is extended, only while failures keep coming at the attack rate: a few bot tries an
 		// hour during a lock do not keep new devices out for good.
 		$locked = (int) get_option( self::ALL_LOCK_OPTION, 0 ) > $now;
+		delete_transient( self::ALL_COUNTER );
 		delete_option( self::ALL_OPTION );
 		update_option( self::ALL_LOCK_OPTION, $now + $window, false );
 		if ( ! $locked && ! get_transient( self::ALL_MAILED ) ) {

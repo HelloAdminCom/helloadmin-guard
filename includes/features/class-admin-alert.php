@@ -382,8 +382,12 @@ class Admin_Alert extends Feature {
 		list( $known, $bad ) = self::load_list( self::SNAPSHOT_OPTION );
 		$known               = array_map( 'intval', $known );
 
+		$mine = true;
 		if ( $bad || $now !== $known || ! self::list_is_signed( self::SNAPSHOT_OPTION ) ) {
-			self::save_list( self::SNAPSHOT_OPTION, $now );
+			$mine = self::claim_list( self::SNAPSHOT_OPTION, $now );
+		}
+		if ( ! $mine ) {
+			return; // A parallel request stored this change first and sends the e-mail.
 		}
 		if ( $bad ) {
 			// The stored list cannot be trusted: one message with every administrator instead of a diff.
@@ -476,11 +480,12 @@ class Admin_Alert extends Feature {
 		$now                 = self::creds();
 		list( $known, $bad ) = self::load_list( self::CREDS_OPTION );
 		$missing             = null === get_option( self::CREDS_OPTION, null );
+		$mine                = true;
 		if ( $now !== $known || $bad ) {
-			self::save_list( self::CREDS_OPTION, $now );
+			$mine = self::claim_list( self::CREDS_OPTION, $now );
 		}
-		if ( $missing ) {
-			return; // First run after an update: only remember.
+		if ( $missing || ! $mine ) {
+			return; // First run after an update: only remember. Or a parallel request stored it first and e-mails.
 		}
 		if ( $bad ) {
 			$this->send_alert_mail(

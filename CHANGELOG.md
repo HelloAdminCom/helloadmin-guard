@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased] (0.8)
+
+### Changed
+- Settings page: the card warnings of the must-use alert (hidden names, decoded code, too many files) are cached by a signature of every watched file's size, modification time and inode change time (stat only, no read), so the page no longer hashes and reads up to 2000 files on every view. A file edited in place changes its change time, which `touch` cannot set back. The regular check (e-mails) always hashes and never uses this cache. Cache key includes the admin language.
+- readme.txt: a link to translate the plugin on translate.wordpress.org.
+- .htaccess error texts: "write failed" and "busy" say that the file was not changed and the other settings were saved (before: "Nothing was changed", while General-tab settings were saved).
+
+### Fixed
+- Limit login attempts: the failure counters (per address and the strict mode counter shared by all addresses) are atomic (`Limit_Login::bump()`: `wp_cache_add` + `wp_cache_incr` with a persistent object cache, else one `INSERT ... ON DUPLICATE KEY UPDATE option_value = LAST_INSERT_ID(option_value + 1)` on the transient row, which returns the new value on the same connection, so no read can hit a lagging replica), so parallel guesses are all counted. Test: 30 parallel increments = 30 (old get + set: 28). With an object cache the per-address window is fixed from the first failure.
+- E-mail alerts sent once when parallel requests see the same change: must-use files, new administrators, administrator accounts and abandoned plugins store their list with a compare-and-swap (`Feature::claim_list()`), and only the request that stored it sends the e-mail (3 parallel checks: 3 e-mails before, 1 now).
+
 ## [0.7.2] - 2026-11-30
 
 ### Added
