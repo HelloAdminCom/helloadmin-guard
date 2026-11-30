@@ -2,7 +2,7 @@
 
 WordPress security hardening without upsells. Every setting explains what it does, what may break and how to undo it.
 
-> Version 0.5.2. Submitted to wordpress.org, waiting for review.
+**Free on WordPress.org:** [wordpress.org/plugins/helloadmin-guard](https://wordpress.org/plugins/helloadmin-guard/) · [changelog](CHANGELOG.md)
 
 ## Why another security plugin
 
@@ -21,7 +21,7 @@ Everything is off until you turn it on. No paid version, no locked features, no 
 | General | Turn off or limit XML-RPC · Turn off the file editor · Limit login attempts · Custom login URL · Hide user names · E-mail me about new administrators · E-mail me about changed must-use plugins and site files · E-mail me about abandoned and closed plugins · Turn off Application Passwords · Security headers · Hide the REST API index · Core REST API only for logged-in users · Hide the WordPress version |
 | Advanced (server rules) | Block hidden files (.git, .env) · Block backups and database dumps · No PHP in the uploads folder · Block logs and diagnostic pages · Turn off folder listings · Redirect http:// to https:// · HTTPS only (HSTS) · Close internal WordPress folders · Hide files that show versions · Block developer and build files · Block PHP files of inactive plugins · Refuse TRACE and TRACK requests |
 | Tips | Steps a plugin cannot take for you (two-factor login, backups, one hosting user per site, SPF and DMARC, DISALLOW_FILE_MODS and more), strongest first, each with what it does not protect against |
-| If hacked | Log out everyone else and delete all application passwords with one button, plus a short checklist |
+| If hacked | Log out everyone else and delete all application passwords with one button (or `wp helloadmin-guard emergency`), plus a short checklist |
 
 Server rules are written to `.htaccess` on Apache and LiteSpeed. On Nginx the plugin shows the same rules to copy into the server block.
 
@@ -34,14 +34,22 @@ Languages: English, Ukrainian, Russian.
 - WordPress 6.5 or newer
 - PHP 7.4 or newer
 
-## Install from source
+## Install
+
+In WordPress: **Plugins → Add New Plugin**, search for **HelloAdmin Guard**, then **Install Now** and **Activate**. Or with WP-CLI:
+
+```sh
+wp plugin install helloadmin-guard --activate
+```
+
+Then open **HelloAdmin Guard** in the admin menu (below Settings). Updates come from WordPress.org like for any other plugin.
+
+From source (for development):
 
 ```sh
 cd wp-content/plugins
 git clone https://github.com/HelloAdminCom/helloadmin-guard.git
 ```
-
-Then activate it in **Plugins** and open **HelloAdmin Guard** in the admin menu (below Settings).
 
 ## If something breaks
 
