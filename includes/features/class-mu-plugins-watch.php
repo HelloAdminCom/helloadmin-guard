@@ -239,6 +239,36 @@ class Mu_Plugins_Watch extends Feature {
 	}
 
 	/**
+	 * The stored list holds no salted values: after new salts it is only signed again.
+	 *
+	 * @return array<string, callable|null>
+	 */
+	public function signed_lists() {
+		return array( self::SNAPSHOT_OPTION => null );
+	}
+
+	/**
+	 * Every file this alert watches now, for the e-mail about new salts: the stored list is only signed again, so a
+	 * list changed in the database at the same moment would otherwise hide a file.
+	 *
+	 * @return array<int, string|array{item: string, text: string}>
+	 */
+	public function salts_lines() {
+		$files = array_keys( self::files() );
+		if ( ! $files ) {
+			return array( __( 'There are no such files now.', 'helloadmin-guard' ) );
+		}
+		$lines = array( __( 'All files this alert watches:', 'helloadmin-guard' ) );
+		foreach ( $files as $path ) {
+			$lines[] = array(
+				'item' => self::shown_path( (string) $path ),
+				'text' => trim( self::file_info( (string) $path ) ),
+			);
+		}
+		return $lines;
+	}
+
+	/**
 	 * Compares the files with the last list and sends one e-mail about the new and changed ones.
 	 *
 	 * @return void

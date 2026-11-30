@@ -320,6 +320,46 @@ abstract class Feature {
 	}
 
 	/**
+	 * Watch lists this setting keeps with save_list(), and how to rebuild each one when the WordPress salts change.
+	 * The signature is made with the salts, so after new salts every list looks changed outside the plugin; the
+	 * plugin then saves them again with the new salts and sends one e-mail instead of one per list
+	 * (Plugin::check_salts()).
+	 *
+	 * @return array<string, callable|null> Option name => callback that returns the list as it is now, or null to
+	 *                                      keep the stored list and only sign it again.
+	 */
+	public function signed_lists() {
+		return array();
+	}
+
+	/**
+	 * Lines for the one e-mail about new salts: what this alert watches now, in full, so a list planted in the
+	 * database together with new salts cannot hide anything.
+	 *
+	 * @return array<int, string|array{item: string, text: string}> Mail lines.
+	 */
+	public function salts_lines() {
+		return array();
+	}
+
+	/**
+	 * Signs a stored watch list again with the current salts, keeping or rebuilding its content.
+	 *
+	 * @param string        $option  Option name.
+	 * @param callable|null $rebuild Callback that returns the list as it is now, or null to keep the stored list.
+	 * @return bool Whether the list existed.
+	 */
+	public static function sign_again( $option, $rebuild = null ) {
+		$stored = get_option( $option, null );
+		if ( ! is_array( $stored ) ) {
+			return false;
+		}
+		$items = null !== $rebuild ? (array) call_user_func( $rebuild ) : ( isset( $stored['list'] ) && is_array( $stored['list'] ) ? $stored['list'] : array() );
+		self::save_list( $option, $items );
+		return true;
+	}
+
+	/**
 	 * Stores a watch list with a signature. The key comes from the WordPress salts (wp-config.php), not from the
 	 * database, so someone who can only write to the database (for example through SQL injection in another
 	 * plugin) cannot change the list without the plugin noticing.

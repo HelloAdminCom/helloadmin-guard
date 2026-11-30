@@ -180,6 +180,15 @@ class Old_Plugins extends Feature {
 	}
 
 	/**
+	 * The stored list holds no salted values: after new salts it is only signed again.
+	 *
+	 * @return array<string, callable|null>
+	 */
+	public function signed_lists() {
+		return array( self::LIST_OPTION => null );
+	}
+
+	/**
 	 * Compares the plugins found now with the stored list and e-mails about the new ones.
 	 *
 	 * @return void

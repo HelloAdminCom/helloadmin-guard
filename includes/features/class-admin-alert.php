@@ -255,7 +255,7 @@ class Admin_Alert extends Feature {
 		add_action( 'granted_super_admin', array( $this, 'queue_check' ) );
 		add_action( 'profile_update', array( $this, 'queue_creds_check' ) );
 		add_action( 'after_password_reset', array( $this, 'queue_creds_check' ) );
-		add_action( 'wp_set_password', array( $this, 'on_set_password' ), 10, 2 );
+		add_action( 'wp_set_password', array( $this, 'on_set_password' ), 10, 3 );
 		add_action( 'update_option_admin_email', array( $this, 'queue_creds_check' ) );
 		foreach ( array( 'users_can_register', 'default_role' ) as $name ) {
 			add_action( 'add_option_' . $name, array( $this, 'queue_registration_check' ) );
@@ -337,6 +337,40 @@ class Admin_Alert extends Feature {
 	}
 
 	/**
+	 * The list of administrators is kept as it is (a hidden admin must still show up); the account record is
+	 * rebuilt, because its password fingerprints are made with the salts and would all look changed.
+	 *
+	 * @return array<string, callable|null>
+	 */
+	public function signed_lists() {
+		return array(
+			self::SNAPSHOT_OPTION => null,
+			self::CREDS_OPTION    => static function () {
+				return self::creds();
+			},
+		);
+	}
+
+	/**
+	 * Every administrator now, for the e-mail about new salts.
+	 *
+	 * @return array<int, string|array{item: string, text: string}>
+	 */
+	public function salts_lines() {
+		$lines = array( __( 'Administrators now:', 'helloadmin-guard' ) );
+		foreach ( self::admin_ids() as $id ) {
+			$user = get_userdata( $id );
+			if ( $user ) {
+				$lines[] = array(
+					'item' => $user->user_login,
+					'text' => '(' . $user->user_email . ', ' . \HelloAdmin\Guard\Mail::time( (int) strtotime( $user->user_registered . ' UTC' ) ) . ')',
+				);
+			}
+		}
+		return $lines;
+	}
+
+	/**
 	 * Compares the administrators with the last list and sends one e-mail per new admin.
 	 *
 	 * @return void
@@ -375,17 +409,20 @@ class Admin_Alert extends Feature {
 	}
 
 	/**
-	 * A password was set. During a login this is WordPress upgrading the stored hash of the same password
-	 * (wp_password_needs_rehash(): bcrypt since 6.8, a new cost on a newer PHP): only the right password gets there,
-	 * so the record is updated quietly. Any other time it is a real change and goes to the check.
+	 * A password was set. During a login this may be WordPress upgrading the stored hash of the same password
+	 * (wp_password_needs_rehash(): bcrypt since 6.8, a new cost on a newer PHP): then the record is updated quietly.
+	 * "The same password" is checked, not assumed: the new password must match the hash it replaces. Another
+	 * filter on authenticate that sets a different password, and every change outside a login, go to the check.
 	 *
-	 * @param string $password New password (not used).
-	 * @param int    $user_id  User ID.
+	 * @param string        $password      New password, plain text.
+	 * @param int           $user_id       User ID.
+	 * @param \WP_User|null $old_user_data The user before the change (WordPress 6.2+).
 	 * @return void
 	 */
-	public function on_set_password( $password, $user_id = 0 ) {
-		unset( $password );
-		if ( ! doing_filter( 'authenticate' ) ) {
+	public function on_set_password( $password, $user_id = 0, $old_user_data = null ) {
+		$old_hash = is_object( $old_user_data ) && isset( $old_user_data->user_pass ) ? (string) $old_user_data->user_pass : '';
+		// No user ID here: before 6.8 wp_check_password() with an ID could set the password again and land back here.
+		if ( ! doing_filter( 'authenticate' ) || '' === $old_hash || ! wp_check_password( (string) $password, $old_hash ) ) {
 			$this->queue_creds_check();
 			return;
 		}

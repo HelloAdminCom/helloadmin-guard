@@ -318,6 +318,8 @@ class Status {
 			'checkNonce'   => wp_create_nonce( self::NONCE ),
 			'checkNeeded'  => null === self::cached(),
 			'checkingText' => __( 'Checking…', 'helloadmin-guard' ),
+			'checkFailed'  => __( 'The check did not run: the server did not answer or the page is too old. Reload the page and press Check again.', 'helloadmin-guard' ),
+			'notChecked'   => __( 'The site has not been checked yet.', 'helloadmin-guard' ),
 		);
 	}
 }

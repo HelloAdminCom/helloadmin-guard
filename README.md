@@ -25,7 +25,7 @@ Everything is off until you turn it on. No paid version, no locked features, no 
 
 Server rules are written to `.htaccess` on Apache and LiteSpeed. On Nginx the plugin shows the same rules to copy into the server block.
 
-WP-CLI: `wp helloadmin-guard status | check | enable | disable | sync`. `enable login_url --slug=<address>` sets the login address; `--server=apache|nginx` tells the plugin the web server when the admin area was never opened on that site.
+WP-CLI: `wp helloadmin-guard status | check | enable | disable | sync | emergency`. `enable login_url --slug=<address>` sets the login address; `--server=apache|nginx` tells the plugin the web server when the admin area was never opened on that site.
 
 Languages: English, Ukrainian, Russian.
 

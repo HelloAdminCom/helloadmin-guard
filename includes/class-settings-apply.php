@@ -174,6 +174,7 @@ class Settings_Apply {
 				'restore_failed' => 'The home page answered with a server error after writing the rules, and the old .htaccess could not be written back. Delete everything between "# BEGIN HelloAdmin Guard" and "# END HelloAdmin Guard" in ' . Htaccess::path() . ' by hand.',
 				'not_checked'    => 'Server rules were written, but the home page could not be opened to check them. Open the site to make sure it works.',
 				'not_apache'     => self::cli_not_apache(),
+				'busy'           => 'Server rules were not written: another request was writing .htaccess for more than 15 seconds. .htaccess is unchanged; run the command again.',
 			);
 			return isset( $cli[ $code ] ) ? $cli[ $code ] : 'Server rules were not written (' . $code . '). .htaccess is unchanged: new server rule settings stay off.';
 		}
@@ -184,6 +185,7 @@ class Settings_Apply {
 			'site_broken'    => __( 'Server rules were not saved: after writing them the home page answered with a server error, so the old .htaccess file was put back. The server may not support one of the rules.', 'helloadmin-guard' ),
 			'restore_failed' => __( 'After writing the server rules the home page answered with a server error, and the old .htaccess file could not be written back. Open .htaccess in the site root over FTP or in the hosting file manager and delete everything between "# BEGIN HelloAdmin Guard" and "# END HelloAdmin Guard".', 'helloadmin-guard' ),
 			'not_checked'    => __( 'Server rules were saved, but the plugin could not open your home page to check them (some hosts block such requests). Open the site in a new tab to make sure it works.', 'helloadmin-guard' ),
+			'busy'           => __( 'Server rules were not saved: another request was writing the .htaccess file at the same time, so the file was not changed. Save the settings again.', 'helloadmin-guard' ),
 		);
 		return isset( $admin[ $code ] ) ? $admin[ $code ] : $code;
 	}

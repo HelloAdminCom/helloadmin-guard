@@ -81,17 +81,33 @@ function hagScrollToTop( element, done ) {
 	var label = button.textContent;
 	var spinner = document.createElement( 'span' );
 	spinner.className = 'spinner is-active hag-spinner';
+	// Shown when the check could not run (network error, expired nonce, PHP error), so a silent "nothing happened"
+	// is not read as "nothing changed".
+	var failed = document.createElement( 'span' );
+	failed.className = 'hag-check-failed';
+	failed.setAttribute( 'role', 'alert' );
 	function done() {
 		running = false;
 		button.disabled = false;
 		button.textContent = label;
 		spinner.remove();
 	}
+	function fail() {
+		done();
+		// Before the first check the line still says "Checking…": it must not look as if the check were running.
+		var text = document.querySelector( '.hag-check-text' );
+		if ( text && data.checkNeeded && data.notChecked ) {
+			text.textContent = data.notChecked;
+		}
+		failed.textContent = data.checkFailed || '';
+		button.after( failed );
+	}
 	function check() {
 		if ( running ) {
 			return;
 		}
 		running = true;
+		failed.remove();
 		button.disabled = true;
 		button.textContent = data.checkingText || label;
 		button.after( spinner );
@@ -104,10 +120,10 @@ function hagScrollToTop( element, done ) {
 				if ( result && result.success ) {
 					window.location.reload();
 				} else {
-					done();
+					fail();
 				}
 			} )
-			.catch( done );
+			.catch( fail );
 	}
 	button.addEventListener( 'click', check );
 	if ( data.checkNeeded ) {

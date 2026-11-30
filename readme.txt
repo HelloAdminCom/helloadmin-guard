@@ -4,7 +4,7 @@ Tags: security, hardening, login, htaccess, headers
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.7.1
+Stable tag: 0.7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -91,7 +91,7 @@ Yes. The plugin checks what the site answers, so when Wordfence, Solid Security 
 
 = Is there a command line? =
 
-Yes: wp helloadmin-guard status, check, enable, disable and sync. The custom login URL needs its address: wp helloadmin-guard enable login_url --slug=your-address. WP-CLI cannot see which web server runs the site, so the plugin remembers it from your admin visits; on a site whose admin area was never opened, add --server=apache or --server=nginx.
+Yes: wp helloadmin-guard status, check, enable, disable, sync and emergency (log out everyone). The custom login URL needs its address: wp helloadmin-guard enable login_url --slug=your-address. WP-CLI cannot see which web server runs the site, so the plugin remembers it from your admin visits; on a site whose admin area was never opened, add --server=apache or --server=nginx.
 
 = Does it work on multisite? =
 
@@ -145,6 +145,14 @@ No. It makes no requests to outside servers. The e-mail settings send their mess
 4. The welcome message on the first visit to the settings page.
 
 == Changelog ==
+
+= 0.7.2 =
+* New WP-CLI command: wp helloadmin-guard emergency logs out every user and deletes every application password, for when the admin area cannot be trusted or reached.
+* New WordPress salts no longer set off a separate alert for each watched list and for every administrator's password: one e-mail says the salts changed and shows everything the alerts watch now. Alerts that are off stay quiet.
+* .htaccess is never written by two requests at the same time (settings, WP-CLI, updates and the automatic repair share one lock).
+* A failed site check now says so next to the Check again button instead of quietly doing nothing.
+* Deleting the plugin removes all of its options, transients and user settings by name prefix, also from a persistent object cache.
+* Nginx rules of "Hide files that show versions" now include a hint for wp-admin/upgrade.php.
 
 = 0.7.1 =
 * Links to helloadmin.com in the plugin no longer carry UTM tags.

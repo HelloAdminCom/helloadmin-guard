@@ -22,6 +22,12 @@ namespace {
 		/** @param string $message */
 		public static function warning( $message ) {}
 		/**
+		 * @param string               $question
+		 * @param array<string, mixed> $assoc_args
+		 * @return void
+		 */
+		public static function confirm( $question, $assoc_args = array() ) {}
+		/**
 		 * @param string $message
 		 * @return never
 		 */

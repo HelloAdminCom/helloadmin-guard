@@ -79,6 +79,9 @@ final class Plugin {
 		add_action( 'add_option_' . Settings::OPTION, array( $this, 'settings_added' ), 10, 2 );
 		add_action( 'update_option_' . Settings::OPTION, array( $this, 'settings_updated' ), 10, 2 );
 
+		// New salts in wp-config.php break the signatures of every watch list at once: one e-mail, not one per list.
+		add_action( 'init', array( $this, 'check_salts' ), 1 );
+
 		// A .htaccess copied from another server can hold rules this copy has off (e.g. the login POST block).
 		add_action( 'login_init', array( $this, 'heal_htaccess' ) );
 		add_action( 'admin_init', array( $this, 'heal_htaccess' ) );
@@ -197,9 +200,14 @@ final class Plugin {
 		if ( Htaccess::known_broken( $want ) ) {
 			return;
 		}
-		// Taken before writing: parallel requests (bots on the login page) must not all write and check the file.
+		// Taken before writing, so the next page views do not try again at once.
 		set_transient( self::HEAL_WAIT, 1, 2 * MINUTE_IN_SECONDS );
-		$result = $this->sync_htaccess();
+		// No waiting: if another request is writing the file right now (settings saved, a parallel login page), this
+		// view leaves it alone.
+		$result = $this->sync_htaccess( false, 0 );
+		if ( is_wp_error( $result ) && 'busy' === $result->get_error_code() ) {
+			return;
+		}
 		// No retry on every page view while the file cannot be fixed (each try may load the home page to check it).
 		if ( is_wp_error( $result ) && 'not_checked' !== $result->get_error_code() ) {
 			set_transient( self::HEAL_WAIT, 1, 10 * MINUTE_IN_SECONDS );
@@ -211,17 +219,23 @@ final class Plugin {
 	 * Writes the server rules of the enabled settings into .htaccess, or removes them all.
 	 *
 	 * @param bool $remove True to remove the block (plugin deactivated).
+	 * @param int  $wait   Seconds to wait for another request that is writing the file, see Htaccess::sync().
 	 * @return true|\WP_Error See Htaccess::sync().
 	 */
-	public function sync_htaccess( $remove = false ) {
+	public function sync_htaccess( $remove = false, $wait = 15 ) {
 		$on = array();
 		foreach ( $this->features as $id => $feature ) {
 			if ( ! $remove && $feature->apache_rules() && $this->settings->is_enabled( $id ) ) {
 				$on[] = $feature;
 			}
 		}
-		return Htaccess::sync( $on );
+		return Htaccess::sync( $on, $wait );
 	}
+
+	/**
+	 * Option with an HMAC made with the WordPress salts, to notice new salts (check_salts()).
+	 */
+	const SALTS_OPTION = 'helloadmin_guard_salts';
 
 	/**
 	 * Option with the plugin version that wrote the current server rules.
@@ -243,6 +257,95 @@ final class Plugin {
 			$this->sync_htaccess();
 		}
 		Status::forget();
+	}
+
+	/**
+	 * Notices new WordPress salts (or a database moved to a site with other salts). The watch lists are signed
+	 * with the salts, so without this every alert setting would report its list as changed outside the plugin,
+	 * and every administrator's password as changed. Instead the lists of the alerts that are on are signed again
+	 * and one e-mail shows in full what they watch now, so anything planted together with the change still shows.
+	 *
+	 * The mark is an HMAC made with the salts: it cannot be computed from the database alone. Removing it only
+	 * makes the plugin store it again; the lists keep their own signatures.
+	 *
+	 * @return void
+	 */
+	public function check_salts() {
+		$mark   = hash_hmac( 'sha256', 'helloadmin-guard|salts', wp_salt( 'auth' ) );
+		$stored = get_option( self::SALTS_OPTION, null );
+		if ( is_string( $stored ) && hash_equals( $stored, $mark ) ) {
+			return;
+		}
+		if ( ! is_string( $stored ) ) {
+			update_option( self::SALTS_OPTION, $mark, true );
+			return; // First run (new install or update): only remember.
+		}
+		// Every request that sees the change signs the lists again first (the same result each time), so no request
+		// can reach its own watch check at shutdown with a list still signed with the old salts.
+		$on = array();
+		foreach ( $this->features as $id => $feature ) {
+			if ( ! $this->settings->is_enabled( $id ) ) {
+				continue; // Lists of alerts that are off are stale; switching one on starts it from what the site has.
+			}
+			foreach ( $feature->signed_lists() as $option => $rebuild ) {
+				if ( Feature::sign_again( $option, $rebuild ) ) {
+					$on[ $id ] = $feature;
+				}
+			}
+		}
+		// Then only the request that swaps the old mark sends the e-mail.
+		global $wpdb;
+		$swapped = $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- compare-and-swap, must hit the database.
+			$wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND option_value = %s", $mark, self::SALTS_OPTION, $stored )
+		);
+		wp_cache_delete( 'alloptions', 'options' );
+		wp_cache_delete( self::SALTS_OPTION, 'options' );
+		if ( 1 === (int) $swapped && $on ) {
+			// At the end of the request, like the other alerts: SMTP plugins are set up by then.
+			add_action(
+				'shutdown',
+				function () use ( $on ) {
+					$this->send_salts_mail( $on );
+				}
+			);
+		}
+	}
+
+	/**
+	 * The one e-mail about new salts.
+	 *
+	 * @param Feature[] $features Alert settings that are on and had a list signed again.
+	 * @return void
+	 */
+	private function send_salts_mail( array $features ) {
+		$lines = array(
+			/* translators: %s: site name and address. */
+			sprintf( __( 'On the site %s, the WordPress salts in **wp-config.php** changed, or the database was moved to a site with other salts.', 'helloadmin-guard' ), Mail::site() ),
+			__( 'The HelloAdmin Guard plugin signs the lists it watches with the salts, so it saved them again with the new salts. Changes made at the same moment as the new salts cannot be told apart, so here is everything the alerts watch now.', 'helloadmin-guard' ),
+		);
+		$shown = false;
+		foreach ( $features as $feature ) {
+			$more = $feature->salts_lines();
+			if ( $more ) {
+				$lines[] = '';
+				$lines   = array_merge( $lines, $more );
+				$shown   = true;
+			}
+		}
+		if ( ! $shown ) {
+			// Only lists that cannot hide anything were signed again (abandoned plugins starts over by itself when its
+			// list is changed): nothing to show, no e-mail.
+			return;
+		}
+		$lines[] = '';
+		$lines[] = __( 'If you changed the salts or moved the database, nothing to do.', 'helloadmin-guard' );
+		$lines[] = __( '**If not:** someone changed wp-config.php or the records of the plugin in the database. Check the lists above, change the passwords of all administrators and of the hosting.', 'helloadmin-guard' );
+		if ( isset( $features['admin_alert'] ) ) {
+			$lines[] = '';
+			$lines[] = Mail::link( __( 'Users → Administrators', 'helloadmin-guard' ), admin_url( 'users.php?role=administrator' ) );
+		}
+		$to = array_values( array_unique( array_merge( array( (string) get_option( 'admin_email' ) ), $this->alert_addresses() ) ) );
+		Mail::send( $to, __( 'The WordPress salts changed', 'helloadmin-guard' ), $lines, __( 'This e-mail was sent by the HelloAdmin Guard plugin.', 'helloadmin-guard' ) );
 	}
 
 	/**

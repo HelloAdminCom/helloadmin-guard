@@ -318,11 +318,83 @@ class Htaccess {
 	/**
 	 * Writes the block for the given features (an empty list removes it) and checks that the site still opens.
 	 *
+	 * Every writer goes through here (settings page, WP-CLI, updates, activation, the repair on admin and login
+	 * pages), so one lock keeps two requests from writing and checking the file at the same time.
+	 *
 	 * @param Feature[] $features Enabled features.
+	 * @param int       $wait     Seconds to wait for another request that is writing the file; 0 = give up at once.
 	 * @return true|\WP_Error Error codes: not_apache, not_writable, write_failed, site_broken (file restored),
-	 *                        not_checked (rules kept, but the home page could not be loaded to check them).
+	 *                        not_checked (rules kept, but the home page could not be loaded to check them),
+	 *                        busy (another request was writing the file; nothing changed).
 	 */
-	public static function sync( array $features ) {
+	public static function sync( array $features, $wait = 15 ) {
+		$lock = self::lock( $wait );
+		if ( false === $lock ) {
+			return new \WP_Error( 'busy' );
+		}
+		try {
+			return self::write( $features );
+		} finally {
+			if ( true === $lock ) {
+				self::unlock();
+			}
+		}
+	}
+
+	/**
+	 * MySQL named lock for this .htaccess file (GET_LOCK). The name comes from the file path, so sites of a network
+	 * that share one file share the lock. The database frees it by itself when the request ends, so a request that
+	 * dies while writing cannot leave the lock behind.
+	 *
+	 * @param int $wait Seconds to wait.
+	 * @return bool|null True when taken, false when another request holds it, null when the database has no named
+	 *                   locks (then the file is written without one, as before 0.7.2).
+	 */
+	private static function lock( $wait ) {
+		global $wpdb;
+		// Persistent MySQL connections (p: in DB_HOST) outlive the request, so a lock of a request that died would stay
+		// with a reused connection: write without the lock there, as before 0.7.2.
+		if ( defined( 'DB_HOST' ) && 0 === strpos( (string) DB_HOST, 'p:' ) ) {
+			return null;
+		}
+		// HyperDB and LudicrousDB send SELECTs to replicas: the lock must be taken and freed on the primary.
+		if ( method_exists( $wpdb, 'send_reads_to_masters' ) ) {
+			$wpdb->send_reads_to_masters();
+		}
+		$shown = $wpdb->hide_errors();
+		$got   = $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, %d)', self::lock_name(), max( 0, (int) $wait ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- a lock, not data.
+		if ( $shown ) {
+			$wpdb->show_errors();
+		}
+		return null === $got ? null : '1' === (string) $got;
+	}
+
+	/**
+	 * Frees the lock taken by lock().
+	 *
+	 * @return void
+	 */
+	private static function unlock() {
+		global $wpdb;
+		$wpdb->query( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', self::lock_name() ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- a lock, not data.
+	}
+
+	/**
+	 * Name of the lock: at most 64 characters in MySQL.
+	 *
+	 * @return string
+	 */
+	private static function lock_name() {
+		return 'hag_htaccess_' . md5( self::path() );
+	}
+
+	/**
+	 * Writes the block and checks the site; the caller holds the lock.
+	 *
+	 * @param Feature[] $features Enabled features.
+	 * @return true|\WP_Error See sync().
+	 */
+	private static function write( array $features ) {
 		$features = array_filter( $features, array( __CLASS__, 'safe_rules' ) );
 		$lines    = self::lines( $features );
 		// Removing always works, also from WP-CLI where the server type is unknown (plugin deactivated there).

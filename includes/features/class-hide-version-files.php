@@ -145,6 +145,16 @@ class Hide_Version_Files extends Htaccess_Feature {
 			'location ~* ^/' . self::prefix( site_url( '/' ), true ) . '(readme\.html|license\.txt|wp-config-sample\.php|wp-links-opml\.php)$ { return 404; }',
 			'location ~* ^/(' . $dirs . ')/[^/]+/(readme|changelog|license)\.(txt|md)$ { return 404; }',
 			'location ~* ^/' . self::abs( admin_url() ) . '/(install|setup-config)\.php$ { return 404; }',
+			// On Nginx this setting cannot be switched on, so the must-use file for upgrade.php is never written. A ready
+			// block is not possible here: it needs the server's own PHP (fastcgi) lines. Most servers send all PHP through
+			// one shared location, so the hint must say clearly where the cookie check must NOT go.
+			'# upgrade.php shows the WordPress version. To close it for visitors, add a SEPARATE block next to your PHP location,',
+			'# with its fastcgi lines (an exact match wins over it). Never put this "if" into the shared \\.php$ location: every',
+			'# PHP page would answer 404 to visitors.',
+			'#   location = /' . self::abs( admin_url() ) . '/upgrade.php {',
+			'#     if ($http_cookie !~* "wordpress_logged_in_") { return 404; }',
+			'#     ...the fastcgi lines of your PHP location...',
+			'#   }',
 		);
 	}
 }

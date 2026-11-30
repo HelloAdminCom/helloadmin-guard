@@ -246,6 +246,7 @@
 	margin: 0 0 0 6px;
 	vertical-align: middle;
 }
+.hag-check-failed { flex-basis: 100%; color: #d63638; }
 
 /* Hide user names: users whose login shows, with a fix button each. */
 .hag-fix { margin: 8px 0 12px; }

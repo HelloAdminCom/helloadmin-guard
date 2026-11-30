@@ -1,6 +1,6 @@
 <?php
 /**
- * WP-CLI commands: wp helloadmin-guard status | check | enable | disable.
+ * WP-CLI commands: wp helloadmin-guard status | check | enable | disable | sync | emergency.
  *
  * @package HelloAdmin\Guard
  */
@@ -340,6 +340,42 @@ class Cli {
 			. ( $removed ? ' Removed: ' . implode( ', ', $removed ) . '.' : '' )
 			. ( $added ? ' Added: ' . implode( ', ', $added ) . '.' : '' )
 		);
+	}
+
+	/**
+	 * Logs out every user and deletes every application password, like "Log out everyone" on the If hacked tab.
+	 * From the command line no browser session is kept: everyone has to log in again, you too.
+	 *
+	 * Use it when the admin area cannot be trusted or reached. Change the passwords next (wp user update <user>
+	 * --user_pass=...), and new salts end every login cookie: wp config shuffle-salts.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--yes]
+	 * : Do not ask for confirmation.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp helloadmin-guard emergency
+	 *     wp helloadmin-guard emergency --yes
+	 *
+	 * @param string[]              $args       Positional arguments.
+	 * @param array<string, string> $assoc_args Options.
+	 * @return void
+	 */
+	public function emergency( $args, $assoc_args ) {
+		unset( $args );
+		\WP_CLI::confirm( 'Log out every user of this site (on multisite: of the whole network), all sessions, you too, and delete every application password?', $assoc_args );
+		$done = Emergency::run();
+		/* translators: 1: number of sessions, 2: number of users, 3: number of application passwords. */
+		$message = sprintf( __( 'Done. Sessions ended: %1$d (users: %2$d). Application passwords deleted: %3$d.', 'helloadmin-guard' ), $done['sessions'], $done['users'], $done['app_passwords'] );
+		$mailed  = Emergency::notify( $message, true );
+		\WP_CLI::success( sprintf( 'Sessions ended: %1$d (users: %2$d). Application passwords deleted: %3$d.', $done['sessions'], $done['users'], $done['app_passwords'] ) );
+		if ( $mailed ) {
+			\WP_CLI::log( 'A note about it was sent to the site e-mail address.' );
+		} else {
+			\WP_CLI::warning( 'The note to the site e-mail address could not be sent (wp_mail() failed).' );
+		}
 	}
 
 	/**

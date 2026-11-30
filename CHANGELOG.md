@@ -2,6 +2,21 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.7.2] - 2026-11-30
+
+### Added
+- WP-CLI: `wp helloadmin-guard emergency [--yes]` runs "Log out everyone" from the command line (no browser session is kept). The e-mail says it ran from WP-CLI (and as which user with `--user`); the command reports whether the e-mail was handed to wp_mail().
+
+### Changed
+- New salts (or a database moved to a site with other salts): `Plugin::check_salts()` on init compares an HMAC mark made with the salts. Every request that sees the change signs the lists of the alert settings that are ON again first (same result each time, so no request reaches its watch check with an old signature); only the request that swaps the stored mark (compare-and-swap UPDATE) sends the e-mail (`Feature::signed_lists()`; the administrator account record is rebuilt, its password fingerprints are salted), and at shutdown one e-mail shows in full what those alerts watch now (`Feature::salts_lines()`: every administrator, every watched must-use / root file). Alerts that are off send nothing; when only lists that cannot hide anything were signed again (abandoned plugins starts over by itself) no e-mail is sent; the Users link shows only with the administrator alert. Before, each list sent its own "changed outside the plugin" alert and every administrator got a "password changed" alert. A list changed in the database without new salts still alerts as before.
+- .htaccess writes take a MySQL named lock (`GET_LOCK`, name from the file path) inside `Htaccess::sync()`, so settings page, WP-CLI, updates, activation and the repair on admin/login pages never write the file at the same time; sites of a network that share the file share the lock; the database frees it when a request dies. The repair does not wait; other writers wait up to 15 s, then report `busy` and change nothing. Databases without named locks, and persistent connections (p: in DB_HOST), write without the lock as before; HyperDB/LudicrousDB send the lock to the primary.
+- Uninstall deletes by prefix: options and transients `helloadmin_guard_*`, `hag_login_*` transients, user meta `helloadmin_guard_*`; drops each deleted option from the object cache (not only alloptions) and the transient group where the cache supports it.
+- Nginx rules of Hide files that show versions: a hint for upgrade.php: a separate exact-match location with the cookie check and the server's own fastcgi lines, with a warning never to put the check into the shared .php location (on Nginx the setting cannot be switched on, so the must-use file is not written there).
+
+### Fixed
+- Administrator password alert: during a login the record was updated quietly for any password set inside authenticate, assuming a rehash of the same password. Now the new password must match the hash it replaces (`wp_set_password` old user data, WordPress 6.2+); a filter that sets a different password during a login sends the alert.
+- The site check showed nothing when the request failed (network, expired nonce, PHP error): now an error line under Check again; before the first check the line no longer keeps saying "Checking…".
+
 ## [0.7.1] - 2026-11-27
 
 ### Changed

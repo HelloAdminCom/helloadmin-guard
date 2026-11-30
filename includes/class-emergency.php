@@ -143,16 +143,23 @@ class Emergency {
 	 * Tells the site e-mail address who pressed the button, so a second admin knows what happened.
 	 *
 	 * @param string $result The result message.
-	 * @return void
+	 * @param bool   $cli    Run with wp helloadmin-guard emergency.
+	 * @return bool Whether WordPress accepted the e-mail for sending.
 	 */
-	private static function notify( $result ) {
-		$user    = wp_get_current_user();
+	public static function notify( $result, $cli = false ) {
+		$user = wp_get_current_user();
+		if ( $cli && $user->exists() ) {
+			/* translators: 1: site name and address, 2: user name. */
+			$first = sprintf( __( 'On the site %1$s, "**Log out everyone**" of the HelloAdmin Guard plugin was run from WP-CLI as user %2$s.', 'helloadmin-guard' ), Mail::site(), Mail::b( $user->user_login ) );
+		} elseif ( $user->exists() ) {
+			/* translators: 1: site name and address, 2: user name. */
+			$first = sprintf( __( 'On the site %1$s, user %2$s pressed "**Log out everyone**" in the HelloAdmin Guard plugin.', 'helloadmin-guard' ), Mail::site(), Mail::b( $user->user_login ) );
+		} else {
+			/* translators: %s: site name and address. */
+			$first = sprintf( __( 'On the site %s, "**Log out everyone**" in the HelloAdmin Guard plugin was run without a login to WordPress (WP-CLI, a scheduled task or code).', 'helloadmin-guard' ), Mail::site() );
+		}
 		$lines   = array(
-			$user->exists()
-				/* translators: 1: site name and address, 2: user name. */
-				? sprintf( __( 'On the site %1$s, user %2$s pressed "**Log out everyone**" in the HelloAdmin Guard plugin.', 'helloadmin-guard' ), Mail::site(), Mail::b( $user->user_login ) )
-				/* translators: %s: site name and address. */
-				: sprintf( __( 'On the site %s, "**Log out everyone**" in the HelloAdmin Guard plugin was run without a login to WordPress (WP-CLI, a scheduled task or code).', 'helloadmin-guard' ), Mail::site() ),
+			$first,
 			'',
 			// The first sentence ("Done.") in bold; the same text shows as a notice in the admin area without stars.
 			(string) preg_replace( '/^([^.]+\.)/u', '**$1**', (string) $result ),
@@ -162,7 +169,7 @@ class Emergency {
 		$to      = is_multisite() ? (string) get_site_option( 'admin_email' ) : (string) get_option( 'admin_email' );
 		// Also the second mailbox of the e-mail alerts: whoever pressed the button may have changed the site address.
 		$to = array_values( array_unique( array_merge( array( $to ), Plugin::instance()->alert_addresses() ) ) );
-		Mail::send( $to, __( 'Everyone was logged out', 'helloadmin-guard' ), $lines, __( 'This e-mail was sent by the HelloAdmin Guard plugin.', 'helloadmin-guard' ) );
+		return Mail::send( $to, __( 'Everyone was logged out', 'helloadmin-guard' ), $lines, __( 'This e-mail was sent by the HelloAdmin Guard plugin.', 'helloadmin-guard' ) );
 	}
 
 	/**
