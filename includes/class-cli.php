@@ -99,7 +99,7 @@ class Cli {
 	 * : One or more setting ids, see wp helloadmin-guard status.
 	 *
 	 * [--slug=<slug>]
-	 * : New login address for login_url (at least 4 characters: letters, numbers, dashes). Needed when no
+	 * : New login address for login_url (at least 4 characters: lowercase letters, numbers, dashes, underscores, dots). Needed when no
 	 * address was saved on the settings page yet.
 	 *
 	 * [--server=<server>]
@@ -179,9 +179,9 @@ class Cli {
 			\WP_CLI::error( 'login_url does not work on multisite networks.' );
 		}
 		$saved = isset( $option['fields']['login_url']['slug'] ) && is_string( $option['fields']['login_url']['slug'] ) ? $option['fields']['login_url']['slug'] : '';
-		$slug  = isset( $assoc_args['slug'] ) ? sanitize_title( (string) $assoc_args['slug'] ) : $saved;
+		$slug  = isset( $assoc_args['slug'] ) ? Features\Login_Url::clean_slug( $assoc_args['slug'] ) : $saved;
 		if ( '' === $slug ) {
-			\WP_CLI::error( 'login_url needs a login address. Run: wp helloadmin-guard enable login_url --slug=<address> (at least 4 characters: letters, numbers, dashes).' );
+			\WP_CLI::error( 'login_url needs a login address. Run: wp helloadmin-guard enable login_url --slug=<address> (at least 4 characters: lowercase letters, numbers, dashes, underscores, dots).' );
 		}
 		// The rest of the command output is English; the shared check returns the site's language.
 		$switched = switch_to_locale( 'en_US' );
@@ -283,7 +283,9 @@ class Cli {
 			}
 		}
 		if ( ! $done ) {
-			\WP_CLI::error( 'Nothing changed.' );
+			// The settings are saved above either way (Settings_Apply already rolled back what it could not apply);
+			// "Nothing changed" would be wrong when the rules failed: say why nothing was enabled.
+			\WP_CLI::error( $failed ? 'Not enabled: the server rules were not written (see the error above).' : 'Nothing changed.' );
 		}
 		\WP_CLI::success( ( $on ? 'Enabled: ' : 'Disabled: ' ) . implode( ', ', $done ) );
 		if ( $on && in_array( 'login_url', $done, true ) ) {

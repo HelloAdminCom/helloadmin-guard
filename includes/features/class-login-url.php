@@ -8,6 +8,7 @@
 namespace HelloAdmin\Guard\Features;
 
 use HelloAdmin\Guard\Feature;
+use HelloAdmin\Guard\Plugin;
 use HelloAdmin\Guard\Settings;
 
 use HelloAdmin\Guard\Probe;
@@ -30,6 +31,18 @@ class Login_Url extends Feature {
 	 * the front end: the password form of protected posts and the personal data request confirmation.
 	 */
 	const OPEN_ACTIONS = array( 'postpass', 'confirmaction' );
+
+	/**
+	 * Endings that make the address look like a file. Nginx usually hands *.php addresses to PHP as a file, and many
+	 * servers and CDNs (Cloudflare by default) answer or cache static file types themselves: the login page would
+	 * not load, or one copy of it would be cached for everyone. Space-separated.
+	 */
+	const FILE_ENDINGS = 'php php3 php4 php5 php7 php8 phtml phar pht phps inc asp aspx jsp cgi pl py rb sh exe bin dll html '
+		. 'htm shtml xhtml txt md csv json xml rss atom yml yaml ini conf cfg env log lock dist neon map js mjs '
+		. 'css scss less sql gz zip tar tgz bz2 xz zst 7z rar jar iso dmg apk db sqlite sqlite3 dump bak old '
+		. 'orig save swp tmp wpress jpa po pot mo jpg jpeg png gif webp avif svg svgz ico bmp tif tiff eps ps '
+		. 'pict woff woff2 ttf otf eot mp3 mp4 m4a webm ogg mkv avi mov flac wav mid midi pls swf key pem crt '
+		. 'cer csr pfx p12 class ejs pdf doc docx xls xlsx ppt pptx odt ods';
 
 	/**
 	 * Login slug while the feature is on.
@@ -171,7 +184,7 @@ class Login_Url extends Feature {
 				'default'     => $slug,
 				'description' => sprintf(
 					/* translators: %s: login page URL. */
-					__( 'Lowercase letters, numbers and dashes, at least 4 characters. Letter case matters: type the address exactly as here. Your login page: %s. Bookmark it after saving.', 'helloadmin-guard' ),
+					__( 'Lowercase letters, numbers, dashes, underscores and dots, at least 4 characters. A dot cannot be the first or the last character, and the address cannot end like a file name (.php, .html, .txt). Letter case matters: type the address exactly as here. Your login page: %s. Bookmark it after saving.', 'helloadmin-guard' ),
 					home_url( '/' . $slug . '/' )
 				),
 			),
@@ -179,17 +192,58 @@ class Login_Url extends Feature {
 	}
 
 	/**
+	 * Cleans a typed login address for use as one URL path segment: tags and control characters out, spaces and
+	 * slashes around it trimmed, lowercase. Nothing else is changed or dropped (sanitize_text_field() would silently
+	 * remove "%2e"): slug_problem() refuses any other character, so the saved address is what the user typed.
+	 *
+	 * @param mixed $value Raw value.
+	 * @return string
+	 */
+	public static function clean_slug( $value ) {
+		$slug = wp_strip_all_tags( is_scalar( $value ) ? (string) $value : '', true );
+		$slug = (string) preg_replace( '/[\x00-\x1F\x7F]/', '', $slug );
+		return strtolower( trim( $slug, ' /' ) );
+	}
+
+	/**
 	 * Why a login address cannot be used, or an empty string when it can. Shared by the settings page and WP-CLI.
 	 *
-	 * @param string $slug Address after sanitize_title().
+	 * @param string $slug Address after clean_slug().
 	 * @return string
 	 */
 	public static function slug_problem( $slug ) {
 		if ( strlen( $slug ) < 4 ) {
 			return __( 'The login address must be at least 4 characters long.', 'helloadmin-guard' );
 		}
+		// RFC 3986 unreserved characters without "~": they never need encoding, so the address is the same in
+		// the browser, in the request and in the server logs.
+		if ( preg_match( '/[^a-z0-9._-]/', $slug ) ) {
+			return __( 'Use only lowercase letters, numbers, dashes, underscores and dots in the login address.', 'helloadmin-guard' );
+		}
+		if ( '.' === $slug[0] || '.' === substr( $slug, -1 ) || false !== strpos( $slug, '..' ) ) {
+			return __( 'A dot cannot be the first or the last character of the login address, and two dots cannot stand together.', 'helloadmin-guard' );
+		}
+		$dot = strrpos( $slug, '.' );
+		if ( false !== $dot && in_array( substr( $slug, $dot + 1 ), explode( ' ', self::FILE_ENDINGS ), true ) ) {
+			return sprintf(
+				/* translators: %s: file ending, for example ".php". */
+				__( 'A login address that ends in %s looks like a file: the server or a CDN may answer it before WordPress does. Choose another ending.', 'helloadmin-guard' ),
+				substr( $slug, $dot )
+			);
+		}
 		if ( in_array( $slug, self::RESERVED, true ) ) {
 			return __( 'This login address is reserved by WordPress or too easy to guess. Choose another one.', 'helloadmin-guard' );
+		}
+		$rule = self::blocked_by( $slug );
+		if ( '' !== $rule ) {
+			return sprintf(
+				/* translators: %s: name of another setting of this plugin, for example "Block backup files". */
+				__( 'The "%s" setting of this plugin closes addresses like this one. Choose another one.', 'helloadmin-guard' ),
+				$rule
+			);
+		}
+		if ( self::is_file_on_server( $slug ) ) {
+			return __( 'A file or folder with this name exists in the site folder. Choose another address.', 'helloadmin-guard' );
 		}
 		if ( get_page_by_path( $slug, OBJECT, array( 'page', 'post' ) ) ) {
 			return __( 'A page or post already uses this address. Choose another one.', 'helloadmin-guard' );
@@ -198,7 +252,78 @@ class Login_Url extends Feature {
 	}
 
 	/**
-	 * Keeps the slug safe: lowercase letters, numbers and dashes, not reserved, not an existing page.
+	 * Title of the first setting of this plugin whose server rule would close the address, on or off (it can be
+	 * switched on later), or an empty string. Reads the rules themselves, so new rules are covered without a list.
+	 * Counted: RewriteRule lines that answer 403/404/410 (with or without a RewriteCond: a condition may hold for
+	 * some visitors), except the pattern "^", which matches every address and leaves the decision to its condition
+	 * (TRACE requests, the HTTPS redirect); <Files> and <FilesMatch> blocks, which close a file name.
+	 *
+	 * @param string $slug Address after clean_slug().
+	 * @return string
+	 */
+	private static function blocked_by( $slug ) {
+		foreach ( Plugin::instance()->features() as $feature ) {
+			if ( $feature instanceof self ) {
+				continue;
+			}
+			foreach ( $feature->apache_rules() as $line ) {
+				$regex = self::rule_regex( trim( $line ) );
+				// The login page is linked with a trailing slash; people also type it without one.
+				if ( '' !== $regex && ( 1 === preg_match( $regex, $slug ) || 1 === preg_match( $regex, $slug . '/' ) ) ) {
+					return $feature->title();
+				}
+			}
+		}
+		return '';
+	}
+
+	/**
+	 * PCRE for one server rule line that closes addresses, or an empty string for any other line.
+	 *
+	 * @param string $line Trimmed rule line.
+	 * @return string
+	 */
+	private static function rule_regex( $line ) {
+		if ( preg_match( '/^<Files\s+"?([^">]+)"?\s*>$/i', $line, $m ) ) {
+			return '#^' . preg_quote( $m[1], '#' ) . '/?$#';
+		}
+		if ( preg_match( '/^<FilesMatch\s+"([^"]+)"\s*>$/i', $line, $m ) ) {
+			return '#' . str_replace( '#', '\\#', $m[1] ) . '#';
+		}
+		if ( ! preg_match( '/^RewriteRule\s+(\S+)\s+-\s+\[([^\]]*)\]$/', $line, $m ) || '^' === $m[1] || ! preg_match( '/(^|,)(F|G|R=4[0-9][0-9])(,|$)/i', $m[2] ) ) {
+			return '';
+		}
+		return '#' . str_replace( '#', '\\#', $m[1] ) . '#' . ( preg_match( '/(^|,)NC(,|$)/i', $m[2] ) ? 'i' : '' );
+	}
+
+	/**
+	 * Whether a real file or folder answers this address: the web server would serve it instead of the login page.
+	 * Checks the WordPress folder and, when WordPress lives in a subfolder of the site, the site root.
+	 *
+	 * @param string $slug Address after clean_slug().
+	 * @return bool
+	 */
+	private static function is_file_on_server( $slug ) {
+		$dirs = array( trailingslashit( ABSPATH ) );
+		$site = untrailingslashit( (string) wp_parse_url( (string) get_option( 'siteurl' ), PHP_URL_PATH ) );
+		$home = untrailingslashit( (string) wp_parse_url( (string) get_option( 'home' ), PHP_URL_PATH ) );
+		if ( $site !== $home && ( '' === $home || 0 === strpos( $site, $home . '/' ) ) ) {
+			$sub  = substr( $site, strlen( $home ) );
+			$root = untrailingslashit( ABSPATH );
+			if ( substr( $root, -strlen( $sub ) ) === $sub ) {
+				$dirs[] = trailingslashit( substr( $root, 0, -strlen( $sub ) ) );
+			}
+		}
+		foreach ( $dirs as $dir ) {
+			if ( file_exists( $dir . $slug ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Keeps the slug safe: lowercase letters, numbers, dashes, underscores and dots (see slug_problem()).
 	 * An invalid value keeps the previous one and shows an error on the settings page.
 	 *
 	 * @param string $field Field name.
@@ -207,7 +332,7 @@ class Login_Url extends Feature {
 	 */
 	public function sanitize_field( $field, $value ) {
 		$previous = $this->stored_slug();
-		$slug     = sanitize_title( is_scalar( $value ) ? (string) $value : '' );
+		$slug     = self::clean_slug( $value );
 		$error    = self::slug_problem( $slug );
 		if ( $error ) {
 			// add_settings_error() exists only in wp-admin; the option can also be saved from code or WP-CLI.

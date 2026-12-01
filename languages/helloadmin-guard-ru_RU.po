@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/helloadmin-guard\n"
-"POT-Creation-Date: 2026-11-30T17:09:49+02:00\n"
+"POT-Creation-Date: 2026-12-01T16:32:05+02:00\n"
 "PO-Revision-Date: 2026-11-19 10:00+0200\n"
 "Last-Translator: HelloAdmin\n"
 "Language-Team: \n"
@@ -2682,7 +2682,7 @@ msgstr[2] ""
 "Слишком много неудачных попыток входа. Попробуйте снова через %d минут."
 
 #. translators: 1: number of failed logins, 2: minutes, 3: site name and address.
-#: includes/features/class-limit-login.php:578
+#: includes/features/class-limit-login.php:588
 #, php-format
 msgid ""
 "**%1$d failed logins** from different addresses in %2$d minutes: a bot "
@@ -2692,7 +2692,7 @@ msgstr ""
 "пароли на сайте %3$s."
 
 #. translators: %d: minutes.
-#: includes/features/class-limit-login.php:580
+#: includes/features/class-limit-login.php:590
 #, php-format
 msgid ""
 "For the next %d minutes, and longer while the attempts go on, logins from "
@@ -2703,7 +2703,7 @@ msgstr ""
 "устройств отклоняются. Браузеры, с которых уже входили на этот сайт, входят "
 "дальше."
 
-#: includes/features/class-limit-login.php:581
+#: includes/features/class-limit-login.php:591
 msgid ""
 "If you need to log in from a new device, use \"**Lost your password?**\" on "
 "the login page: the reset link lets that browser in."
@@ -2711,7 +2711,7 @@ msgstr ""
 "Если нужно войти с нового устройства, воспользуйтесь «**Забыли пароль?**» на "
 "странице входа: ссылка для сброса пустит этот браузер."
 
-#: includes/features/class-limit-login.php:583
+#: includes/features/class-limit-login.php:593
 msgid ""
 "**Worth doing now:** check that every administrator has a strong unique "
 "password, and turn on two-factor login if you have not yet."
@@ -2719,15 +2719,15 @@ msgstr ""
 "**Стоит сделать сейчас:** проверьте, что у каждого администратора надёжный "
 "уникальный пароль, и включите двухфакторный вход, если ещё не включили."
 
-#: includes/features/class-limit-login.php:585
+#: includes/features/class-limit-login.php:595
 msgid "Login attack from many addresses"
 msgstr "Атака на вход с многих адресов"
 
-#: includes/features/class-login-url.php:52
+#: includes/features/class-login-url.php:65
 msgid "Custom login URL"
 msgstr "Свой адрес входа"
 
-#: includes/features/class-login-url.php:59
+#: includes/features/class-login-url.php:72
 msgid ""
 "Moves the login page to your own address. /wp-login.php and /wp-admin/ show "
 "a 404 page to visitors who are not logged in, so bots stop finding the login "
@@ -2737,7 +2737,7 @@ msgstr ""
 "admin/ показывают страницу 404 неавторизованным пользователям, и боты "
 "перестают находить форму входа."
 
-#: includes/features/class-login-url.php:66
+#: includes/features/class-login-url.php:79
 msgid ""
 "Bookmarks and saved passwords for the old login page stop working. If a "
 "plugin or app logs in through /wp-login.php directly, or another plugin also "
@@ -2760,7 +2760,7 @@ msgstr ""
 "для cookie входа), ссылка «Выйти» в закэшированной панели покажет новый "
 "адрес всем."
 
-#: includes/features/class-login-url.php:73
+#: includes/features/class-login-url.php:86
 msgid ""
 "Turn this off and save. If you forgot the new address and cannot log in, "
 "rename the folder wp-content/plugins/helloadmin-guard over FTP or in the "
@@ -2776,27 +2776,55 @@ msgstr ""
 "блок тоже закрывает форму входа на /wp-login.php. После этого /wp-login.php "
 "снова заработает."
 
-#: includes/features/class-login-url.php:169
+#: includes/features/class-login-url.php:182
 msgid "Login address"
 msgstr "Адрес входа"
 
 #. translators: %s: login page URL.
-#: includes/features/class-login-url.php:174
+#: includes/features/class-login-url.php:187
 #, php-format
 msgid ""
-"Lowercase letters, numbers and dashes, at least 4 characters. Letter case "
-"matters: type the address exactly as here. Your login page: %s. Bookmark it "
-"after saving."
+"Lowercase letters, numbers, dashes, underscores and dots, at least 4 "
+"characters. A dot cannot be the first or the last character, and the address "
+"cannot end like a file name (.php, .html, .txt). Letter case matters: type "
+"the address exactly as here. Your login page: %s. Bookmark it after saving."
 msgstr ""
-"Строчные буквы, цифры и дефисы, не меньше 4 символов. Регистр важен – "
-"вводите адрес точно так, как здесь. Ваша страница входа: %s. После "
-"сохранения добавьте её в закладки."
+"Строчные буквы, цифры, дефисы, подчёркивания и точки, не меньше 4 символов. "
+"Точка не может стоять первой или последней, а адрес не может заканчиваться "
+"как имя файла (.php, .html, .txt). Регистр важен – вводите адрес точно так, "
+"как здесь. Ваша страница входа: %s. После сохранения добавьте её в закладки."
 
-#: includes/features/class-login-url.php:189
+#: includes/features/class-login-url.php:216
 msgid "The login address must be at least 4 characters long."
 msgstr "Адрес входа должен быть не короче 4 символов."
 
-#: includes/features/class-login-url.php:192
+#: includes/features/class-login-url.php:221
+msgid ""
+"Use only lowercase letters, numbers, dashes, underscores and dots in the "
+"login address."
+msgstr ""
+"В адресе входа используйте только строчные буквы, цифры, дефисы, "
+"подчёркивания и точки."
+
+#: includes/features/class-login-url.php:224
+msgid ""
+"A dot cannot be the first or the last character of the login address, and "
+"two dots cannot stand together."
+msgstr ""
+"Точка не может быть первым или последним символом адреса входа, и две точки "
+"не могут стоять рядом."
+
+#. translators: %s: file ending, for example ".php".
+#: includes/features/class-login-url.php:230
+#, php-format
+msgid ""
+"A login address that ends in %s looks like a file: the server or a CDN may "
+"answer it before WordPress does. Choose another ending."
+msgstr ""
+"Адрес входа, который заканчивается на %s, похож на файл: сервер или CDN "
+"могут ответить на него раньше WordPress. Выберите другое окончание."
+
+#: includes/features/class-login-url.php:235
 msgid ""
 "This login address is reserved by WordPress or too easy to guess. Choose "
 "another one."
@@ -2804,11 +2832,26 @@ msgstr ""
 "Этот адрес входа зарезервирован WordPress или его слишком легко угадать. "
 "Выберите другой."
 
-#: includes/features/class-login-url.php:195
+#. translators: %s: name of another setting of this plugin, for example "Block backup files".
+#: includes/features/class-login-url.php:241
+#, php-format
+msgid ""
+"The \"%s\" setting of this plugin closes addresses like this one. Choose "
+"another one."
+msgstr "Настройка «%s» этого плагина закрывает такие адреса. Выберите другой."
+
+#: includes/features/class-login-url.php:246
+msgid ""
+"A file or folder with this name exists in the site folder. Choose another "
+"address."
+msgstr ""
+"В папке сайта уже есть файл или папка с таким именем. Выберите другой адрес."
+
+#: includes/features/class-login-url.php:249
 msgid "A page or post already uses this address. Choose another one."
 msgstr "Этот адрес уже занят страницей или записью. Выберите другой."
 
-#: includes/features/class-login-url.php:386
+#: includes/features/class-login-url.php:504
 msgid "The requested URL was not found on this server."
 msgstr "Запрошенный адрес на этом сервере не найден."
 
