@@ -1,6 +1,6 @@
 === HelloAdmin Guard ===
 Contributors: helloadmincom
-Tags: security, hardening, login, htaccess, headers
+Tags: hardening, security-headers, xml-rpc, hide-login, user-enumeration
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
