@@ -552,6 +552,18 @@ abstract class Feature {
 	}
 
 	/**
+	 * Whether a saved field that fields() does not list right now is kept on save (for example the choice for a
+	 * plugin that is switched off for a while). Kept values go through sanitize_field() again.
+	 *
+	 * @param string $field Saved field name.
+	 * @return bool
+	 */
+	public function keeps_unlisted_field( $field ) {
+		unset( $field );
+		return false;
+	}
+
+	/**
 	 * Cleans the value of one extra field before it is saved.
 	 *
 	 * @param string $field Field name from fields().
@@ -575,7 +587,8 @@ abstract class Feature {
 			return false;
 		}
 		// ?_embed: WordPress dispatches the linked routes itself, with context "embed". They answer the visitor too.
-		if ( 'embed' === $request->get_param( 'context' ) ) {
+		// Only when the visitor asked for _embed: a plugin's own internal call with that context stays internal.
+		if ( 'embed' === $request->get_param( 'context' ) && isset( $_GET['_embed'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only checks that the parameter is there, like WordPress does.
 			return true;
 		}
 		global $wp;

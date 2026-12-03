@@ -506,9 +506,17 @@ class Limit_Login extends Feature {
 	private static function bump( $name, $ttl, $sliding ) {
 		if ( wp_using_ext_object_cache() ) {
 			// The expiry stays fixed from the first count here: setting it again would overwrite a parallel increment.
-			wp_cache_add( $name, 0, 'transient', $ttl );
+			if ( wp_cache_add( $name, 1, 'transient', $ttl ) ) {
+				return 1;
+			}
 			$count = wp_cache_incr( $name, 1, 'transient' );
-			return false === $count ? 1 : (int) $count;
+			// The key ran out between the two calls: some caches (Redis INCRBY) then create it with no expiry, others
+			// fail. Either way this is the first count of a new window: store it with the expiry.
+			if ( false === $count || 1 === (int) $count ) {
+				wp_cache_set( $name, 1, 'transient', $ttl );
+				return 1;
+			}
+			return (int) $count;
 		}
 		global $wpdb;
 		// HyperDB and LudicrousDB send SELECTs to replicas, which may lag behind the write.
@@ -520,7 +528,12 @@ class Limit_Login extends Feature {
 		// A counter whose time ran out but whose rows are still there starts again.
 		$until = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $timeout ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- atomic counter, must hit the database.
 		if ( null !== $until && (int) $until < time() ) {
-			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name IN (%s, %s)", $value, $timeout ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- see above.
+			// Only the request that removes the old expiry resets the count: a parallel one that saw the same old
+			// expiry must not delete the counter the first one has just started again.
+			$gone = (int) $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name = %s AND option_value = %s", $timeout, (string) $until ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- see above.
+			if ( 1 === $gone ) {
+				$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name = %s", $value ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- see above.
+			}
 			$until = null;
 		}
 		// LAST_INSERT_ID(expr) hands the new value back on this connection: no second read that could see a replica.
@@ -569,8 +582,8 @@ class Limit_Login extends Feature {
 		delete_transient( self::ALL_COUNTER );
 		delete_option( self::ALL_OPTION );
 		update_option( self::ALL_LOCK_OPTION, $now + $window, false );
-		if ( ! $locked && ! get_transient( self::ALL_MAILED ) ) {
-			set_transient( self::ALL_MAILED, 1, DAY_IN_SECONDS );
+		// Parallel requests of the same attack all pass the threshold: the atomic counter lets only the first one mail.
+		if ( ! $locked && 1 === self::bump( self::ALL_MAILED, DAY_IN_SECONDS, false ) ) {
 			$this->send_attack_mail( $count, (int) ceil( ( $now - $start ) / MINUTE_IN_SECONDS ) );
 		}
 	}

@@ -340,9 +340,14 @@ final class Plugin {
 		$lines[] = '';
 		$lines[] = __( 'If you changed the salts or moved the database, nothing to do.', 'helloadmin-guard' );
 		$lines[] = __( '**If not:** someone changed wp-config.php or the records of the plugin in the database. Check the lists above, change the passwords of all administrators and of the hosting.', 'helloadmin-guard' );
-		if ( isset( $features['admin_alert'] ) ) {
+		if ( isset( $features['admin_alert'] ) || isset( $features['mu_plugins_watch'] ) ) {
 			$lines[] = '';
+		}
+		if ( isset( $features['admin_alert'] ) ) {
 			$lines[] = Mail::link( __( 'Users → Administrators', 'helloadmin-guard' ), admin_url( 'users.php?role=administrator' ) );
+		}
+		if ( isset( $features['mu_plugins_watch'] ) ) {
+			$lines[] = Mail::link( __( 'Plugins → Must-Use', 'helloadmin-guard' ), admin_url( 'plugins.php?plugin_status=mustuse' ) );
 		}
 		$to = array_values( array_unique( array_merge( array( (string) get_option( 'admin_email' ) ), $this->alert_addresses() ) ) );
 		Mail::send( $to, __( 'The WordPress salts changed', 'helloadmin-guard' ), $lines, __( 'This e-mail was sent by the HelloAdmin Guard plugin.', 'helloadmin-guard' ) );

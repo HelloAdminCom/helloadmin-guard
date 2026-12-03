@@ -197,6 +197,23 @@ class Admin_Page {
 	public function sanitize( $input ) {
 		$input = is_array( $input ) ? $input : array();
 		$tab   = isset( $input['tab'] ) ? sanitize_key( $input['tab'] ) : '';
+		// The second call of the first save (through add_option()) gets the value the first call returned: cleaning it
+		// again would repeat the checks and add their errors a second time.
+		if ( '' === $tab && null !== $this->sanitized && $input === $this->sanitized ) {
+			return $this->sanitized;
+		}
+		$this->sanitized = $this->sanitize_input( $input, $tab );
+		return $this->sanitized;
+	}
+
+	/**
+	 * The work of sanitize().
+	 *
+	 * @param array<string, mixed> $input Raw form data.
+	 * @param string               $tab   Tab of the form, empty for the full option.
+	 * @return array<string, mixed>
+	 */
+	private function sanitize_input( array $input, $tab ) {
 		if ( '' === $tab ) {
 			$clean = Settings::sanitize( $input, $this->features );
 			if ( isset( $input['prefs'] ) && is_array( $input['prefs'] ) ) {
@@ -262,6 +279,13 @@ class Admin_Page {
 	 * @var Settings_Apply|null
 	 */
 	private $applier = null;
+
+	/**
+	 * What sanitize() returned last in this request.
+	 *
+	 * @var array<string, mixed>|null
+	 */
+	private $sanitized = null;
 
 	/**
 	 * Place of the card being rendered in the list (CSS order when the columns dissolve into one grid).

@@ -107,12 +107,14 @@ class Settings {
 	 * @return array{enabled: array<string, bool>, fields: array<string, array<string, string>>}
 	 */
 	public static function sanitize( $input, array $features ) {
-		$input = is_array( $input ) ? $input : array();
-		$clean = array(
+		$input  = is_array( $input ) ? $input : array();
+		$clean  = array(
 			'enabled' => array(),
 			'fields'  => array(),
 			'skip'    => array(),
 		);
+		$stored = get_option( self::OPTION, array() );
+		$stored = is_array( $stored ) && isset( $stored['fields'] ) && is_array( $stored['fields'] ) ? $stored['fields'] : array();
 		foreach ( $features as $feature ) {
 			$id = $feature->id();
 			if ( ! empty( $input['enabled'][ $id ] ) ) {
@@ -126,6 +128,17 @@ class Settings {
 
 				$clean['fields'][ $id ][ $name ] = $feature->sanitize_field( $name, $value );
 			}
+			$saved = isset( $stored[ $id ] ) && is_array( $stored[ $id ] ) ? $stored[ $id ] : array();
+			foreach ( $saved as $name => $value ) {
+				if ( ! isset( $clean['fields'][ $id ][ $name ] ) && $feature->keeps_unlisted_field( (string) $name ) ) {
+					$clean['fields'][ $id ][ $name ] = $feature->sanitize_field( (string) $name, $value );
+				}
+			}
+		}
+		// A new login address that was refused leaves no address at all on the first save: the setting stays off
+		// (the error says why) instead of showing as on while nothing works.
+		if ( ! empty( $clean['enabled']['login_url'] ) && isset( $clean['fields']['login_url']['slug'] ) && '' === $clean['fields']['login_url']['slug'] ) {
+			unset( $clean['enabled']['login_url'] );
 		}
 		return $clean;
 	}

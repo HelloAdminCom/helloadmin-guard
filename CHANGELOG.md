@@ -10,6 +10,15 @@ All notable changes to this project are documented here. Versions follow [Semant
 
 ### Changed
 - `Feature::rest_handler_file()` (moved from Hide_Rest_Index) finds the file of a route handler for both REST cards.
+- REST card: the plugin name first, in bold and without its tagline, the namespace in brackets; sorted by plugin. The list and its route counts are cached for an hour (same rule as the Hide the REST API index warnings), so the General tab no longer loads every route on each visit. A box saved for a plugin that is switched off stays saved. Field names carry a short hash, so namespaces that differ only in punctuation keep apart.
+- Core namespace roots (/wp/v2) pass to Hide the REST API index like plugin roots (404, not 401).
+
+### Fixed
+- REST API only for logged-in users, second mode: OPTIONS (a browser's CORS check) to a public route got 401; a route is now judged by the first handler for the method, like the REST server picks it (HEAD falls back to GET only without a HEAD handler).
+- A plugin's own internal call with `context=embed` counted as a visitor request; now only with `?_embed` in the visitor's request.
+- Limit login attempts: with an external object cache a counter key that ran out between add and increment is stored again with its expiry (Redis could keep it with none); in the database a window that ran out is reset by one request only; the "Login attack from many addresses" e-mail goes once when parallel requests pass the threshold together.
+- Custom login URL: a refused address on the very first save left the setting on with no address; it now stays off, and the error shows once (the second sanitize call of the first save returns the first result).
+- The salts e-mail links Plugins → Must-Use when the Must-Use alert is on.
 
 ## [0.8.0] - 2026-12-03
 

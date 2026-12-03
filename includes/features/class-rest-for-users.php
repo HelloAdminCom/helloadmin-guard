@@ -203,18 +203,18 @@ class Rest_For_Users extends Feature {
 			),
 		);
 		$first  = true;
-		foreach ( self::candidates() as $namespace => $owner ) {
+		foreach ( self::candidates() as $namespace => $found ) {
 			// KNOWN keys are lowercase, like the cache in keeps_open(); routes are read with the registered case.
 			$known = isset( self::KNOWN[ strtolower( $namespace ) ] );
 			$field = array(
 				'label'        => $namespace,
-				'label_strong' => self::short_name( $owner ),
+				'label_strong' => self::short_name( $found['owner'] ),
 				'type'         => 'checkbox',
 				'default'      => $known ? '1' : '0',
-				'description'  => $known ? self::known_reason( strtolower( $namespace ) ) : self::open_count( $namespace, false ),
+				'description'  => $known ? self::known_reason( strtolower( $namespace ) ) : self::open_count( $found, false ),
 			);
 			if ( ! $known ) {
-				$field['description_checked'] = self::open_count( $namespace, true );
+				$field['description_checked'] = self::open_count( $found, true );
 			}
 			if ( $first ) {
 				$field['group']      = __( 'Keep open in the second mode', 'helloadmin-guard' );
@@ -266,29 +266,13 @@ class Rest_For_Users extends Feature {
 	 * (only the public ones), "open routes: 72 of 72" once it is ticked. Counts paths: a path with a public GET and a
 	 * closed POST counts as open (the POST still answers 401 in the second mode). The namespace root does not count.
 	 *
-	 * @param string $rest_ns Namespace.
-	 * @param bool   $ticked  Count for the ticked box.
+	 * @param array{owner: string, public: int, total: int} $found  Entry from candidates().
+	 * @param bool                                          $ticked Count for the ticked box.
 	 * @return string
 	 */
-	private static function open_count( $rest_ns, $ticked ) {
-		$public = 0;
-		$total  = 0;
-		$root   = '/' . $rest_ns;
-		foreach ( rest_get_server()->get_routes( $rest_ns ) as $route => $handlers ) {
-			if ( untrailingslashit( (string) $route ) === $root ) {
-				continue;
-			}
-			++$total;
-			foreach ( (array) $handlers as $handler ) {
-				$check = is_array( $handler ) && isset( $handler['permission_callback'] ) ? $handler['permission_callback'] : null;
-				if ( null === $check || '__return_true' === $check ) {
-					++$public;
-					break;
-				}
-			}
-		}
+	private static function open_count( array $found, $ticked ) {
 		/* translators: 1: number of routes open to visitors, 2: number of all routes of the plugin namespace. */
-		return sprintf( __( 'open routes: %1$d of %2$d', 'helloadmin-guard' ), $ticked ? $total : $public, $total );
+		return sprintf( __( 'open routes: %1$d of %2$d', 'helloadmin-guard' ), $ticked ? $found['total'] : $found['public'], $found['total'] );
 	}
 
 
@@ -301,20 +285,41 @@ class Rest_For_Users extends Feature {
 	 * @return string
 	 */
 	private static function field_name( $rest_ns ) {
-		return 'open_' . trim( (string) preg_replace( '/[^a-z0-9]+/', '_', strtolower( $rest_ns ) ), '_' );
+		// The hash keeps namespaces apart that differ only in their punctuation (my-plugin/v1, my_plugin/v1).
+		$key = strtolower( $rest_ns );
+		return 'open_' . trim( (string) preg_replace( '/[^a-z0-9]+/', '_', $key ), '_' ) . '_' . substr( md5( $key ), 0, 6 );
 	}
 
 	/**
-	 * Plugin namespaces on this site that are offered to keep open: namespace => name of the plugin.
-	 * Builds the REST server (the settings page does it anyway for "Hide the REST API index").
+	 * Plugin namespaces on this site that are offered to keep open: namespace => name of the plugin and how many
+	 * of its routes are open. Builds the REST server only when the cached list is out of date.
 	 *
-	 * @return array<string, string>
+	 * @return array<string, array{owner: string, public: int, total: int}>
 	 */
 	private static function candidates() {
 		static $found = null;
 		if ( null !== $found ) {
 			return $found;
 		}
+		// Loading every route is not free: kept for an hour, rebuilt when the plugins, the theme or the language change
+		// (the same rule as the warnings of "Hide the REST API index").
+		$key    = 'helloadmin_guard_rest_open_' . md5( (string) wp_json_encode( array( get_option( 'active_plugins' ), get_site_option( 'active_sitewide_plugins' ), get_stylesheet(), array_keys( (array) get_mu_plugins() ), HELLOADMIN_GUARD_VERSION, get_locale() ) ) );
+		$cached = get_transient( $key );
+		if ( is_array( $cached ) ) {
+			$found = $cached;
+			return $found;
+		}
+		$found = self::find_candidates();
+		set_transient( $key, $found, HOUR_IN_SECONDS );
+		return $found;
+	}
+
+	/**
+	 * Builds the list for candidates().
+	 *
+	 * @return array<string, array{owner: string, public: int, total: int}>
+	 */
+	private static function find_candidates() {
 		$found = array();
 		if ( ! function_exists( 'rest_get_server' ) ) {
 			return $found;
@@ -327,8 +332,9 @@ class Rest_For_Users extends Feature {
 			if ( in_array( $namespace, self::CORE, true ) || 'batch/v1' === $namespace ) {
 				continue;
 			}
-			if ( isset( self::KNOWN[ strtolower( $namespace ) ] ) || self::has_public_routes( $server, $namespace ) ) {
-				$found[ $namespace ] = self::owner( $server, $namespace );
+			$count = self::count_routes( $server, $namespace );
+			if ( isset( self::KNOWN[ strtolower( $namespace ) ] ) || $count['public'] > 0 ) {
+				$found[ $namespace ] = array( 'owner' => self::owner( $server, $namespace ) ) + $count;
 			}
 		}
 		$active = (array) get_option( 'active_plugins', array() );
@@ -345,15 +351,19 @@ class Rest_For_Users extends Feature {
 		$registered = array_change_key_case( $found, CASE_LOWER );
 		foreach ( self::KNOWN_PLUGIN as $namespace => $folder ) {
 			if ( ! isset( $registered[ strtolower( $namespace ) ] ) && in_array( $folder, $folders, true ) ) {
-				$found[ $namespace ] = self::plugin_name( $folder );
+				$found[ $namespace ] = array(
+					'owner'  => self::plugin_name( $folder ),
+					'public' => 0,
+					'total'  => 0,
+				);
 			}
 		}
 		// By plugin name, so the namespaces of one plugin stand together; namespaces with no known owner go last.
 		uksort(
 			$found,
 			static function ( $a, $b ) use ( $found ) {
-				$name_a = strtolower( self::short_name( $found[ $a ] ) );
-				$name_b = strtolower( self::short_name( $found[ $b ] ) );
+				$name_a = strtolower( self::short_name( $found[ $a ]['owner'] ) );
+				$name_b = strtolower( self::short_name( $found[ $b ]['owner'] ) );
 				if ( ( '' === $name_a ) !== ( '' === $name_b ) ) {
 					return '' === $name_a ? 1 : -1;
 				}
@@ -376,27 +386,34 @@ class Rest_For_Users extends Feature {
 	}
 
 	/**
-	 * Whether a plugin made a route of the namespace public: no permission check, or __return_true.
+	 * How many routes of the namespace a plugin made public (no permission check, or __return_true), and of how many.
 	 * The namespace root does not count, WordPress adds it to every namespace.
 	 *
-	 * @param \WP_REST_Server $server    REST server.
+	 * @param \WP_REST_Server $server  REST server.
 	 * @param string          $rest_ns Namespace.
-	 * @return bool
+	 * @return array{public: int, total: int}
 	 */
-	private static function has_public_routes( $server, $rest_ns ) {
+	private static function count_routes( $server, $rest_ns ) {
+		$public = 0;
+		$total  = 0;
+		$root   = '/' . $rest_ns;
 		foreach ( $server->get_routes( $rest_ns ) as $route => $handlers ) {
-			$root = '/' . $rest_ns;
 			if ( untrailingslashit( (string) $route ) === $root ) {
 				continue;
 			}
+			++$total;
 			foreach ( (array) $handlers as $handler ) {
 				$check = is_array( $handler ) && isset( $handler['permission_callback'] ) ? $handler['permission_callback'] : null;
 				if ( null === $check || '__return_true' === $check ) {
-					return true;
+					++$public;
+					break;
 				}
 			}
 		}
-		return false;
+		return array(
+			'public' => $public,
+			'total'  => $total,
+		);
 	}
 
 	/**
@@ -450,6 +467,16 @@ class Rest_For_Users extends Feature {
 		return $folder;
 	}
 
+	/**
+	 * Saved boxes of namespaces that are not on the site right now stay saved.
+	 *
+	 * @param string $field Saved field name.
+	 * @return bool
+	 */
+	public function keeps_unlisted_field( $field ) {
+		// The choice for a plugin that is switched off for a while comes back with it.
+		return 0 === strpos( $field, 'open_' );
+	}
 
 	/**
 	 * Keeps a known mode, a ticked or unticked box, and a clean list of routes: lowercase, each starting with
@@ -534,7 +561,8 @@ class Rest_For_Users extends Feature {
 		}
 		if ( self::MODE_ALL !== $this->saved_value( 'mode', self::MODE_CORE ) || ! $server instanceof \WP_REST_Server ) {
 			foreach ( self::CORE as $namespace ) {
-				if ( '/' . $namespace === $route || 0 === strpos( $route, '/' . $namespace . '/' ) ) {
+				// The namespace root lists routes, no content: "Hide the REST API index" answers 404 there, as for plugins.
+				if ( 0 === strpos( $route, '/' . $namespace . '/' ) && untrailingslashit( $route ) !== '/' . $namespace ) {
 					return self::not_logged_in();
 				}
 			}
@@ -544,12 +572,14 @@ class Rest_For_Users extends Feature {
 		if ( '' === $namespace || 'batch/v1' === $namespace ) {
 			return $result; // The index, routes that do not exist, and the batch call itself (its items are checked).
 		}
+		// The namespace root is the job of "Hide the REST API index": 404 there, like for a plugin that is not here.
+		if ( untrailingslashit( $route ) === '/' . strtolower( $namespace ) ) {
+			return $result;
+		}
 		if ( in_array( strtolower( $namespace ), self::CORE, true ) ) {
 			return self::not_logged_in();
 		}
-		// The namespace root is the job of "Hide the REST API index": 404 there, like for a plugin that is not here.
-		$root = '/' . strtolower( $namespace );
-		if ( untrailingslashit( $route ) === $root || $this->keeps_open( $namespace ) || self::is_public_route( $server, $namespace, $request ) ) {
+		if ( $this->keeps_open( $namespace ) || self::is_public_route( $server, $request ) ) {
 			return $result;
 		}
 		return self::not_logged_in();
@@ -580,26 +610,43 @@ class Rest_For_Users extends Feature {
 	 * The route is matched the way the REST server matches it.
 	 *
 	 * @param \WP_REST_Server  $server  REST server.
-	 * @param string           $rest_ns Namespace as registered.
 	 * @param \WP_REST_Request $request Request.
 	 * @return bool
 	 */
-	private static function is_public_route( $server, $rest_ns, $request ) {
+	private static function is_public_route( $server, $request ) {
 		$path   = (string) $request->get_route();
 		$method = strtoupper( (string) $request->get_method() );
-		$method = 'HEAD' === $method ? 'GET' : $method;
-		foreach ( $server->get_routes( $rest_ns ) as $pattern => $handlers ) {
+		// The routes WordPress itself would look through: those of every namespace the path starts with.
+		$routes = array();
+		foreach ( $server->get_namespaces() as $rest_ns ) {
+			if ( 0 === strpos( trailingslashit( ltrim( $path, '/' ) ), (string) $rest_ns ) ) {
+				$routes = array_merge( $routes, $server->get_routes( (string) $rest_ns ) );
+			}
+		}
+		foreach ( $routes as $pattern => $handlers ) {
 			if ( ! preg_match( '@^' . $pattern . '$@i', $path ) ) {
 				continue;
 			}
 			foreach ( (array) $handlers as $handler ) {
-				if ( ! is_array( $handler ) || empty( $handler['methods'][ $method ] ) ) {
+				if ( ! is_array( $handler ) ) {
 					continue;
 				}
-				$check = isset( $handler['permission_callback'] ) ? $handler['permission_callback'] : null;
-				if ( null === $check || '__return_true' === $check ) {
-					return true;
+				$public = ! isset( $handler['permission_callback'] ) || '__return_true' === $handler['permission_callback'];
+				// OPTIONS (a browser's CORS check) is answered by WordPress for the whole route: open if one handler is.
+				if ( 'OPTIONS' === $method ) {
+					if ( $public ) {
+						return true;
+					}
+					continue;
 				}
+				// Like WordPress: HEAD falls back to GET when the handler has no HEAD; the first handler for the method decides.
+				$checked = 'HEAD' === $method && empty( $handler['methods']['HEAD'] ) ? 'GET' : $method;
+				if ( ! empty( $handler['methods'][ $checked ] ) ) {
+					return $public;
+				}
+			}
+			if ( 'OPTIONS' === $method ) {
+				return false; // WordPress answers OPTIONS from the first route that matches.
 			}
 		}
 		return false;
