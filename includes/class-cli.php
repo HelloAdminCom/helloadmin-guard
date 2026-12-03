@@ -249,7 +249,6 @@ class Cli {
 		if ( isset( $assoc_args['mode'] ) && ! in_array( $assoc_args['mode'], array( Features\Rest_For_Users::MODE_CORE, Features\Rest_For_Users::MODE_ALL ), true ) ) {
 			\WP_CLI::error( '--mode must be core or all. Nothing changed.' );
 		}
-		self::take_server( $assoc_args );
 		$option = get_option( Settings::OPTION, array() );
 		$option = is_array( $option ) ? $option : array();
 		// A damaged option (a string instead of a list) would break unset() and the loops below.
@@ -264,6 +263,8 @@ class Cli {
 		if ( isset( $assoc_args['mode'] ) ) {
 			$option['fields']['rest_for_users']['mode'] = (string) $assoc_args['mode'];
 		}
+		// After every check that can stop the command, so a refused command does not store --server either.
+		self::take_server( $assoc_args );
 		foreach ( $ids as $id ) {
 			if ( $on ) {
 				$option['enabled'][ $id ] = true;
