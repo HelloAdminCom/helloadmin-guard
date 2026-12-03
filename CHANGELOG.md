@@ -19,6 +19,7 @@ All notable changes to this project are documented here. Versions follow [Semant
 - Limit login attempts: with an external object cache a counter key that ran out between add and increment is stored again with its expiry (Redis could keep it with none); in the database a window that ran out is reset by one request only; the "Login attack from many addresses" e-mail goes once when parallel requests pass the threshold together.
 - Custom login URL: a refused address on the very first save left the setting on with no address; it now stays off, and the error shows once (the second sanitize call of the first save returns the first result).
 - The salts e-mail links Plugins → Must-Use when the Must-Use alert is on.
+- Administrator alert: the record of administrator e-mails and password fingerprints deleted from the database (while the signed administrator list is still there) now sends the "changed outside the plugin" e-mail; before, it was taken for a first run and stored again silently. Both gone still alerts through the administrator list.
 
 ## [0.8.0] - 2026-12-03
 

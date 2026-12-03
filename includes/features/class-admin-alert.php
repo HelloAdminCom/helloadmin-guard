@@ -479,13 +479,15 @@ class Admin_Alert extends Feature {
 		$this->check_site_email();
 		$now                 = self::creds();
 		list( $known, $bad ) = self::load_list( self::CREDS_OPTION );
-		$missing             = null === get_option( self::CREDS_OPTION, null );
-		$mine                = true;
+		// No record at all is a first run only while the administrator list is not kept either: the setting writes
+		// both when it is turned on (since 0.6.0), so a record gone next to a valid list was removed by someone.
+		$missing = null === get_option( self::CREDS_OPTION, null ) && self::load_list( self::SNAPSHOT_OPTION )[1];
+		$mine    = true;
 		if ( $now !== $known || $bad ) {
 			$mine = self::claim_list( self::CREDS_OPTION, $now );
 		}
 		if ( $missing || ! $mine ) {
-			return; // First run after an update: only remember. Or a parallel request stored it first and e-mails.
+			return; // First run: only remember. Or a parallel request stored it first and e-mails.
 		}
 		if ( $bad ) {
 			$this->send_alert_mail(
