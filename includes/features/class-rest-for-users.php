@@ -182,8 +182,8 @@ class Rest_For_Users extends Feature {
 				'type'    => 'radio',
 				'default' => self::MODE_CORE,
 				'options' => array(
-					self::MODE_CORE => __( 'Close the core routes (recommended)', 'helloadmin-guard' ),
-					self::MODE_ALL  => __( 'Close all routes, except the ones ticked below', 'helloadmin-guard' ),
+					self::MODE_CORE => __( 'Core protection: close the core routes (recommended)', 'helloadmin-guard' ),
+					self::MODE_ALL  => __( 'Core and plugin protection: close all routes, except the ones ticked below (for experienced admins)', 'helloadmin-guard' ),
 				),
 			),
 		);
@@ -199,9 +199,9 @@ class Rest_For_Users extends Feature {
 				$field['group']      = __( 'Keep open in the second mode', 'helloadmin-guard' );
 				$field['show_when']  = array( 'mode' => self::MODE_ALL );
 				$field['group_hint'] = array(
-					__( 'Plugins on this site that have REST API routes visitors or outside services may need. All other plugin routes close in the second mode. To make the plugins found easier to manage, they are split into two kinds.', 'helloadmin-guard' ),
-					array( __( 'Ticked:', 'helloadmin-guard' ), __( 'visitors or outside services use these namespaces, so they stay open whole.', 'helloadmin-guard' ) ),
-					array( __( 'Unticked:', 'helloadmin-guard' ), __( 'the plugin made only some routes public. Only those routes stay open; tick to open the whole namespace.', 'helloadmin-guard' ) ),
+					__( 'Plugins on this site that have REST API routes visitors or outside services may need. All other plugin routes close in the second mode; to open one of them, add it to the "Keep open for visitors" field below. To make the plugins found easier to manage, they are split into two kinds.', 'helloadmin-guard' ),
+					array( __( 'Ticked:', 'helloadmin-guard' ), __( 'visitors who are not logged in, or outside services, use these namespaces, so they stay open whole.', 'helloadmin-guard' ) ),
+					array( __( 'Unticked:', 'helloadmin-guard' ), __( 'by default the plugin made only some routes public. Only those routes stay open; if you need the rest, tick to open the whole namespace.', 'helloadmin-guard' ) ),
 				);
 				$first               = false;
 			}
