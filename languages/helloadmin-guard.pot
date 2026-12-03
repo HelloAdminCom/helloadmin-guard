@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T15:02:32+02:00\n"
+"POT-Creation-Date: 2026-12-03T16:47:11+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: helloadmin-guard\n"
@@ -1402,7 +1402,7 @@ msgid "Turn this off and save. Nothing is deleted or changed in the database."
 msgstr ""
 
 #: includes/features/class-disable-xmlrpc.php:108
-#: includes/features/class-rest-for-users.php:181
+#: includes/features/class-rest-for-users.php:196
 msgid "Mode"
 msgstr ""
 
@@ -1905,104 +1905,110 @@ msgid_plural "%d plugins to check"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/features/class-rest-for-users.php:116
+#: includes/features/class-rest-for-users.php:131
 msgid "REST API only for logged-in users"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:125
+#: includes/features/class-rest-for-users.php:140
 msgid "Visitors who are not logged in get \"You are not currently logged in\" from the core REST API routes (/wp-json/wp/v2/...). Without this anyone can read the list of posts, pages and categories through the API, and /wp-json/wp/v2/media lists the address of every uploaded file, also files that no page links to, like a PDF you uploaded but never published. Fewer open routes also means fewer places where the next core bug can be used. In the first mode oEmbed and the routes of plugins stay open: forms, shops and statistics keep working. Logged-in users, the block editor and application passwords are not affected."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:125
+#: includes/features/class-rest-for-users.php:140
 msgid "The second mode closes the routes of plugins too, except the ones ticked below: the admin APIs of SEO, analytics, redirect and shop plugins stop answering visitors."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:134
+#: includes/features/class-rest-for-users.php:149
 msgid "A headless front end (Next.js, Gatsby, a mobile app) that reads posts through the API without logging in stops getting them, and so does a theme or plugin that loads posts in the visitor's browser through /wp/v2/ (\"load more\" buttons, live search, post sliders). If something on the site stops loading for visitors, add its route below. In the first mode plugin routes are not closed, so a plugin with its own security hole is not covered by this."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:134
+#: includes/features/class-rest-for-users.php:149
 msgid "In the second mode a plugin feature that visitors use stops working when its namespace is not ticked: a form that does not send, a cart that does not update, a service that can no longer reach the site. After switching, try your forms, cart and checkout as a visitor."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:143
+#: includes/features/class-rest-for-users.php:158
 msgid "Turn this off and save. The routes answer visitors again at once."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:185
+#: includes/features/class-rest-for-users.php:200
 msgid "Core protection: close the core routes (recommended)"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:186
+#: includes/features/class-rest-for-users.php:201
 msgid "Core and plugin protection: close all routes, except the ones ticked below (for experienced admins)"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:202
+#: includes/features/class-rest-for-users.php:217
 msgid "Keep open in the second mode"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:205
+#: includes/features/class-rest-for-users.php:220
 msgid "Plugins on this site that have REST API routes visitors or outside services may need. All other plugin routes close in the second mode; to open one of them, add it to the \"Keep open for visitors\" field below. To make the plugins found easier to manage, they are split into two kinds."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:206
+#: includes/features/class-rest-for-users.php:221
 msgid "Ticked:"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:206
+#: includes/features/class-rest-for-users.php:221
 msgid "visitors who are not logged in, or outside services, use these namespaces, so they stay open whole."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:207
+#: includes/features/class-rest-for-users.php:222
 msgid "Unticked:"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:207
+#: includes/features/class-rest-for-users.php:222
 msgid "by default the plugin made only some routes public. Only those routes stay open; if you need the rest, tick to open the whole namespace."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:214
+#: includes/features/class-rest-for-users.php:229
 msgid "Keep open for visitors"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:217
+#: includes/features/class-rest-for-users.php:232
 msgid "Core routes your visitors need, separated by commas, for example: /wp/v2/posts, /wp/v2/search. A route also opens everything under it (/wp/v2/posts opens /wp/v2/posts/123). Usually empty."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:217
+#: includes/features/class-rest-for-users.php:232
 msgid "In the second mode any route can go here, also of a plugin."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:230
+#. translators: %s: name of an outside service, for example WordPress.com or PayPal.
+#: includes/features/class-rest-for-users.php:247
+#, php-format
+msgid "%s connects to the site"
+msgstr ""
+
+#: includes/features/class-rest-for-users.php:250
 msgid "embedding your posts on other sites"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:231
+#: includes/features/class-rest-for-users.php:251
 msgid "sends the form"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:232
+#: includes/features/class-rest-for-users.php:252
 msgid "cart and checkout"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:233
-msgid "WordPress.com connects to the site"
-msgstr ""
-
-#: includes/features/class-rest-for-users.php:234
-msgid "QUIC.cloud connects to the site"
-msgstr ""
-
-#: includes/features/class-rest-for-users.php:235
-msgid "Wordfence Central connects to the site"
-msgstr ""
-
-#: includes/features/class-rest-for-users.php:236
+#: includes/features/class-rest-for-users.php:253
 msgid "calendar navigation"
 msgstr ""
 
+#: includes/features/class-rest-for-users.php:254
+msgid "PayPal payment notifications"
+msgstr ""
+
+#: includes/features/class-rest-for-users.php:255
+msgid "payment through WooPay"
+msgstr ""
+
+#: includes/features/class-rest-for-users.php:256
+msgid "Microsoft sign-in when connecting Outlook"
+msgstr ""
+
 #. translators: 1: number of routes open to visitors, 2: number of all routes of the plugin namespace.
-#: includes/features/class-rest-for-users.php:267
+#: includes/features/class-rest-for-users.php:287
 #, php-format
 msgid "open routes: %1$d of %2$d"
 msgstr ""

@@ -49,21 +49,29 @@ class Rest_For_Users extends Feature {
 	/**
 	 * Namespaces that visitors or outside services use, although their routes run a permission check of their own,
 	 * so the check for public routes cannot see it. Ticked by default when they are on the site.
-	 * Checked on a test site with each plugin (03.12.2026): the browser calls of a guest, and the documented
-	 * callbacks of outside services.
+	 * Checked on a test site (03.12.2026): the 100 most popular plugins on WordPress.org, the browser calls of
+	 * a guest and the code of each permission check. A value "connects:Name" means an outside service calls the
+	 * site with its own key, signature or token (webhooks, OAuth sign-in callbacks, remote apps).
 	 */
 	const KNOWN = array(
-		'oembed/1.0'        => 'embedding your posts on other sites',
-		'contact-form-7/v1' => 'form submit',
-		'wc/store'          => 'cart and checkout',
-		'wc/store/v1'       => 'cart and checkout',
-		'jetpack/v4'        => 'WordPress.com connection',
-		'wpcom/v2'          => 'WordPress.com connection',
-		'wpcom/v3'          => 'WordPress.com connection',
-		'litespeed/v1'      => 'QUIC.cloud callbacks',
-		'litespeed/v3'      => 'QUIC.cloud callbacks',
-		'wordfence/v1'      => 'Wordfence Central',
-		'tribe/views/v2'    => 'calendar navigation',
+		'oembed/1.0'         => 'embedding your posts on other sites',
+		'contact-form-7/v1'  => 'form submit',
+		'wc/store'           => 'cart and checkout',
+		'wc/store/v1'        => 'cart and checkout',
+		'tribe/views/v2'     => 'calendar navigation',
+		'paypal/v1'          => 'PayPal payment notifications',
+		'payments/woopay'    => 'WooPay checkout',
+		'fluent-smtp'        => 'Microsoft sign-in for Outlook',
+		'jetpack/v4'         => 'connects:WordPress.com',
+		'wpcom/v2'           => 'connects:WordPress.com',
+		'wpcom/v3'           => 'connects:WordPress.com',
+		'litespeed/v1'       => 'connects:QUIC.cloud',
+		'litespeed/v3'       => 'connects:QUIC.cloud',
+		'wordfence/v1'       => 'connects:Wordfence Central',
+		'omapp/v1'           => 'connects:OptinMonster',
+		'hostinger-reach/v1' => 'connects:Hostinger Reach',
+		'sg-ai-studio'       => 'connects:SiteGround AI Studio',
+		'cookie-notice/v1'   => 'connects:Cookie Compliance',
 	);
 
 	/**
@@ -72,16 +80,23 @@ class Rest_For_Users extends Feature {
 	 * when its plugin is active, also when the routes are not there in wp-admin.
 	 */
 	const KNOWN_PLUGIN = array(
-		'contact-form-7/v1' => 'contact-form-7',
-		'wc/store'          => 'woocommerce',
-		'wc/store/v1'       => 'woocommerce',
-		'jetpack/v4'        => 'jetpack',
-		'wpcom/v2'          => 'jetpack',
-		'wpcom/v3'          => 'jetpack',
-		'litespeed/v1'      => 'litespeed-cache',
-		'litespeed/v3'      => 'litespeed-cache',
-		'wordfence/v1'      => 'wordfence',
-		'tribe/views/v2'    => 'the-events-calendar',
+		'contact-form-7/v1'  => 'contact-form-7',
+		'wc/store'           => 'woocommerce',
+		'wc/store/v1'        => 'woocommerce',
+		'tribe/views/v2'     => 'the-events-calendar',
+		'paypal/v1'          => 'woocommerce-paypal-payments',
+		'payments/woopay'    => 'woocommerce-payments',
+		'fluent-smtp'        => 'fluent-smtp',
+		'jetpack/v4'         => 'jetpack',
+		'wpcom/v2'           => 'jetpack',
+		'wpcom/v3'           => 'jetpack',
+		'litespeed/v1'       => 'litespeed-cache',
+		'litespeed/v3'       => 'litespeed-cache',
+		'wordfence/v1'       => 'wordfence',
+		'omapp/v1'           => 'optinmonster',
+		'hostinger-reach/v1' => 'hostinger-reach',
+		'sg-ai-studio'       => 'sg-ai-studio',
+		'cookie-notice/v1'   => 'cookie-notice',
 	);
 
 	/**
@@ -226,18 +241,23 @@ class Rest_For_Users extends Feature {
 	 * @return string
 	 */
 	private static function known_reason( $rest_ns ) {
+		$key = isset( self::KNOWN[ $rest_ns ] ) ? self::KNOWN[ $rest_ns ] : '';
+		if ( 0 === strpos( $key, 'connects:' ) ) {
+			/* translators: %s: name of an outside service, for example WordPress.com or PayPal. */
+			return sprintf( __( '%s connects to the site', 'helloadmin-guard' ), substr( $key, 9 ) );
+		}
 		$reasons = array(
 			'embedding your posts on other sites' => __( 'embedding your posts on other sites', 'helloadmin-guard' ),
 			'form submit'                         => __( 'sends the form', 'helloadmin-guard' ),
 			'cart and checkout'                   => __( 'cart and checkout', 'helloadmin-guard' ),
-			'WordPress.com connection'            => __( 'WordPress.com connects to the site', 'helloadmin-guard' ),
-			'QUIC.cloud callbacks'                => __( 'QUIC.cloud connects to the site', 'helloadmin-guard' ),
-			'Wordfence Central'                   => __( 'Wordfence Central connects to the site', 'helloadmin-guard' ),
 			'calendar navigation'                 => __( 'calendar navigation', 'helloadmin-guard' ),
+			'PayPal payment notifications'        => __( 'PayPal payment notifications', 'helloadmin-guard' ),
+			'WooPay checkout'                     => __( 'payment through WooPay', 'helloadmin-guard' ),
+			'Microsoft sign-in for Outlook'       => __( 'Microsoft sign-in when connecting Outlook', 'helloadmin-guard' ),
 		);
-		$key     = isset( self::KNOWN[ $rest_ns ] ) ? self::KNOWN[ $rest_ns ] : '';
 		return isset( $reasons[ $key ] ) ? $reasons[ $key ] : '';
 	}
+
 	/**
 	 * How many routes of a namespace are open in the second mode: "open routes: 3 of 72" while the box is unticked
 	 * (only the public ones), "open routes: 72 of 72" once it is ticked. The namespace root does not count.
