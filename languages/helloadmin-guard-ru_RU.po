@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/helloadmin-guard\n"
-"POT-Creation-Date: 2026-12-03T14:48:39+02:00\n"
+"POT-Creation-Date: 2026-12-03T14:54:17+02:00\n"
 "PO-Revision-Date: 2026-11-19 10:00+0200\n"
 "Last-Translator: HelloAdmin\n"
 "Language-Team: \n"
@@ -3316,10 +3316,6 @@ msgstr ""
 "Защита ядра и плагинов: закрыть все маршруты, кроме отмеченных ниже (для "
 "опытных администраторов)"
 
-#: includes/features/class-rest-for-users.php:196
-msgid "only its public routes are open"
-msgstr "открыты только его публичные маршруты"
-
 #: includes/features/class-rest-for-users.php:199
 msgid "Keep open in the second mode"
 msgstr "Оставить открытыми во втором режиме"
@@ -3382,8 +3378,8 @@ msgstr ""
 "Во втором режиме сюда можно добавить любой маршрут, в том числе плагина."
 
 #: includes/features/class-rest-for-users.php:227
-msgid "other sites embed your posts"
-msgstr "другие сайты встраивают ваши записи"
+msgid "embedding your posts on other sites"
+msgstr "встраивание ваших записей на других сайтах"
 
 #: includes/features/class-rest-for-users.php:228
 msgid "sends the form"
@@ -3408,6 +3404,15 @@ msgstr "Wordfence Central подключается к сайту"
 #: includes/features/class-rest-for-users.php:233
 msgid "calendar navigation"
 msgstr "переход по календарю"
+
+#. translators: 1: number of public routes that stay open, 2: number of all routes of the plugin namespace.
+#: includes/features/class-rest-for-users.php:263
+#, php-format
+msgid "%1$d public route of %2$d is open"
+msgid_plural "%1$d public routes of %2$d are open"
+msgstr[0] "открыт %1$d публичный маршрут из %2$d"
+msgstr[1] "открыты %1$d публичных маршрута из %2$d"
+msgstr[2] "открыто %1$d публичных маршрутов из %2$d"
 
 #: includes/features/class-security-headers.php:93
 msgid "Security headers"

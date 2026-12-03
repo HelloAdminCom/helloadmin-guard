@@ -53,7 +53,7 @@ class Rest_For_Users extends Feature {
 	 * callbacks of outside services.
 	 */
 	const KNOWN = array(
-		'oembed/1.0'        => 'other sites embed your posts',
+		'oembed/1.0'        => 'embedding your posts on other sites',
 		'contact-form-7/v1' => 'form submit',
 		'wc/store'          => 'cart and checkout',
 		'wc/store/v1'       => 'cart and checkout',
@@ -193,7 +193,7 @@ class Rest_For_Users extends Feature {
 				'label'       => '' !== $owner ? $namespace . ' (' . $owner . ')' : $namespace,
 				'type'        => 'checkbox',
 				'default'     => isset( self::KNOWN[ $namespace ] ) ? '1' : '0',
-				'description' => isset( self::KNOWN[ $namespace ] ) ? self::known_reason( $namespace ) : __( 'only its public routes are open', 'helloadmin-guard' ),
+				'description' => isset( self::KNOWN[ $namespace ] ) ? self::known_reason( $namespace ) : self::open_count( $namespace ),
 			);
 			if ( $first ) {
 				$field['group']      = __( 'Keep open in the second mode', 'helloadmin-guard' );
@@ -224,17 +224,45 @@ class Rest_For_Users extends Feature {
 	 */
 	private static function known_reason( $rest_ns ) {
 		$reasons = array(
-			'other sites embed your posts' => __( 'other sites embed your posts', 'helloadmin-guard' ),
-			'form submit'                  => __( 'sends the form', 'helloadmin-guard' ),
-			'cart and checkout'            => __( 'cart and checkout', 'helloadmin-guard' ),
-			'WordPress.com connection'     => __( 'WordPress.com connects to the site', 'helloadmin-guard' ),
-			'QUIC.cloud callbacks'         => __( 'QUIC.cloud connects to the site', 'helloadmin-guard' ),
-			'Wordfence Central'            => __( 'Wordfence Central connects to the site', 'helloadmin-guard' ),
-			'calendar navigation'          => __( 'calendar navigation', 'helloadmin-guard' ),
+			'embedding your posts on other sites' => __( 'embedding your posts on other sites', 'helloadmin-guard' ),
+			'form submit'                         => __( 'sends the form', 'helloadmin-guard' ),
+			'cart and checkout'                   => __( 'cart and checkout', 'helloadmin-guard' ),
+			'WordPress.com connection'            => __( 'WordPress.com connects to the site', 'helloadmin-guard' ),
+			'QUIC.cloud callbacks'                => __( 'QUIC.cloud connects to the site', 'helloadmin-guard' ),
+			'Wordfence Central'                   => __( 'Wordfence Central connects to the site', 'helloadmin-guard' ),
+			'calendar navigation'                 => __( 'calendar navigation', 'helloadmin-guard' ),
 		);
 		$key     = isset( self::KNOWN[ $rest_ns ] ) ? self::KNOWN[ $rest_ns ] : '';
 		return isset( $reasons[ $key ] ) ? $reasons[ $key ] : '';
 	}
+	/**
+	 * How many routes of a namespace stay open in the second mode while its box is unticked: "3 public routes of
+	 * 72 are open". The namespace root does not count.
+	 *
+	 * @param string $rest_ns Namespace.
+	 * @return string
+	 */
+	private static function open_count( $rest_ns ) {
+		$public = 0;
+		$total  = 0;
+		$root   = '/' . $rest_ns;
+		foreach ( rest_get_server()->get_routes( $rest_ns ) as $route => $handlers ) {
+			if ( untrailingslashit( (string) $route ) === $root ) {
+				continue;
+			}
+			++$total;
+			foreach ( (array) $handlers as $handler ) {
+				$check = is_array( $handler ) && isset( $handler['permission_callback'] ) ? $handler['permission_callback'] : null;
+				if ( null === $check || '__return_true' === $check ) {
+					++$public;
+					break;
+				}
+			}
+		}
+		/* translators: 1: number of public routes that stay open, 2: number of all routes of the plugin namespace. */
+		return sprintf( _n( '%1$d public route of %2$d is open', '%1$d public routes of %2$d are open', $public, 'helloadmin-guard' ), $public, $total );
+	}
+
 
 
 	/**

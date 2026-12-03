@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T14:48:39+02:00\n"
+"POT-Creation-Date: 2026-12-03T14:54:17+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: helloadmin-guard\n"
@@ -1937,10 +1937,6 @@ msgstr ""
 msgid "Core and plugin protection: close all routes, except the ones ticked below (for experienced admins)"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:196
-msgid "only its public routes are open"
-msgstr ""
-
 #: includes/features/class-rest-for-users.php:199
 msgid "Keep open in the second mode"
 msgstr ""
@@ -1978,7 +1974,7 @@ msgid "In the second mode any route can go here, also of a plugin."
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:227
-msgid "other sites embed your posts"
+msgid "embedding your posts on other sites"
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:228
@@ -2004,6 +2000,14 @@ msgstr ""
 #: includes/features/class-rest-for-users.php:233
 msgid "calendar navigation"
 msgstr ""
+
+#. translators: 1: number of public routes that stay open, 2: number of all routes of the plugin namespace.
+#: includes/features/class-rest-for-users.php:263
+#, php-format
+msgid "%1$d public route of %2$d is open"
+msgid_plural "%1$d public routes of %2$d are open"
+msgstr[0] ""
+msgstr[1] ""
 
 #: includes/features/class-security-headers.php:93
 msgid "Security headers"
