@@ -1,6 +1,6 @@
 <?php
 /**
- * Setting: the core REST API routes answer only logged-in users.
+ * Setting: the REST API answers only logged-in users: the core routes, or all routes except a list.
  *
  * @package HelloAdmin\Guard
  */
@@ -18,10 +18,15 @@ defined( 'ABSPATH' ) || exit;
  * of every uploaded file, also files that no page links to. A normal site needs none of this for its visitors:
  * the block editor and the admin area are used logged in.
  *
- * Only the core namespaces are closed. oEmbed (embedding your posts on other sites) and the routes of plugins
- * (forms, shops, statistics) stay open, because their visitors are often not logged in. Each request of a batch
- * call (/batch/v1) is checked on its own. Requests that a plugin runs from PHP on a normal page (rest_do_request)
- * are not touched.
+ * First mode (default): only the core namespaces are closed. oEmbed and the routes of plugins stay open.
+ * Second mode: every namespace is closed, except the ones ticked on the card. The card offers the namespaces that
+ * a plugin made public (a route without a permission check, or with __return_true) and the ones in KNOWN, which
+ * visitors or outside services use although their routes check something of their own. A namespace that shows up
+ * after the last save gets the same default. Namespace roots (/wp-json/yoast/v1) are left to "Hide the REST API
+ * index", so a closed plugin does not answer 401 where a missing one answers 404.
+ *
+ * Each request of a batch call (/batch/v1) is checked on its own. Requests that a plugin runs from PHP on a normal
+ * page (rest_do_request) are not touched.
  */
 class Rest_For_Users extends Feature {
 
@@ -31,11 +36,66 @@ class Rest_For_Users extends Feature {
 	const CORE = array( 'wp/v2', 'wp-site-health/v1', 'wp-block-editor/v1', 'wp-abilities/v1' );
 
 	/**
+	 * Only the core namespaces are closed.
+	 */
+	const MODE_CORE = 'core';
+
+	/**
+	 * Every namespace is closed, except the ticked ones.
+	 */
+	const MODE_ALL = 'all';
+
+	/**
+	 * Namespaces that visitors or outside services use, although their routes run a permission check of their own,
+	 * so the check for public routes cannot see it. Ticked by default when they are on the site.
+	 * Checked on a test site with each plugin (03.12.2026): the browser calls of a guest, and the documented
+	 * callbacks of outside services.
+	 */
+	const KNOWN = array(
+		'oembed/1.0'        => 'other sites embed your posts',
+		'contact-form-7/v1' => 'form submit',
+		'wc/store'          => 'cart and checkout',
+		'wc/store/v1'       => 'cart and checkout',
+		'jetpack/v4'        => 'WordPress.com connection',
+		'wpcom/v2'          => 'WordPress.com connection',
+		'wpcom/v3'          => 'WordPress.com connection',
+		'litespeed/v1'      => 'QUIC.cloud callbacks',
+		'litespeed/v3'      => 'QUIC.cloud callbacks',
+		'wordfence/v1'      => 'Wordfence Central',
+		'tribe/views/v2'    => 'calendar navigation',
+	);
+
+	/**
+	 * Plugin folder of each known namespace. Some plugins register their routes only outside wp-admin (WooCommerce
+	 * starts the Store API only for the front end and REST requests), so the settings page shows a known namespace
+	 * when its plugin is active, also when the routes are not there in wp-admin.
+	 */
+	const KNOWN_PLUGIN = array(
+		'contact-form-7/v1' => 'contact-form-7',
+		'wc/store'          => 'woocommerce',
+		'wc/store/v1'       => 'woocommerce',
+		'jetpack/v4'        => 'jetpack',
+		'wpcom/v2'          => 'jetpack',
+		'wpcom/v3'          => 'jetpack',
+		'litespeed/v1'      => 'litespeed-cache',
+		'litespeed/v3'      => 'litespeed-cache',
+		'wordfence/v1'      => 'wordfence',
+		'tribe/views/v2'    => 'the-events-calendar',
+	);
+
+	/**
 	 * Routes kept open, parsed on the first request.
 	 *
 	 * @var string[]|null
 	 */
 	private $open = null;
+
+	/**
+	 * Decision per namespace in this request: true = open for visitors.
+	 *
+	 * @var array<string, bool>
+	 */
+	private $namespace_open = array();
 
 	/**
 	 * Setting key.
@@ -61,7 +121,7 @@ class Rest_For_Users extends Feature {
 	 * @return string
 	 */
 	public function what() {
-		return __( 'Visitors who are not logged in get "You are not currently logged in" from the core REST API routes (/wp-json/wp/v2/...). Without this anyone can read the list of posts, pages and categories through the API, and /wp-json/wp/v2/media lists the address of every uploaded file, also files that no page links to, like a PDF you uploaded but never published. Fewer open routes also means fewer places where the next core bug can be used. oEmbed and the routes of plugins stay open: forms, shops and statistics keep working. Logged-in users, the block editor and application passwords are not affected.', 'helloadmin-guard' );
+		return __( 'Visitors who are not logged in get "You are not currently logged in" from the core REST API routes (/wp-json/wp/v2/...). Without this anyone can read the list of posts, pages and categories through the API, and /wp-json/wp/v2/media lists the address of every uploaded file, also files that no page links to, like a PDF you uploaded but never published. Fewer open routes also means fewer places where the next core bug can be used. In the first mode oEmbed and the routes of plugins stay open: forms, shops and statistics keep working. Logged-in users, the block editor and application passwords are not affected.', 'helloadmin-guard' ) . ' ' . __( 'The second mode closes the routes of plugins too, except the ones ticked below: the admin APIs of SEO, analytics, redirect and shop plugins stop answering visitors.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -70,7 +130,7 @@ class Rest_For_Users extends Feature {
 	 * @return string
 	 */
 	public function may_break() {
-		return __( 'A headless front end (Next.js, Gatsby, a mobile app) that reads posts through the API without logging in stops getting them, and so does a theme or plugin that loads posts in the visitor\'s browser through /wp/v2/ ("load more" buttons, live search, post sliders). If something on the site stops loading for visitors, add its route below. Plugin routes are not closed, so a plugin with its own security hole is not covered by this.', 'helloadmin-guard' );
+		return __( 'A headless front end (Next.js, Gatsby, a mobile app) that reads posts through the API without logging in stops getting them, and so does a theme or plugin that loads posts in the visitor\'s browser through /wp/v2/ ("load more" buttons, live search, post sliders). If something on the site stops loading for visitors, add its route below. In the first mode plugin routes are not closed, so a plugin with its own security hole is not covered by this.', 'helloadmin-guard' ) . ' ' . __( 'In the second mode a plugin feature that visitors use stops working when its namespace is not ticked: a form that does not send, a cart that does not update, a service that can no longer reach the site. After switching, try your forms, cart and checkout as a visitor.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -110,30 +170,214 @@ class Rest_For_Users extends Feature {
 	}
 
 	/**
-	 * Routes to keep open.
+	 * Mode, the namespaces to keep open in the second mode, and own routes.
 	 *
-	 * @return array<string, array<string, string>>
+	 * @return array<string, array<string, mixed>>
 	 */
 	public function fields() {
-		return array(
-			'keep_open' => array(
-				'label'       => __( 'Keep open for visitors', 'helloadmin-guard' ),
-				'type'        => 'text',
-				'default'     => '',
-				'description' => __( 'Core routes your visitors need, separated by commas, for example: /wp/v2/posts, /wp/v2/search. A route also opens everything under it (/wp/v2/posts opens /wp/v2/posts/123). Usually empty.', 'helloadmin-guard' ),
+		$fields = array(
+			'mode' => array(
+				'label'   => __( 'Mode', 'helloadmin-guard' ),
+				'type'    => 'radio',
+				'default' => self::MODE_CORE,
+				'options' => array(
+					self::MODE_CORE => __( 'Close the core routes (recommended)', 'helloadmin-guard' ),
+					self::MODE_ALL  => __( 'Close all routes, except the ones ticked below', 'helloadmin-guard' ),
+				),
 			),
 		);
+		$first  = true;
+		foreach ( self::candidates() as $namespace => $owner ) {
+			$field = array(
+				'label'       => '' !== $owner ? $namespace . ' (' . $owner . ')' : $namespace,
+				'type'        => 'checkbox',
+				'default'     => '1',
+				'description' => isset( self::KNOWN[ $namespace ] ) ? self::known_reason( $namespace ) : __( 'has public routes', 'helloadmin-guard' ),
+			);
+			if ( $first ) {
+				$field['group']      = __( 'Keep open in the second mode', 'helloadmin-guard' );
+				$field['group_hint'] = __( 'Found on this site: plugin namespaces that visitors or outside services use. All other plugin namespaces close in the second mode. Untick what your visitors do not need.', 'helloadmin-guard' );
+				$first               = false;
+			}
+			$fields[ self::field_name( $namespace ) ] = $field;
+		}
+		$fields['keep_open'] = array(
+			'label'       => __( 'Keep open for visitors', 'helloadmin-guard' ),
+			'type'        => 'text',
+			'default'     => '',
+			'description' => __( 'Core routes your visitors need, separated by commas, for example: /wp/v2/posts, /wp/v2/search. A route also opens everything under it (/wp/v2/posts opens /wp/v2/posts/123). Usually empty.', 'helloadmin-guard' ) . ' ' . __( 'In the second mode any route can go here, also of a plugin.', 'helloadmin-guard' ),
+		);
+		return $fields;
 	}
 
 	/**
-	 * Keeps a clean list of routes: lowercase, each starting with a slash, letters, numbers and / _ - . only.
+	 * Why a known namespace is ticked, in the admin language.
+	 *
+	 * @param string $rest_ns Namespace from KNOWN.
+	 * @return string
+	 */
+	private static function known_reason( $rest_ns ) {
+		$reasons = array(
+			'other sites embed your posts' => __( 'other sites embed your posts', 'helloadmin-guard' ),
+			'form submit'                  => __( 'sends the form', 'helloadmin-guard' ),
+			'cart and checkout'            => __( 'cart and checkout', 'helloadmin-guard' ),
+			'WordPress.com connection'     => __( 'WordPress.com connects to the site', 'helloadmin-guard' ),
+			'QUIC.cloud callbacks'         => __( 'QUIC.cloud connects to the site', 'helloadmin-guard' ),
+			'Wordfence Central'            => __( 'Wordfence Central connects to the site', 'helloadmin-guard' ),
+			'calendar navigation'          => __( 'calendar navigation', 'helloadmin-guard' ),
+		);
+		$key     = isset( self::KNOWN[ $rest_ns ] ) ? self::KNOWN[ $rest_ns ] : '';
+		return isset( $reasons[ $key ] ) ? $reasons[ $key ] : '';
+	}
+
+
+	/**
+	 * Option field of a namespace: open_ + letters and numbers, the rest as underscores.
+	 *
+	 * @param string $rest_ns Namespace.
+	 * @return string
+	 */
+	private static function field_name( $rest_ns ) {
+		return 'open_' . trim( (string) preg_replace( '/[^a-z0-9]+/', '_', strtolower( $rest_ns ) ), '_' );
+	}
+
+	/**
+	 * Plugin namespaces on this site that are offered to keep open: namespace => name of the plugin.
+	 * Builds the REST server (the settings page does it anyway for "Hide the REST API index").
+	 *
+	 * @return array<string, string>
+	 */
+	private static function candidates() {
+		static $found = null;
+		if ( null !== $found ) {
+			return $found;
+		}
+		$found = array();
+		if ( ! function_exists( 'rest_get_server' ) ) {
+			return $found;
+		}
+		$server     = rest_get_server();
+		$namespaces = $server->get_namespaces();
+		sort( $namespaces );
+		foreach ( $namespaces as $namespace ) {
+			$namespace = (string) $namespace;
+			if ( in_array( $namespace, self::CORE, true ) || 'batch/v1' === $namespace ) {
+				continue;
+			}
+			if ( isset( self::KNOWN[ $namespace ] ) || self::has_public_routes( $server, $namespace ) ) {
+				$found[ $namespace ] = self::owner( $server, $namespace );
+			}
+		}
+		$active = (array) get_option( 'active_plugins', array() );
+		if ( is_multisite() ) {
+			$active = array_merge( $active, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
+		}
+		$folders = array_map(
+			static function ( $file ) {
+				return (string) strtok( (string) $file, '/' );
+			},
+			$active
+		);
+		foreach ( self::KNOWN_PLUGIN as $namespace => $folder ) {
+			if ( ! isset( $found[ $namespace ] ) && in_array( $folder, $folders, true ) ) {
+				$found[ $namespace ] = self::plugin_name( $folder );
+			}
+		}
+		ksort( $found );
+		return $found;
+	}
+
+	/**
+	 * Whether a plugin made a route of the namespace public: no permission check, or __return_true.
+	 * The namespace root does not count, WordPress adds it to every namespace.
+	 *
+	 * @param \WP_REST_Server $server    REST server.
+	 * @param string          $rest_ns Namespace.
+	 * @return bool
+	 */
+	private static function has_public_routes( $server, $rest_ns ) {
+		foreach ( $server->get_routes( $rest_ns ) as $route => $handlers ) {
+			$root = '/' . $rest_ns;
+			if ( untrailingslashit( (string) $route ) === $root ) {
+				continue;
+			}
+			foreach ( (array) $handlers as $handler ) {
+				$check = is_array( $handler ) && isset( $handler['permission_callback'] ) ? $handler['permission_callback'] : null;
+				if ( null === $check || '__return_true' === $check ) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Name of the plugin (or theme) whose code answers the routes of a namespace.
+	 *
+	 * @param \WP_REST_Server $server    REST server.
+	 * @param string          $rest_ns Namespace.
+	 * @return string Empty when unknown.
+	 */
+	private static function owner( $server, $rest_ns ) {
+		$file = '';
+		foreach ( $server->get_routes( $rest_ns ) as $route => $handlers ) {
+			$root = '/' . $rest_ns;
+			if ( untrailingslashit( (string) $route ) !== $root ) {
+				$file = self::rest_handler_file( (array) $handlers );
+				if ( '' !== $file ) {
+					break;
+				}
+			}
+		}
+		if ( '' === $file ) {
+			return 'oembed/1.0' === $rest_ns ? 'WordPress' : '';
+		}
+		$plugins = wp_normalize_path( WP_PLUGIN_DIR ) . '/';
+		if ( 0 === strpos( $file, $plugins ) ) {
+			return self::plugin_name( (string) strtok( substr( $file, strlen( $plugins ) ), '/' ) );
+		}
+		if ( 0 === strpos( $file, wp_normalize_path( ABSPATH . 'wp-includes/' ) ) ) {
+			return 'WordPress';
+		}
+		if ( 0 === strpos( $file, wp_normalize_path( get_theme_root() ) . '/' ) ) {
+			return (string) wp_get_theme()->get( 'Name' );
+		}
+		return basename( $file );
+	}
+	/**
+	 * Name of an installed plugin by its folder, or the folder.
+	 *
+	 * @param string $folder Plugin folder.
+	 * @return string
+	 */
+	private static function plugin_name( $folder ) {
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+		foreach ( get_plugins() as $plugin_file => $info ) {
+			if ( strtok( (string) $plugin_file, '/' ) === $folder && ! empty( $info['Name'] ) ) {
+				return (string) $info['Name'];
+			}
+		}
+		return $folder;
+	}
+
+
+	/**
+	 * Keeps a known mode, a ticked or unticked box, and a clean list of routes: lowercase, each starting with
+	 * a slash, letters, numbers and / _ - . only.
 	 *
 	 * @param string $field Field name.
 	 * @param mixed  $value Raw value.
 	 * @return string
 	 */
 	public function sanitize_field( $field, $value ) {
-		unset( $field );
+		if ( 'mode' === $field ) {
+			return self::MODE_ALL === $value ? self::MODE_ALL : self::MODE_CORE;
+		}
+		if ( 0 === strpos( $field, 'open_' ) ) {
+			return empty( $value ) ? '0' : '1';
+		}
 		return implode( ', ', self::routes( is_scalar( $value ) ? (string) $value : '' ) );
 	}
 
@@ -178,7 +422,7 @@ class Rest_For_Users extends Feature {
 	}
 
 	/**
-	 * Refuses a core route to a visitor who is not logged in. Only requests that came over HTTP: the request
+	 * Refuses a closed route to a visitor who is not logged in. Only requests that came over HTTP: the request
 	 * itself or one item of a batch call. Internal calls (rest_do_request from PHP) pass.
 	 *
 	 * @param mixed            $result  Response to send instead of the real one, or null.
@@ -187,7 +431,6 @@ class Rest_For_Users extends Feature {
 	 * @return mixed
 	 */
 	public function refuse( $result, $server, $request ) {
-		unset( $server );
 		if ( null !== $result || ! $request instanceof \WP_REST_Request || is_user_logged_in() || ! self::from_http( $request ) ) {
 			return $result;
 		}
@@ -201,18 +444,83 @@ class Rest_For_Users extends Feature {
 				return $result;
 			}
 		}
-		foreach ( self::CORE as $namespace ) {
-			if ( '/' . $namespace === $route || 0 === strpos( $route, '/' . $namespace . '/' ) ) {
-				// A response, not a WP_Error: see User_Enumeration::block_rest_users() (batch calls in WordPress 7).
-				return rest_convert_error_to_response(
-					new \WP_Error(
-						'rest_not_logged_in',
-						translate( 'You are not currently logged in.', 'default' ), // phpcs:ignore WordPress.WP.I18n -- the core message in the site language.
-						array( 'status' => rest_authorization_required_code() )
-					)
-				);
+		if ( self::MODE_ALL !== $this->saved_value( 'mode', self::MODE_CORE ) || ! $server instanceof \WP_REST_Server ) {
+			foreach ( self::CORE as $namespace ) {
+				if ( '/' . $namespace === $route || 0 === strpos( $route, '/' . $namespace . '/' ) ) {
+					return self::not_logged_in();
+				}
+			}
+			return $result;
+		}
+		$namespace = self::namespace_of( $server, $route );
+		if ( '' === $namespace || 'batch/v1' === $namespace ) {
+			return $result; // The index, routes that do not exist, and the batch call itself (its items are checked).
+		}
+		if ( in_array( strtolower( $namespace ), self::CORE, true ) ) {
+			return self::not_logged_in();
+		}
+		// The namespace root is the job of "Hide the REST API index": 404 there, like for a plugin that is not here.
+		$root = '/' . strtolower( $namespace );
+		if ( untrailingslashit( $route ) === $root || $this->keeps_open( $server, $namespace ) ) {
+			return $result;
+		}
+		return self::not_logged_in();
+	}
+
+	/**
+	 * The longest namespace the route belongs to (wc/store/v1 rather than wc/store), as registered, or empty.
+	 *
+	 * @param \WP_REST_Server $server REST server.
+	 * @param string          $route  Lowercase route.
+	 * @return string
+	 */
+	private static function namespace_of( $server, $route ) {
+		$best = '';
+		$bare = untrailingslashit( $route );
+		foreach ( $server->get_namespaces() as $rest_ns ) {
+			$rest_ns = (string) $rest_ns;
+			$root    = '/' . strtolower( $rest_ns );
+			if ( strlen( $rest_ns ) > strlen( $best ) && ( $bare === $root || 0 === strpos( $route, $root . '/' ) ) ) {
+				$best = $rest_ns;
 			}
 		}
-		return $result;
+		return $best;
+	}
+
+	/**
+	 * Whether a plugin namespace stays open in the second mode: the saved box, or for a namespace that was not on
+	 * the card at the last save, the same default the card gives it.
+	 *
+	 * @param \WP_REST_Server $server    REST server.
+	 * @param string          $rest_ns Namespace as registered.
+	 * @return bool
+	 */
+	private function keeps_open( $server, $rest_ns ) {
+		$known = isset( self::KNOWN[ strtolower( $rest_ns ) ] );
+		if ( ! isset( $this->namespace_open[ $rest_ns ] ) ) {
+			$saved = $this->saved_value( self::field_name( $rest_ns ), '' );
+			if ( '' !== $saved ) {
+				$this->namespace_open[ $rest_ns ] = '1' === $saved;
+			} else {
+				$this->namespace_open[ $rest_ns ] = $known || self::has_public_routes( $server, $rest_ns );
+			}
+		}
+		return $this->namespace_open[ $rest_ns ];
+	}
+
+	/**
+	 * The core answer for a visitor who is not logged in. A response, not a WP_Error:
+	 * see User_Enumeration::block_rest_users() (batch calls in WordPress 7).
+	 *
+	 * @return \WP_REST_Response
+	 */
+	private static function not_logged_in() {
+		return rest_convert_error_to_response(
+			new \WP_Error(
+				'rest_not_logged_in',
+				translate( 'You are not currently logged in.', 'default' ), // phpcs:ignore WordPress.WP.I18n -- the core message in the site language.
+				array( 'status' => rest_authorization_required_code() )
+			)
+		);
 	}
 }

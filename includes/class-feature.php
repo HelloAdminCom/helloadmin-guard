@@ -582,4 +582,30 @@ abstract class Feature {
 		}
 		return untrailingslashit( strtolower( '/' . ltrim( $request->get_route(), '/' ) ) ) === $outer;
 	}
+
+	/**
+	 * File of the first route handler callback.
+	 *
+	 * @param array<mixed> $handlers Route handlers.
+	 * @return string Normalized path, or empty when unknown.
+	 */
+	protected static function rest_handler_file( array $handlers ) {
+		foreach ( $handlers as $handler ) {
+			$callback = is_array( $handler ) && isset( $handler['callback'] ) ? $handler['callback'] : null;
+			try {
+				if ( is_array( $callback ) && 2 === count( $callback ) && ( is_object( $callback[0] ) || is_string( $callback[0] ) ) && is_string( $callback[1] ) && method_exists( $callback[0], $callback[1] ) ) {
+					$reflection = new \ReflectionMethod( $callback[0], $callback[1] );
+				} elseif ( $callback instanceof \Closure || ( is_string( $callback ) && function_exists( $callback ) ) ) {
+					$reflection = new \ReflectionFunction( $callback );
+				} else {
+					continue;
+				}
+			} catch ( \ReflectionException $e ) {
+				continue;
+			}
+			$file = $reflection->getFileName();
+			return is_string( $file ) ? wp_normalize_path( $file ) : '';
+		}
+		return '';
+	}
 }

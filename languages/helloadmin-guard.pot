@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T16:32:05+02:00\n"
+"POT-Creation-Date: 2026-12-03T11:46:06+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: helloadmin-guard\n"
@@ -307,7 +307,7 @@ msgid "Card view"
 msgstr ""
 
 #. translators: 1: number of sessions, 2: number of users, 3: number of application passwords.
-#: includes/class-cli.php:371
+#: includes/class-cli.php:373
 #, php-format
 msgid "Done. Sessions ended: %1$d (users: %2$d). Application passwords deleted: %3$d."
 msgstr ""
@@ -1402,6 +1402,7 @@ msgid "Turn this off and save. Nothing is deleted or changed in the database."
 msgstr ""
 
 #: includes/features/class-disable-xmlrpc.php:108
+#: includes/features/class-rest-for-users.php:180
 msgid "Mode"
 msgstr ""
 
@@ -1681,7 +1682,7 @@ msgstr ""
 msgid "A page or post already uses this address. Choose another one."
 msgstr ""
 
-#: includes/features/class-login-url.php:504
+#: includes/features/class-login-url.php:511
 msgid "The requested URL was not found on this server."
 msgstr ""
 
@@ -1904,28 +1905,88 @@ msgid_plural "%d plugins to check"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/features/class-rest-for-users.php:55
+#: includes/features/class-rest-for-users.php:115
 msgid "Core REST API only for logged-in users"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:64
-msgid "Visitors who are not logged in get \"You are not currently logged in\" from the core REST API routes (/wp-json/wp/v2/...). Without this anyone can read the list of posts, pages and categories through the API, and /wp-json/wp/v2/media lists the address of every uploaded file, also files that no page links to, like a PDF you uploaded but never published. Fewer open routes also means fewer places where the next core bug can be used. oEmbed and the routes of plugins stay open: forms, shops and statistics keep working. Logged-in users, the block editor and application passwords are not affected."
+#: includes/features/class-rest-for-users.php:124
+msgid "Visitors who are not logged in get \"You are not currently logged in\" from the core REST API routes (/wp-json/wp/v2/...). Without this anyone can read the list of posts, pages and categories through the API, and /wp-json/wp/v2/media lists the address of every uploaded file, also files that no page links to, like a PDF you uploaded but never published. Fewer open routes also means fewer places where the next core bug can be used. In the first mode oEmbed and the routes of plugins stay open: forms, shops and statistics keep working. Logged-in users, the block editor and application passwords are not affected."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:73
-msgid "A headless front end (Next.js, Gatsby, a mobile app) that reads posts through the API without logging in stops getting them, and so does a theme or plugin that loads posts in the visitor's browser through /wp/v2/ (\"load more\" buttons, live search, post sliders). If something on the site stops loading for visitors, add its route below. Plugin routes are not closed, so a plugin with its own security hole is not covered by this."
+#: includes/features/class-rest-for-users.php:124
+msgid "The second mode closes the routes of plugins too, except the ones ticked below: the admin APIs of SEO, analytics, redirect and shop plugins stop answering visitors."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:82
+#: includes/features/class-rest-for-users.php:133
+msgid "A headless front end (Next.js, Gatsby, a mobile app) that reads posts through the API without logging in stops getting them, and so does a theme or plugin that loads posts in the visitor's browser through /wp/v2/ (\"load more\" buttons, live search, post sliders). If something on the site stops loading for visitors, add its route below. In the first mode plugin routes are not closed, so a plugin with its own security hole is not covered by this."
+msgstr ""
+
+#: includes/features/class-rest-for-users.php:133
+msgid "In the second mode a plugin feature that visitors use stops working when its namespace is not ticked: a form that does not send, a cart that does not update, a service that can no longer reach the site. After switching, try your forms, cart and checkout as a visitor."
+msgstr ""
+
+#: includes/features/class-rest-for-users.php:142
 msgid "Turn this off and save. The routes answer visitors again at once."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:120
+#: includes/features/class-rest-for-users.php:184
+msgid "Close the core routes (recommended)"
+msgstr ""
+
+#: includes/features/class-rest-for-users.php:185
+msgid "Close all routes, except the ones ticked below"
+msgstr ""
+
+#: includes/features/class-rest-for-users.php:195
+msgid "has public routes"
+msgstr ""
+
+#: includes/features/class-rest-for-users.php:198
+msgid "Keep open in the second mode"
+msgstr ""
+
+#: includes/features/class-rest-for-users.php:199
+msgid "Found on this site: plugin namespaces that visitors or outside services use. All other plugin namespaces close in the second mode. Untick what your visitors do not need."
+msgstr ""
+
+#: includes/features/class-rest-for-users.php:205
 msgid "Keep open for visitors"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:123
+#: includes/features/class-rest-for-users.php:208
 msgid "Core routes your visitors need, separated by commas, for example: /wp/v2/posts, /wp/v2/search. A route also opens everything under it (/wp/v2/posts opens /wp/v2/posts/123). Usually empty."
+msgstr ""
+
+#: includes/features/class-rest-for-users.php:208
+msgid "In the second mode any route can go here, also of a plugin."
+msgstr ""
+
+#: includes/features/class-rest-for-users.php:221
+msgid "other sites embed your posts"
+msgstr ""
+
+#: includes/features/class-rest-for-users.php:222
+msgid "sends the form"
+msgstr ""
+
+#: includes/features/class-rest-for-users.php:223
+msgid "cart and checkout"
+msgstr ""
+
+#: includes/features/class-rest-for-users.php:224
+msgid "WordPress.com connects to the site"
+msgstr ""
+
+#: includes/features/class-rest-for-users.php:225
+msgid "QUIC.cloud connects to the site"
+msgstr ""
+
+#: includes/features/class-rest-for-users.php:226
+msgid "Wordfence Central connects to the site"
+msgstr ""
+
+#: includes/features/class-rest-for-users.php:227
+msgid "calendar navigation"
 msgstr ""
 
 #: includes/features/class-security-headers.php:93

@@ -128,7 +128,7 @@ class Hide_Rest_Index extends Feature {
 			if ( isset( $found[ $namespace ] ) || '/' === $namespace || untrailingslashit( (string) $route ) === '/' . $namespace ) {
 				continue;
 			}
-			$file   = self::handler_file( (array) $handlers );
+			$file   = self::rest_handler_file( (array) $handlers );
 			$random = (bool) preg_match( '/(?=[0-9a-f]*[0-9])(?=[0-9a-f]*[a-f])[0-9a-f]{6,}/', $parts[0] );
 			$odd    = '' !== $file && ( false !== strpos( $file, "eval()'d code" ) || ( '' !== $uploads && 0 === strpos( $file, $uploads ) ) );
 			if ( ! $random && ! $odd ) {
@@ -143,32 +143,6 @@ class Hide_Rest_Index extends Feature {
 				: sprintf( __( 'The REST namespace %1$s has a random-looking name, like the fake plugins of the SocGholish malware. It is registered in %2$s. If you do not know this plugin, check it.', 'helloadmin-guard' ), $namespace, $where );
 		}
 		return $warnings;
-	}
-
-	/**
-	 * File of the first route handler callback.
-	 *
-	 * @param array<mixed> $handlers Route handlers.
-	 * @return string Normalized path, or empty when unknown.
-	 */
-	private static function handler_file( array $handlers ) {
-		foreach ( $handlers as $handler ) {
-			$callback = is_array( $handler ) && isset( $handler['callback'] ) ? $handler['callback'] : null;
-			try {
-				if ( is_array( $callback ) && 2 === count( $callback ) && ( is_object( $callback[0] ) || is_string( $callback[0] ) ) && is_string( $callback[1] ) && method_exists( $callback[0], $callback[1] ) ) {
-					$reflection = new \ReflectionMethod( $callback[0], $callback[1] );
-				} elseif ( $callback instanceof \Closure || ( is_string( $callback ) && function_exists( $callback ) ) ) {
-					$reflection = new \ReflectionFunction( $callback );
-				} else {
-					continue;
-				}
-			} catch ( \ReflectionException $e ) {
-				continue;
-			}
-			$file = $reflection->getFileName();
-			return is_string( $file ) ? wp_normalize_path( $file ) : '';
-		}
-		return '';
 	}
 
 	/**

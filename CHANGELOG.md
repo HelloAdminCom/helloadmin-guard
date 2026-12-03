@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased] (0.9)
+
+### Added
+- Core REST API only for logged-in users: a second mode, "Close all routes, except the ones ticked below". Every namespace closes for visitors who are not logged in, except the ticked ones. The card offers the plugin namespaces found on the site that a plugin made public (a route without a permission check or with `__return_true`, not counting the namespace root) and the known ones that visitors or outside services use although their routes check something of their own (`KNOWN`: oEmbed, Contact Form 7, WooCommerce Store API, Jetpack / WordPress.com, LiteSpeed QUIC.cloud, Wordfence Central, The Events Calendar views). Known namespaces show when their plugin is active also if the routes are not registered in wp-admin (WooCommerce starts the Store API only outside wp-admin). A namespace that appears after the last save gets the same default at run time. Namespace roots stay with Hide the REST API index (404, not 401). The "Keep open for visitors" field takes any route in the second mode. First mode = the old behaviour and the default.
+
+### Changed
+- `Feature::rest_handler_file()` (moved from Hide_Rest_Index) finds the file of a route handler for both REST cards.
+
 ## [0.8.0] - 2026-12-03
 
 ### Added
