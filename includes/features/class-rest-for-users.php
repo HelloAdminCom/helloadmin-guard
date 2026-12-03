@@ -19,10 +19,11 @@ defined( 'ABSPATH' ) || exit;
  * the block editor and the admin area are used logged in.
  *
  * First mode (default): only the core namespaces are closed. oEmbed and the routes of plugins stay open.
- * Second mode: every namespace is closed, except the ones ticked on the card. The card offers the namespaces that
- * a plugin made public (a route without a permission check, or with __return_true) and the ones in KNOWN, which
- * visitors or outside services use although their routes check something of their own. A namespace that shows up
- * after the last save gets the same default. Namespace roots (/wp-json/yoast/v1) are left to "Hide the REST API
+ * Second mode: every namespace is closed, except the ones ticked on the card, and the single routes a plugin made
+ * public (no permission check, or __return_true), which stay open in any case. The card offers the KNOWN
+ * namespaces, which visitors or outside services use although their routes check something of their own (ticked),
+ * and the namespaces with public routes (unticked: only those routes stay open, a tick opens the whole namespace).
+ * A namespace that shows up after the last save gets the same default. Namespace roots (/wp-json/yoast/v1) are left to "Hide the REST API
  * index", so a closed plugin does not answer 401 where a missing one answers 404.
  *
  * Each request of a batch call (/batch/v1) is checked on its own. Requests that a plugin runs from PHP on a normal
@@ -112,7 +113,7 @@ class Rest_For_Users extends Feature {
 	 * @return string
 	 */
 	public function title() {
-		return __( 'Core REST API only for logged-in users', 'helloadmin-guard' );
+		return __( 'REST API only for logged-in users', 'helloadmin-guard' );
 	}
 
 	/**
@@ -191,12 +192,12 @@ class Rest_For_Users extends Feature {
 			$field = array(
 				'label'       => '' !== $owner ? $namespace . ' (' . $owner . ')' : $namespace,
 				'type'        => 'checkbox',
-				'default'     => '1',
-				'description' => isset( self::KNOWN[ $namespace ] ) ? self::known_reason( $namespace ) : __( 'has public routes', 'helloadmin-guard' ),
+				'default'     => isset( self::KNOWN[ $namespace ] ) ? '1' : '0',
+				'description' => isset( self::KNOWN[ $namespace ] ) ? self::known_reason( $namespace ) : __( 'its public routes stay open, tick to open the whole namespace', 'helloadmin-guard' ),
 			);
 			if ( $first ) {
 				$field['group']      = __( 'Keep open in the second mode', 'helloadmin-guard' );
-				$field['group_hint'] = __( 'Found on this site: plugin namespaces that visitors or outside services use. All other plugin namespaces close in the second mode. Untick what your visitors do not need.', 'helloadmin-guard' );
+				$field['group_hint'] = __( 'Found on this site. Ticked: namespaces that visitors or outside services use, they stay open whole. Unticked: namespaces where a plugin made some routes public; only those routes stay open. All other plugin namespaces close in the second mode.', 'helloadmin-guard' );
 				$first               = false;
 			}
 			$fields[ self::field_name( $namespace ) ] = $field;
@@ -461,7 +462,7 @@ class Rest_For_Users extends Feature {
 		}
 		// The namespace root is the job of "Hide the REST API index": 404 there, like for a plugin that is not here.
 		$root = '/' . strtolower( $namespace );
-		if ( untrailingslashit( $route ) === $root || $this->keeps_open( $server, $namespace ) ) {
+		if ( untrailingslashit( $route ) === $root || $this->keeps_open( $namespace ) || self::is_public_route( $server, $namespace, $request ) ) {
 			return $result;
 		}
 		return self::not_logged_in();
@@ -486,23 +487,53 @@ class Rest_For_Users extends Feature {
 		}
 		return $best;
 	}
-
 	/**
-	 * Whether a plugin namespace stays open in the second mode: the saved box, or for a namespace that was not on
-	 * the card at the last save, the same default the card gives it.
+	 * Whether the plugin made this very route public for the request method: no permission check, or
+	 * __return_true. Such a route stays open in the second mode also when its namespace is not ticked.
+	 * The route is matched the way the REST server matches it.
 	 *
-	 * @param \WP_REST_Server $server    REST server.
-	 * @param string          $rest_ns Namespace as registered.
+	 * @param \WP_REST_Server  $server  REST server.
+	 * @param string           $rest_ns Namespace as registered.
+	 * @param \WP_REST_Request $request Request.
 	 * @return bool
 	 */
-	private function keeps_open( $server, $rest_ns ) {
+	private static function is_public_route( $server, $rest_ns, $request ) {
+		$path   = (string) $request->get_route();
+		$method = strtoupper( (string) $request->get_method() );
+		$method = 'HEAD' === $method ? 'GET' : $method;
+		foreach ( $server->get_routes( $rest_ns ) as $pattern => $handlers ) {
+			if ( ! preg_match( '@^' . $pattern . '$@i', $path ) ) {
+				continue;
+			}
+			foreach ( (array) $handlers as $handler ) {
+				if ( ! is_array( $handler ) || empty( $handler['methods'][ $method ] ) ) {
+					continue;
+				}
+				$check = isset( $handler['permission_callback'] ) ? $handler['permission_callback'] : null;
+				if ( null === $check || '__return_true' === $check ) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+
+	/**
+	 * Whether a whole plugin namespace stays open in the second mode: the saved box, or for a namespace that was
+	 * not on the card at the last save, the same default the card gives it (ticked only for KNOWN).
+	 *
+	 * @param string $rest_ns Namespace as registered.
+	 * @return bool
+	 */
+	private function keeps_open( $rest_ns ) {
 		$known = isset( self::KNOWN[ strtolower( $rest_ns ) ] );
 		if ( ! isset( $this->namespace_open[ $rest_ns ] ) ) {
 			$saved = $this->saved_value( self::field_name( $rest_ns ), '' );
 			if ( '' !== $saved ) {
 				$this->namespace_open[ $rest_ns ] = '1' === $saved;
 			} else {
-				$this->namespace_open[ $rest_ns ] = $known || self::has_public_routes( $server, $rest_ns );
+				$this->namespace_open[ $rest_ns ] = $known;
 			}
 		}
 		return $this->namespace_open[ $rest_ns ];

@@ -35,7 +35,7 @@ General tab
 * Limit login attempts. Too many failed logins from one IP address lock it out for a while. A strict mode also stops attacks from many addresses: new devices wait, known browsers get in.
 * Hide the WordPress version. Removes it from the generator tag, feeds and core file links, and removes the X-Powered-By header.
 * Hide the REST API index. /wp-json/ no longer lists installed plugins to visitors, and the card warns about random-looking REST routes.
-* Core REST API only for logged-in users. Posts, pages, media and the other core routes answer only logged-in users; plugin routes stay open.
+* REST API only for logged-in users. Posts, pages, media and the other core routes answer only logged-in users; plugin routes stay open. A second mode closes plugin routes too, except the ones visitors and outside services need.
 * E-mail me about new administrators. A message when an account becomes an administrator, also when it was written straight into the database or hidden from the Users screen; also when an administrator's e-mail or password changes, the site e-mail changes, or anyone can register with a dangerous role.
 * E-mail me about changed must-use plugins and site files. A message about new and changed files in wp-content/mu-plugins and its subfolders, drop-ins like db.php, wp-config.php, index.php, .user.ini and php.ini, where malware likes to hide.
 * E-mail me about abandoned and closed plugins. Lists plugins that were not tested with the last 3 major WordPress releases and plugins WordPress.org no longer answers for (closed there, or installed from somewhere else), e-mails you the current list when you turn it on, and then each time a new one shows up. It reads the answer WordPress already gets when it checks for updates, so it makes no requests of its own.
@@ -121,9 +121,11 @@ The normal limit counts failed logins per IP address. Botnets guess from thousan
 
 PHP sees the address of whatever connected to it. Behind a proxy that does not pass the visitor address (Nginx in front of Apache on the same server, a load balancer, a CDN other than Cloudflare) every visitor looks the same, and one bot could lock everyone out, so the card warns about it. The best fix is on the server: ask the host to turn on mod_remoteip or the Nginx real IP module. Behind Cloudflare the plugin reads CF-Connecting-IP itself, but only from Cloudflare's own addresses. Developers who know where their server puts the real address can return it from the helloadmin_guard_client_ip filter.
 
-= Which routes does "Core REST API only for logged-in users" close? =
+= Which routes does "REST API only for logged-in users" close? =
 
-The core namespaces wp/v2 (posts, pages, media, categories, search, users), wp-site-health/v1, wp-block-editor/v1 and wp-abilities/v1, for visitors who are not logged in, also inside batch calls. oEmbed and the routes of plugins (forms, shops, statistics) stay open. If a theme or a headless front end reads posts through the API without logging in, add its route to the "Keep open for visitors" field, for example /wp/v2/posts.
+In the first mode (the default): the core namespaces wp/v2 (posts, pages, media, categories, search, users), wp-site-health/v1, wp-block-editor/v1 and wp-abilities/v1, for visitors who are not logged in, also inside batch calls. oEmbed and the routes of plugins (forms, shops, statistics) stay open. If a theme or a headless front end reads posts through the API without logging in, add its route to the "Keep open for visitors" field, for example /wp/v2/posts.
+
+In the second mode: every route, except the plugin namespaces ticked on the card and the single routes a plugin made public. The card ticks the namespaces that visitors or outside services are known to use: Contact Form 7, the WooCommerce cart and checkout, Jetpack, LiteSpeed (QUIC.cloud), Wordfence Central, The Events Calendar and oEmbed. The admin APIs of SEO, analytics, redirect and shop plugins stop answering visitors. After switching, try your forms, cart and checkout as a visitor. WP-CLI: wp helloadmin-guard enable rest_for_users --mode=all.
 
 = What does the Fix button in "Hide user names" change? =
 

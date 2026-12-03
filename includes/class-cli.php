@@ -102,6 +102,16 @@ class Cli {
 	 * : New login address for login_url (at least 4 characters: lowercase letters, numbers, dashes, underscores, dots). Needed when no
 	 * address was saved on the settings page yet.
 	 *
+	 * [--mode=<mode>]
+	 * : For rest_for_users: core closes the core routes (the default), all closes every route except the plugin
+	 * namespaces ticked on the settings page (without a save there: the known ones visitors and outside services
+	 * use) and the routes a plugin made public.
+	 * ---
+	 * options:
+	 *   - core
+	 *   - all
+	 * ---
+	 *
 	 * [--server=<server>]
 	 * : Web server of this site, when the settings page was never opened in the browser (WP-CLI cannot detect
 	 * it). Remembered for later commands.
@@ -116,6 +126,7 @@ class Cli {
 	 *
 	 *     wp helloadmin-guard enable disable_xmlrpc block_backups
 	 *     wp helloadmin-guard enable login_url --slug=my-door-7k
+	 *     wp helloadmin-guard enable rest_for_users --mode=all
 	 *
 	 * @param string[]              $args       Setting ids.
 	 * @param array<string, string> $assoc_args Options.
@@ -232,6 +243,12 @@ class Cli {
 		if ( isset( $assoc_args['slug'] ) && ! ( $on && in_array( 'login_url', $ids, true ) ) ) {
 			\WP_CLI::error( '--slug works only with enable login_url.' );
 		}
+		if ( isset( $assoc_args['mode'] ) && ! ( $on && in_array( 'rest_for_users', $ids, true ) ) ) {
+			\WP_CLI::error( '--mode works only with enable rest_for_users.' );
+		}
+		if ( isset( $assoc_args['mode'] ) && ! in_array( $assoc_args['mode'], array( Features\Rest_For_Users::MODE_CORE, Features\Rest_For_Users::MODE_ALL ), true ) ) {
+			\WP_CLI::error( '--mode must be core or all.' );
+		}
 		self::take_server( $assoc_args );
 		$option = get_option( Settings::OPTION, array() );
 		$option = is_array( $option ) ? $option : array();
@@ -243,6 +260,9 @@ class Cli {
 		}
 		if ( $on && in_array( 'login_url', $ids, true ) ) {
 			$option['fields']['login_url']['slug'] = self::login_slug( $option, $assoc_args );
+		}
+		if ( isset( $assoc_args['mode'] ) ) {
+			$option['fields']['rest_for_users']['mode'] = (string) $assoc_args['mode'];
 		}
 		foreach ( $ids as $id ) {
 			if ( $on ) {
@@ -290,6 +310,13 @@ class Cli {
 		\WP_CLI::success( ( $on ? 'Enabled: ' : 'Disabled: ' ) . implode( ', ', $done ) );
 		if ( $on && in_array( 'login_url', $done, true ) ) {
 			\WP_CLI::log( 'Log in at ' . home_url( '/' . $option['fields']['login_url']['slug'] . '/' ) . ' from now on. wp-login.php answers 404 to visitors.' );
+		}
+		if ( $on && in_array( 'rest_for_users', $done, true ) && isset( $assoc_args['mode'] ) ) {
+			\WP_CLI::log(
+				Features\Rest_For_Users::MODE_ALL === $assoc_args['mode']
+					? 'Mode all: every REST route is closed for visitors, except ticked plugin namespaces and routes a plugin made public. Try your forms, cart and checkout as a visitor.'
+					: 'Mode core: the core REST routes are closed for visitors, plugin routes stay open.'
+			);
 		}
 	}
 

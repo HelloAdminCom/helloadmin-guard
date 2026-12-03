@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/helloadmin-guard\n"
-"POT-Creation-Date: 2026-12-03T11:46:06+02:00\n"
+"POT-Creation-Date: 2026-12-03T12:07:42+02:00\n"
 "PO-Revision-Date: 2026-11-19 10:00+0200\n"
 "Last-Translator: HelloAdmin\n"
 "Language-Team: \n"
@@ -358,7 +358,7 @@ msgid "Card view"
 msgstr "Вигляд карток"
 
 #. translators: 1: number of sessions, 2: number of users, 3: number of application passwords.
-#: includes/class-cli.php:373
+#: includes/class-cli.php:400
 #, php-format
 msgid ""
 "Done. Sessions ended: %1$d (users: %2$d). Application passwords deleted: "
@@ -2254,7 +2254,7 @@ msgstr ""
 "не змінюється."
 
 #: includes/features/class-disable-xmlrpc.php:108
-#: includes/features/class-rest-for-users.php:180
+#: includes/features/class-rest-for-users.php:181
 msgid "Mode"
 msgstr "Режим"
 
@@ -3208,11 +3208,11 @@ msgstr[0] "%d плагін для перевірки"
 msgstr[1] "%d плагіни для перевірки"
 msgstr[2] "%d плагінів для перевірки"
 
-#: includes/features/class-rest-for-users.php:115
-msgid "Core REST API only for logged-in users"
-msgstr "REST API ядра лише для тих, хто увійшов"
+#: includes/features/class-rest-for-users.php:116
+msgid "REST API only for logged-in users"
+msgstr "REST API лише для тих, хто увійшов"
 
-#: includes/features/class-rest-for-users.php:124
+#: includes/features/class-rest-for-users.php:125
 msgid ""
 "Visitors who are not logged in get \"You are not currently logged in\" from "
 "the core REST API routes (/wp-json/wp/v2/...). Without this anyone can read "
@@ -3224,18 +3224,17 @@ msgid ""
 "keep working. Logged-in users, the block editor and application passwords "
 "are not affected."
 msgstr ""
-"Відвідувачі, які не увійшли, отримують «Ви не авторизовані» від "
-"маршрутів REST API ядра (/wp-json/wp/v2/...). Без цього будь-хто може "
-"прочитати через API список записів, сторінок і рубрик, а "
-"/wp-json/wp/v2/media показує адресу кожного завантаженого файлу, "
-"навіть того, на який не посилається жодна сторінка, наприклад PDF, "
-"який ви завантажили, але так і не опублікували. Менше відкритих "
-"маршрутів означає й менше місць, де можна використати наступну "
-"помилку ядра. У першому режимі oEmbed і маршрути плагінів лишаються "
+"Відвідувачі, які не увійшли, отримують «Ви не авторизовані» від маршрутів "
+"REST API ядра (/wp-json/wp/v2/...). Без цього будь-хто може прочитати через "
+"API список записів, сторінок і рубрик, а /wp-json/wp/v2/media показує адресу "
+"кожного завантаженого файлу, навіть того, на який не посилається жодна "
+"сторінка, наприклад PDF, який ви завантажили, але так і не опублікували. "
+"Менше відкритих маршрутів означає й менше місць, де можна використати "
+"наступну помилку ядра. У першому режимі oEmbed і маршрути плагінів лишаються "
 "відкритими: форми, магазини й статистика працюють. Користувачів, які "
 "увійшли, редактор блоків і паролі застосунків це не зачіпає."
 
-#: includes/features/class-rest-for-users.php:124
+#: includes/features/class-rest-for-users.php:125
 msgid ""
 "The second mode closes the routes of plugins too, except the ones ticked "
 "below: the admin APIs of SEO, analytics, redirect and shop plugins stop "
@@ -3245,7 +3244,7 @@ msgstr ""
 "адмінки SEO-плагінів, аналітики, переадресацій і магазинів перестають "
 "відповідати відвідувачам."
 
-#: includes/features/class-rest-for-users.php:133
+#: includes/features/class-rest-for-users.php:134
 msgid ""
 "A headless front end (Next.js, Gatsby, a mobile app) that reads posts "
 "through the API without logging in stops getting them, and so does a theme "
@@ -3255,15 +3254,15 @@ msgid ""
 "are not closed, so a plugin with its own security hole is not covered by "
 "this."
 msgstr ""
-"Headless-фронтенд (Next.js, Gatsby, мобільний застосунок), який читає "
-"записи через API без входу, перестане їх отримувати, як і тема чи "
-"плагін, що завантажує записи в браузері відвідувача через /wp/v2/ "
-"(кнопки «Завантажити ще», живий пошук, слайдери записів). Якщо щось "
-"на сайті перестало завантажуватися для відвідувачів, додайте його "
-"маршрут нижче. У першому режимі маршрути плагінів не закриваються, "
-"тож від власної дірки плагіна це не захищає."
+"Headless-фронтенд (Next.js, Gatsby, мобільний застосунок), який читає записи "
+"через API без входу, перестане їх отримувати, як і тема чи плагін, що "
+"завантажує записи в браузері відвідувача через /wp/v2/ (кнопки «Завантажити "
+"ще», живий пошук, слайдери записів). Якщо щось на сайті перестало "
+"завантажуватися для відвідувачів, додайте його маршрут нижче. У першому "
+"режимі маршрути плагінів не закриваються, тож від власної дірки плагіна це "
+"не захищає."
 
-#: includes/features/class-rest-for-users.php:133
+#: includes/features/class-rest-for-users.php:134
 msgid ""
 "In the second mode a plugin feature that visitors use stops working when its "
 "namespace is not ticked: a form that does not send, a cart that does not "
@@ -3275,44 +3274,48 @@ msgstr ""
 "не оновлюється, зовнішній сервіс більше не може зв’язатися із сайтом. Після "
 "перемикання перевірте форми, кошик і оформлення замовлення як відвідувач."
 
-#: includes/features/class-rest-for-users.php:142
+#: includes/features/class-rest-for-users.php:143
 msgid "Turn this off and save. The routes answer visitors again at once."
 msgstr ""
 "Вимкніть це налаштування і збережіть. Маршрути одразу знову відповідатимуть "
 "відвідувачам."
 
-#: includes/features/class-rest-for-users.php:184
+#: includes/features/class-rest-for-users.php:185
 msgid "Close the core routes (recommended)"
 msgstr "Закрити маршрути ядра (рекомендовано)"
 
-#: includes/features/class-rest-for-users.php:185
+#: includes/features/class-rest-for-users.php:186
 msgid "Close all routes, except the ones ticked below"
 msgstr "Закрити всі маршрути, крім позначених нижче"
 
-#: includes/features/class-rest-for-users.php:195
-msgid "has public routes"
-msgstr "має публічні маршрути"
+#: includes/features/class-rest-for-users.php:196
+msgid "its public routes stay open, tick to open the whole namespace"
+msgstr ""
+"його публічні маршрути лишаються відкритими; позначте, щоб відкрити "
+"весь простір імен"
 
-#: includes/features/class-rest-for-users.php:198
+#: includes/features/class-rest-for-users.php:199
 msgid "Keep open in the second mode"
 msgstr "Лишити відкритими в другому режимі"
 
-#: includes/features/class-rest-for-users.php:199
+#: includes/features/class-rest-for-users.php:200
 msgid ""
-"Found on this site: plugin namespaces that visitors or outside services use. "
-"All other plugin namespaces close in the second mode. Untick what your "
-"visitors do not need."
+"Found on this site. Ticked: namespaces that visitors or outside services "
+"use, they stay open whole. Unticked: namespaces where a plugin made some "
+"routes public; only those routes stay open. All other plugin namespaces "
+"close in the second mode."
 msgstr ""
-"Знайдено на цьому сайті: простори імен плагінів, якими користуються "
-"відвідувачі або зовнішні сервіси. Усі інші простори імен плагінів у другому "
-"режимі закриваються. Зніміть позначку з того, що вашим відвідувачам не "
-"потрібно."
+"Знайдено на цьому сайті. Позначені: простори імен, якими користуються "
+"відвідувачі або зовнішні сервіси, вони лишаються відкритими повністю. "
+"Без позначки: простори імен, де плагін зробив деякі маршрути "
+"публічними; відкритими лишаються лише ці маршрути. Усі інші простори "
+"імен плагінів у другому режимі закриваються."
 
-#: includes/features/class-rest-for-users.php:205
+#: includes/features/class-rest-for-users.php:206
 msgid "Keep open for visitors"
 msgstr "Лишити відкритими для відвідувачів"
 
-#: includes/features/class-rest-for-users.php:208
+#: includes/features/class-rest-for-users.php:209
 msgid ""
 "Core routes your visitors need, separated by commas, for example: /wp/v2/"
 "posts, /wp/v2/search. A route also opens everything under it (/wp/v2/posts "
@@ -3322,36 +3325,36 @@ msgstr ""
 "posts, /wp/v2/search. Маршрут відкриває й усе під ним (/wp/v2/posts "
 "відкриває /wp/v2/posts/123). Зазвичай порожньо."
 
-#: includes/features/class-rest-for-users.php:208
+#: includes/features/class-rest-for-users.php:209
 msgid "In the second mode any route can go here, also of a plugin."
 msgstr ""
 "У другому режимі сюди можна додати будь-який маршрут, зокрема й плагіна."
 
-#: includes/features/class-rest-for-users.php:221
+#: includes/features/class-rest-for-users.php:222
 msgid "other sites embed your posts"
 msgstr "інші сайти вбудовують ваші записи"
 
-#: includes/features/class-rest-for-users.php:222
+#: includes/features/class-rest-for-users.php:223
 msgid "sends the form"
 msgstr "надсилає форму"
 
-#: includes/features/class-rest-for-users.php:223
+#: includes/features/class-rest-for-users.php:224
 msgid "cart and checkout"
 msgstr "кошик і оформлення замовлення"
 
-#: includes/features/class-rest-for-users.php:224
+#: includes/features/class-rest-for-users.php:225
 msgid "WordPress.com connects to the site"
 msgstr "WordPress.com з’єднується із сайтом"
 
-#: includes/features/class-rest-for-users.php:225
+#: includes/features/class-rest-for-users.php:226
 msgid "QUIC.cloud connects to the site"
 msgstr "QUIC.cloud з’єднується із сайтом"
 
-#: includes/features/class-rest-for-users.php:226
+#: includes/features/class-rest-for-users.php:227
 msgid "Wordfence Central connects to the site"
 msgstr "Wordfence Central з’єднується із сайтом"
 
-#: includes/features/class-rest-for-users.php:227
+#: includes/features/class-rest-for-users.php:228
 msgid "calendar navigation"
 msgstr "перехід календарем"
 
@@ -3515,3 +3518,6 @@ msgstr "<strong>Помилка:</strong> неправильне ім’я кор
 #: includes/features/class-user-enumeration.php:309
 msgid "Sorry, you are not allowed to list users."
 msgstr "Вибачте, вам не дозволено переглядати список користувачів."
+
+#~ msgid "has public routes"
+#~ msgstr "має публічні маршрути"
