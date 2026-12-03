@@ -268,6 +268,8 @@
 .hag-views { position: absolute; right: 0; bottom: 6px; display: flex; gap: 4px; }
 .hag .hag-views .hag-view { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 30px; min-height: 30px; padding: 0; line-height: 1; color: #50575e; border-color: #c3c4c7; background: #fff; }
 .hag .hag-views .hag-view .dashicons { width: 20px; height: 20px; font-size: 20px; line-height: 1; }
+/* Elementor 4 colours every .button .dashicons in the admin ([class*="branch-7"].wp-core-ui .button .dashicons); the icon follows its button. */
+.hag .hag-views .hag-view.button .dashicons { color: inherit; }
 .hag .hag-views .hag-view:hover { color: #2271b1; border-color: #2271b1; }
 .hag .hag-views .hag-view[aria-pressed="true"] { color: #fff; background: #2271b1; border-color: #2271b1; }
 /* Quick hint under each icon on hover and on keyboard focus (the native title hint shows only after a delay). */

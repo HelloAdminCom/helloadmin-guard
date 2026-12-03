@@ -625,8 +625,9 @@ class Admin_Page {
 					esc_attr( $html . '-' . str_replace( '_', '-', $field ) ),
 					esc_html( $args['group'] )
 				);
-				if ( ! empty( $args['group_hint'] ) ) {
-					printf( '<p class="description">%s</p>', esc_html( $args['group_hint'] ) );
+				// A hint can be one text or a list of lines, each on its own line.
+				foreach ( ! empty( $args['group_hint'] ) ? (array) $args['group_hint'] : array() as $line ) {
+					printf( '<p class="description">%s</p>', esc_html( (string) $line ) );
 				}
 			} elseif ( ! $started ) {
 				continue;

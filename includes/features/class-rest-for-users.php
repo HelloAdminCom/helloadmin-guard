@@ -193,11 +193,15 @@ class Rest_For_Users extends Feature {
 				'label'       => '' !== $owner ? $namespace . ' (' . $owner . ')' : $namespace,
 				'type'        => 'checkbox',
 				'default'     => isset( self::KNOWN[ $namespace ] ) ? '1' : '0',
-				'description' => isset( self::KNOWN[ $namespace ] ) ? self::known_reason( $namespace ) : __( 'its public routes stay open, tick to open the whole namespace', 'helloadmin-guard' ),
+				'description' => isset( self::KNOWN[ $namespace ] ) ? self::known_reason( $namespace ) : __( 'only its public routes are open', 'helloadmin-guard' ),
 			);
 			if ( $first ) {
 				$field['group']      = __( 'Keep open in the second mode', 'helloadmin-guard' );
-				$field['group_hint'] = __( 'Found on this site. Ticked: namespaces that visitors or outside services use, they stay open whole. Unticked: namespaces where a plugin made some routes public; only those routes stay open. All other plugin namespaces close in the second mode.', 'helloadmin-guard' );
+				$field['group_hint'] = array(
+					__( 'Plugins on this site that have REST API routes visitors or outside services may need. To make them easier to manage, they are split into two kinds. All other plugin routes close in the second mode.', 'helloadmin-guard' ),
+					__( 'Ticked: visitors or outside services use these namespaces, so they stay open whole.', 'helloadmin-guard' ),
+					__( 'Unticked: the plugin made only some routes public. Only those routes stay open; tick to open the whole namespace.', 'helloadmin-guard' ),
+				);
 				$first               = false;
 			}
 			$fields[ self::field_name( $namespace ) ] = $field;

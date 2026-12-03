@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/helloadmin-guard\n"
-"POT-Creation-Date: 2026-12-03T12:07:42+02:00\n"
+"POT-Creation-Date: 2026-12-03T13:18:26+02:00\n"
 "PO-Revision-Date: 2026-11-19 10:00+0200\n"
 "Last-Translator: HelloAdmin\n"
 "Language-Team: \n"
@@ -129,27 +129,27 @@ msgstr "Мне это не нужно на этом сайте (лазейка �
 msgid "Details"
 msgstr "Подробнее"
 
-#: includes/class-admin-page.php:665
+#: includes/class-admin-page.php:666
 msgid "high risk"
 msgstr "высокий риск"
 
-#: includes/class-admin-page.php:666
+#: includes/class-admin-page.php:667
 msgid "medium risk"
 msgstr "средний риск"
 
-#: includes/class-admin-page.php:667
+#: includes/class-admin-page.php:668
 msgid "low risk"
 msgstr "низкий риск"
 
-#: includes/class-admin-page.php:671
+#: includes/class-admin-page.php:672
 msgid "Closed by this plugin"
 msgstr "Закрыто этим плагином"
 
-#: includes/class-admin-page.php:673
+#: includes/class-admin-page.php:674
 msgid "Not working"
 msgstr "Не работает"
 
-#: includes/class-admin-page.php:673
+#: includes/class-admin-page.php:674
 msgid ""
 "The setting is on, but the last check still found this gap open. Server "
 "rules may not work on this server, or another plugin undoes the setting."
@@ -159,13 +159,13 @@ msgstr ""
 "плагин отменяет настройку."
 
 #. translators: %s: what closes the gap, for example "wp-config.php (DISALLOW_FILE_EDIT)".
-#: includes/class-admin-page.php:679
+#: includes/class-admin-page.php:680
 #, php-format
 msgid "Closed by %s. You can leave this off."
 msgstr "Закрыто: %s. Эту настройку можно не включать."
 
 #. translators: %s: names of active security plugins.
-#: includes/class-admin-page.php:682
+#: includes/class-admin-page.php:683
 #, php-format
 msgid ""
 "Probably by %s, the theme or the server settings. You can leave this off."
@@ -173,88 +173,88 @@ msgstr ""
 "Вероятно, это делает %s, тема или настройки сервера. Эту настройку можно не "
 "включать."
 
-#: includes/class-admin-page.php:684
+#: includes/class-admin-page.php:685
 msgid ""
 "By the theme, the server settings or another plugin. You can leave this off."
 msgstr ""
 "Это делают тема, настройки сервера или другой плагин. Эту настройку можно не "
 "включать."
 
-#: includes/class-admin-page.php:686
+#: includes/class-admin-page.php:687
 msgid "Already closed"
 msgstr "Уже закрыто"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-admin-page.php:689
+#: includes/class-admin-page.php:690
 #, php-format
 msgid "Open, %s"
 msgstr "Открыто, %s"
 
-#: includes/class-admin-page.php:691
+#: includes/class-admin-page.php:692
 msgid "Not needed"
 msgstr "Не нужно"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-admin-page.php:694
+#: includes/class-admin-page.php:695
 #, php-format
 msgid "Off, %s"
 msgstr "Выключено, %s"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-admin-page.php:697
+#: includes/class-admin-page.php:698
 #, php-format
 msgid "Not checked yet, %s"
 msgstr "Ещё не проверено, %s"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-admin-page.php:697
+#: includes/class-admin-page.php:698
 #, php-format
 msgid "Cannot be checked, %s"
 msgstr "Не удаётся проверить, %s"
 
-#: includes/class-admin-page.php:710
+#: includes/class-admin-page.php:711
 msgid "Checking what your site answers to visitors..."
 msgstr "Проверяю, что ваш сайт отвечает посетителям..."
 
 #. translators: %s: time since the last check, for example "5 minutes".
-#: includes/class-admin-page.php:713
+#: includes/class-admin-page.php:714
 #, php-format
 msgid "Last check: %s ago."
 msgstr "Последняя проверка: %s назад."
 
-#: includes/class-admin-page.php:718
+#: includes/class-admin-page.php:719
 msgid "Check again"
 msgstr "Проверить снова"
 
-#: includes/class-admin-page.php:734
+#: includes/class-admin-page.php:735
 msgid "Optional: the same for Nginx, to add to the server block"
 msgstr "Необязательно: то же для Nginx, добавить в блок server"
 
-#: includes/class-admin-page.php:734
+#: includes/class-admin-page.php:735
 msgid "Rules to add to the server block, above the PHP location"
 msgstr "Правила для блока server, над location для PHP"
 
-#: includes/class-admin-page.php:738
+#: includes/class-admin-page.php:739
 msgid "Also added to .htaccess, so the server answers before PHP starts"
 msgstr "Также добавляется в .htaccess, чтобы сервер отвечал ещё до запуска PHP"
 
-#: includes/class-admin-page.php:738
+#: includes/class-admin-page.php:739
 msgid "Optional: the same in .htaccess, to add by hand"
 msgstr "Необязательно: то же в .htaccess, добавить вручную"
 
-#: includes/class-admin-page.php:740
+#: includes/class-admin-page.php:741
 msgid "Rules to add to .htaccess by hand"
 msgstr "Правила, которые нужно добавить в .htaccess вручную"
 
-#: includes/class-admin-page.php:740
+#: includes/class-admin-page.php:741
 msgid "Rules the plugin adds to .htaccess"
 msgstr "Правила, которые плагин добавляет в .htaccess"
 
-#: includes/class-admin-page.php:745
+#: includes/class-admin-page.php:746
 msgid "This setting needs Apache, LiteSpeed or Nginx."
 msgstr "Для этой настройки нужен Apache, LiteSpeed или Nginx."
 
-#: includes/class-admin-page.php:768
+#: includes/class-admin-page.php:769
 msgid ""
 "Some settings on this tab write rules into the .htaccess file in the site "
 "root. Before every change the plugin keeps a copy of the file and then opens "
@@ -266,7 +266,7 @@ msgstr ""
 "открывает главную страницу; если она отвечает ошибкой сервера, старый файл "
 "возвращается."
 
-#: includes/class-admin-page.php:770
+#: includes/class-admin-page.php:771
 msgid ""
 "WordPress cannot write the .htaccess file on this site, so the rules below "
 "cannot be switched on here. Copy them into .htaccess by hand, or ask your "
@@ -276,7 +276,7 @@ msgstr ""
 "ниже здесь не включить. Скопируйте их в .htaccess вручную или попросите "
 "хостинг разрешить запись в файл."
 
-#: includes/class-admin-page.php:772
+#: includes/class-admin-page.php:773
 msgid ""
 "This site runs on Nginx, which does not read .htaccess files. Copy the rules "
 "from each card into the server block of your site, or send them to your host."
@@ -285,22 +285,22 @@ msgstr ""
 "правила из каждой карточки в блок server вашего сайта или отправьте их "
 "хостингу."
 
-#: includes/class-admin-page.php:774
+#: includes/class-admin-page.php:775
 msgid "The server rules below need Apache, LiteSpeed or Nginx."
 msgstr "Для серверных правил ниже нужен Apache, LiteSpeed или Nginx."
 
-#: includes/class-admin-page.php:786
+#: includes/class-admin-page.php:787
 msgid "HelloAdmin Guard is free and will stay free."
 msgstr "HelloAdmin Guard бесплатный и останется бесплатным."
 
-#: includes/class-admin-page.php:787
+#: includes/class-admin-page.php:788
 msgid ""
 "No paid version, no locked settings, no ads, no calls to outside servers."
 msgstr ""
 "Без платной версии, без закрытых настроек, без рекламы, без запросов к "
 "сторонним серверам."
 
-#: includes/class-admin-page.php:788
+#: includes/class-admin-page.php:789
 msgid ""
 "Every setting tells you what it changes, what may break and how to turn it "
 "back, because a security setting you do not understand is a risk too."
@@ -308,11 +308,11 @@ msgstr ""
 "Каждая настройка объясняет, что она меняет, что может сломаться и как всё "
 "вернуть. Настройка безопасности, которую вы не понимаете, тоже риск."
 
-#: includes/class-admin-page.php:789
+#: includes/class-admin-page.php:790
 msgid "Need help with your site?"
 msgstr "Нужна помощь с сайтом?"
 
-#: includes/class-admin-page.php:790
+#: includes/class-admin-page.php:791
 msgid ""
 "This plugin was built and is maintained by a developer with more than 10 "
 "years of experience with WordPress and WooCommerce. Is your site slow, "
@@ -324,15 +324,15 @@ msgstr ""
 "после обновления или его взломали? Нужен человек, который будет за ним "
 "следить? Напишите мне."
 
-#: includes/class-admin-page.php:794
+#: includes/class-admin-page.php:795
 msgid "Contact HelloAdmin"
 msgstr "Написать HelloAdmin"
 
-#: includes/class-admin-page.php:796
+#: includes/class-admin-page.php:797
 msgid "Report a problem"
 msgstr "Сообщить о проблеме"
 
-#: includes/class-admin-page.php:798
+#: includes/class-admin-page.php:799
 msgid "Show the welcome message again"
 msgstr "Показать приветствие ещё раз"
 
@@ -357,7 +357,7 @@ msgid "Card view"
 msgstr "Вид карточек"
 
 #. translators: 1: number of sessions, 2: number of users, 3: number of application passwords.
-#: includes/class-cli.php:400
+#: includes/class-cli.php:401
 #, php-format
 msgid ""
 "Done. Sessions ended: %1$d (users: %2$d). Application passwords deleted: "
@@ -413,7 +413,7 @@ msgid ""
 "run without a login to WordPress (WP-CLI, a scheduled task or code)."
 msgstr ""
 "На сайте %s «**Завершить все сессии**» в плагине HelloAdmin Guard запустили "
-"без входа в WordPress (WP-CLI, запланированная задача или код)."
+"без авторизации в WordPress (WP-CLI, запланированная задача или код)."
 
 #: includes/class-emergency.php:168
 msgid ""
@@ -541,7 +541,7 @@ msgstr "пользователь %s"
 #: includes/class-feature.php:291 includes/features/class-admin-alert.php:728
 #: includes/features/class-admin-alert.php:879
 msgid "nobody logged in to WordPress (WP-CLI, a scheduled task or code)"
-msgstr "без входа в WordPress (WP-CLI, запланированная задача или код)"
+msgstr "без авторизации в WordPress (WP-CLI, запланированная задача или код)"
 
 #. translators: %s: site name and address.
 #: includes/class-feature.php:296
@@ -857,7 +857,7 @@ msgid ""
 "all."
 msgstr ""
 "дыр в плагинах и темах: через них злоумышленник попадает на сайт вообще без "
-"входа."
+"авторизации."
 
 #: includes/class-tips.php:108
 msgid "Keep plugins and themes updated, delete the ones you do not use"
@@ -919,7 +919,7 @@ msgstr ""
 
 #: includes/class-tips.php:121
 msgid "plugin holes that run code without a login."
-msgstr "дыр в плагинах, которые выполняют код без входа."
+msgstr "дыр в плагинах, которые выполняют код без авторизации."
 
 #: includes/class-tips.php:124
 msgid "A different password for each admin, kept in a password manager"
@@ -2319,8 +2319,8 @@ msgid ""
 "app use the routes directly and keep working."
 msgstr ""
 "Если вы пользуетесь инструментами, которые ищут API через корень /wp-json/ "
-"или заголовок Link без входа, например некоторыми headless-фронтендами или "
-"обозревателями API, они перестанут работать. Формы, магазины, редактор "
+"или заголовок Link без авторизации, например некоторыми headless-фронтендами "
+"или обозревателями API, они перестанут работать. Формы, магазины, редактор "
 "блоков и мобильное приложение обращаются к маршрутам напрямую и продолжат "
 "работать."
 
@@ -2378,11 +2378,11 @@ msgstr ""
 "плагинов и тем, а также на wp-admin/install.php, setup-config.php и "
 "upgrade.php. На страницах установки и обновления WordPress не загружает "
 "плагины, поэтому они показывают версию, даже когда она скрыта в других "
-"местах. upgrade.php остаётся открытым для вошедших пользователей и всякий "
-"раз, когда нужно обновление базы данных; для этого, пока настройка включена, "
-"плагин держит небольшой файл в wp-content/mu-plugins. Боты читают все эти "
-"файлы, чтобы находить сайты с известными дырами. Онлайн-сканеры, которые "
-"угадывают версии плагинов по readme.txt, видят меньше."
+"местах. upgrade.php остаётся открытым для авторизованных пользователей и "
+"всякий раз, когда нужно обновление базы данных; для этого, пока настройка "
+"включена, плагин держит небольшой файл в wp-content/mu-plugins. Боты читают "
+"все эти файлы, чтобы находить сайты с известными дырами. Онлайн-сканеры, "
+"которые угадывают версии плагинов по readme.txt, видят меньше."
 
 #: includes/features/class-hide-version-files.php:57
 msgid ""
@@ -2753,13 +2753,13 @@ msgstr ""
 "Закладки и сохранённые пароли для старой страницы входа перестанут работать. "
 "Если какой-то плагин или приложение входит напрямую через /wp-login.php или "
 "другой плагин тоже меняет адрес входа, они перестанут работать. Посетители, "
-"которые не вошли, никогда не получают новый адрес: ссылки «Войти» в теме или "
-"виджетах ведут их на страницу 404. Только когда на сайте может "
+"которые не авторизовались, никогда не получают новый адрес: ссылки «Войти» в "
+"теме или виджетах ведут их на страницу 404. Только когда на сайте может "
 "зарегистрироваться любой, его покажет ссылка на регистрацию. Если кэш "
-"страниц хранит страницы вошедших пользователей (например, Cloudflare «Cache "
-"Everything» с Edge TTL, который игнорирует заголовки сайта, и без исключения "
-"для cookie входа), ссылка «Выйти» в закэшированной панели покажет новый "
-"адрес всем."
+"страниц хранит страницы авторизованных пользователей (например, Cloudflare "
+"«Cache Everything» с Edge TTL, который игнорирует заголовки сайта, и без "
+"исключения для cookie входа), ссылка «Выйти» в закэшированной панели покажет "
+"новый адрес всем."
 
 #: includes/features/class-login-url.php:86
 msgid ""
@@ -3246,15 +3246,16 @@ msgid ""
 "keep working. Logged-in users, the block editor and application passwords "
 "are not affected."
 msgstr ""
-"Посетители, которые не вошли, получают «Вы не авторизованы» от маршрутов "
-"REST API ядра (/wp-json/wp/v2/...). Без этого кто угодно может прочитать "
-"через API список записей, страниц и рубрик, а /wp-json/wp/v2/media "
+"Посетители, которые не авторизовались, получают «Вы не авторизованы» от "
+"маршрутов REST API ядра (/wp-json/wp/v2/...). Без этого кто угодно может "
+"прочитать через API список записей, страниц и рубрик, а /wp-json/wp/v2/media "
 "показывает адрес каждого загруженного файла, даже того, на который не "
 "ссылается ни одна страница, например PDF, который вы загрузили, но так и не "
 "опубликовали. Меньше открытых маршрутов означает и меньше мест, где можно "
 "использовать следующую ошибку ядра. В первом режиме oEmbed и маршруты "
-"плагинов остаются открытыми: формы, магазины и статистика работают. Вошедших "
-"пользователей, редактор блоков и пароли приложений это не затрагивает."
+"плагинов остаются открытыми: формы, магазины и статистика работают. "
+"Авторизованных пользователей, редактор блоков и пароли приложений это не "
+"затрагивает."
 
 #: includes/features/class-rest-for-users.php:125
 msgid ""
@@ -3277,12 +3278,12 @@ msgid ""
 "this."
 msgstr ""
 "Headless-фронтенд (Next.js, Gatsby, мобильное приложение), который читает "
-"записи через API без входа, перестанет их получать, как и тема или плагин, "
-"загружающие записи в браузере посетителя через /wp/v2/ (кнопки «Загрузить "
-"ещё», живой поиск, слайдеры записей). Если что-то на сайте перестало "
-"загружаться для посетителей, добавьте его маршрут ниже. В первом режиме "
-"маршруты плагинов не закрываются, так что от собственной дыры плагина это не "
-"защищает."
+"записи через API без авторизации, перестанет их получать, как и тема или "
+"плагин, загружающие записи в браузере посетителя через /wp/v2/ (кнопки "
+"«Загрузить ещё», живой поиск, слайдеры записей). Если что-то на сайте "
+"перестало загружаться для посетителей, добавьте его маршрут ниже. В первом "
+"режиме маршруты плагинов не закрываются, так что от собственной дыры плагина "
+"это не защищает."
 
 #: includes/features/class-rest-for-users.php:134
 msgid ""
@@ -3312,33 +3313,46 @@ msgid "Close all routes, except the ones ticked below"
 msgstr "Закрыть все маршруты, кроме отмеченных ниже"
 
 #: includes/features/class-rest-for-users.php:196
-msgid "its public routes stay open, tick to open the whole namespace"
-msgstr ""
-"его публичные маршруты остаются открытыми; отметьте, чтобы открыть "
-"всё пространство имён"
+msgid "only its public routes are open"
+msgstr "открыты только его публичные маршруты"
 
 #: includes/features/class-rest-for-users.php:199
 msgid "Keep open in the second mode"
 msgstr "Оставить открытыми во втором режиме"
 
-#: includes/features/class-rest-for-users.php:200
+#: includes/features/class-rest-for-users.php:201
 msgid ""
-"Found on this site. Ticked: namespaces that visitors or outside services "
-"use, they stay open whole. Unticked: namespaces where a plugin made some "
-"routes public; only those routes stay open. All other plugin namespaces "
-"close in the second mode."
+"Plugins on this site that have REST API routes visitors or outside services "
+"may need. To make them easier to manage, they are split into two kinds. All "
+"other plugin routes close in the second mode."
 msgstr ""
-"Найдено на этом сайте. Отмеченные: пространства имён, которыми "
-"пользуются посетители или внешние сервисы, они остаются открытыми "
-"целиком. Без отметки: пространства имён, где плагин сделал некоторые "
-"маршруты публичными; открытыми остаются только эти маршруты. Все "
-"остальные пространства имён плагинов во втором режиме закрываются."
+"На этом сайте найдены плагины с маршрутами REST API, которые могут "
+"понадобиться посетителям или внешним сервисам. Для удобства "
+"администрирования мы разделили их на два типа. Остальные маршруты "
+"плагинов во втором режиме закрываются."
 
-#: includes/features/class-rest-for-users.php:206
+#: includes/features/class-rest-for-users.php:202
+msgid ""
+"Ticked: visitors or outside services use these namespaces, so they stay open "
+"whole."
+msgstr ""
+"Отмеченные: этими пространствами имён пользуются посетители или "
+"внешние сервисы, поэтому они остаются открытыми целиком."
+
+#: includes/features/class-rest-for-users.php:203
+msgid ""
+"Unticked: the plugin made only some routes public. Only those routes stay "
+"open; tick to open the whole namespace."
+msgstr ""
+"Неотмеченные: плагин сделал публичными только некоторые маршруты. "
+"Открытыми остаются только они; отметьте, чтобы открыть всё "
+"пространство имён."
+
+#: includes/features/class-rest-for-users.php:210
 msgid "Keep open for visitors"
 msgstr "Оставить открытыми для посетителей"
 
-#: includes/features/class-rest-for-users.php:209
+#: includes/features/class-rest-for-users.php:213
 msgid ""
 "Core routes your visitors need, separated by commas, for example: /wp/v2/"
 "posts, /wp/v2/search. A route also opens everything under it (/wp/v2/posts "
@@ -3348,36 +3362,36 @@ msgstr ""
 "posts, /wp/v2/search. Маршрут открывает и всё под ним (/wp/v2/posts "
 "открывает /wp/v2/posts/123). Обычно пусто."
 
-#: includes/features/class-rest-for-users.php:209
+#: includes/features/class-rest-for-users.php:213
 msgid "In the second mode any route can go here, also of a plugin."
 msgstr ""
 "Во втором режиме сюда можно добавить любой маршрут, в том числе плагина."
 
-#: includes/features/class-rest-for-users.php:222
+#: includes/features/class-rest-for-users.php:226
 msgid "other sites embed your posts"
 msgstr "другие сайты встраивают ваши записи"
 
-#: includes/features/class-rest-for-users.php:223
+#: includes/features/class-rest-for-users.php:227
 msgid "sends the form"
 msgstr "отправляет форму"
 
-#: includes/features/class-rest-for-users.php:224
+#: includes/features/class-rest-for-users.php:228
 msgid "cart and checkout"
 msgstr "корзина и оформление заказа"
 
-#: includes/features/class-rest-for-users.php:225
+#: includes/features/class-rest-for-users.php:229
 msgid "WordPress.com connects to the site"
 msgstr "WordPress.com подключается к сайту"
 
-#: includes/features/class-rest-for-users.php:226
+#: includes/features/class-rest-for-users.php:230
 msgid "QUIC.cloud connects to the site"
 msgstr "QUIC.cloud подключается к сайту"
 
-#: includes/features/class-rest-for-users.php:227
+#: includes/features/class-rest-for-users.php:231
 msgid "Wordfence Central connects to the site"
 msgstr "Wordfence Central подключается к сайту"
 
-#: includes/features/class-rest-for-users.php:228
+#: includes/features/class-rest-for-users.php:232
 msgid "calendar navigation"
 msgstr "переход по календарю"
 
@@ -3501,11 +3515,11 @@ msgid ""
 "is not told what exactly was wrong."
 msgstr ""
 "Если программы или скрипты читают список пользователей через REST API без "
-"входа, они перестанут его получать. Например, headless-сайт на Next.js или "
-"Gatsby, который берёт имена авторов из /wp-json/wp/v2/users, или блок «Наши "
-"авторы», который загружает список прямо в браузере посетителя. Страницы "
-"авторов пропадут из wp-sitemap.xml, но сами продолжат работать. Тот, кто "
-"ошибся в имени пользователя, не узнает, что именно было неверно."
+"авторизации, они перестанут его получать. Например, headless-сайт на Next.js "
+"или Gatsby, который берёт имена авторов из /wp-json/wp/v2/users, или блок "
+"«Наши авторы», который загружает список прямо в браузере посетителя. "
+"Страницы авторов пропадут из wp-sitemap.xml, но сами продолжат работать. "
+"Тот, кто ошибся в имени пользователя, не узнает, что именно было неверно."
 
 #: includes/features/class-user-enumeration.php:89
 msgid "Author pages for visitors"
@@ -3533,7 +3547,8 @@ msgstr ""
 "Когда автор один, /author/имя/ только повторяет блог и показывает адрес "
 "автора. С двумя последними вариантами каждый адрес /author/.../ отвечает "
 "одинаково, есть такой автор или нет, а ссылки на автора в теме ведут на "
-"страницу блога. Вошедшие пользователи видят страницы авторов как раньше."
+"страницу блога. Авторизованные пользователи видят страницы авторов как "
+"раньше."
 
 #: includes/features/class-user-enumeration.php:249
 msgid "<strong>Error:</strong> Wrong username or password."
@@ -3542,6 +3557,3 @@ msgstr "<strong>Ошибка:</strong> неверное имя пользова�
 #: includes/features/class-user-enumeration.php:309
 msgid "Sorry, you are not allowed to list users."
 msgstr "Извините, вам не разрешено просматривать список пользователей."
-
-#~ msgid "has public routes"
-#~ msgstr "есть публичные маршруты"
