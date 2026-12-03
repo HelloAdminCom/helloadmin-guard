@@ -2,9 +2,13 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased] (0.8)
+## [0.8.0] - 2026-12-03
+
+### Added
+- Custom login URL: the address may contain dots and underscores (a-z 0-9 - _ .; dot not first or last, no ".."). `Login_Url::clean_slug()` replaces sanitize_title in the settings field and in `wp helloadmin-guard enable login_url --slug`. `slug_problem()` refuses file-like endings (.php, .html, .zip, images and similar), an address that the plugin's own server rules would block (`blocked_by()` reads RewriteRule, <Files> and <FilesMatch> patterns of the generated rules) and an address that is a real file or folder in the site folder.
 
 ### Changed
+- readme.txt tags: hardening, security-headers, xml-rpc, hide-login, user-enumeration.
 - Settings page: the card warnings of the must-use alert (hidden names, decoded code, too many files) are cached by a signature of every watched file's size, modification time and inode change time (stat only, no read), so the page no longer hashes and reads up to 2000 files on every view. A file edited in place changes its change time, which `touch` cannot set back. The regular check (e-mails) always hashes and never uses this cache. Cache key includes the admin language.
 - readme.txt: a link to translate the plugin on translate.wordpress.org.
 - .htaccess error texts: "write failed" and "busy" say that the file was not changed and the other settings were saved (before: "Nothing was changed", while General-tab settings were saved).

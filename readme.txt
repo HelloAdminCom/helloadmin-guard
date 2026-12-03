@@ -4,7 +4,7 @@ Tags: hardening, security-headers, xml-rpc, hide-login, user-enumeration
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.7.2
+Stable tag: 0.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -145,6 +145,14 @@ No. It makes no requests to outside servers. The e-mail settings send their mess
 4. The welcome message on the first visit to the settings page.
 
 == Changelog ==
+
+= 0.8.0 =
+* The custom login address can now contain dots and underscores (for example my.door). The plugin will not save an address that ends like a file (.php, .html, .zip, images and similar), one that its own server rules would block, or one that matches a real file or folder in the site folder.
+* Limit login attempts counts every failed try, also when many come at the same moment.
+* E-mail alerts about must-use files, new administrators, administrator accounts and abandoned plugins arrive once, also when several requests notice the same change at the same time.
+* When .htaccess cannot be written, the message now says that the file was not changed and that the other settings were saved.
+* The settings page opens faster on sites with many must-use files.
+* A link to translate the plugin on translate.wordpress.org.
 
 = 0.7.2 =
 * New WP-CLI command: wp helloadmin-guard emergency logs out every user and deletes every application password, for when the admin area cannot be trusted or reached.
