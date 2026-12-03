@@ -199,7 +199,7 @@ class Rest_For_Users extends Feature {
 				$field['group']      = __( 'Keep open in the second mode', 'helloadmin-guard' );
 				$field['show_when']  = array( 'mode' => self::MODE_ALL );
 				$field['group_hint'] = array(
-					__( 'Plugins on this site that have REST API routes visitors or outside services may need. To make them easier to manage, they are split into two kinds. All other plugin routes close in the second mode.', 'helloadmin-guard' ),
+					__( 'Plugins on this site that have REST API routes visitors or outside services may need. All other plugin routes close in the second mode. To make the plugins found easier to manage, they are split into two kinds.', 'helloadmin-guard' ),
 					array( __( 'Ticked:', 'helloadmin-guard' ), __( 'visitors or outside services use these namespaces, so they stay open whole.', 'helloadmin-guard' ) ),
 					array( __( 'Unticked:', 'helloadmin-guard' ), __( 'the plugin made only some routes public. Only those routes stay open; tick to open the whole namespace.', 'helloadmin-guard' ) ),
 				);
