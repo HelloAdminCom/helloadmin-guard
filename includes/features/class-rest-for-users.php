@@ -92,7 +92,7 @@ class Rest_For_Users extends Feature {
 	private $open = null;
 
 	/**
-	 * Decision per namespace in this request: true = open for visitors.
+	 * Decision per lowercase namespace in this request: true = the whole namespace is open for visitors.
 	 *
 	 * @var array<string, bool>
 	 */
@@ -527,17 +527,14 @@ class Rest_For_Users extends Feature {
 	 * @return bool
 	 */
 	private function keeps_open( $rest_ns ) {
-		$known = isset( self::KNOWN[ strtolower( $rest_ns ) ] );
-		if ( ! isset( $this->namespace_open[ $rest_ns ] ) ) {
-			$saved = $this->saved_value( self::field_name( $rest_ns ), '' );
-			if ( '' !== $saved ) {
-				$this->namespace_open[ $rest_ns ] = '1' === $saved;
-			} else {
-				$this->namespace_open[ $rest_ns ] = $known;
-			}
+		$key = strtolower( $rest_ns );
+		if ( ! isset( $this->namespace_open[ $key ] ) ) {
+			$saved                        = $this->saved_value( self::field_name( $key ), '' );
+			$this->namespace_open[ $key ] = '' !== $saved ? '1' === $saved : isset( self::KNOWN[ $key ] );
 		}
-		return $this->namespace_open[ $rest_ns ];
+		return $this->namespace_open[ $key ];
 	}
+
 
 	/**
 	 * The core answer for a visitor who is not logged in. A response, not a WP_Error:

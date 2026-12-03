@@ -3210,7 +3210,7 @@ msgstr[2] "%d плагінів для перевірки"
 
 #: includes/features/class-rest-for-users.php:116
 msgid "REST API only for logged-in users"
-msgstr "REST API лише для тих, хто увійшов"
+msgstr "REST API лише для зареєстрованих"
 
 #: includes/features/class-rest-for-users.php:125
 msgid ""

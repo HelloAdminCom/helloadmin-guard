@@ -244,10 +244,10 @@ class Cli {
 			\WP_CLI::error( '--slug works only with enable login_url.' );
 		}
 		if ( isset( $assoc_args['mode'] ) && ! ( $on && in_array( 'rest_for_users', $ids, true ) ) ) {
-			\WP_CLI::error( '--mode works only with enable rest_for_users.' );
+			\WP_CLI::error( '--mode works only with enable rest_for_users. Nothing changed.' );
 		}
 		if ( isset( $assoc_args['mode'] ) && ! in_array( $assoc_args['mode'], array( Features\Rest_For_Users::MODE_CORE, Features\Rest_For_Users::MODE_ALL ), true ) ) {
-			\WP_CLI::error( '--mode must be core or all.' );
+			\WP_CLI::error( '--mode must be core or all. Nothing changed.' );
 		}
 		self::take_server( $assoc_args );
 		$option = get_option( Settings::OPTION, array() );
