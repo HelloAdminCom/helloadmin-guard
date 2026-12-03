@@ -459,3 +459,18 @@ function hagScrollToTop( element, done ) {
 		update();
 	} );
 }() );
+
+/* A checkbox note with two texts (data-hag-on / data-hag-off): the note follows the box at once. */
+( function () {
+	Array.prototype.forEach.call( document.querySelectorAll( '.hag-found[data-hag-on]' ), function ( note ) {
+		var box = document.querySelector( 'input[type="checkbox"][aria-describedby="' + note.id + '"]' );
+		if ( ! box ) {
+			return;
+		}
+		var update = function () {
+			note.textContent = note.getAttribute( box.checked ? 'data-hag-on' : 'data-hag-off' );
+		};
+		box.addEventListener( 'change', update );
+		update();
+	} );
+}() );

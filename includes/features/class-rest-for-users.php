@@ -193,8 +193,11 @@ class Rest_For_Users extends Feature {
 				'label'       => '' !== $owner ? $namespace . ' (' . $owner . ')' : $namespace,
 				'type'        => 'checkbox',
 				'default'     => isset( self::KNOWN[ $namespace ] ) ? '1' : '0',
-				'description' => isset( self::KNOWN[ $namespace ] ) ? self::known_reason( $namespace ) : self::open_count( $namespace ),
+				'description' => isset( self::KNOWN[ $namespace ] ) ? self::known_reason( $namespace ) : self::open_count( $namespace, false ),
 			);
+			if ( ! isset( self::KNOWN[ $namespace ] ) ) {
+				$field['description_checked'] = self::open_count( $namespace, true );
+			}
 			if ( $first ) {
 				$field['group']      = __( 'Keep open in the second mode', 'helloadmin-guard' );
 				$field['show_when']  = array( 'mode' => self::MODE_ALL );
@@ -236,13 +239,14 @@ class Rest_For_Users extends Feature {
 		return isset( $reasons[ $key ] ) ? $reasons[ $key ] : '';
 	}
 	/**
-	 * How many routes of a namespace stay open in the second mode while its box is unticked: "3 public routes of
-	 * 72 are open". The namespace root does not count.
+	 * How many routes of a namespace are open in the second mode: "open routes: 3 of 72" while the box is unticked
+	 * (only the public ones), "open routes: 72 of 72" once it is ticked. The namespace root does not count.
 	 *
 	 * @param string $rest_ns Namespace.
+	 * @param bool   $ticked  Count for the ticked box.
 	 * @return string
 	 */
-	private static function open_count( $rest_ns ) {
+	private static function open_count( $rest_ns, $ticked ) {
 		$public = 0;
 		$total  = 0;
 		$root   = '/' . $rest_ns;
@@ -259,9 +263,10 @@ class Rest_For_Users extends Feature {
 				}
 			}
 		}
-		/* translators: 1: number of public routes that stay open, 2: number of all routes of the plugin namespace. */
-		return sprintf( _n( '%1$d public route of %2$d is open', '%1$d public routes of %2$d are open', $public, 'helloadmin-guard' ), $public, $total );
+		/* translators: 1: number of routes open to visitors, 2: number of all routes of the plugin namespace. */
+		return sprintf( __( 'open routes: %1$d of %2$d', 'helloadmin-guard' ), $ticked ? $total : $public, $total );
 	}
+
 
 
 

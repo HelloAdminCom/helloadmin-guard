@@ -653,16 +653,27 @@ class Admin_Page {
 			$name     = Settings::OPTION . '[fields][' . $id . '][' . $field . ']';
 			$field_id = $html . '-' . str_replace( '_', '-', $field );
 			$has_hint = ! empty( $args['description'] );
+			$is_on    = '1' === $this->settings->field( $id, $field, $args['default'] );
 			printf(
 				'<p class="hag-check-field"><input type="hidden" name="%1$s" value="0"><label for="%2$s"><input type="checkbox" id="%2$s" name="%1$s" value="1"%3$s%4$s> %5$s</label>',
 				esc_attr( $name ),
 				esc_attr( $field_id ),
-				checked( $this->settings->field( $id, $field, $args['default'] ), '1', false ),
+				checked( $is_on, true, false ),
 				$has_hint ? ' aria-describedby="' . esc_attr( $field_id . '-help' ) . '"' : '',
 				esc_html( $args['label'] )
 			);
 			if ( $has_hint ) {
-				printf( ' <span class="hag-found" id="%s">%s</span>', esc_attr( $field_id . '-help' ), esc_html( $args['description'] ) );
+				// 'description_checked': the note for the ticked box; admin.js swaps the two notes on a click.
+				$swap = '';
+				if ( isset( $args['description_checked'] ) ) {
+					$swap = sprintf( ' data-hag-on="%s" data-hag-off="%s"', esc_attr( (string) $args['description_checked'] ), esc_attr( (string) $args['description'] ) );
+				}
+				printf(
+					' <span class="hag-found" id="%s"%s>%s</span>',
+					esc_attr( $field_id . '-help' ),
+					$swap, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped above.
+					esc_html( $is_on && isset( $args['description_checked'] ) ? (string) $args['description_checked'] : (string) $args['description'] )
+				);
 			}
 			echo '</p>';
 		}
