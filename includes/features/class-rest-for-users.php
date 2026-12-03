@@ -340,8 +340,10 @@ class Rest_For_Users extends Feature {
 			},
 			$active
 		);
+		// Registered namespaces keep their case; KNOWN_PLUGIN keys are lowercase: compare in lowercase, no doubles.
+		$registered = array_change_key_case( $found, CASE_LOWER );
 		foreach ( self::KNOWN_PLUGIN as $namespace => $folder ) {
-			if ( ! isset( $found[ $namespace ] ) && in_array( $folder, $folders, true ) ) {
+			if ( ! isset( $registered[ strtolower( $namespace ) ] ) && in_array( $folder, $folders, true ) ) {
 				$found[ $namespace ] = self::plugin_name( $folder );
 			}
 		}
