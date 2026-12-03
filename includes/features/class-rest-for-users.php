@@ -204,13 +204,15 @@ class Rest_For_Users extends Feature {
 		);
 		$first  = true;
 		foreach ( self::candidates() as $namespace => $owner ) {
+			// KNOWN keys are lowercase, like the cache in keeps_open(); routes are read with the registered case.
+			$known = isset( self::KNOWN[ strtolower( $namespace ) ] );
 			$field = array(
 				'label'       => '' !== $owner ? $namespace . ' (' . $owner . ')' : $namespace,
 				'type'        => 'checkbox',
-				'default'     => isset( self::KNOWN[ $namespace ] ) ? '1' : '0',
-				'description' => isset( self::KNOWN[ $namespace ] ) ? self::known_reason( $namespace ) : self::open_count( $namespace, false ),
+				'default'     => $known ? '1' : '0',
+				'description' => $known ? self::known_reason( strtolower( $namespace ) ) : self::open_count( $namespace, false ),
 			);
-			if ( ! isset( self::KNOWN[ $namespace ] ) ) {
+			if ( ! $known ) {
 				$field['description_checked'] = self::open_count( $namespace, true );
 			}
 			if ( $first ) {
@@ -260,7 +262,8 @@ class Rest_For_Users extends Feature {
 
 	/**
 	 * How many routes of a namespace are open in the second mode: "open routes: 3 of 72" while the box is unticked
-	 * (only the public ones), "open routes: 72 of 72" once it is ticked. The namespace root does not count.
+	 * (only the public ones), "open routes: 72 of 72" once it is ticked. Counts paths: a path with a public GET and a
+	 * closed POST counts as open (the POST still answers 401 in the second mode). The namespace root does not count.
 	 *
 	 * @param string $rest_ns Namespace.
 	 * @param bool   $ticked  Count for the ticked box.
@@ -323,7 +326,7 @@ class Rest_For_Users extends Feature {
 			if ( in_array( $namespace, self::CORE, true ) || 'batch/v1' === $namespace ) {
 				continue;
 			}
-			if ( isset( self::KNOWN[ $namespace ] ) || self::has_public_routes( $server, $namespace ) ) {
+			if ( isset( self::KNOWN[ strtolower( $namespace ) ] ) || self::has_public_routes( $server, $namespace ) ) {
 				$found[ $namespace ] = self::owner( $server, $namespace );
 			}
 		}
