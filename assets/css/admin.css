@@ -455,3 +455,5 @@
    does not move when the view changes. The title sits 2px lower to share the switch's middle on one line. */
 .hag-head .hag-toggle { align-items: flex-start; }
 .hag-head .hag-title { margin-top: 2px; }
+/* A field group shown only for one option of a radio field (admin.js). */
+.hag [data-hag-when-name][hidden] { display: none; }

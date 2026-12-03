@@ -433,3 +433,29 @@ function hagScrollToTop( element, done ) {
 		} );
 	} );
 }() );
+
+/* Field groups that matter only for one option of a radio field (data-hag-when-name / -value): hidden while another
+   option is chosen, shown at once on a switch. The values stay in the form and are saved either way. */
+( function () {
+	Array.prototype.forEach.call( document.querySelectorAll( '[data-hag-when-name]' ), function ( part ) {
+		var card = part.closest( '.hag-card' ) || document;
+		var name = part.getAttribute( 'data-hag-when-name' );
+		var value = part.getAttribute( 'data-hag-when-value' );
+		var radios = Array.prototype.filter.call( card.querySelectorAll( 'input[type="radio"]' ), function ( radio ) {
+			return radio.name === name;
+		} );
+		if ( ! radios.length ) {
+			return;
+		}
+		var update = function () {
+			var chosen = radios.filter( function ( radio ) {
+				return radio.checked;
+			} )[ 0 ];
+			part.hidden = ! chosen || chosen.value !== value;
+		};
+		radios.forEach( function ( radio ) {
+			radio.addEventListener( 'change', update );
+		} );
+		update();
+	} );
+}() );

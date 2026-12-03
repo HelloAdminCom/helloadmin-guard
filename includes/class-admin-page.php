@@ -620,10 +620,21 @@ class Admin_Page {
 		foreach ( $fields as $field => $args ) {
 			if ( $field === $first ) {
 				$started = true;
+				// 'show_when' => array( radio field => value ): the group shows only while that option is chosen (admin.js).
+				// Without JavaScript it stays visible.
+				$when = '';
+				if ( ! empty( $args['show_when'] ) && is_array( $args['show_when'] ) ) {
+					$when = sprintf(
+						' data-hag-when-name="%s" data-hag-when-value="%s"',
+						esc_attr( Settings::OPTION . '[fields][' . $id . '][' . (string) key( $args['show_when'] ) . ']' ),
+						esc_attr( (string) current( $args['show_when'] ) )
+					);
+				}
 				printf(
-					'<dt class="hag-field-label" id="%1$s-label">%2$s</dt><dd><fieldset class="hag-checks" aria-labelledby="%1$s-label">',
+					'<dt class="hag-field-label" id="%1$s-label"%3$s>%2$s</dt><dd%3$s><fieldset class="hag-checks" aria-labelledby="%1$s-label">',
 					esc_attr( $html . '-' . str_replace( '_', '-', $field ) ),
-					esc_html( $args['group'] )
+					esc_html( $args['group'] ),
+					$when // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped above.
 				);
 				// A hint can be one text or a list of lines, each on its own line. A line given as array( label, text )
 				// starts with the label in bold.
