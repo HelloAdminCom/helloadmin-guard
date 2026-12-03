@@ -625,9 +625,14 @@ class Admin_Page {
 					esc_attr( $html . '-' . str_replace( '_', '-', $field ) ),
 					esc_html( $args['group'] )
 				);
-				// A hint can be one text or a list of lines, each on its own line.
+				// A hint can be one text or a list of lines, each on its own line. A line given as array( label, text )
+				// starts with the label in bold.
 				foreach ( ! empty( $args['group_hint'] ) ? (array) $args['group_hint'] : array() as $line ) {
-					printf( '<p class="description">%s</p>', esc_html( (string) $line ) );
+					if ( is_array( $line ) && 2 === count( $line ) ) {
+						printf( '<p class="description"><strong>%s</strong> %s</p>', esc_html( (string) reset( $line ) ), esc_html( (string) end( $line ) ) );
+					} else {
+						printf( '<p class="description">%s</p>', esc_html( is_scalar( $line ) ? (string) $line : '' ) );
+					}
 				}
 			} elseif ( ! $started ) {
 				continue;
