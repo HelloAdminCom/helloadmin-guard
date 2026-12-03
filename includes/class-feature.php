@@ -558,4 +558,28 @@ abstract class Feature {
 		unset( $field );
 		return sanitize_text_field( is_scalar( $value ) ? (string) $value : '' );
 	}
+
+	/**
+	 * Whether a REST request came over HTTP: the route of this REST request, or any item of a batch call. Requests that
+	 * code dispatches inside PHP (rest_do_request, WP-CLI commands that read the index) are not from HTTP.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return bool
+	 */
+	protected static function from_http( $request ) {
+		if ( ! defined( 'REST_REQUEST' ) || ! REST_REQUEST ) {
+			return false;
+		}
+		// ?_embed: WordPress dispatches the linked routes itself, with context "embed". They answer the visitor too.
+		if ( 'embed' === $request->get_param( 'context' ) ) {
+			return true;
+		}
+		global $wp;
+		$outer = isset( $wp->query_vars['rest_route'] ) ? strtolower( '/' . ltrim( (string) $wp->query_vars['rest_route'], '/' ) ) : '';
+		$outer = untrailingslashit( $outer );
+		if ( '/batch/v1' === $outer ) {
+			return true;
+		}
+		return untrailingslashit( strtolower( '/' . ltrim( $request->get_route(), '/' ) ) ) === $outer;
+	}
 }

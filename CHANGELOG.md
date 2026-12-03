@@ -14,6 +14,7 @@ All notable changes to this project are documented here. Versions follow [Semant
 - .htaccess error texts: "write failed" and "busy" say that the file was not changed and the other settings were saved (before: "Nothing was changed", while General-tab settings were saved).
 
 ### Fixed
+- Hide the REST API index: the index and namespace roots are trimmed only for requests that came over HTTP (`Feature::from_http()`, moved from Rest_For_Users). WP-CLI runs without a logged-in user, so WooCommerce read a trimmed index, registered no `wp wc` commands and printed "Undefined array key routes" on every wp command.
 - Limit login attempts: the failure counters (per address and the strict mode counter shared by all addresses) are atomic (`Limit_Login::bump()`: `wp_cache_add` + `wp_cache_incr` with a persistent object cache, else one `INSERT ... ON DUPLICATE KEY UPDATE option_value = LAST_INSERT_ID(option_value + 1)` on the transient row, which returns the new value on the same connection, so no read can hit a lagging replica), so parallel guesses are all counted. Test: 30 parallel increments = 30 (old get + set: 28). With an object cache the per-address window is fixed from the first failure.
 - E-mail alerts sent once when parallel requests see the same change: must-use files, new administrators, administrator accounts and abandoned plugins store their list with a compare-and-swap (`Feature::claim_list()`), and only the request that stored it sends the e-mail (3 parallel checks: 3 e-mails before, 1 now).
 

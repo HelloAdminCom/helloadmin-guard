@@ -153,6 +153,7 @@ No. It makes no requests to outside servers. The e-mail settings send their mess
 * When .htaccess cannot be written, the message now says that the file was not changed and that the other settings were saved.
 * The settings page opens faster on sites with many must-use files.
 * A link to translate the plugin on translate.wordpress.org.
+* Hide the REST API index no longer trims the index for code that reads it inside the site. WooCommerce's wp wc commands work again with this setting on.
 
 = 0.7.2 =
 * New WP-CLI command: wp helloadmin-guard emergency logs out every user and deletes every application password, for when the admin area cannot be trusted or reached.

@@ -215,27 +215,4 @@ class Rest_For_Users extends Feature {
 		}
 		return $result;
 	}
-
-	/**
-	 * Whether the request came over HTTP: the route of this REST request, or any item of a batch call.
-	 *
-	 * @param \WP_REST_Request $request Request.
-	 * @return bool
-	 */
-	private static function from_http( $request ) {
-		if ( ! defined( 'REST_REQUEST' ) || ! REST_REQUEST ) {
-			return false;
-		}
-		// ?_embed: WordPress dispatches the linked routes itself, with context "embed". They answer the visitor too.
-		if ( 'embed' === $request->get_param( 'context' ) ) {
-			return true;
-		}
-		global $wp;
-		$outer = isset( $wp->query_vars['rest_route'] ) ? strtolower( '/' . ltrim( (string) $wp->query_vars['rest_route'], '/' ) ) : '';
-		$outer = untrailingslashit( $outer );
-		if ( '/batch/v1' === $outer ) {
-			return true;
-		}
-		return untrailingslashit( strtolower( '/' . ltrim( $request->get_route(), '/' ) ) ) === $outer;
-	}
 }

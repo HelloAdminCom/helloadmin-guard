@@ -224,8 +224,8 @@ class Hide_Rest_Index extends Feature {
 	 * @return void
 	 */
 	public function enable( Settings $settings ) {
-		add_filter( 'rest_index', array( $this, 'trim_index' ) );
-		add_filter( 'rest_namespace_index', array( $this, 'hide_namespace' ) );
+		add_filter( 'rest_index', array( $this, 'trim_index' ), 10, 2 );
+		add_filter( 'rest_namespace_index', array( $this, 'hide_namespace' ), 10, 2 );
 		add_filter( 'rest_post_dispatch', array( $this, 'drop_allow_header' ), 20 );
 		remove_action( 'wp_head', 'rest_output_link_wp_head', 10 );
 		remove_action( 'template_redirect', 'rest_output_link_header', 11 );
@@ -235,11 +235,12 @@ class Hide_Rest_Index extends Feature {
 	 * /wp-json/yoast/v1 and other namespace roots answer 404 to visitors, the same as for a plugin that is not there,
 	 * so a bot cannot test a list of plugin names one by one. Routes inside the namespace keep working.
 	 *
-	 * @param \WP_REST_Response $response Namespace index response.
+	 * @param \WP_REST_Response     $response Namespace index response.
+	 * @param \WP_REST_Request|null $request  Request.
 	 * @return \WP_REST_Response
 	 */
-	public function hide_namespace( $response ) {
-		if ( is_user_logged_in() || ! $response instanceof \WP_REST_Response ) {
+	public function hide_namespace( $response, $request = null ) {
+		if ( is_user_logged_in() || ! $response instanceof \WP_REST_Response || ! self::for_visitor( $request ) ) {
 			return $response;
 		}
 		// Exactly the answer WordPress gives for a namespace that does not exist, in the site language.
@@ -271,15 +272,27 @@ class Hide_Rest_Index extends Feature {
 	/**
 	 * Keeps only the site name, URL and description in the index for visitors.
 	 *
-	 * @param \WP_REST_Response $response Index response.
+	 * @param \WP_REST_Response     $response Index response.
+	 * @param \WP_REST_Request|null $request  Request.
 	 * @return \WP_REST_Response
 	 */
-	public function trim_index( $response ) {
-		if ( is_user_logged_in() || ! $response instanceof \WP_REST_Response ) {
+	public function trim_index( $response, $request = null ) {
+		if ( is_user_logged_in() || ! $response instanceof \WP_REST_Response || ! self::for_visitor( $request ) ) {
 			return $response;
 		}
 		$data = (array) $response->get_data();
 		$response->set_data( array_intersect_key( $data, array_flip( array( 'name', 'description', 'url', 'home' ) ) ) );
 		return $response;
+	}
+
+	/**
+	 * Whether the answer goes to a visitor over HTTP. Code that reads the index inside PHP gets it in full: WooCommerce
+	 * builds its wp wc commands from the routes in the index, and WP-CLI runs without a logged-in user.
+	 *
+	 * @param \WP_REST_Request|null $request Request, null when a filter call does not pass one.
+	 * @return bool
+	 */
+	private static function for_visitor( $request ) {
+		return ! $request instanceof \WP_REST_Request || self::from_http( $request );
 	}
 }
