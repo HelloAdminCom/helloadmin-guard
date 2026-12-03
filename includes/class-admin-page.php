@@ -654,13 +654,17 @@ class Admin_Page {
 			$field_id = $html . '-' . str_replace( '_', '-', $field );
 			$has_hint = ! empty( $args['description'] );
 			$is_on    = '1' === $this->settings->field( $id, $field, $args['default'] );
+			$label    = esc_html( $args['label'] );
+			if ( ! empty( $args['label_strong'] ) ) {
+				$label = '<strong>' . esc_html( (string) $args['label_strong'] ) . '</strong> (' . $label . ')';
+			}
 			printf(
 				'<p class="hag-check-field"><input type="hidden" name="%1$s" value="0"><label for="%2$s"><input type="checkbox" id="%2$s" name="%1$s" value="1"%3$s%4$s> %5$s</label>',
 				esc_attr( $name ),
 				esc_attr( $field_id ),
 				checked( $is_on, true, false ),
 				$has_hint ? ' aria-describedby="' . esc_attr( $field_id . '-help' ) . '"' : '',
-				esc_html( $args['label'] )
+				$label // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- both parts escaped above.
 			);
 			if ( $has_hint ) {
 				// 'description_checked': the note for the ticked box; admin.js swaps the two notes on a click.

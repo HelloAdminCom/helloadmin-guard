@@ -207,10 +207,11 @@ class Rest_For_Users extends Feature {
 			// KNOWN keys are lowercase, like the cache in keeps_open(); routes are read with the registered case.
 			$known = isset( self::KNOWN[ strtolower( $namespace ) ] );
 			$field = array(
-				'label'       => '' !== $owner ? $namespace . ' (' . $owner . ')' : $namespace,
-				'type'        => 'checkbox',
-				'default'     => $known ? '1' : '0',
-				'description' => $known ? self::known_reason( strtolower( $namespace ) ) : self::open_count( $namespace, false ),
+				'label'        => $namespace,
+				'label_strong' => self::short_name( $owner ),
+				'type'         => 'checkbox',
+				'default'      => $known ? '1' : '0',
+				'description'  => $known ? self::known_reason( strtolower( $namespace ) ) : self::open_count( $namespace, false ),
 			);
 			if ( ! $known ) {
 				$field['description_checked'] = self::open_count( $namespace, true );
@@ -347,8 +348,31 @@ class Rest_For_Users extends Feature {
 				$found[ $namespace ] = self::plugin_name( $folder );
 			}
 		}
-		ksort( $found );
+		// By plugin name, so the namespaces of one plugin stand together; namespaces with no known owner go last.
+		uksort(
+			$found,
+			static function ( $a, $b ) use ( $found ) {
+				$name_a = strtolower( self::short_name( $found[ $a ] ) );
+				$name_b = strtolower( self::short_name( $found[ $b ] ) );
+				if ( ( '' === $name_a ) !== ( '' === $name_b ) ) {
+					return '' === $name_a ? 1 : -1;
+				}
+				return array( $name_a, strtolower( (string) $a ) ) <=> array( $name_b, strtolower( (string) $b ) );
+			}
+		);
 		return $found;
+	}
+
+	/**
+	 * Plugin name without the tagline: "Complianz | GDPR/CCPA Cookie Consent" gives "Complianz".
+	 * Cut at the first " | ", " – ", " — " or " - "; a name that would become empty stays whole.
+	 *
+	 * @param string $name Plugin name.
+	 * @return string
+	 */
+	private static function short_name( $name ) {
+		$short = trim( (string) preg_split( '/\s+[|\x{2013}\x{2014}-]\s+/u', (string) $name, 2 )[0] );
+		return '' !== $short ? $short : trim( (string) $name );
 	}
 
 	/**
