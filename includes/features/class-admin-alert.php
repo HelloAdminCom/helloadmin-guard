@@ -523,7 +523,7 @@ class Admin_Alert extends Feature {
 			return;
 		}
 		$lines = array();
-		$role  = self::role_name( (string) reset( $user->roles ) );
+		$role  = self::user_role_name( $user );
 		$email = isset( $before['e'] ) && $before['e'] !== $after['e'];
 		$pass  = isset( $before['p'] ) && $before['p'] !== $after['p'];
 		if ( $email ) {
@@ -678,6 +678,24 @@ class Admin_Alert extends Feature {
 	private static function role_name( $role ) {
 		$names = wp_roles()->get_names();
 		return isset( $names[ $role ] ) ? translate_user_role( $names[ $role ] ) : $role;
+	}
+
+	/**
+	 * Role of an administrator for the e-mails. An account can be an administrator without a role on this site:
+	 * a network Super Admin, or rights given to the user directly.
+	 *
+	 * @param \WP_User $user User.
+	 * @return string
+	 */
+	private static function user_role_name( $user ) {
+		$roles = array_values( (array) $user->roles );
+		if ( $roles ) {
+			return self::role_name( (string) $roles[0] );
+		}
+		if ( is_multisite() && is_super_admin( $user->ID ) ) {
+			return __( 'Super Admin (network administrator)', 'helloadmin-guard' );
+		}
+		return __( 'none: administrator rights are given to the account directly', 'helloadmin-guard' );
 	}
 
 	/**
