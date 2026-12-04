@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased] (0.9)
+## [0.9.0] - 2026-12-04
 
 ### Added
 - REST API only for logged-in users (was "Core REST API only for logged-in users"): a second mode, "Core and plugin protection: close all routes, except the ones ticked below (for experienced admins)" (first mode: "Core protection"). Every namespace closes for visitors who are not logged in, except the ticked ones and the single routes a plugin made public (no permission check or `__return_true`, matched per route and method like the REST server does). The card offers, unticked, the plugin namespaces found on the site with such public routes (a tick opens the whole namespace) and, ticked, the known ones that visitors or outside services use although their routes check something of their own (`KNOWN`, checked against the top 100 WordPress.org plugins: oEmbed, Contact Form 7, WooCommerce Store API, The Events Calendar views, PayPal Payments webhooks paypal/v1, WooPay payments/woopay, FluentSMTP Outlook sign-in callback, and outside services that call the site with their own key, signature or token: Jetpack / WordPress.com, LiteSpeed QUIC.cloud, Wordfence Central, OptinMonster, Hostinger Reach, SiteGround AI Studio, Cookie Compliance). Known namespaces show when their plugin is active also if the routes are not registered in wp-admin (WooCommerce starts the Store API only outside wp-admin). A namespace that appears after the last save gets the same default at run time. Namespace roots stay with Hide the REST API index (404, not 401). The "Keep open for visitors" field takes any route in the second mode. First mode = the old behaviour and the default.
@@ -20,6 +20,9 @@ All notable changes to this project are documented here. Versions follow [Semant
 - Custom login URL: a refused address on the very first save left the setting on with no address; it now stays off, and the error shows once (the second sanitize call of the first save returns the first result).
 - The salts e-mail links Plugins → Must-Use when the Must-Use alert is on.
 - Administrator alert: the record of administrator e-mails and password fingerprints deleted from the database (while the signed administrator list is still there) now sends the "changed outside the plugin" e-mail; before, it was taken for a first run and stored again silently. Both gone still alerts through the administrator list.
+- Administrator alert: an administrator without a role on the site (a network Super Admin, or rights given to the account directly) got "The user has the role ." in the e-mail about a changed e-mail or password. The role is now its own sentence, once per e-mail, with a clear text for both cases.
+- Uninstall: the option prefixes go through `$wpdb->prepare()` with `esc_like()` (Plugin Check warnings about an interpolated query).
+- Card view icons: Elementor's admin CSS coloured the active icon the same as its button.
 
 ## [0.8.0] - 2026-12-03
 

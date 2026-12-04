@@ -4,7 +4,7 @@ Tags: hardening, security-headers, xml-rpc, hide-login, user-enumeration
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.8.0
+Stable tag: 0.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -149,6 +149,15 @@ No. It makes no requests to outside servers. The e-mail settings send their mess
 4. The welcome message on the first visit to the settings page.
 
 == Changelog ==
+
+= 0.9.0 =
+* "REST API only for logged-in users" (was "Core REST API only for logged-in users") has a second mode. It closes plugin routes for visitors too, except the ones visitors and outside services need: forms, cart and checkout, payment notifications, connected services. The card lists the plugins it found, shows how many of their routes are open, and a tick opens a whole plugin.
+* WP-CLI: wp helloadmin-guard enable rest_for_users --mode=core|all.
+* Limit login attempts counts right with Redis or another object cache, and the e-mail about an attack from many addresses arrives once.
+* Custom login URL: an address that cannot be used is refused on the very first save with one error, and the setting stays off.
+* Administrator alert: an e-mail also when the record of administrator e-mails and passwords is deleted from the database. The e-mail names the role clearly for administrators without one (a network Super Admin, or rights given to the account directly).
+* The e-mail about changed salts links to Plugins → Must-Use.
+* The card view icons stay visible when Elementor is active.
 
 = 0.8.0 =
 * The custom login address can now contain dots and underscores (for example my.door). The plugin will not save an address that ends like a file (.php, .html, .zip, images and similar), one that its own server rules would block, or one that matches a real file or folder in the site folder.
