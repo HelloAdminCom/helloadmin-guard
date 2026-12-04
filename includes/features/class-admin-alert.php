@@ -523,16 +523,20 @@ class Admin_Alert extends Feature {
 			return;
 		}
 		$lines = array();
-		$role  = self::user_role_name( $user );
+		$role  = self::user_role_line( $user );
 		$email = isset( $before['e'] ) && $before['e'] !== $after['e'];
 		$pass  = isset( $before['p'] ) && $before['p'] !== $after['p'];
 		if ( $email ) {
-			/* translators: 1: site name and address, 2: user name, 3: old e-mail address, 4: new e-mail address, 5: role. */
-			$lines[] = sprintf( __( 'On the site %1$s, the e-mail address of user %2$s, %3$s, was changed to %4$s. The user has the role %5$s.', 'helloadmin-guard' ), \HelloAdmin\Guard\Mail::site(), \HelloAdmin\Guard\Mail::b( $user->user_login ), \HelloAdmin\Guard\Mail::b( $before['e'] ), \HelloAdmin\Guard\Mail::b( $after['e'] ), \HelloAdmin\Guard\Mail::b( $role ) );
+			/* translators: 1: site name and address, 2: user name, 3: old e-mail address, 4: new e-mail address. */
+			$lines[] = sprintf( __( 'On the site %1$s, the e-mail address of user %2$s, %3$s, was changed to %4$s.', 'helloadmin-guard' ), \HelloAdmin\Guard\Mail::site(), \HelloAdmin\Guard\Mail::b( $user->user_login ), \HelloAdmin\Guard\Mail::b( $before['e'] ), \HelloAdmin\Guard\Mail::b( $after['e'] ) );
 		}
 		if ( $pass ) {
-			/* translators: 1: site name and address, 2: user name, 3: role. */
-			$lines[] = sprintf( __( 'On the site %1$s, **the password of user %2$s was changed.** The user has the role %3$s.', 'helloadmin-guard' ), \HelloAdmin\Guard\Mail::site(), str_replace( '*', '', $user->user_login ), \HelloAdmin\Guard\Mail::b( $role ) );
+			/* translators: 1: site name and address, 2: user name. */
+			$lines[] = sprintf( __( 'On the site %1$s, **the password of user %2$s was changed.**', 'helloadmin-guard' ), \HelloAdmin\Guard\Mail::site(), str_replace( '*', '', $user->user_login ) );
+		}
+		if ( $lines ) {
+			// The role once, after the last change.
+			$lines[ count( $lines ) - 1 ] .= ' ' . $role;
 		}
 		/* translators: %s: user name or a short explanation. */
 		$lines[] = sprintf( __( '**Changed by:** %s', 'helloadmin-guard' ), $this->changed_by() );
@@ -681,21 +685,22 @@ class Admin_Alert extends Feature {
 	}
 
 	/**
-	 * Role of an administrator for the e-mails. An account can be an administrator without a role on this site:
-	 * a network Super Admin, or rights given to the user directly.
+	 * Sentence about the role of an administrator, for the e-mails. An account can be an administrator without a role
+	 * on this site: a network Super Admin, or rights given to the user directly.
 	 *
 	 * @param \WP_User $user User.
 	 * @return string
 	 */
-	private static function user_role_name( $user ) {
+	private static function user_role_line( $user ) {
 		$roles = array_values( (array) $user->roles );
 		if ( $roles ) {
-			return self::role_name( (string) $roles[0] );
+			/* translators: %s: role name. */
+			return sprintf( __( 'The user has the role %s.', 'helloadmin-guard' ), \HelloAdmin\Guard\Mail::b( self::role_name( (string) $roles[0] ) ) );
 		}
 		if ( is_multisite() && is_super_admin( $user->ID ) ) {
-			return __( 'Super Admin (network administrator)', 'helloadmin-guard' );
+			return __( 'The user is a network Super Admin.', 'helloadmin-guard' );
 		}
-		return __( 'none: administrator rights are given to the account directly', 'helloadmin-guard' );
+		return __( 'The user has no role on this site: administrator rights are given to the account directly.', 'helloadmin-guard' );
 	}
 
 	/**
