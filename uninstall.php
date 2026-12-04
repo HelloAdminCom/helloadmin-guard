@@ -24,11 +24,12 @@ function helloadmin_guard_uninstall_site() {
 	global $wpdb;
 	wp_clear_scheduled_hook( 'helloadmin_guard_check_admins' );
 	wp_clear_scheduled_hook( 'helloadmin_guard_check_mu_plugins' );
-	$where = "option_name LIKE 'helloadmin\\_guard\\_%'"
-		. " OR option_name LIKE '\\_transient\\_helloadmin\\_guard\\_%' OR option_name LIKE '\\_transient\\_timeout\\_helloadmin\\_guard\\_%'"
-		. " OR option_name LIKE '\\_transient\\_hag\\_login\\_%' OR option_name LIKE '\\_transient\\_timeout\\_hag\\_login\\_%'";
-	$names = $wpdb->get_col( "SELECT option_name FROM {$wpdb->options} WHERE {$where}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- fixed patterns, uninstall.
-	$wpdb->query( "DELETE FROM {$wpdb->options} WHERE {$where}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- fixed patterns, uninstall.
+	$like = array();
+	foreach ( array( 'helloadmin_guard_', '_transient_helloadmin_guard_', '_transient_timeout_helloadmin_guard_', '_transient_hag_login_', '_transient_timeout_hag_login_' ) as $prefix ) {
+		$like[] = $wpdb->esc_like( $prefix ) . '%';
+	}
+	$names = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s", $like[0], $like[1], $like[2], $like[3], $like[4] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- uninstall.
+	$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s", $like[0], $like[1], $like[2], $like[3], $like[4] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- uninstall.
 	// A persistent object cache keeps options that are not autoloaded as keys of their own, and autoloaded ones in
 	// alloptions: drop both, or a new install would read the old values.
 	foreach ( $names as $name ) {
