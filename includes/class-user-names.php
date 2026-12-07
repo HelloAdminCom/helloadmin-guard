@@ -163,7 +163,7 @@ class User_Names {
 			$wpdb->prepare(
 				"SELECT u.ID, u.user_login, u.user_nicename, u.display_name FROM {$wpdb->users} u
 				WHERE ( u.display_name = u.user_login OR u.user_nicename = LOWER( u.user_login ) OR u.user_nicename = LOWER( REPLACE( REPLACE( u.user_login, '.', '-' ), ' ', '-' ) )
-					OR u.user_nicename = LOWER( REPLACE( REPLACE( REPLACE( u.user_login, '@', '' ), '.', '-' ), ' ', '-' ) ) )
+					OR u.user_nicename = LOWER( REPLACE( REPLACE( REPLACE( REPLACE( u.user_login, '@', '' ), '+', '' ), '.', '-' ), ' ', '-' ) ) )
 				AND ( EXISTS ( SELECT 1 FROM {$wpdb->posts} p WHERE p.post_author = u.ID AND p.post_status = 'publish' )
 					OR EXISTS ( SELECT 1 FROM {$wpdb->comments} c WHERE c.user_id = u.ID AND c.comment_approved = '1' ) )
 				ORDER BY u.ID DESC LIMIT %d",

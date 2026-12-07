@@ -80,18 +80,20 @@ class Block_Inactive_Plugins extends Htaccess_Feature {
 	 */
 	public function enable( \HelloAdmin\Guard\Settings $settings ) {
 		unset( $settings );
-		foreach ( array( 'activated_plugin', 'deactivated_plugin', 'deleted_plugin' ) as $hook ) {
+		foreach ( array( 'activated_plugin', 'deactivated_plugin', 'deleted_plugin', 'upgrader_process_complete' ) as $hook ) {
 			add_action( $hook, array( $this, 'allow_heal' ) );
 		}
 	}
 
 	/**
-	 * Lifts the pause between heals.
+	 * Lifts the pause between heals and forgets the saved list, so the next request that needs it reads the
+	 * plugins again (also after an install by AJAX from the Add Plugins screen, which no page view follows).
 	 *
 	 * @return void
 	 */
 	public function allow_heal() {
 		delete_transient( \HelloAdmin\Guard\Plugin::HEAL_WAIT );
+		delete_option( self::OPTION );
 	}
 
 	/**
@@ -128,17 +130,20 @@ class Block_Inactive_Plugins extends Htaccess_Feature {
 	const OPTION = 'helloadmin_guard_inactive_plugins';
 
 	/**
-	 * Folders of installed plugins that are not active. Scanned in the admin area and in WP-CLI, where plugins are
-	 * activated and installed; elsewhere the list saved then is used.
+	 * Folders of installed plugins that are not active. Scanned where plugins are activated, installed and listed:
+	 * the plugin screens, this plugin's settings page, a request that activated, deactivated, deleted or installed
+	 * a plugin, and WP-CLI; everywhere else (other admin pages, the login page) the list saved then is used.
+	 * Scanning reads every plugin file and, on multisite, the active plugins of every site of the network.
 	 *
 	 * @return string[]
 	 */
 	public static function inactive_folders() {
-		if ( null !== self::$cache && ! did_action( 'activated_plugin' ) && ! did_action( 'deactivated_plugin' ) ) {
+		$changed = did_action( 'activated_plugin' ) || did_action( 'deactivated_plugin' ) || did_action( 'deleted_plugin' ) || did_action( 'upgrader_process_complete' );
+		if ( null !== self::$cache && ! $changed ) {
 			return self::$cache;
 		}
 		$saved = get_option( self::OPTION, null );
-		if ( is_array( $saved ) && ! is_admin() && ! ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+		if ( is_array( $saved ) && ! $changed && ! self::scan_here() && ( ! is_admin() || get_option( self::STAMP ) === self::active_stamp() ) ) {
 			self::$cache = array_values( array_filter( $saved, 'is_string' ) );
 			return self::$cache;
 		}
@@ -146,8 +151,44 @@ class Block_Inactive_Plugins extends Htaccess_Feature {
 		if ( $folders !== $saved ) {
 			update_option( self::OPTION, $folders, true );
 		}
+		if ( get_option( self::STAMP ) !== self::active_stamp() ) {
+			update_option( self::STAMP, self::active_stamp(), false );
+		}
 		self::$cache = $folders;
 		return $folders;
+	}
+
+	/**
+	 * Stamp of the active plugins of this site and of the network at the last scan: an admin page reads the plugins
+	 * again when it changed (a plugin turned on or off in the database or by another tool), without the disk.
+	 */
+	const STAMP = 'helloadmin_guard_inactive_plugins_stamp';
+
+	/**
+	 * Current value for STAMP.
+	 *
+	 * @return string
+	 */
+	private static function active_stamp() {
+		return md5( (string) wp_json_encode( array( get_option( 'active_plugins' ), is_multisite() ? get_site_option( 'active_sitewide_plugins' ) : null ) ) );
+	}
+
+	/**
+	 * Whether this request is one where the plugin list is worth reading again from the disk.
+	 *
+	 * @return bool
+	 */
+	private static function scan_here() {
+		if ( defined( 'WP_CLI' ) && WP_CLI ) {
+			return true;
+		}
+		if ( ! is_admin() || wp_doing_ajax() ) {
+			return false;
+		}
+		global $pagenow;
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only the page name is read, nothing is changed.
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		return in_array( $pagenow, array( 'plugins.php', 'plugin-install.php', 'update.php', 'update-core.php' ), true ) || \HelloAdmin\Guard\Admin_Page::SLUG === $page;
 	}
 
 	/**

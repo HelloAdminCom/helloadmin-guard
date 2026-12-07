@@ -220,6 +220,10 @@ class Limit_Login extends Feature {
 			return true;
 		}
 		$active = (array) get_option( 'active_plugins', array() );
+		if ( is_multisite() ) {
+			// Plugins activated for the whole network are not in the site's own list.
+			$active = array_merge( $active, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
+		}
 		return (bool) array_intersect( self::OTHERS, $active );
 	}
 
