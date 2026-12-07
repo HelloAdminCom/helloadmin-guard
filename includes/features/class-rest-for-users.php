@@ -642,7 +642,8 @@ class Rest_For_Users extends Feature {
 				$found  = true;
 			}
 		}
-		if ( ! $found ) {
+		// OPTIONS is answered by rest_handle_options_request(), which looks through all routes in their order.
+		if ( ! $found || 'OPTIONS' === $method ) {
 			$routes = $server->get_routes();
 		}
 		foreach ( $routes as $pattern => $handlers ) {
