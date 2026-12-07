@@ -169,12 +169,14 @@ final class Plugin {
 	 * settings that are off (a .htaccess copied from another copy of the site: staging, local, a move to new
 	 * hosting; with the login URL setting off here and its rule in the file, the login form would get a 404),
 	 * rules of settings that are on but were removed or edited by hand or by another plugin. Runs on the login
-	 * page and in the admin area; writes only when the file and the settings differ.
+	 * page and in the admin area; writes only when the file and the settings differ. Not on AJAX requests
+	 * (heartbeat every 15-60 seconds): the rules of some cards are built from the disk (installed plugins), and the
+	 * next admin page view catches the same differences.
 	 *
 	 * @return void
 	 */
 	public function heal_htaccess() {
-		if ( 'apache' !== Htaccess::server() || get_transient( self::HEAL_WAIT ) ) {
+		if ( wp_doing_ajax() || 'apache' !== Htaccess::server() || get_transient( self::HEAL_WAIT ) ) {
 			return;
 		}
 		$want = array();

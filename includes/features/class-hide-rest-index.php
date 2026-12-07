@@ -101,8 +101,9 @@ class Hide_Rest_Index extends Feature {
 			return array();
 		}
 		// Loading every route and reading each handler is not free on sites with many plugins: the result is kept
-		// for an hour and rebuilt when the set of active plugins, the theme or the must-use plugins change.
-		$key    = 'helloadmin_guard_rest_ns_' . md5( (string) wp_json_encode( array( get_option( 'active_plugins' ), get_site_option( 'active_sitewide_plugins' ), get_stylesheet(), array_keys( (array) get_mu_plugins() ), HELLOADMIN_GUARD_VERSION, get_locale() ) ) );
+		// for an hour and rebuilt when the set of active plugins, the theme (child or parent), the must-use plugins or
+		// the admin's language change.
+		$key    = 'helloadmin_guard_rest_ns_' . md5( (string) wp_json_encode( array( get_option( 'active_plugins' ), get_site_option( 'active_sitewide_plugins' ), get_stylesheet(), get_template(), array_keys( (array) get_mu_plugins() ), HELLOADMIN_GUARD_VERSION, get_user_locale() ) ) );
 		$cached = get_transient( $key );
 		if ( is_array( $cached ) ) {
 			return $cached;

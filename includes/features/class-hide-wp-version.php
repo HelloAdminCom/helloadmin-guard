@@ -74,8 +74,10 @@ class Hide_Wp_Version extends Feature {
 		if ( null === $answer ) {
 			return null;
 		}
-		$version = (string) get_bloginfo( 'version' );
-		return false === stripos( $answer['body'], 'content="WordPress ' . $version ) && false === strpos( $answer['body'], 'ver=' . $version );
+		$version = preg_quote( (string) get_bloginfo( 'version' ), '/' );
+		// The generator tag in either quotes (some themes and optimisers rewrite them as single quotes), and the
+		// version on script and style links.
+		return ! preg_match( '/content=["\']WordPress ' . $version . '(?![0-9.])/i', $answer['body'] ) && ! preg_match( '/ver=' . $version . '(?![0-9.])/', $answer['body'] );
 	}
 
 	/**

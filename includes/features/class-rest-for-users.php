@@ -301,9 +301,10 @@ class Rest_For_Users extends Feature {
 		if ( null !== $found ) {
 			return $found;
 		}
-		// Loading every route is not free: kept for an hour, rebuilt when the plugins, the theme or the language change
-		// (the same rule as the warnings of "Hide the REST API index").
-		$key    = 'helloadmin_guard_rest_open_' . md5( (string) wp_json_encode( array( get_option( 'active_plugins' ), get_site_option( 'active_sitewide_plugins' ), get_stylesheet(), array_keys( (array) get_mu_plugins() ), HELLOADMIN_GUARD_VERSION, get_locale() ) ) );
+		// Loading every route is not free: kept for an hour, rebuilt when the plugins, the theme (child or parent) or
+		// the admin's language change: plugin names come in the admin's language (the same rule as the warnings of
+		// "Hide the REST API index").
+		$key    = 'helloadmin_guard_rest_open_' . md5( (string) wp_json_encode( array( get_option( 'active_plugins' ), get_site_option( 'active_sitewide_plugins' ), get_stylesheet(), get_template(), array_keys( (array) get_mu_plugins() ), HELLOADMIN_GUARD_VERSION, get_user_locale() ) ) );
 		$cached = get_transient( $key );
 		if ( is_array( $cached ) ) {
 			$found = $cached;
@@ -616,12 +617,19 @@ class Rest_For_Users extends Feature {
 	private static function is_public_route( $server, $request ) {
 		$path   = (string) $request->get_route();
 		$method = strtoupper( (string) $request->get_method() );
-		// The routes WordPress itself would look through: those of every namespace the path starts with.
+		// The routes WordPress itself would look through: those of every namespace the path starts with, or all
+		// routes when none does (the namespace check is case-sensitive, the route match is not: /My-Plugin/v1/x
+		// still reaches the my-plugin/v1 routes there).
 		$routes = array();
+		$found  = false;
 		foreach ( $server->get_namespaces() as $rest_ns ) {
 			if ( 0 === strpos( trailingslashit( ltrim( $path, '/' ) ), (string) $rest_ns ) ) {
 				$routes = array_merge( $routes, $server->get_routes( (string) $rest_ns ) );
+				$found  = true;
 			}
+		}
+		if ( ! $found ) {
+			$routes = $server->get_routes();
 		}
 		foreach ( $routes as $pattern => $handlers ) {
 			if ( ! preg_match( '@^' . $pattern . '$@i', $path ) ) {

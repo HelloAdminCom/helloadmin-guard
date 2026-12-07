@@ -61,6 +61,6 @@ if ( is_multisite() ) {
 // Per-user choices (welcome message, card view): user meta is shared by every site of a network.
 // This file is included inside a WordPress function, so $wpdb has to be pulled in.
 global $wpdb;
-foreach ( $wpdb->get_col( "SELECT DISTINCT meta_key FROM {$wpdb->usermeta} WHERE meta_key LIKE 'helloadmin\\_guard\\_%'" ) as $helloadmin_guard_key ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- uninstall, no cache to keep.
+foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT meta_key FROM {$wpdb->usermeta} WHERE meta_key LIKE %s", $wpdb->esc_like( 'helloadmin_guard_' ) . '%' ) ) as $helloadmin_guard_key ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- uninstall, no cache to keep.
 	delete_metadata( 'user', 0, (string) $helloadmin_guard_key, '', true );
 }
