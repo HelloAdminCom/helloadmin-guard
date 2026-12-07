@@ -203,6 +203,8 @@ class Rest_For_Users extends Feature {
 			),
 		);
 		$first  = true;
+		$owner  = null;
+		$reason = null;
 		foreach ( self::candidates() as $namespace => $found ) {
 			// KNOWN keys are lowercase, like the cache in keeps_open(); routes are read with the registered case.
 			$known = isset( self::KNOWN[ strtolower( $namespace ) ] );
@@ -216,6 +218,18 @@ class Rest_For_Users extends Feature {
 			if ( ! $known ) {
 				$field['description_checked'] = self::open_count( $found, true );
 			}
+			// More namespaces of the same plugin (wc/store and wc/store/v1, jetpack/v4 and wpcom/v2): the name and
+			// a note equal to the one above are shown once, the next rows carry only the namespace, indented.
+			$same_owner = '' !== $field['label_strong'] && $owner === $field['label_strong'];
+			$owner      = $field['label_strong'];
+			if ( $same_owner ) {
+				$field['label_strong'] = '';
+				$field['more']         = true;
+				if ( $known && $reason === $field['description'] ) {
+					$field['description'] = '';
+				}
+			}
+			$reason = $known ? self::known_reason( strtolower( $namespace ) ) : null;
 			if ( $first ) {
 				$field['group']      = __( 'Keep open in the second mode', 'helloadmin-guard' );
 				$field['show_when']  = array( 'mode' => self::MODE_ALL );

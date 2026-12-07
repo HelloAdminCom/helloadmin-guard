@@ -683,12 +683,13 @@ class Admin_Page {
 				$label = '<strong>' . esc_html( (string) $args['label_strong'] ) . '</strong> (' . $label . ')';
 			}
 			printf(
-				'<p class="hag-check-field"><input type="hidden" name="%1$s" value="0"><label for="%2$s"><input type="checkbox" id="%2$s" name="%1$s" value="1"%3$s%4$s> %5$s</label>',
+				'<p class="%6$s"><input type="hidden" name="%1$s" value="0"><label for="%2$s"><input type="checkbox" id="%2$s" name="%1$s" value="1"%3$s%4$s> %5$s</label>',
 				esc_attr( $name ),
 				esc_attr( $field_id ),
 				checked( $is_on, true, false ),
 				$has_hint ? ' aria-describedby="' . esc_attr( $field_id . '-help' ) . '"' : '',
-				$label // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- both parts escaped above.
+				$label, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- both parts escaped above.
+				empty( $args['more'] ) ? 'hag-check-field' : 'hag-check-field hag-check-more' // 'more': another namespace of the plugin above.
 			);
 			if ( $has_hint ) {
 				// 'description_checked': the note for the ticked box; admin.js swaps the two notes on a click.
