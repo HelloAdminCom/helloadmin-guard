@@ -4,7 +4,7 @@ Tags: hardening, security-headers, xml-rpc, hide-login, user-enumeration
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.9.0
+Stable tag: 0.9.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -149,6 +149,14 @@ No. It makes no requests to outside servers. The e-mail settings send their mess
 4. The welcome message on the first visit to the settings page.
 
 == Changelog ==
+
+= 0.9.1 =
+* REST API only for logged-in users, second mode: a public plugin route keeps working when a visitor types it in other letter case (/My-Plugin/v1/...), like in WordPress itself; the browser's OPTIONS check is matched the same way WordPress matches it.
+* REST card: a plugin with several namespaces (WooCommerce, Jetpack, LiteSpeed) shows its name once, its other namespaces stand indented below it.
+* Hide user names finds accounts whose login is an e-mail address (the author link then looks like namegmail-com).
+* Limit login attempts sees Wordfence, Solid Security and Limit Login Attempts Reloaded when they are active for the whole network.
+* Hide the WordPress version: the check also finds the version in a generator tag with single quotes, and no longer takes a plugin file version like 7.1.55 for WordPress 7.1.5.
+* Less work in wp-admin: the list of inactive plugins is read from the disk only on the plugin screens and when plugins change, not on every page or heartbeat request.
 
 = 0.9.0 =
 * "REST API only for logged-in users" (was "Core REST API only for logged-in users") has a second mode. It closes plugin routes for visitors too, except the ones visitors and outside services need: forms, cart and checkout, payment notifications, connected services. The card lists the plugins it found, shows how many of their routes are open, and a tick opens a whole plugin.

@@ -2,6 +2,21 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.9.1] - 2026-12-07
+
+### Fixed
+- REST API only for logged-in users, second mode: `is_public_route()` took no routes when the path differs in case from the namespace (/My-Plugin/v1/public), so a public route got 401; like `match_request_to_handler()` it now falls back to all routes. OPTIONS is matched against all routes in order, like `rest_handle_options_request()`.
+- Hide user names: the SQL prefilter of `User_Names::find_leaks()` missed logins that are e-mail addresses (`sanitize_title()` drops `@` and `+`).
+- Limit login attempts: `probe()` counts network-activated Wordfence, Solid Security and Limit Login Attempts Reloaded on multisite.
+- Hide the WordPress version: `probe()` finds the generator tag in single or double quotes; the version must not be followed by a digit or dot (ver=7.1.55 is not 7.1.5).
+- Cache keys of the REST card list and of the Hide the REST API index warnings include the parent theme (`get_template()`) and the admin's language (`get_user_locale()`): plugin names come in that language.
+- Uninstall: the usermeta query goes through `$wpdb->prepare()` with `esc_like()`, like the options queries.
+
+### Changed
+- `Plugin::heal_htaccess()` does not run on AJAX requests (heartbeat).
+- `Block_Inactive_Plugins::inactive_folders()` scans the plugins (`get_plugins()`, on multisite every site's active plugins) only on plugins.php, plugin-install.php, update.php, update-core.php, the Guard page, in WP-CLI, in a request that activated, deactivated, deleted or installed a plugin, or when the active plugins of the site changed (new option `helloadmin_guard_inactive_plugins_stamp`); elsewhere the saved list is used. Activating, deactivating, deleting or installing a plugin forgets the saved list.
+- REST card: further namespaces of the plugin in the row above carry no bold name, are indented and drop a note equal to the one above.
+
 ## [0.9.0] - 2026-12-07
 
 ### Added
