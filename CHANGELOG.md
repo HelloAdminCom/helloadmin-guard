@@ -5,7 +5,7 @@ All notable changes to this project are documented here. Versions follow [Semant
 ## [Unreleased]
 
 ### Added
-- Hide user names, author pages "Redirect to the blog page": `helloadmin_guard_blog_url` filter for themes that show the blog on a page template instead of the posts page of Settings → Reading (before, such sites were sent to the home page). An address on another host is ignored (`wp_validate_redirect()`).
+- Hide user names, author pages "Redirect to the blog page": a Blog page choice. Offered: the posts page of Settings → Reading, pages whose template file/name or address says blog, posts, news, articles or journal, pages with a Query Loop block, the home page, and another address on this site (typing it selects that option; an address on another host is refused and the previous one kept). Saved as the page ID, so a new page address keeps working. Before the first save the old behaviour stays (posts page or home). `helloadmin_guard_blog_url` filter runs after the choice (`wp_validate_redirect()`).
 
 ## [0.9.1] - 2026-12-07
 

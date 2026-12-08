@@ -37,6 +37,28 @@ class User_Enumeration extends Feature {
 	const AUTHORS_404 = '404';
 
 	/**
+	 * Blog address choice: the home page.
+	 */
+	const BLOG_HOME = 'home';
+
+	/**
+	 * Blog address choice: the address typed in the blog_custom field.
+	 */
+	const BLOG_CUSTOM = 'custom';
+
+	/**
+	 * Words in a page template file name or a page address that suggest a list of posts.
+	 */
+	const BLOG_WORDS = 'blog posts news articles journal';
+
+	/**
+	 * Blog pages found on this request (see blog_candidates()).
+	 *
+	 * @var array<string, string>|null
+	 */
+	private static $candidates = null;
+
+	/**
 	 * {@inheritDoc}
 	 */
 	public function id() {
@@ -96,7 +118,151 @@ class User_Enumeration extends Feature {
 				),
 				'description' => __( 'With one author, /author/name/ only repeats the blog and shows the author address. With the last two options every /author/.../ address answers the same, whether such an author exists or not, and author links in the theme lead to the blog page. Logged-in users still see author pages.', 'helloadmin-guard' ),
 			),
+			'blog_page'    => array(
+				'label'       => __( 'Blog page', 'helloadmin-guard' ),
+				'type'        => 'radio',
+				'default'     => self::default_blog_choice(),
+				'options'     => self::blog_candidates() + array(
+					self::BLOG_HOME   => __( 'Home page', 'helloadmin-guard' ) . ' – ' . self::path_of( home_url( '/' ) ),
+					self::BLOG_CUSTOM => __( 'Other address (in the field below)', 'helloadmin-guard' ),
+				),
+				'description' => __( 'Where "Redirect to the blog page" leads. Found on this site: the posts page from Settings → Reading, pages whose template or address says blog, posts, news or articles, and pages with a Query Loop block.', 'helloadmin-guard' ),
+			),
+			'blog_custom'  => array(
+				'label'       => __( 'Other blog address', 'helloadmin-guard' ),
+				'type'        => 'text',
+				'default'     => '',
+				'description' => __( 'An address on this site, for example /articles/. Typing here selects "Other address".', 'helloadmin-guard' ),
+			),
 		);
+	}
+
+	/**
+	 * Pages that look like the blog, as choices for the blog_page field: "page:ID" => "Title – /path/ (why)".
+	 * The posts page of Settings → Reading comes first. Saved as the page ID, so a new page address still works.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function blog_candidates() {
+		if ( null !== self::$candidates ) {
+			return self::$candidates;
+		}
+		$found = array();
+		$posts = (int) get_option( 'page_for_posts' );
+		if ( 'page' === get_option( 'show_on_front' ) && $posts && 'publish' === get_post_status( $posts ) ) {
+			$found[ $posts ] = __( 'posts page in Settings → Reading', 'helloadmin-guard' );
+		}
+
+		$words     = explode( ' ', self::BLOG_WORDS );
+		$templates = wp_get_theme()->get_page_templates( null, 'page' );
+		foreach ( $templates as $file => $name ) {
+			if ( ! preg_match( '/(^|[^a-z])(' . implode( '|', $words ) . ')([^a-z]|$)/i', $file . ' ' . $name ) ) {
+				continue;
+			}
+			$ids = get_posts(
+				array(
+					'post_type'      => 'page',
+					'post_status'    => 'publish',
+					'meta_key'       => '_wp_page_template', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- settings page only, a few rows.
+					'meta_value'     => $file, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- same.
+					'fields'         => 'ids',
+					'posts_per_page' => 3,
+				)
+			);
+			foreach ( $ids as $id ) {
+				$found += array(
+					(int) $id => sprintf(
+						/* translators: %s: name of a page template, for example "Blog". */
+						__( 'page template "%s"', 'helloadmin-guard' ),
+						$name
+					),
+				);
+			}
+		}
+
+		$ids = get_posts(
+			array(
+				'post_type'      => 'page',
+				'post_status'    => 'publish',
+				'post_name__in'  => $words,
+				'fields'         => 'ids',
+				'posts_per_page' => 5,
+			)
+		);
+		foreach ( $ids as $id ) {
+			$found += array( (int) $id => __( 'page address', 'helloadmin-guard' ) );
+		}
+
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- settings page only, cached for the request.
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish' AND post_content LIKE %s LIMIT 3", '%' . $wpdb->esc_like( '<!-- wp:query ' ) . '%' ) );
+		foreach ( $ids as $id ) {
+			$found += array( (int) $id => __( 'Query Loop block', 'helloadmin-guard' ) );
+		}
+
+		self::$candidates = array();
+		foreach ( array_slice( $found, 0, 6, true ) as $id => $why ) {
+			$title                             = get_the_title( $id );
+			self::$candidates[ 'page:' . $id ] = ( '' !== $title ? $title : '#' . $id ) . ' – ' . self::path_of( (string) get_permalink( $id ) ) . ' (' . $why . ')';
+		}
+		return self::$candidates;
+	}
+
+	/**
+	 * Choice used until the admin picks one: the first page found, else the home page.
+	 *
+	 * @return string
+	 */
+	private static function default_blog_choice() {
+		$found = self::blog_candidates();
+		return $found ? (string) key( $found ) : self::BLOG_HOME;
+	}
+
+	/**
+	 * Path part of an address on this site, for labels.
+	 *
+	 * @param string $url Address.
+	 * @return string
+	 */
+	private static function path_of( $url ) {
+		$path = (string) wp_parse_url( $url, PHP_URL_PATH );
+		return '' !== $path ? $path : '/';
+	}
+
+	/**
+	 * An address typed in the blog_custom field as a path on this site, or an empty string when it is not one.
+	 *
+	 * @param string $value Typed address: /path/ or a full address on this site.
+	 * @return string
+	 */
+	public static function clean_blog_path( $value ) {
+		$value = trim( wp_strip_all_tags( $value, true ) );
+		if ( '' === $value ) {
+			return '';
+		}
+		// "articles/" without a scheme: a path on this site.
+		if ( '/' !== $value[0] && false === strpos( $value, '://' ) ) {
+			$value = '/' . $value;
+		}
+		if ( '/' !== $value[0] ) {
+			$host = wp_parse_url( $value, PHP_URL_HOST );
+			$home = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
+			if ( ! is_string( $host ) || ! is_string( $home ) || strtolower( $host ) !== strtolower( $home ) ) {
+				return '';
+			}
+			$path  = (string) wp_parse_url( $value, PHP_URL_PATH );
+			$query = (string) wp_parse_url( $value, PHP_URL_QUERY );
+			$value = ( '' !== $path ? $path : '/' ) . ( '' !== $query ? '?' . $query : '' );
+		}
+		// "//host" would be another site; the path stays relative to the home page (WordPress in a folder).
+		if ( 0 === strpos( $value, '//' ) || preg_match( '/[\\\\\s<>"]/', $value ) ) {
+			return '';
+		}
+		$base = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+		if ( '/' !== $base && 0 === strpos( $value, rtrim( $base, '/' ) . '/' ) ) {
+			$value = substr( $value, strlen( rtrim( $base, '/' ) ) );
+		}
+		return $value;
 	}
 
 	/**
@@ -107,8 +273,27 @@ class User_Enumeration extends Feature {
 	 * @return string
 	 */
 	public function sanitize_field( $field, $value ) {
-		unset( $field );
-		return in_array( $value, array( self::AUTHORS_BLOG, self::AUTHORS_404 ), true ) ? (string) $value : self::AUTHORS_KEEP;
+		$value = is_scalar( $value ) ? (string) $value : '';
+		if ( 'blog_page' === $field ) {
+			if ( in_array( $value, array( self::BLOG_HOME, self::BLOG_CUSTOM ), true ) ) {
+				return $value;
+			}
+			// A found page, or any published page by ID (a page found before keeps working after its template changes).
+			return preg_match( '/^page:([0-9]+)$/', $value, $m ) && 'page' === get_post_type( (int) $m[1] ) ? $value : self::default_blog_choice();
+		}
+		if ( 'blog_custom' === $field ) {
+			$path = self::clean_blog_path( $value );
+			if ( '' === $path && '' !== trim( $value ) ) {
+				// Like the login address: a refused value keeps the previous one and says why.
+				if ( function_exists( 'add_settings_error' ) ) {
+					add_settings_error( Settings::OPTION, 'helloadmin_guard_blog_custom', __( 'The other blog address must be an address on this site, for example /articles/. The previous one is kept.', 'helloadmin-guard' ) );
+				}
+				$stored = get_option( Settings::OPTION, array() );
+				$path   = isset( $stored['fields'][ $this->id() ]['blog_custom'] ) && is_string( $stored['fields'][ $this->id() ]['blog_custom'] ) ? $stored['fields'][ $this->id() ]['blog_custom'] : '';
+			}
+			return $path;
+		}
+		return in_array( $value, array( self::AUTHORS_BLOG, self::AUTHORS_404 ), true ) ? $value : self::AUTHORS_KEEP;
 	}
 
 	/**
@@ -216,8 +401,8 @@ class User_Enumeration extends Feature {
 	}
 
 	/**
-	 * The blog page: the posts page when the front page is a static page, else the home page, then the
-	 * helloadmin_guard_blog_url filter. As the author_link
+	 * The blog page chosen in the Blog page field (posts page, a found page, the home page or another address on this
+	 * site), then the helloadmin_guard_blog_url filter. As the author_link
 	 * filter it replaces author links for visitors only.
 	 *
 	 * @param string $link Author link when used as a filter.
@@ -228,17 +413,26 @@ class User_Enumeration extends Feature {
 		if ( '' !== $link && ( is_admin() || is_user_logged_in() ) ) {
 			return $link;
 		}
-		$url   = home_url( '/' );
-		$posts = (int) get_option( 'page_for_posts' );
-		if ( 'page' === get_option( 'show_on_front' ) && $posts && get_permalink( $posts ) ) {
-			$url = (string) get_permalink( $posts );
+		$url    = home_url( '/' );
+		$choice = $this->saved_value( 'blog_page', '' );
+		if ( '' === $choice ) {
+			// Never saved since 0.9.2: same as before, the posts page of Settings → Reading or the home page.
+			$posts  = (int) get_option( 'page_for_posts' );
+			$choice = 'page' === get_option( 'show_on_front' ) && $posts ? 'page:' . $posts : self::BLOG_HOME;
+		}
+		if ( self::BLOG_CUSTOM === $choice ) {
+			$path = $this->saved_value( 'blog_custom', '' );
+			if ( '' !== $path ) {
+				$url = home_url( $path );
+			}
+		} elseif ( preg_match( '/^page:([0-9]+)$/', $choice, $m ) && 'publish' === get_post_status( (int) $m[1] ) ) {
+			$url = (string) get_permalink( (int) $m[1] );
 		}
 		/**
-		 * Filters the blog address that author pages and author links lead to. Use it when the theme shows the
-		 * posts on its own page (a page template) instead of the posts page set in Settings → Reading.
+		 * Filters the blog address that author pages and author links lead to, after the Blog page choice.
 		 * An address on another site is ignored.
 		 *
-		 * @param string $url Posts page, or the home page when none is set.
+		 * @param string $url Chosen blog address.
 		 */
 		$filtered = apply_filters( 'helloadmin_guard_blog_url', $url );
 		return (string) wp_validate_redirect( is_string( $filtered ) ? $filtered : '', $url );

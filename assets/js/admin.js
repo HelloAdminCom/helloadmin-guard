@@ -474,3 +474,17 @@ function hagScrollToTop( element, done ) {
 		update();
 	} );
 }() );
+
+/* Hide user names: typing another blog address selects "Other address" in the Blog page choice. */
+( function () {
+	var field = document.getElementById( 'hag-user-enumeration-blog-custom' );
+	if ( ! field ) {
+		return;
+	}
+	field.addEventListener( 'input', function () {
+		var custom = document.querySelector( 'input[type="radio"][name="helloadmin_guard_settings[fields][user_enumeration][blog_page]"][value="custom"]' );
+		if ( custom && '' !== field.value.trim() ) {
+			custom.checked = true;
+		}
+	} );
+}() );
