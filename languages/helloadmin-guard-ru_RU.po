@@ -3573,17 +3573,8 @@ msgid "Answer \"not found\""
 msgstr "Отвечать «не найдено»"
 
 #: includes/features/class-user-enumeration.php:97
-msgid ""
-"With one author, /author/name/ only repeats the blog and shows the author "
-"address. With the last two options every /author/.../ address answers the "
-"same, whether such an author exists or not, and author links in the theme "
-"lead to the blog page. Logged-in users still see author pages."
-msgstr ""
-"Когда автор один, /author/имя/ только повторяет блог и показывает адрес "
-"автора. С двумя последними вариантами каждый адрес /author/.../ отвечает "
-"одинаково, есть такой автор или нет, а ссылки на автора в теме ведут на "
-"страницу блога. Авторизованные пользователи видят страницы авторов как "
-"раньше."
+msgid "The address /author/name/ shows bots the user name, and it often matches the login. A login is half of what a bot needs to guess a password. On a blog with one author this page only repeats the blog, so hiding it costs visitors nothing. With the last two options every /author/.../ address answers the same way, real or made up, so a bot cannot check which names exist. Author links in the theme lead to the blog page. While logged in, you see author pages as before."
+msgstr "Адрес /author/имя/ показывает ботам имя пользователя, и часто оно совпадает с логином. Логин – это половина того, что боту нужно для подбора пароля. Если у блога один автор, эта страница только повторяет блог, поэтому посетители ничего не теряют, если её скрыть. С двумя последними вариантами любой адрес /author/.../ отвечает одинаково, настоящий или выдуманный, и бот не может проверить, какие имена существуют. Ссылки на автора в теме ведут на страницу блога. Когда вы вошли в админку, страницы авторов видны как раньше."
 
 #: includes/features/class-user-enumeration.php:249
 msgid "<strong>Error:</strong> Wrong username or password."

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-08 10:09+0000\n"
+"POT-Creation-Date: 2026-12-08 10:14+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -2037,7 +2037,7 @@ msgid "Answer \"not found\""
 msgstr ""
 
 #: includes/features/class-user-enumeration.php:119
-msgid "With one author, /author/name/ only repeats the blog and shows the author address. With the last two options every /author/.../ address answers the same, whether such an author exists or not, and author links in the theme lead to the blog page. Logged-in users still see author pages."
+msgid "The address /author/name/ shows bots the user name, and it often matches the login. A login is half of what a bot needs to guess a password. On a blog with one author this page only repeats the blog, so hiding it costs visitors nothing. With the last two options every /author/.../ address answers the same way, real or made up, so a bot cannot check which names exist. Author links in the theme lead to the blog page. While logged in, you see author pages as before."
 msgstr ""
 
 #: includes/features/class-user-enumeration.php:122

@@ -116,7 +116,7 @@ class User_Enumeration extends Feature {
 					self::AUTHORS_BLOG => __( 'Redirect to the blog page (recommended if the blog has one author)', 'helloadmin-guard' ),
 					self::AUTHORS_404  => __( 'Answer "not found"', 'helloadmin-guard' ),
 				),
-				'description' => __( 'With one author, /author/name/ only repeats the blog and shows the author address. With the last two options every /author/.../ address answers the same, whether such an author exists or not, and author links in the theme lead to the blog page. Logged-in users still see author pages.', 'helloadmin-guard' ),
+				'description' => __( 'The address /author/name/ shows bots the user name, and it often matches the login. A login is half of what a bot needs to guess a password. On a blog with one author this page only repeats the blog, so hiding it costs visitors nothing. With the last two options every /author/.../ address answers the same way, real or made up, so a bot cannot check which names exist. Author links in the theme lead to the blog page. While logged in, you see author pages as before.', 'helloadmin-guard' ),
 			),
 			'blog_page'    => array(
 				'label'       => __( 'Blog page', 'helloadmin-guard' ),
