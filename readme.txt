@@ -4,7 +4,7 @@ Tags: hardening, security-headers, xml-rpc, hide-login, user-enumeration
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.9.1
+Stable tag: 0.9.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -149,6 +149,12 @@ No. It makes no requests to outside servers. The e-mail settings send their mess
 4. The welcome message on the first visit to the settings page.
 
 == Changelog ==
+
+= 0.9.2 =
+* Hide user names: with "Redirect to the blog page" you choose where author pages lead. The plugin offers the posts page from Settings → Reading, pages that look like the blog (by template, address or a Query Loop block) and the home page, or you type another address on this site. Before, a blog made with a page template sent visitors to the home page.
+* The Blog page choice shows only while "Redirect to the blog page" is selected.
+* Author pages for visitors: the options say which one fits a blog with several authors and with one, and the description explains why the author address matters.
+* Ukrainian and Russian translations of the new texts.
 
 = 0.9.1 =
 * REST API only for logged-in users, second mode: a public plugin route keeps working when a visitor types it in other letter case (/My-Plugin/v1/...), like in WordPress itself; the browser's OPTIONS check is matched the same way WordPress matches it.
