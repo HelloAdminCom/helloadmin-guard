@@ -216,7 +216,8 @@ class User_Enumeration extends Feature {
 	}
 
 	/**
-	 * The blog page: the posts page when the front page is a static page, else the home page. As the author_link
+	 * The blog page: the posts page when the front page is a static page, else the home page, then the
+	 * helloadmin_guard_blog_url filter. As the author_link
 	 * filter it replaces author links for visitors only.
 	 *
 	 * @param string $link Author link when used as a filter.
@@ -227,14 +228,20 @@ class User_Enumeration extends Feature {
 		if ( '' !== $link && ( is_admin() || is_user_logged_in() ) ) {
 			return $link;
 		}
+		$url   = home_url( '/' );
 		$posts = (int) get_option( 'page_for_posts' );
-		if ( 'page' === get_option( 'show_on_front' ) && $posts ) {
-			$url = get_permalink( $posts );
-			if ( $url ) {
-				return $url;
-			}
+		if ( 'page' === get_option( 'show_on_front' ) && $posts && get_permalink( $posts ) ) {
+			$url = (string) get_permalink( $posts );
 		}
-		return home_url( '/' );
+		/**
+		 * Filters the blog address that author pages and author links lead to. Use it when the theme shows the
+		 * posts on its own page (a page template) instead of the posts page set in Settings → Reading.
+		 * An address on another site is ignored.
+		 *
+		 * @param string $url Posts page, or the home page when none is set.
+		 */
+		$filtered = apply_filters( 'helloadmin_guard_blog_url', $url );
+		return (string) wp_validate_redirect( is_string( $filtered ) ? $filtered : '', $url );
 	}
 
 	/**

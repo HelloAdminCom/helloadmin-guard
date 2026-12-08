@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Hide user names, author pages "Redirect to the blog page": `helloadmin_guard_blog_url` filter for themes that show the blog on a page template instead of the posts page of Settings → Reading (before, such sites were sent to the home page). An address on another host is ignored (`wp_validate_redirect()`).
+
 ## [0.9.1] - 2026-12-07
 
 ### Fixed
