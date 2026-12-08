@@ -3561,12 +3561,12 @@ msgid "Author pages for visitors"
 msgstr "Страницы авторов для посетителей"
 
 #: includes/features/class-user-enumeration.php:93
-msgid "Keep them (sites with several authors)"
-msgstr "Оставить (сайты с несколькими авторами)"
+msgid "Keep them (recommended if the blog has several authors)"
+msgstr "Оставить (рекомендуем, если у блога несколько авторов)"
 
 #: includes/features/class-user-enumeration.php:94
-msgid "Redirect to the blog page (blogs with one author)"
-msgstr "Перенаправлять на страницу блога (блоги с одним автором)"
+msgid "Redirect to the blog page (recommended if the blog has one author)"
+msgstr "Перенаправлять на страницу блога (рекомендуем, если у блога один автор)"
 
 #: includes/features/class-user-enumeration.php:95
 msgid "Answer \"not found\""

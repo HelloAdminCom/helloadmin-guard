@@ -112,8 +112,8 @@ class User_Enumeration extends Feature {
 				'type'        => 'radio',
 				'default'     => self::AUTHORS_KEEP,
 				'options'     => array(
-					self::AUTHORS_KEEP => __( 'Keep them (sites with several authors)', 'helloadmin-guard' ),
-					self::AUTHORS_BLOG => __( 'Redirect to the blog page (blogs with one author)', 'helloadmin-guard' ),
+					self::AUTHORS_KEEP => __( 'Keep them (recommended if the blog has several authors)', 'helloadmin-guard' ),
+					self::AUTHORS_BLOG => __( 'Redirect to the blog page (recommended if the blog has one author)', 'helloadmin-guard' ),
 					self::AUTHORS_404  => __( 'Answer "not found"', 'helloadmin-guard' ),
 				),
 				'description' => __( 'With one author, /author/name/ only repeats the blog and shows the author address. With the last two options every /author/.../ address answers the same, whether such an author exists or not, and author links in the theme lead to the blog page. Logged-in users still see author pages.', 'helloadmin-guard' ),
