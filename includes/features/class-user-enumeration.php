@@ -126,12 +126,14 @@ class User_Enumeration extends Feature {
 					self::BLOG_HOME   => __( 'Home page', 'helloadmin-guard' ) . ' – ' . self::path_of( home_url( '/' ) ),
 					self::BLOG_CUSTOM => __( 'Other address (in the field below)', 'helloadmin-guard' ),
 				),
+				'show_when'   => array( 'author_pages' => self::AUTHORS_BLOG ),
 				'description' => __( 'Where "Redirect to the blog page" leads. Found on this site: the posts page from Settings → Reading, pages whose template or address says blog, posts, news or articles, and pages with a Query Loop block.', 'helloadmin-guard' ),
 			),
 			'blog_custom'  => array(
 				'label'       => __( 'Other blog address', 'helloadmin-guard' ),
 				'type'        => 'text',
 				'default'     => '',
+				'show_when'   => array( 'author_pages' => self::AUTHORS_BLOG ),
 				'description' => __( 'An address on this site, for example /articles/. Typing here selects "Other address".', 'helloadmin-guard' ),
 			),
 		);

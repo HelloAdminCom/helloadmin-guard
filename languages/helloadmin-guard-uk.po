@@ -3568,3 +3568,49 @@ msgstr "<strong>Помилка:</strong> неправильне ім’я кор
 #: includes/features/class-user-enumeration.php:309
 msgid "Sorry, you are not allowed to list users."
 msgstr "Вибачте, вам не дозволено переглядати список користувачів."
+
+#: includes/features/class-user-enumeration.php
+msgid "An address on this site, for example /articles/. Typing here selects \"Other address\"."
+msgstr "Адреса на цьому сайті, наприклад /articles/. Якщо почати вводити її тут, вибирається «Інша адреса»."
+
+#: includes/features/class-user-enumeration.php
+msgid "Blog page"
+msgstr "Сторінка блогу"
+
+#: includes/features/class-user-enumeration.php
+msgid "Home page"
+msgstr "Головна сторінка"
+
+#: includes/features/class-user-enumeration.php
+msgid "Other address (in the field below)"
+msgstr "Інша адреса (у полі нижче)"
+
+#: includes/features/class-user-enumeration.php
+msgid "Other blog address"
+msgstr "Інша адреса блогу"
+
+#: includes/features/class-user-enumeration.php
+msgid "Query Loop block"
+msgstr "блок «Цикл запитів»"
+
+#: includes/features/class-user-enumeration.php
+msgid "The other blog address must be an address on this site, for example /articles/. The previous one is kept."
+msgstr "Інша адреса блогу має бути адресою на цьому сайті, наприклад /articles/. Залишено попередню."
+
+#: includes/features/class-user-enumeration.php
+msgid "Where \"Redirect to the blog page\" leads. Found on this site: the posts page from Settings → Reading, pages whose template or address says blog, posts, news or articles, and pages with a Query Loop block."
+msgstr "Куди веде «Переспрямовувати на сторінку блогу». Шукаються на цьому сайті: сторінка записів з «Налаштування → Читання», сторінки, у шаблоні чи адресі яких є blog, posts, news або articles, і сторінки з блоком «Цикл запитів»."
+
+#: includes/features/class-user-enumeration.php
+msgid "page address"
+msgstr "адреса сторінки"
+
+#: includes/features/class-user-enumeration.php
+#. translators: %s: name of a page template, for example "Blog".
+#, php-format
+msgid "page template \"%s\""
+msgstr "шаблон сторінки «%s»"
+
+#: includes/features/class-user-enumeration.php
+msgid "posts page in Settings → Reading"
+msgstr "сторінка записів у «Налаштування → Читання»"

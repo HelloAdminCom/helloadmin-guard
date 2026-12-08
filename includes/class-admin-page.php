@@ -523,8 +523,9 @@ class Admin_Page {
 		$fields    = $feature->fields();
 		$last_hint = '';
 		foreach ( $fields as $field => $args ) {
-			// Hints of checkboxes are short notes next to them; "Learn more" never goes there.
-			if ( ! empty( $args['description'] ) && ( ! isset( $args['type'] ) || 'checkbox' !== $args['type'] ) ) {
+			// Hints of checkboxes are short notes next to them; "Learn more" never goes there, nor to a field that
+			// hides with show_when (the link would hide with it).
+			if ( ! empty( $args['description'] ) && ( ! isset( $args['type'] ) || 'checkbox' !== $args['type'] ) && empty( $args['show_when'] ) ) {
 				$last_hint = $field;
 			}
 		}
@@ -542,6 +543,16 @@ class Admin_Page {
 		foreach ( $fields as $field => $args ) {
 			$field_id = $html . '-' . str_replace( '_', '-', $field );
 			$has_hint = ! empty( $args['description'] );
+			// 'show_when' => array( radio field => value ): the field shows only while that option is chosen (admin.js).
+			// Without JavaScript it stays visible.
+			$when = '';
+			if ( ! empty( $args['show_when'] ) && is_array( $args['show_when'] ) ) {
+				$when = sprintf(
+					' data-hag-when-name="%s" data-hag-when-value="%s"',
+					esc_attr( Settings::OPTION . '[fields][' . $id . '][' . (string) key( $args['show_when'] ) . ']' ),
+					esc_attr( (string) current( $args['show_when'] ) )
+				);
+			}
 			if ( isset( $args['type'] ) && 'checkbox' === $args['type'] ) {
 				if ( ! empty( $args['group'] ) ) {
 					$this->render_checkbox_group( $feature, $field, $html );
@@ -551,10 +562,11 @@ class Admin_Page {
 			if ( isset( $args['type'] ) && 'radio' === $args['type'] && ! empty( $args['options'] ) && is_array( $args['options'] ) ) {
 				$current = $this->settings->field( $id, $field, $args['default'] );
 				printf(
-					'<dt class="hag-field-label" id="%1$s-label">%2$s</dt><dd><fieldset class="hag-radios" aria-labelledby="%1$s-label"%3$s>',
+					'<dt class="hag-field-label" id="%1$s-label"%4$s>%2$s</dt><dd%4$s><fieldset class="hag-radios" aria-labelledby="%1$s-label"%3$s>',
 					esc_attr( $field_id ),
 					esc_html( $args['label'] ),
-					$has_hint ? ' aria-describedby="' . esc_attr( $field_id . '-help' ) . '"' : ''
+					$has_hint ? ' aria-describedby="' . esc_attr( $field_id . '-help' ) . '"' : '',
+					$when // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped above.
 				);
 				foreach ( $args['options'] as $value => $label ) {
 					printf(
@@ -578,12 +590,13 @@ class Admin_Page {
 				continue;
 			}
 			printf(
-				'<dt class="hag-field-label"><label for="%1$s">%2$s</label></dt><dd><input type="text" class="hag-input" id="%1$s" name="%3$s" value="%4$s"%5$s>',
+				'<dt class="hag-field-label"%6$s><label for="%1$s">%2$s</label></dt><dd%6$s><input type="text" class="hag-input" id="%1$s" name="%3$s" value="%4$s"%5$s>',
 				esc_attr( $field_id ),
 				esc_html( $args['label'] ),
 				esc_attr( Settings::OPTION . '[fields][' . $id . '][' . $field . ']' ),
 				esc_attr( $this->settings->field( $id, $field, $args['default'] ) ),
-				$has_hint ? ' aria-describedby="' . esc_attr( $field_id . '-help' ) . '"' : ''
+				$has_hint ? ' aria-describedby="' . esc_attr( $field_id . '-help' ) . '"' : '',
+				$when // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped above.
 			);
 			if ( $has_hint ) {
 				printf(

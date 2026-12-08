@@ -1,30 +1,18 @@
-# Copyright (C) 2026 HelloAdmin
+# Copyright (C) HelloAdmin
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: HelloAdmin Guard 0.9.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/helloadmin-guard\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"Project-Id-Version: HelloAdmin Guard\n"
+"Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
+"POT-Creation-Date: 2026-12-08 10:04+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04T11:05:55+02:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: helloadmin-guard\n"
 
 #. Plugin Name of the plugin
-#: helloadmin-guard.php
-#: includes/class-admin-page.php:105
-#: includes/class-admin-page.php:375
-#: includes/class-site-health.php:51
+#: helloadmin-guard.php includes/class-admin-page.php:105 includes/class-admin-page.php:375 includes/class-site-health.php:51
 msgid "HelloAdmin Guard"
-msgstr ""
-
-#. Plugin URI of the plugin
-#: helloadmin-guard.php
-msgid "https://github.com/HelloAdminCom/helloadmin-guard"
 msgstr ""
 
 #. Description of the plugin
@@ -32,25 +20,12 @@ msgstr ""
 msgid "WordPress security hardening without upsells. Every setting explains what it does, what may break and how to undo it."
 msgstr ""
 
-#. Author of the plugin
-#: helloadmin-guard.php
-msgid "HelloAdmin"
-msgstr ""
-
-#. Author URI of the plugin
-#: helloadmin-guard.php
-msgid "https://helloadmin.com/"
-msgstr ""
-
 #. translators: 1: site name and address, 2: tab and setting name, 3: date and time.
-#: includes/class-admin-page.php:73
-#: includes/class-feature.php:514
-#: includes/features/class-old-plugins.php:389
+#: includes/class-admin-page.php:73 includes/class-feature.php:514 includes/features/class-old-plugins.php:389
 msgid "General"
 msgstr ""
 
-#: includes/class-admin-page.php:74
-#: includes/class-feature.php:514
+#: includes/class-admin-page.php:74 includes/class-feature.php:514
 msgid "Advanced"
 msgstr ""
 
@@ -103,186 +78,185 @@ msgstr ""
 msgid "Learn more"
 msgstr ""
 
-#: includes/class-admin-page.php:533
+#: includes/class-admin-page.php:534
 msgid "Description"
 msgstr ""
 
-#: includes/class-admin-page.php:534
+#: includes/class-admin-page.php:535
 msgid "Downsides"
 msgstr ""
 
-#: includes/class-admin-page.php:537
+#: includes/class-admin-page.php:538
 msgid "How to undo"
 msgstr ""
 
-#: includes/class-admin-page.php:605
+#: includes/class-admin-page.php:618
 msgid "I do not need this on this site (it stops counting as an open gap)"
 msgstr ""
 
-#: includes/class-admin-page.php:615
-#: includes/class-card-view.php:101
+#: includes/class-admin-page.php:628 includes/class-card-view.php:101
 msgid "Details"
 msgstr ""
 
-#: includes/class-admin-page.php:721
+#: includes/class-admin-page.php:735
 msgid "high risk"
 msgstr ""
 
-#: includes/class-admin-page.php:722
+#: includes/class-admin-page.php:736
 msgid "medium risk"
 msgstr ""
 
-#: includes/class-admin-page.php:723
+#: includes/class-admin-page.php:737
 msgid "low risk"
 msgstr ""
 
-#: includes/class-admin-page.php:727
+#: includes/class-admin-page.php:741
 msgid "Closed by this plugin"
 msgstr ""
 
-#: includes/class-admin-page.php:729
+#: includes/class-admin-page.php:743
 msgid "Not working"
 msgstr ""
 
-#: includes/class-admin-page.php:729
+#: includes/class-admin-page.php:743
 msgid "The setting is on, but the last check still found this gap open. Server rules may not work on this server, or another plugin undoes the setting."
 msgstr ""
 
 #. translators: %s: what closes the gap, for example "wp-config.php (DISALLOW_FILE_EDIT)".
-#: includes/class-admin-page.php:735
+#: includes/class-admin-page.php:749
 #, php-format
 msgid "Closed by %s. You can leave this off."
 msgstr ""
 
 #. translators: %s: names of active security plugins.
-#: includes/class-admin-page.php:738
+#: includes/class-admin-page.php:752
 #, php-format
 msgid "Probably by %s, the theme or the server settings. You can leave this off."
 msgstr ""
 
-#: includes/class-admin-page.php:740
+#: includes/class-admin-page.php:754
 msgid "By the theme, the server settings or another plugin. You can leave this off."
 msgstr ""
 
-#: includes/class-admin-page.php:742
+#: includes/class-admin-page.php:756
 msgid "Already closed"
 msgstr ""
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-admin-page.php:745
+#: includes/class-admin-page.php:759
 #, php-format
 msgid "Open, %s"
 msgstr ""
 
-#: includes/class-admin-page.php:747
+#: includes/class-admin-page.php:761
 msgid "Not needed"
 msgstr ""
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-admin-page.php:750
+#: includes/class-admin-page.php:764
 #, php-format
 msgid "Off, %s"
 msgstr ""
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-admin-page.php:753
+#: includes/class-admin-page.php:767
 #, php-format
 msgid "Not checked yet, %s"
 msgstr ""
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-admin-page.php:753
+#: includes/class-admin-page.php:767
 #, php-format
 msgid "Cannot be checked, %s"
 msgstr ""
 
-#: includes/class-admin-page.php:766
+#: includes/class-admin-page.php:780
 msgid "Checking what your site answers to visitors..."
 msgstr ""
 
 #. translators: %s: time since the last check, for example "5 minutes".
-#: includes/class-admin-page.php:769
+#: includes/class-admin-page.php:783
 #, php-format
 msgid "Last check: %s ago."
 msgstr ""
 
-#: includes/class-admin-page.php:774
+#: includes/class-admin-page.php:788
 msgid "Check again"
 msgstr ""
 
-#: includes/class-admin-page.php:790
+#: includes/class-admin-page.php:804
 msgid "Optional: the same for Nginx, to add to the server block"
 msgstr ""
 
-#: includes/class-admin-page.php:790
+#: includes/class-admin-page.php:804
 msgid "Rules to add to the server block, above the PHP location"
 msgstr ""
 
-#: includes/class-admin-page.php:794
+#: includes/class-admin-page.php:808
 msgid "Also added to .htaccess, so the server answers before PHP starts"
 msgstr ""
 
-#: includes/class-admin-page.php:794
+#: includes/class-admin-page.php:808
 msgid "Optional: the same in .htaccess, to add by hand"
 msgstr ""
 
-#: includes/class-admin-page.php:796
+#: includes/class-admin-page.php:810
 msgid "Rules to add to .htaccess by hand"
 msgstr ""
 
-#: includes/class-admin-page.php:796
+#: includes/class-admin-page.php:810
 msgid "Rules the plugin adds to .htaccess"
 msgstr ""
 
-#: includes/class-admin-page.php:801
+#: includes/class-admin-page.php:815
 msgid "This setting needs Apache, LiteSpeed or Nginx."
 msgstr ""
 
-#: includes/class-admin-page.php:824
+#: includes/class-admin-page.php:838
 msgid "Some settings on this tab write rules into the .htaccess file in the site root. Before every change the plugin keeps a copy of the file and then opens your home page; if the page answers with a server error, the old file is put back."
 msgstr ""
 
-#: includes/class-admin-page.php:826
+#: includes/class-admin-page.php:840
 msgid "WordPress cannot write the .htaccess file on this site, so the rules below cannot be switched on here. Copy them into .htaccess by hand, or ask your host to make the file writable."
 msgstr ""
 
-#: includes/class-admin-page.php:828
+#: includes/class-admin-page.php:842
 msgid "This site runs on Nginx, which does not read .htaccess files. Copy the rules from each card into the server block of your site, or send them to your host."
 msgstr ""
 
-#: includes/class-admin-page.php:830
+#: includes/class-admin-page.php:844
 msgid "The server rules below need Apache, LiteSpeed or Nginx."
 msgstr ""
 
-#: includes/class-admin-page.php:842
+#: includes/class-admin-page.php:856
 msgid "HelloAdmin Guard is free and will stay free."
 msgstr ""
 
-#: includes/class-admin-page.php:843
+#: includes/class-admin-page.php:857
 msgid "No paid version, no locked settings, no ads, no calls to outside servers."
 msgstr ""
 
-#: includes/class-admin-page.php:844
+#: includes/class-admin-page.php:858
 msgid "Every setting tells you what it changes, what may break and how to turn it back, because a security setting you do not understand is a risk too."
 msgstr ""
 
-#: includes/class-admin-page.php:845
+#: includes/class-admin-page.php:859
 msgid "Need help with your site?"
 msgstr ""
 
-#: includes/class-admin-page.php:846
+#: includes/class-admin-page.php:860
 msgid "This plugin was built and is maintained by a developer with more than 10 years of experience with WordPress and WooCommerce. Is your site slow, showing errors, broken after an update or hacked? Need someone to look after it? Write to me."
 msgstr ""
 
-#: includes/class-admin-page.php:850
+#: includes/class-admin-page.php:864
 msgid "Contact HelloAdmin"
 msgstr ""
 
-#: includes/class-admin-page.php:852
+#: includes/class-admin-page.php:866
 msgid "Report a problem"
 msgstr ""
 
-#: includes/class-admin-page.php:854
+#: includes/class-admin-page.php:868
 msgid "Show the welcome message again"
 msgstr ""
 
@@ -308,13 +282,10 @@ msgstr ""
 
 #. translators: 1: number of sessions, 2: number of users, 3: number of application passwords.
 #: includes/class-cli.php:401
-#, php-format
 msgid "Done. Sessions ended: %1$d (users: %2$d). Application passwords deleted: %3$d."
 msgstr ""
 
-#: includes/class-emergency.php:59
-#: includes/class-user-names.php:93
-#: includes/class-user-names.php:366
+#: includes/class-emergency.php:59 includes/class-user-names.php:93 includes/class-user-names.php:367
 msgid "Sorry, you are not allowed to do this."
 msgstr ""
 
@@ -324,19 +295,16 @@ msgstr ""
 
 #. translators: 1: number of sessions, 2: number of users, 3: number of application passwords.
 #: includes/class-emergency.php:80
-#, php-format
 msgid "Done. Sessions ended: %1$d (users: %2$d). Application passwords deleted: %3$d. Your session in this browser is kept."
 msgstr ""
 
 #. translators: 1: site name and address, 2: user name.
 #: includes/class-emergency.php:153
-#, php-format
 msgid "On the site %1$s, \"**Log out everyone**\" of the HelloAdmin Guard plugin was run from WP-CLI as user %2$s."
 msgstr ""
 
 #. translators: 1: site name and address, 2: user name.
 #: includes/class-emergency.php:156
-#, php-format
 msgid "On the site %1$s, user %2$s pressed \"**Log out everyone**\" in the HelloAdmin Guard plugin."
 msgstr ""
 
@@ -354,8 +322,7 @@ msgstr ""
 msgid "Everyone was logged out"
 msgstr ""
 
-#: includes/class-emergency.php:172
-#: includes/class-plugin.php:353
+#: includes/class-emergency.php:172 includes/class-plugin.php:355
 msgid "This e-mail was sent by the HelloAdmin Guard plugin."
 msgstr ""
 
@@ -412,17 +379,12 @@ msgid "One more e-mail address besides the administration e-mail in Settings →
 msgstr ""
 
 #. translators: %s: user name.
-#: includes/class-feature.php:291
-#: includes/features/class-admin-alert.php:751
-#: includes/features/class-admin-alert.php:902
+#: includes/class-feature.php:291 includes/features/class-admin-alert.php:751 includes/features/class-admin-alert.php:902
 #, php-format
 msgid "user %s"
 msgstr ""
 
-#. translators: %s: user name.
-#: includes/class-feature.php:291
-#: includes/features/class-admin-alert.php:753
-#: includes/features/class-admin-alert.php:904
+#: includes/class-feature.php:291 includes/features/class-admin-alert.php:753 includes/features/class-admin-alert.php:904
 msgid "nobody logged in to WordPress (WP-CLI, a scheduled task or code)"
 msgstr ""
 
@@ -433,21 +395,13 @@ msgid "On the site %s, the HelloAdmin Guard plugin was deactivated. Its settings
 msgstr ""
 
 #. translators: %s: user name or a short explanation.
-#: includes/class-feature.php:299
-#: includes/features/class-admin-alert.php:542
-#: includes/features/class-admin-alert.php:584
-#: includes/features/class-admin-alert.php:721
-#: includes/features/class-admin-alert.php:922
+#: includes/class-feature.php:299 includes/features/class-admin-alert.php:542 includes/features/class-admin-alert.php:584 includes/features/class-admin-alert.php:721 includes/features/class-admin-alert.php:922
 #, php-format
 msgid "**Changed by:** %s"
 msgstr ""
 
 #. translators: %s: IP address.
-#: includes/class-feature.php:302
-#: includes/features/class-admin-alert.php:546
-#: includes/features/class-admin-alert.php:589
-#: includes/features/class-admin-alert.php:725
-#: includes/features/class-admin-alert.php:925
+#: includes/class-feature.php:302 includes/features/class-admin-alert.php:546 includes/features/class-admin-alert.php:589 includes/features/class-admin-alert.php:725 includes/features/class-admin-alert.php:925
 #, php-format
 msgid "**From IP address:** %s"
 msgstr ""
@@ -479,36 +433,33 @@ msgid "Turn this off and save: the plugin removes its lines from .htaccess. If t
 msgstr ""
 
 #. translators: %s: site name and address.
-#: includes/class-plugin.php:323
+#: includes/class-plugin.php:325
 #, php-format
 msgid "On the site %s, the WordPress salts in **wp-config.php** changed, or the database was moved to a site with other salts."
 msgstr ""
 
-#: includes/class-plugin.php:324
+#. translators: %s: site name and address.
+#: includes/class-plugin.php:326
 msgid "The HelloAdmin Guard plugin signs the lists it watches with the salts, so it saved them again with the new salts. Changes made at the same moment as the new salts cannot be told apart, so here is everything the alerts watch now."
 msgstr ""
 
-#: includes/class-plugin.php:341
+#: includes/class-plugin.php:343
 msgid "If you changed the salts or moved the database, nothing to do."
 msgstr ""
 
-#: includes/class-plugin.php:342
+#: includes/class-plugin.php:344
 msgid "**If not:** someone changed wp-config.php or the records of the plugin in the database. Check the lists above, change the passwords of all administrators and of the hosting."
 msgstr ""
 
-#: includes/class-plugin.php:347
-#: includes/features/class-admin-alert.php:500
-#: includes/features/class-admin-alert.php:790
-#: includes/features/class-admin-alert.php:934
+#: includes/class-plugin.php:349 includes/features/class-admin-alert.php:500 includes/features/class-admin-alert.php:790 includes/features/class-admin-alert.php:934
 msgid "Users → Administrators"
 msgstr ""
 
-#: includes/class-plugin.php:350
-#: includes/features/class-mu-plugins-watch.php:565
+#: includes/class-plugin.php:352 includes/features/class-mu-plugins-watch.php:565
 msgid "Plugins → Must-Use"
 msgstr ""
 
-#: includes/class-plugin.php:353
+#: includes/class-plugin.php:355
 msgid "The WordPress salts changed"
 msgstr ""
 
@@ -882,10 +833,10 @@ msgstr ""
 
 #. translators: 1: number of fixed users, 2: number of users in the list.
 #: includes/class-user-names.php:77
-#, php-format
 msgid "Fixed: %1$d of %2$d."
 msgstr ""
 
+#. translators: 1: number of fixed users, 2: number of users in the list.
 #: includes/class-user-names.php:78
 msgid "Done: logins no longer show for the users in this list."
 msgstr ""
@@ -899,82 +850,82 @@ msgid "The request failed. Reload the page and try again."
 msgstr ""
 
 #. translators: %d: number of users.
-#: includes/class-user-names.php:304
+#: includes/class-user-names.php:305
 #, php-format
 msgid "Users whose login shows on the site: %d."
 msgstr ""
 
-#: includes/class-user-names.php:305
+#. translators: %d: number of users.
+#: includes/class-user-names.php:306
 msgid "\"Fix\" sets the public name below, moves the author page to an address made from it (the old address answers \"not found\") and puts the new name on the user's old comments. The login and the password stay the same."
 msgstr ""
 
-#: includes/class-user-names.php:309
+#: includes/class-user-names.php:310
 msgid "User"
 msgstr ""
 
-#: includes/class-user-names.php:310
+#: includes/class-user-names.php:311
 msgid "Where the login shows"
 msgstr ""
 
-#: includes/class-user-names.php:311
+#: includes/class-user-names.php:312
 msgid "New public name"
 msgstr ""
 
-#: includes/class-user-names.php:315
+#: includes/class-user-names.php:316
 msgid "public name"
 msgstr ""
 
-#: includes/class-user-names.php:333
+#: includes/class-user-names.php:334
 msgid "(new)"
 msgstr ""
 
 #. translators: %s: user login.
-#: includes/class-user-names.php:337
+#: includes/class-user-names.php:338
 #, php-format
 msgid "New public name for %s"
 msgstr ""
 
-#: includes/class-user-names.php:341
+#: includes/class-user-names.php:342
 msgid "Fix"
 msgstr ""
 
 #. translators: %d: number of users.
-#: includes/class-user-names.php:348
+#: includes/class-user-names.php:349
 #, php-format
 msgid "Only the %d newest users with posts or comments were checked. Fix these, then reload: the next ones come up."
 msgstr ""
 
 #. translators: %d: number of users not shown.
-#: includes/class-user-names.php:352
+#: includes/class-user-names.php:353
 #, php-format
 msgid "And %d more. Fix these first, the list then shows the next ones."
 msgstr ""
 
-#: includes/class-user-names.php:397
+#: includes/class-user-names.php:398
 msgid "This user does not exist any more."
 msgstr ""
 
 #. translators: %s: user login.
-#: includes/class-user-names.php:402
+#: includes/class-user-names.php:403
 #, php-format
 msgid "Nothing was changed for %s: type a new public name first."
 msgstr ""
 
 #. translators: %s: user login.
-#: includes/class-user-names.php:406
+#: includes/class-user-names.php:407
 #, php-format
 msgid "Nothing was changed for %s: the new public name must not be the login."
 msgstr ""
 
 #. translators: %s: new author page address.
-#: includes/class-user-names.php:444
+#: includes/class-user-names.php:445
 #, php-format
 msgid "Author page: %s"
 msgstr ""
 
 #. translators: 1: user login, 2: new public name, 3: number of comments.
-#: includes/class-user-names.php:449
-#, php-format
+#: includes/class-user-names.php:450
 msgid "%1$s now shows as \"%2$s\". Comments updated: %3$d."
 msgid_plural "%1$s now shows as \"%2$s\". Comments updated: %3$d."
 msgstr[0] ""
@@ -1090,8 +1041,7 @@ msgstr ""
 msgid "The administrator \"%s\" was added in the last 7 days."
 msgstr ""
 
-#: includes/features/class-admin-alert.php:360
-#: includes/features/class-admin-alert.php:777
+#: includes/features/class-admin-alert.php:360 includes/features/class-admin-alert.php:777
 msgid "Administrators now:"
 msgstr ""
 
@@ -1105,21 +1055,18 @@ msgstr ""
 msgid "On the site %s, the record of administrator accounts that the HelloAdmin Guard plugin keeps was changed or removed outside the plugin, for example straight in the database. The plugin keeps the e-mail addresses of the administrators and a fingerprint of their passwords to notice when an existing administrator account is taken over, and cannot tell now whether an e-mail address or a password changed before that."
 msgstr ""
 
-#: includes/features/class-admin-alert.php:498
-#: includes/features/class-admin-alert.php:775
-#: includes/features/class-mu-plugins-watch.php:535
+#. translators: %s: site name and address.
+#: includes/features/class-admin-alert.php:498 includes/features/class-admin-alert.php:775 includes/features/class-mu-plugins-watch.php:535
 msgid "If you changed the WordPress salts in **wp-config.php** or moved the database to another site, this is expected."
 msgstr ""
 
 #. translators: 1: site name and address, 2: user name, 3: old e-mail address, 4: new e-mail address.
 #: includes/features/class-admin-alert.php:531
-#, php-format
 msgid "On the site %1$s, the e-mail address of user %2$s, %3$s, was changed to %4$s."
 msgstr ""
 
 #. translators: 1: site name and address, 2: user name.
 #: includes/features/class-admin-alert.php:535
-#, php-format
 msgid "On the site %1$s, **the password of user %2$s was changed.**"
 msgstr ""
 
@@ -1149,7 +1096,6 @@ msgstr ""
 
 #. translators: 1: old e-mail address, 2: new e-mail address.
 #: includes/features/class-admin-alert.php:582
-#, php-format
 msgid "On the site %1$s, the site e-mail address in \"**Settings → General**\" changed: it was %2$s, now it is %3$s. Security alerts and password reset links for the site go to this address."
 msgstr ""
 
@@ -1157,8 +1103,7 @@ msgstr ""
 msgid "If you did not make this change, set your address back in \"**Settings → General**\" and check the administrators."
 msgstr ""
 
-#: includes/features/class-admin-alert.php:594
-#: includes/features/class-admin-alert.php:731
+#: includes/features/class-admin-alert.php:594 includes/features/class-admin-alert.php:731
 msgid "Settings → General"
 msgstr ""
 
@@ -1182,7 +1127,6 @@ msgstr ""
 
 #. translators: 1: site name and address, 2: role name.
 #: includes/features/class-admin-alert.php:716
-#, php-format
 msgid "Anyone can now register on the site %1$s. New users get the role: %2$s."
 msgstr ""
 
@@ -1206,8 +1150,7 @@ msgstr ""
 msgid "Anyone can now register"
 msgstr ""
 
-#: includes/features/class-admin-alert.php:747
-#: includes/features/class-admin-alert.php:899
+#: includes/features/class-admin-alert.php:747 includes/features/class-admin-alert.php:899
 msgid "the regular check found it – the change was made outside WordPress (for example straight in the database) while this alert was on"
 msgstr ""
 
@@ -1415,13 +1358,11 @@ msgstr ""
 msgid "Turn off: Jetpack and other services that connect through XML-RPC, old desktop and mobile blogging apps and pingbacks stop working. Keep for Jetpack and apps: only pingbacks stop. The WordPress mobile app works through the REST API and is not affected in either mode."
 msgstr ""
 
-#: includes/features/class-disable-xmlrpc.php:71
-#: includes/features/class-user-enumeration.php:71
+#: includes/features/class-disable-xmlrpc.php:71 includes/features/class-user-enumeration.php:93
 msgid "Turn this off and save. Nothing is deleted or changed in the database."
 msgstr ""
 
-#: includes/features/class-disable-xmlrpc.php:108
-#: includes/features/class-rest-for-users.php:196
+#: includes/features/class-disable-xmlrpc.php:108 includes/features/class-rest-for-users.php:196
 msgid "Mode"
 msgstr ""
 
@@ -1453,19 +1394,17 @@ msgstr ""
 msgid "Turn this off and save. The index and the links come back at once."
 msgstr ""
 
-#: includes/features/class-hide-rest-index.php:138
+#: includes/features/class-hide-rest-index.php:139
 msgid "unknown file"
 msgstr ""
 
 #. translators: 1: REST namespace, 2: file path.
-#: includes/features/class-hide-rest-index.php:141
-#, php-format
+#: includes/features/class-hide-rest-index.php:142
 msgid "The REST namespace %1$s runs code from %2$s, which is not a plugin or theme folder. Malware adds its own API routes this way. Check this file."
 msgstr ""
 
 #. translators: 1: REST namespace, 2: file path.
-#: includes/features/class-hide-rest-index.php:143
-#, php-format
+#: includes/features/class-hide-rest-index.php:144
 msgid "The REST namespace %1$s has a random-looking name, like the fake plugins of the SocGholish malware. It is registered in %2$s. If you do not know this plugin, check it."
 msgstr ""
 
@@ -1592,23 +1531,23 @@ msgid "How many failed logins from all addresses together start the strict mode:
 msgstr ""
 
 #. translators: %s: IP address.
-#: includes/features/class-limit-login.php:286
+#: includes/features/class-limit-login.php:290
 #, php-format
 msgid "The site sees your address as %s, an address inside the server or its network. A proxy in front of the site (for example Nginx in front of Apache) does not pass the real visitor address, so all visitors share it and one bot can lock everyone out. Ask the host to pass the real visitor IP (mod_remoteip or the real IP module), or leave this setting off until then. Developers can also set the address with the helloadmin_guard_client_ip filter."
 msgstr ""
 
 #. translators: %s: IP address.
-#: includes/features/class-limit-login.php:293
+#: includes/features/class-limit-login.php:297
 #, php-format
 msgid "The site sees your address as %s, which belongs to Cloudflare, and the CF-Connecting-IP header with the real visitor address does not reach WordPress. Then all visitors share a few Cloudflare addresses and one bot can lock everyone out. Ask the host why the header is removed, or leave this setting off until then."
 msgstr ""
 
-#: includes/features/class-limit-login.php:423
+#: includes/features/class-limit-login.php:427
 msgid "Logins from new devices are paused for a while because of many failed attempts. If this is your site, use \"Lost your password?\": the reset link lets this browser in."
 msgstr ""
 
 #. translators: %d: minutes until the next login attempt is allowed.
-#: includes/features/class-limit-login.php:433
+#: includes/features/class-limit-login.php:437
 #, php-format
 msgid "Too many failed login attempts. Try again in %d minute."
 msgid_plural "Too many failed login attempts. Try again in %d minutes."
@@ -1616,26 +1555,26 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of failed logins, 2: minutes, 3: site name and address.
-#: includes/features/class-limit-login.php:601
-#, php-format
+#: includes/features/class-limit-login.php:605
 msgid "**%1$d failed logins** from different addresses in %2$d minutes: a bot network is guessing passwords on the site %3$s."
 msgstr ""
 
 #. translators: %d: minutes.
-#: includes/features/class-limit-login.php:603
+#: includes/features/class-limit-login.php:607
 #, php-format
 msgid "For the next %d minutes, and longer while the attempts go on, logins from new devices are refused. Browsers that logged in to this site before still get in."
 msgstr ""
 
-#: includes/features/class-limit-login.php:604
+#. translators: %d: minutes.
+#: includes/features/class-limit-login.php:608
 msgid "If you need to log in from a new device, use \"**Lost your password?**\" on the login page: the reset link lets that browser in."
 msgstr ""
 
-#: includes/features/class-limit-login.php:606
+#: includes/features/class-limit-login.php:610
 msgid "**Worth doing now:** check that every administrator has a strong unique password, and turn on two-factor login if you have not yet."
 msgstr ""
 
-#: includes/features/class-limit-login.php:608
+#: includes/features/class-limit-login.php:612
 msgid "Login attack from many addresses"
 msgstr ""
 
@@ -1743,13 +1682,11 @@ msgstr ""
 msgid "%s runs code it decodes first (eval with base64, gzinflate or similar). That is how malware hides what it does. Check this file."
 msgstr ""
 
-#: includes/features/class-mu-plugins-watch.php:292
-#: includes/features/class-mu-plugins-watch.php:538
+#: includes/features/class-mu-plugins-watch.php:292 includes/features/class-mu-plugins-watch.php:538
 msgid "There are no such files now."
 msgstr ""
 
-#: includes/features/class-mu-plugins-watch.php:294
-#: includes/features/class-mu-plugins-watch.php:543
+#: includes/features/class-mu-plugins-watch.php:294 includes/features/class-mu-plugins-watch.php:543
 msgid "All files this alert watches:"
 msgstr ""
 
@@ -1801,7 +1738,6 @@ msgstr[1] ""
 
 #. translators: 1: file size, 2: date and time.
 #: includes/features/class-mu-plugins-watch.php:595
-#, php-format
 msgid "%1$s, modified %2$s"
 msgstr ""
 
@@ -1837,14 +1773,12 @@ msgstr ""
 msgid "WordPress has not checked for plugin updates yet, so there is nothing to compare. Open Dashboard → Updates once."
 msgstr ""
 
-#: includes/features/class-old-plugins.php:347
-#: includes/features/class-old-plugins.php:371
+#: includes/features/class-old-plugins.php:347 includes/features/class-old-plugins.php:371
 msgid "(inactive)"
 msgstr ""
 
 #. translators: 1: plugin name, 2: WordPress version.
 #: includes/features/class-old-plugins.php:350
-#, php-format
 msgid "%1$s was last tested with WordPress %2$s. It may be abandoned: look for a maintained replacement."
 msgstr ""
 
@@ -1860,19 +1794,18 @@ msgstr ""
 msgid "last tested with WordPress %s"
 msgstr ""
 
+#. translators: %s: WordPress version.
 #: includes/features/class-old-plugins.php:368
 msgid "missing from the WordPress.org Plugin Directory (no longer supported there, or installed from outside the directory)"
 msgstr ""
 
 #. translators: 1: site name and address, 2: tab and setting name, 3: date and time.
 #: includes/features/class-old-plugins.php:389
-#, php-format
 msgid "On the site %1$s, the setting \"**%2$s**\" in the HelloAdmin Guard plugin was turned on (%3$s)."
 msgstr ""
 
 #. translators: 1: site name and address, 2: date and time.
 #: includes/features/class-old-plugins.php:392
-#, php-format
 msgid "On the site %1$s, WordPress checked for plugin updates (%2$s)."
 msgstr ""
 
@@ -1952,79 +1885,78 @@ msgstr ""
 msgid "Core and plugin protection: close all routes, except the ones ticked below (for experienced admins)"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:220
+#: includes/features/class-rest-for-users.php:234
 msgid "Keep open in the second mode"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:223
+#: includes/features/class-rest-for-users.php:237
 msgid "Plugins on this site that have REST API routes visitors or outside services may need. All other plugin routes close in the second mode; to open one of them, add it to the \"Keep open for visitors\" field below. To make the plugins found easier to manage, they are split into two kinds."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:224
+#: includes/features/class-rest-for-users.php:238
 msgid "Ticked:"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:224
+#: includes/features/class-rest-for-users.php:238
 msgid "visitors who are not logged in, or outside services, use these namespaces, so they stay open whole."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:225
+#: includes/features/class-rest-for-users.php:239
 msgid "Unticked:"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:225
+#: includes/features/class-rest-for-users.php:239
 msgid "by default the plugin made only some routes public. Only those routes stay open; if you need the rest, tick to open the whole namespace."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:232
+#: includes/features/class-rest-for-users.php:246
 msgid "Keep open for visitors"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:235
+#: includes/features/class-rest-for-users.php:249
 msgid "Core routes your visitors need, separated by commas, for example: /wp/v2/posts, /wp/v2/search. A route also opens everything under it (/wp/v2/posts opens /wp/v2/posts/123). Usually empty."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:235
+#: includes/features/class-rest-for-users.php:249
 msgid "In the second mode any route can go here, also of a plugin."
 msgstr ""
 
 #. translators: %s: name of an outside service, for example WordPress.com or PayPal.
-#: includes/features/class-rest-for-users.php:250
+#: includes/features/class-rest-for-users.php:264
 #, php-format
 msgid "%s connects to the site"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:253
+#: includes/features/class-rest-for-users.php:267
 msgid "embedding your posts on other sites"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:254
+#: includes/features/class-rest-for-users.php:268
 msgid "sends the form"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:255
+#: includes/features/class-rest-for-users.php:269
 msgid "cart and checkout"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:256
+#: includes/features/class-rest-for-users.php:270
 msgid "calendar navigation"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:257
+#: includes/features/class-rest-for-users.php:271
 msgid "PayPal payment notifications"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:258
+#: includes/features/class-rest-for-users.php:272
 msgid "payment through WooPay"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:259
+#: includes/features/class-rest-for-users.php:273
 msgid "Microsoft sign-in when connecting Outlook"
 msgstr ""
 
 #. translators: 1: number of routes open to visitors, 2: number of all routes of the plugin namespace.
-#: includes/features/class-rest-for-users.php:275
-#, php-format
+#: includes/features/class-rest-for-users.php:289
 msgid "open routes: %1$d of %2$d"
 msgstr ""
 
@@ -2076,42 +2008,88 @@ msgstr ""
 msgid "%s may need a feature you left unticked below. Tick it if that part of the site stops working."
 msgstr ""
 
-#: includes/features/class-user-enumeration.php:50
+#: includes/features/class-user-enumeration.php:72
 msgid "Hide user names"
 msgstr ""
 
-#: includes/features/class-user-enumeration.php:57
+#: includes/features/class-user-enumeration.php:79
 msgid "Visitors who are not logged in can no longer get user names from /?author=1, the REST API user list (/wp-json/wp/v2/users), oEmbed author names and links, the users sitemap and the author class on comments (comment-author-admin). The login form answers \"Wrong username or password\" for both mistakes, and \"Lost your password?\" shows the same answer whether the user exists or not."
 msgstr ""
 
-#: includes/features/class-user-enumeration.php:64
+#: includes/features/class-user-enumeration.php:86
 msgid "If apps or scripts read the user list through the REST API without logging in, they no longer get it. For example, a headless site on Next.js or Gatsby that takes author names from /wp-json/wp/v2/users, or an \"Our authors\" block that loads the list right in the visitor's browser. Author pages drop out of wp-sitemap.xml but keep working. Someone who mistyped the user name is not told what exactly was wrong."
 msgstr ""
 
-#: includes/features/class-user-enumeration.php:89
+#: includes/features/class-user-enumeration.php:111
 msgid "Author pages for visitors"
 msgstr ""
 
-#: includes/features/class-user-enumeration.php:93
+#: includes/features/class-user-enumeration.php:115
 msgid "Keep them (sites with several authors)"
 msgstr ""
 
-#: includes/features/class-user-enumeration.php:94
+#: includes/features/class-user-enumeration.php:116
 msgid "Redirect to the blog page (blogs with one author)"
 msgstr ""
 
-#: includes/features/class-user-enumeration.php:95
+#: includes/features/class-user-enumeration.php:117
 msgid "Answer \"not found\""
 msgstr ""
 
-#: includes/features/class-user-enumeration.php:97
+#: includes/features/class-user-enumeration.php:119
 msgid "With one author, /author/name/ only repeats the blog and shows the author address. With the last two options every /author/.../ address answers the same, whether such an author exists or not, and author links in the theme lead to the blog page. Logged-in users still see author pages."
 msgstr ""
 
-#: includes/features/class-user-enumeration.php:249
+#: includes/features/class-user-enumeration.php:122
+msgid "Blog page"
+msgstr ""
+
+#: includes/features/class-user-enumeration.php:126
+msgid "Home page"
+msgstr ""
+
+#: includes/features/class-user-enumeration.php:127
+msgid "Other address (in the field below)"
+msgstr ""
+
+#: includes/features/class-user-enumeration.php:130
+msgid "Where \"Redirect to the blog page\" leads. Found on this site: the posts page from Settings → Reading, pages whose template or address says blog, posts, news or articles, and pages with a Query Loop block."
+msgstr ""
+
+#: includes/features/class-user-enumeration.php:133
+msgid "Other blog address"
+msgstr ""
+
+#: includes/features/class-user-enumeration.php:137
+msgid "An address on this site, for example /articles/. Typing here selects \"Other address\"."
+msgstr ""
+
+#: includes/features/class-user-enumeration.php:155
+msgid "posts page in Settings → Reading"
+msgstr ""
+
+#. translators: %s: name of a page template, for example "Blog".
+#: includes/features/class-user-enumeration.php:178
+#, php-format
+msgid "page template \"%s\""
+msgstr ""
+
+#: includes/features/class-user-enumeration.php:195
+msgid "page address"
+msgstr ""
+
+#: includes/features/class-user-enumeration.php:202
+msgid "Query Loop block"
+msgstr ""
+
+#: includes/features/class-user-enumeration.php:291
+msgid "The other blog address must be an address on this site, for example /articles/. The previous one is kept."
+msgstr ""
+
+#: includes/features/class-user-enumeration.php:452
 msgid "<strong>Error:</strong> Wrong username or password."
 msgstr ""
 
-#: includes/features/class-user-enumeration.php:309
+#: includes/features/class-user-enumeration.php:512
 msgid "Sorry, you are not allowed to list users."
 msgstr ""
