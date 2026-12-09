@@ -382,7 +382,9 @@ abstract class Feature {
 	/**
 	 * Saves a watch list only if no parallel request saved it first, for the checks that send an e-mail about the
 	 * difference: two requests that see the same change at the same time would otherwise both e-mail it. One
-	 * UPDATE with the old value in its WHERE: exactly one request gets the row.
+	 * UPDATE with the old value in its WHERE: exactly one request gets the row. When there is no row yet, one
+	 * INSERT IGNORE: exactly one request adds it (add_option() would not tell, its ON DUPLICATE KEY UPDATE succeeds
+	 * for both).
 	 *
 	 * @param string       $option Option name.
 	 * @param array<mixed> $items  List to store.
@@ -398,15 +400,19 @@ abstract class Feature {
 		);
 		$raw = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $option ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- compare-and-swap, must hit the database.
 		if ( null === $raw ) {
-			self::save_list( $option, $items );
-			return true;
+			// 'yes' is autoloaded on every supported WordPress version (6.6+ also reads 'on').
+			$done = $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- see above.
+				$wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'yes')", $option, $new )
+			);
+			wp_cache_delete( 'notoptions', 'options' );
+		} else {
+			if ( $raw === $new ) {
+				return false; // Another request already stored exactly this.
+			}
+			$done = $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- see above.
+				$wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND option_value = %s", $new, $option, $raw )
+			);
 		}
-		if ( $raw === $new ) {
-			return false; // Another request already stored exactly this.
-		}
-		$done = $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- see above.
-			$wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND option_value = %s", $new, $option, $raw )
-		);
 		wp_cache_delete( $option, 'options' );
 		wp_cache_delete( 'alloptions', 'options' );
 		return 1 === (int) $done;

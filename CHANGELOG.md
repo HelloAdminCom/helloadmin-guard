@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- Watch lists (administrators, sign-in credentials, mu-plugins, old plugins): when the stored list was missing, two parallel requests could both store it and both send the alert. The first write is now one `INSERT IGNORE`, so exactly one request stores the list and sends the e-mail (`add_option()` could not tell: its `ON DUPLICATE KEY UPDATE` succeeds for both).
+
 ## [0.9.2] - 2026-12-08
 
 ### Added
