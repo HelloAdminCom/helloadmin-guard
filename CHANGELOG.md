@@ -2,7 +2,10 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.9.3] - 2026-12-09
+
+### Changed
+- Readme: tested up to WordPress 7.2.
 
 ### Fixed
 - Watch lists (administrators, sign-in credentials, mu-plugins, old plugins): when the stored list was missing, two parallel requests could both store it and both send the alert. The first write is now one `INSERT IGNORE`, so exactly one request stores the list and sends the e-mail (`add_option()` could not tell: its `ON DUPLICATE KEY UPDATE` succeeds for both).

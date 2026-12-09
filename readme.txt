@@ -4,7 +4,7 @@ Tags: hardening, security-headers, xml-rpc, hide-login, user-enumeration
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.9.2
+Stable tag: 0.9.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -149,6 +149,10 @@ No. It makes no requests to outside servers. The e-mail settings send their mess
 4. The welcome message on the first visit to the settings page.
 
 == Changelog ==
+
+= 0.9.3 =
+* Administrator, mu-plugins and old plugins alerts: when the stored list was missing (first check, or removed from the database), two visits at the same moment could both send the alert. Now exactly one e-mail goes out.
+* Tested with WordPress 7.2.
 
 = 0.9.2 =
 * Hide user names: with "Redirect to the blog page" you choose where author pages lead. The plugin offers the posts page from Settings → Reading, pages that look like the blog (by template, address or a Query Loop block) and the home page, or you type another address on this site. Before, a blog made with a page template sent visitors to the home page.
