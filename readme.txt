@@ -141,6 +141,10 @@ The General tab works on any server. Nginx does not read .htaccess, so on the Ad
 
 No. It makes no requests to outside servers. The e-mail settings send their messages through your site's own mail to the addresses you set. Otherwise the plugin only sends requests to your own site, as a visitor who is not logged in: to check which gaps are open and, right after writing .htaccess, to check that the site still opens.
 
+= Found a bug or a security hole? =
+
+I wrote this plugin to close security holes and fix the weak spots in WordPress default settings. If you find something like that in this plugin, contact me any way you like: I'm helloadmincom on X and Threads, or helloadmin.com on the web.
+
 == Screenshots ==
 
 1. General tab: every card says what it does, what may break and how to undo it, and shows whether the gap is closed by this plugin, already closed by something else, or open. The number of open gaps is next to the menu item.
