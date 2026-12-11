@@ -4,7 +4,7 @@ Tags: hardening, security-headers, xml-rpc, hide-login, user-enumeration
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.9.3
+Stable tag: 0.10.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,7 +35,7 @@ General tab
 * Limit login attempts. Too many failed logins from one IP address lock it out for a while. A strict mode also stops attacks from many addresses: new devices wait, known browsers get in.
 * Hide the WordPress version. Removes it from the generator tag, feeds and core file links, and removes the X-Powered-By header.
 * Hide the REST API index. /wp-json/ no longer lists installed plugins to visitors, and the card warns about random-looking REST routes.
-* REST API only for logged-in users. Posts, pages, media and the other core routes answer only logged-in users; plugin routes stay open. A second mode closes plugin routes too, except the ones visitors and outside services need.
+* REST API only for logged-in users. Posts, pages, media and the other core routes answer only logged-in users; plugin routes stay open. A second mode closes plugin routes too, except the ones visitors and outside services need. "Open for visitors" keeps a route you need open, "Close for visitors" closes a route in either mode, also one a plugin made public: for the days between a hole found in a plugin route and its fixed version.
 * E-mail me about new administrators. A message when an account becomes an administrator, also when it was written straight into the database or hidden from the Users screen; also when an administrator's e-mail or password changes, the site e-mail changes, or anyone can register with a dangerous role.
 * E-mail me about changed must-use plugins and site files. A message about new and changed files in wp-content/mu-plugins and its subfolders, drop-ins like db.php, wp-config.php, index.php, .user.ini and php.ini, where malware likes to hide.
 * E-mail me about abandoned and closed plugins. Lists plugins that were not tested with the last 3 major WordPress releases and plugins WordPress.org no longer answers for (closed there, or installed from somewhere else), e-mails you the current list when you turn it on, and then each time a new one shows up. It reads the answer WordPress already gets when it checks for updates, so it makes no requests of its own.
@@ -58,6 +58,11 @@ Advanced tab: server rules (Apache and LiteSpeed write them into .htaccess, Ngin
 * Block developer and build files: composer and npm files, source maps, Docker and deploy files.
 * Block PHP files of inactive plugins: they answer 404 when opened by address.
 * Refuse TRACE and TRACK requests, which security scanners report.
+
+Also on the Advanced tab:
+
+* Copy the settings to another site. Export saves the switches and their fields to a .json file, import turns on the same on another site with the same checks as a normal save. The custom login URL goes into the file only if you tick it; on import you keep the address of the site or type one.
+* Something broke? Pause the plugin. Nothing of the plugin works while paused (no PHP checks, its block is removed from .htaccess), the settings stay, and Resume brings everything back. An e-mail tells who paused it and from which IP address.
 
 Tips tab
 
@@ -83,7 +88,13 @@ The plugin is available in English, Ukrainian and Russian. Want it in your langu
 
 = I turned something on and can't log in. What now? =
 
-Rename the folder wp-content/plugins/helloadmin-guard over FTP or in your hosting file manager. WordPress turns the plugin off and every setting stops working at once. A renamed plugin cannot clean up after itself, so also open .htaccess in the site root and delete everything between "# BEGIN HelloAdmin Guard" and "# END HelloAdmin Guard" (with the login URL setting, that block closes the login form on wp-login.php). Rename the folder back and fix the setting in the HelloAdmin Guard menu.
+The quickest way: pause the plugin. Add this line to wp-config.php above "That's all, stop editing!":
+
+`define( 'HELLOADMIN_GUARD_PAUSE', true );`
+
+The next page view removes the plugin's server rules and stops its PHP part; log in at /wp-login.php. Your settings are kept. Fix the setting, then remove the line: the PHP part works again at once, the server rules come back with the next visit to the admin area or the login page.
+
+Without access to wp-config.php: rename the folder wp-content/plugins/helloadmin-guard over FTP or in your hosting file manager. WordPress turns the plugin off and every setting stops working at once. A renamed plugin cannot clean up after itself, so also open .htaccess in the site root and delete everything between "# BEGIN HelloAdmin Guard" and "# END HelloAdmin Guard" (with the login URL setting, that block closes the login form on wp-login.php). Rename the folder back and fix the setting in the HelloAdmin Guard menu.
 
 = Does it work together with other security plugins? =
 
@@ -91,7 +102,7 @@ Yes. The plugin checks what the site answers, so when Wordfence, Solid Security 
 
 = Is there a command line? =
 
-Yes: wp helloadmin-guard status, check, enable, disable, sync and emergency (log out everyone). The custom login URL needs its address: wp helloadmin-guard enable login_url --slug=your-address. WP-CLI cannot see which web server runs the site, so the plugin remembers it from your admin visits; on a site whose admin area was never opened, add --server=apache or --server=nginx.
+Yes: wp helloadmin-guard status, check, enable, disable, sync, emergency (log out everyone), unlock <ip> (end a login lockout, --all for every address and the strict mode lock), pause and resume, export and import (--with-login, --slug, --login-from-file, --skip-login). The custom login URL needs its address: wp helloadmin-guard enable login_url --slug=your-address. WP-CLI cannot see which web server runs the site, so the plugin remembers it from your admin visits; on a site whose admin area was never opened, add --server=apache or --server=nginx.
 
 = Does it work on multisite? =
 
@@ -141,6 +152,14 @@ The General tab works on any server. Nginx does not read .htaccess, so on the Ad
 
 No. It makes no requests to outside servers. The e-mail settings send their messages through your site's own mail to the addresses you set. Otherwise the plugin only sends requests to your own site, as a visitor who is not logged in: to check which gaps are open and, right after writing .htaccess, to check that the site still opens.
 
+= How do I copy the settings to another site? =
+
+Advanced tab, "Copy the settings to another site": Export on one site, Import on the other (or wp helloadmin-guard export > guard.json and wp helloadmin-guard import guard.json). The file holds the switches and their fields, no user data. The custom login URL stays out of the file unless you tick "Add the custom login URL to the export file": handy from a local copy to the live site, but whoever gets the file then knows where the login page is. On import the field "Custom login URL of this site" shows the address of that site; keep it, type another one, or take the one from the file.
+
+= A plugin has a hole in one of its REST routes and no fix yet. Can I close it? =
+
+Yes. Put the route into "Close for visitors" on the REST API card, for example /yoast/v1/get_head. It answers 401 to visitors in both modes, also when the plugin made it public. When the fixed version is out, update the plugin and remove the route from the field.
+
 = Found a bug or a security hole? =
 
 I wrote this plugin to close security holes and fix the weak spots in WordPress default settings. If you find something like that in this plugin, contact me any way you like: I'm helloadmincom on X and Threads, or helloadmin.com on the web.
@@ -153,6 +172,14 @@ I wrote this plugin to close security holes and fix the weak spots in WordPress 
 4. The welcome message on the first visit to the settings page.
 
 == Changelog ==
+
+= 0.10.0 =
+* Pause instead of turning everything off: a button at the bottom of the Advanced tab, wp helloadmin-guard pause and resume, or define( 'HELLOADMIN_GUARD_PAUSE', true ); in wp-config.php when the admin area cannot be reached. The settings stay; the server rules are removed and written back on Resume. A notice with a Resume button on every admin page, a pause sign in the menu, and an e-mail about who paused it and from which IP address.
+* Copy the settings to another site: export to a .json file and import, on the Advanced tab and with WP-CLI. The custom login URL goes into the file only when you tick it; on import you choose the address for that site.
+* REST API only for logged-in users: "Close for visitors" closes a route in both modes, also a route a plugin made public (for a hole that has no fix yet). The "Keep open for visitors" field is now "Open for visitors"; both fields explain themselves in short, with Details for the rest.
+* WP-CLI: wp helloadmin-guard unlock <ip> lets a locked-out address in at once; --all ends every lockout and the strict mode lock.
+* Limit login attempts, strict mode: during the first half of a lock failed logins are no longer counted, so a bot network does not write to the database on every try.
+* Ukrainian and Russian translations of the new texts.
 
 = 0.9.3 =
 * Administrator, mu-plugins and old plugins alerts: when the stored list was missing (first check, or removed from the database), two visits at the same moment could both send the alert. Now exactly one e-mail goes out.

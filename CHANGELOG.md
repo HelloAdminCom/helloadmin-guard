@@ -2,9 +2,10 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.10.0] - 2026-12-11
 
 ### Changed
+- REST API only for logged-in users: "Keep open for visitors" renamed "Open for visitors" (pair with "Close for visitors"); both fields show one line of help with Details for the rest (examples, what "under it" means, the two modes, when the field is needed); closing a card closes the help opened inside it. Text fields accept help as a list of lines with **bold** words.
 - Limit login attempts, strict mode under a bot network: during the first half of a lock failures are not counted (new devices are refused anyway), so the shared counter row and the three lock options are not written on every failure; counting resumes for the second half and extends the lock only while the attack goes on. Measured: 200 failures in the first half = 0 database queries (was a write each, plus the lock options every N failures).
 
 ### Added

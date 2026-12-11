@@ -21,11 +21,12 @@ Everything is off until you turn it on. No paid version, no locked features, no 
 | General | Turn off or limit XML-RPC · Turn off the file editor · Limit login attempts · Custom login URL · Hide user names · E-mail me about new administrators · E-mail me about changed must-use plugins and site files · E-mail me about abandoned and closed plugins · Turn off Application Passwords · Security headers · Hide the REST API index · REST API only for logged-in users · Hide the WordPress version |
 | Advanced (server rules) | Block hidden files (.git, .env) · Block backups and database dumps · No PHP in the uploads folder · Block logs and diagnostic pages · Turn off folder listings · Redirect http:// to https:// · HTTPS only (HSTS) · Close internal WordPress folders · Hide files that show versions · Block developer and build files · Block PHP files of inactive plugins · Refuse TRACE and TRACK requests |
 | Tips | Steps a plugin cannot take for you (two-factor login, backups, one hosting user per site, SPF and DMARC, DISALLOW_FILE_MODS and more), strongest first, each with what it does not protect against |
+| Advanced (tools) | Copy the settings to another site (export / import JSON) · Something broke? Pause the plugin (settings kept, Resume brings everything back) |
 | If hacked | Log out everyone else and delete all application passwords with one button (or `wp helloadmin-guard emergency`), plus a short checklist |
 
 Server rules are written to `.htaccess` on Apache and LiteSpeed. On Nginx the plugin shows the same rules to copy into the server block.
 
-WP-CLI: `wp helloadmin-guard status | check | enable | disable | sync | emergency`. `enable login_url --slug=<address>` sets the login address; `--server=apache|nginx` tells the plugin the web server when the admin area was never opened on that site.
+WP-CLI: `wp helloadmin-guard status | check | enable | disable | sync | emergency | unlock | pause | resume | export | import`. `enable login_url --slug=<address>` sets the login address; `--server=apache|nginx` tells the plugin the web server when the admin area was never opened on that site; `unlock <ip>` (or `--all`) ends a login lockout; `export --with-login` / `import <file> --slug=<address>` copy the settings between sites.
 
 Languages: English, Ukrainian, Russian.
 
@@ -53,7 +54,13 @@ git clone https://github.com/HelloAdminCom/helloadmin-guard.git
 
 ## If something breaks
 
-Rename `wp-content/plugins/helloadmin-guard` over FTP or SSH. WordPress deactivates the plugin and every setting stops working at once.
+Pause the plugin: the button at the bottom of the Advanced tab, `wp helloadmin-guard pause`, or this line in `wp-config.php` when the admin area cannot be reached:
+
+```php
+define( 'HELLOADMIN_GUARD_PAUSE', true );
+```
+
+The settings stay; remove the line (or press Resume) to turn everything back on. Last resort: rename `wp-content/plugins/helloadmin-guard` over FTP or SSH, and delete the block between `# BEGIN HelloAdmin Guard` and `# END HelloAdmin Guard` in `.htaccess`.
 
 ## Development
 
