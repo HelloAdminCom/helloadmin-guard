@@ -2194,7 +2194,7 @@ msgid "A route also opens every address under it, that is, the ones that continu
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:265
-msgid "In the first mode only core routes make sense here: plugin routes are not closed in that mode, so they are open anyway. In the second mode any route can go here, both of the core and of a plugin."
+msgid "When the first mode is chosen, only core routes make sense in this field: plugin routes are not closed in that mode, so they are open anyway. When the second mode is chosen, any route can go in this field, both of the core and of a plugin."
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:266
@@ -2216,15 +2216,15 @@ msgid "Routes **closed** for every visitor of the site who is not logged in, wha
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:278
-msgid "While a hole found in a plugin route has no fix yet, put that route here. When the plugin developer releases the fix, update the plugin and remove the route from this field."
-msgstr ""
-
-#: includes/features/class-rest-for-users.php:279
 msgid "A route also closes every address under it, that is, every address that continues it after a slash: /yoast/v1/get_head closes /yoast/v1/get_head/123 too, and /yoast/v1 closes every route of the plugin under that prefix. Only whole parts between slashes count: /yoast/v1/get closes neither /yoast/v1/get_head nor anything else."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:280
+#: includes/features/class-rest-for-users.php:279
 msgid "A route in both fields, \"Keep open for visitors\" and \"Close for visitors\", stays closed."
+msgstr ""
+
+#: includes/features/class-rest-for-users.php:280
+msgid "While a hole found in a plugin route has no fix yet, put that route here. When the plugin developer releases the fix, update the plugin and remove the route from this field."
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:281

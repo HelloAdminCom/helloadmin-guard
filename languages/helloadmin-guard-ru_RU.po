@@ -3741,13 +3741,15 @@ msgstr ""
 
 #: includes/features/class-rest-for-users.php:265
 msgid ""
-"In the first mode only core routes make sense here: plugin routes are not "
-"closed in that mode, so they are open anyway. In the second mode any route "
-"can go here, both of the core and of a plugin."
+"When the first mode is chosen, only core routes make sense in this field: "
+"plugin routes are not closed in that mode, so they are open anyway. When the "
+"second mode is chosen, any route can go in this field, both of the core and "
+"of a plugin."
 msgstr ""
-"В первом режиме сюда имеет смысл вписывать только маршруты ядра: маршруты "
-"плагинов в этом режиме не закрываются, поэтому они и так открыты. Во втором "
-"режиме сюда можно добавить любой маршрут, как ядра, так и плагина."
+"При выборе первого режима в поле имеет смысл вписывать только маршруты ядра: "
+"маршруты плагинов в этом режиме не закрываются, поэтому они и так открыты. "
+"При выборе второго режима в поле можно добавить любой маршрут, как ядра, так "
+"и плагина."
 
 #: includes/features/class-rest-for-users.php:266
 #: includes/features/class-rest-for-users.php:281
@@ -3788,17 +3790,6 @@ msgstr ""
 
 #: includes/features/class-rest-for-users.php:278
 msgid ""
-"While a hole found in a plugin route has no fix yet, put that route here. "
-"When the plugin developer releases the fix, update the plugin and remove the "
-"route from this field."
-msgstr ""
-"Пока для дыры, найденной в маршруте плагина, нет исправления, рекомендуется "
-"внести этот потенциально опасный маршрут в это поле. Когда разработчик "
-"плагина выпустит исправление, обновите плагин и удалите добавленный ранее "
-"маршрут."
-
-#: includes/features/class-rest-for-users.php:279
-msgid ""
 "A route also closes every address under it, that is, every address that "
 "continues it after a slash: /yoast/v1/get_head closes /yoast/v1/get_head/123 "
 "too, and /yoast/v1 closes every route of the plugin under that prefix. Only "
@@ -3811,13 +3802,24 @@ msgstr ""
 "между косыми чертами: /yoast/v1/get не закрывает ни /yoast/v1/get_head, ни "
 "что-либо ещё."
 
-#: includes/features/class-rest-for-users.php:280
+#: includes/features/class-rest-for-users.php:279
 msgid ""
 "A route in both fields, \"Keep open for visitors\" and \"Close for "
 "visitors\", stays closed."
 msgstr ""
 "Маршрут, указанный в обоих полях – «Оставить открытыми для посетителей» и "
 "«Закрыть для посетителей», остаётся закрытым."
+
+#: includes/features/class-rest-for-users.php:280
+msgid ""
+"While a hole found in a plugin route has no fix yet, put that route here. "
+"When the plugin developer releases the fix, update the plugin and remove the "
+"route from this field."
+msgstr ""
+"Пока для дыры, найденной в маршруте плагина, нет исправления, рекомендуется "
+"внести этот потенциально опасный маршрут в это поле. Когда разработчик "
+"плагина выпустит исправление, обновите плагин и удалите добавленный ранее "
+"маршрут."
 
 #: includes/features/class-rest-for-users.php:281
 msgid "by default this field is empty."
