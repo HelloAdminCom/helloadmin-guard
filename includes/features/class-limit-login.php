@@ -569,6 +569,13 @@ class Limit_Login extends Feature {
 	private function count_global_failure() {
 		$window = $this->minutes * MINUTE_IN_SECONDS;
 		$now    = time();
+		// During the first half of a lock nothing is counted: new devices are refused anyway, and under a bot network
+		// every failure would write the same shared row (and every N failures the three lock options). Counting
+		// resumes for the second half, so the lock is extended only while the attack goes on.
+		$until = (int) get_option( self::ALL_LOCK_OPTION, 0 );
+		if ( $until - $now > $window / 2 ) {
+			return;
+		}
 		// Every address of a bot network writes this one counter at the same time: it must be atomic. The window is
 		// fixed from the first failure; its start is kept for the e-mail.
 		$count = self::bump( self::ALL_COUNTER, $window, false );
@@ -582,7 +589,7 @@ class Limit_Login extends Feature {
 		$start = $start > $now - $window ? $start : $now - $window;
 		// The lock starts, or is extended, only while failures keep coming at the attack rate: a few bot tries an
 		// hour during a lock do not keep new devices out for good.
-		$locked = (int) get_option( self::ALL_LOCK_OPTION, 0 ) > $now;
+		$locked = $until > $now;
 		delete_transient( self::ALL_COUNTER );
 		delete_option( self::ALL_OPTION );
 		update_option( self::ALL_LOCK_OPTION, $now + $window, false );
