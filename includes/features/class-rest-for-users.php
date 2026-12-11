@@ -244,7 +244,7 @@ class Rest_For_Users extends Feature {
 				$field['group']      = __( 'Keep open in the second mode', 'helloadmin-guard' );
 				$field['show_when']  = array( 'mode' => self::MODE_ALL );
 				$field['group_hint'] = array(
-					__( 'Plugins on this site that have REST API routes visitors or outside services may need. All other plugin routes close in the second mode; to open one of them, add it to the "Keep open for visitors" field below. To make the plugins found easier to manage, they are split into two kinds.', 'helloadmin-guard' ),
+					__( 'Plugins on this site that have REST API routes visitors or outside services may need. All other plugin routes close in the second mode; to open one of them, add it to the "Open for visitors" field below. To make the plugins found easier to manage, they are split into two kinds.', 'helloadmin-guard' ),
 					array( __( 'Ticked:', 'helloadmin-guard' ), __( 'visitors who are not logged in, or outside services, use these namespaces, so they stay open whole.', 'helloadmin-guard' ) ),
 					array( __( 'Unticked:', 'helloadmin-guard' ), __( 'by default the plugin made only some routes public. Only those routes stay open; if you need the rest, tick to open the whole namespace.', 'helloadmin-guard' ) ),
 				);
@@ -253,7 +253,7 @@ class Rest_For_Users extends Feature {
 			$fields[ self::field_name( $namespace ) ] = $field;
 		}
 		$fields['keep_open'] = array(
-			'label'            => __( 'Keep open for visitors', 'helloadmin-guard' ),
+			'label'            => __( 'Open for visitors', 'helloadmin-guard' ),
 			'type'             => 'text',
 			'default'          => '',
 			'description_more' => 1,
@@ -278,7 +278,7 @@ class Rest_For_Users extends Feature {
 				__( 'If there are several routes, separate them with commas.', 'helloadmin-guard' ),
 				__( '**For example:** /wp/v2/posts, /wp/v2/search, /yoast/v1/get_head, /contact-form-7/v1/contact-forms', 'helloadmin-guard' ),
 				__( 'A route **closes** every address under it as well, that is, the ones that continue it after a slash: /yoast/v1/get_head closes /yoast/v1/get_head/123 too, and /yoast/v1 closes every route of the plugin under that prefix. Only whole parts between slashes count: /yoast/v1/get closes neither /yoast/v1/get_head nor anything else.', 'helloadmin-guard' ),
-				__( 'A route in both fields, "Keep open for visitors" and "Close for visitors", stays closed.', 'helloadmin-guard' ),
+				__( 'A route in both fields, "Open for visitors" and "Close for visitors", stays closed.', 'helloadmin-guard' ),
 				array( __( 'Note:', 'helloadmin-guard' ), __( 'by default this field is empty. It is used for a while only: as long as a hole found in a plugin route has no fix. All that time keep the potentially dangerous route closed. When the plugin developer releases the fix, update the plugin, then remove the route you added.', 'helloadmin-guard' ) ),
 			),
 		);

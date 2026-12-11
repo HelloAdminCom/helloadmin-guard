@@ -123,11 +123,11 @@ PHP sees the address of whatever connected to it. Behind a proxy that does not p
 
 = Which routes does "REST API only for logged-in users" close? =
 
-In the first mode (the default): the core namespaces wp/v2 (posts, pages, media, categories, search, users), wp-site-health/v1, wp-block-editor/v1 and wp-abilities/v1, for visitors who are not logged in, also inside batch calls. oEmbed and the routes of plugins (forms, shops, statistics) stay open. If a theme or a headless front end reads posts through the API without logging in, add its route to the "Keep open for visitors" field, for example /wp/v2/posts.
+In the first mode (the default): the core namespaces wp/v2 (posts, pages, media, categories, search, users), wp-site-health/v1, wp-block-editor/v1 and wp-abilities/v1, for visitors who are not logged in, also inside batch calls. oEmbed and the routes of plugins (forms, shops, statistics) stay open. If a theme or a headless front end reads posts through the API without logging in, add its route to the "Open for visitors" field, for example /wp/v2/posts.
 
 In the second mode: every route, except the plugin namespaces ticked on the card and the single routes a plugin made public. The card ticks the namespaces that visitors or outside services are known to use: Contact Form 7, the WooCommerce cart and checkout, WooPay, PayPal Payments, Jetpack, LiteSpeed (QUIC.cloud), Wordfence Central, OptinMonster, Cookie Notice, FluentSMTP (Outlook), Hostinger Reach, SiteGround AI Studio, The Events Calendar and oEmbed. The admin APIs of SEO, analytics, redirect and shop plugins stop answering visitors. After switching, try your forms, cart and checkout as a visitor. WP-CLI: wp helloadmin-guard enable rest_for_users --mode=all.
 
-The list of known namespaces was checked against the 100 most popular plugins on WordPress.org, including the PayPal and WooPay payment notifications. Paid plugins from other stores are not on that list: if one of them gets webhooks (payment or form notifications) or returns from a sign-in (Google, Microsoft and similar) through the REST API, add its route to the "Keep open for visitors" field.
+The list of known namespaces was checked against the 100 most popular plugins on WordPress.org, including the PayPal and WooPay payment notifications. Paid plugins from other stores are not on that list: if one of them gets webhooks (payment or form notifications) or returns from a sign-in (Google, Microsoft and similar) through the REST API, add its route to the "Open for visitors" field.
 
 = What does the Fix button in "Hide user names" change? =
 
