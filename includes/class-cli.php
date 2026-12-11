@@ -1,6 +1,6 @@
 <?php
 /**
- * WP-CLI commands: wp helloadmin-guard status | check | enable | disable | sync | emergency | unlock | pause | resume.
+ * WP-CLI commands: wp helloadmin-guard status | check | enable | disable | sync | emergency | unlock | pause | resume | export | import.
  *
  * @package HelloAdmin\Guard
  */
@@ -408,6 +408,88 @@ class Cli {
 			\WP_CLI::log( 'A note about it was sent to the site e-mail address.' );
 		} else {
 			\WP_CLI::warning( 'The note to the site e-mail address could not be sent (wp_mail() failed).' );
+		}
+	}
+
+	/**
+	 * Prints the settings as JSON (or writes them to a file), to import on another site. The login address is left
+	 * out: each site keeps its own.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--file=<file>]
+	 * : Write to this file instead of the screen.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp helloadmin-guard export > guard.json
+	 *     wp helloadmin-guard export --file=guard.json
+	 *
+	 * @param string[]              $args       Positional arguments.
+	 * @param array<string, string> $assoc_args Options.
+	 * @return void
+	 */
+	public function export( $args, $assoc_args = array() ) {
+		unset( $args );
+		$json = Transfer::export_json();
+		if ( empty( $assoc_args['file'] ) ) {
+			\WP_CLI::log( $json );
+			return;
+		}
+		if ( false === file_put_contents( (string) $assoc_args['file'], $json . "\n" ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- WP-CLI writes where the user asked.
+			\WP_CLI::error( 'Could not write ' . $assoc_args['file'] . '.' );
+		}
+		\WP_CLI::success( 'Settings written to ' . $assoc_args['file'] . '.' );
+	}
+
+	/**
+	 * Replaces the settings of this site with the ones from an export file. The server rules are written and checked
+	 * like on the settings page; this site keeps its own login address.
+	 *
+	 * ## OPTIONS
+	 *
+	 * <file>
+	 * : The .json file made by export.
+	 *
+	 * [--yes]
+	 * : Do not ask for confirmation.
+	 *
+	 * [--server=<server>]
+	 * : Web server of this site, see enable.
+	 * ---
+	 * options:
+	 *   - apache
+	 *   - nginx
+	 *   - other
+	 * ---
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp helloadmin-guard import guard.json --yes
+	 *
+	 * @param string[]              $args       File.
+	 * @param array<string, string> $assoc_args Options.
+	 * @return void
+	 */
+	public function import( $args, $assoc_args = array() ) {
+		$file = isset( $args[0] ) ? (string) $args[0] : '';
+		if ( '' === $file || ! is_readable( $file ) ) {
+			\WP_CLI::error( 'Cannot read ' . $file . '. Nothing changed.' );
+		}
+		$settings = Transfer::parse( (string) file_get_contents( $file ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local file given on the command line.
+		if ( is_wp_error( $settings ) ) {
+			\WP_CLI::error( $settings->get_error_message() . ' Nothing changed.' );
+		}
+		\WP_CLI::confirm( 'Replace the HelloAdmin Guard settings of this site with the ones in ' . $file . '?', $assoc_args );
+		self::take_server( $assoc_args );
+		$prepared = Transfer::prepare( $settings, $this->features );
+		$result   = ( new Settings_Apply( $this->features ) )->apply( $prepared['settings'], array( 'source' => 'cli' ) );
+		self::print_messages( $result );
+		update_option( Settings::OPTION, $result['settings'] );
+		Status::forget();
+		\WP_CLI::success( 'Settings imported. On: ' . implode( ', ', array_keys( array_filter( (array) $result['settings']['enabled'] ) ) ) . '.' );
+		if ( $prepared['login_off'] ) {
+			\WP_CLI::warning( 'The file has login_url on, but this site has no login address yet, so it stays off: wp helloadmin-guard enable login_url --slug=<address>.' );
 		}
 	}
 

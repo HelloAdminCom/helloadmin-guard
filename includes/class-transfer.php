@@ -1,0 +1,282 @@
+<?php
+/**
+ * Export and import of the settings as a JSON file: set up one site, copy the setup to the next.
+ *
+ * @package HelloAdmin\Guard
+ */
+
+namespace HelloAdmin\Guard;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Agencies and freelancers set up many sites the same way. The file holds the switches, their fields, the
+ * "not needed" marks and the display preferences, nothing else: no user data, no lists the alerts watch.
+ *
+ * The login address is never written into the file: each site keeps its own secret address. On import the site keeps
+ * the address it has; a site without one gets "Custom login address" off (turn it on there with its own address).
+ * Values that point at things of the other site (a blog page by its ID) fall back to this site's default when the
+ * field cleans them. The import runs through the same checks as a save on the settings page: server rules are
+ * written and checked, what cannot be applied stays off.
+ *
+ * Format 1:
+ * { "plugin": "helloadmin-guard", "format": 1, "version": "0.10.0", "exported": "2026-12-11T10:00:00+00:00",
+ *   "site": "https://example.com", "settings": { "enabled": {...}, "fields": {...}, "skip": {...}, "prefs": {...} } }
+ */
+class Transfer {
+
+	/**
+	 * Version of the file layout. A newer file is refused rather than half read.
+	 */
+	const FORMAT = 1;
+
+	/**
+	 * Action name for admin-post.php and the nonces.
+	 */
+	const ACTION = 'helloadmin_guard_transfer';
+
+	/**
+	 * Transient prefix for the result messages (one per user, shown once).
+	 */
+	const RESULT = 'helloadmin_guard_transfer_result_';
+
+	/**
+	 * Largest file accepted, in bytes. A real export is a few kilobytes.
+	 */
+	const MAX_BYTES = 200000;
+
+	/**
+	 * The export: the stored settings without the login address.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function export_data() {
+		$option = get_option( Settings::OPTION, array() );
+		$option = is_array( $option ) ? $option : array();
+		$out    = array();
+		foreach ( array( 'enabled', 'fields', 'skip', 'prefs' ) as $key ) {
+			$out[ $key ] = isset( $option[ $key ] ) && is_array( $option[ $key ] ) ? $option[ $key ] : array();
+		}
+		unset( $out['fields']['login_url']['slug'] );
+		return array(
+			'plugin'   => 'helloadmin-guard',
+			'format'   => self::FORMAT,
+			'version'  => HELLOADMIN_GUARD_VERSION,
+			'exported' => gmdate( 'c' ),
+			'site'     => home_url( '/' ),
+			'settings' => $out,
+		);
+	}
+
+	/**
+	 * The export as pretty JSON.
+	 *
+	 * @return string
+	 */
+	public static function export_json() {
+		return (string) wp_json_encode( self::export_data(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
+	}
+
+	/**
+	 * File name for the download: helloadmin-guard-settings-example.com-2026-12-11.json.
+	 *
+	 * @return string
+	 */
+	public static function file_name() {
+		$host = (string) wp_parse_url( home_url(), PHP_URL_HOST );
+		// Not sanitize_file_name(): it puts "_" between the dots of a host name (example.co_.uk).
+		$host = (string) preg_replace( '/[^a-z0-9.-]+/', '-', strtolower( $host ) );
+		return 'helloadmin-guard-settings-' . ( '' !== trim( $host, '.-' ) ? trim( $host, '.-' ) : 'site' ) . '-' . gmdate( 'Y-m-d' ) . '.json';
+	}
+
+	/**
+	 * Reads an export file.
+	 *
+	 * @param string $json File content.
+	 * @return array<string, mixed>|\WP_Error The "settings" part, or why the file was refused.
+	 */
+	public static function parse( $json ) {
+		if ( strlen( $json ) > self::MAX_BYTES ) {
+			return new \WP_Error( 'too_big', __( 'The file is too big for a settings export of this plugin.', 'helloadmin-guard' ) );
+		}
+		$data = json_decode( $json, true );
+		if ( ! is_array( $data ) || ! isset( $data['plugin'] ) || 'helloadmin-guard' !== $data['plugin'] || ! isset( $data['settings'] ) || ! is_array( $data['settings'] ) ) {
+			return new \WP_Error( 'not_export', __( 'This is not a settings export of HelloAdmin Guard.', 'helloadmin-guard' ) );
+		}
+		if ( ! isset( $data['format'] ) || (int) $data['format'] > self::FORMAT || (int) $data['format'] < 1 ) {
+			return new \WP_Error( 'newer_format', __( 'The file was made by a newer version of HelloAdmin Guard. Update the plugin on this site first.', 'helloadmin-guard' ) );
+		}
+		return $data['settings'];
+	}
+
+	/**
+	 * Cleans the imported settings for this site: unknown settings and fields dropped, every value through the field's
+	 * own check, the login address of this site kept.
+	 *
+	 * @param array<string, mixed>   $settings The "settings" part of the file.
+	 * @param array<string, Feature> $features Registered features.
+	 * @return array{settings: array<string, mixed>, login_off: bool} login_off: the file turns the login address on,
+	 *                                                               but this site has none, so it stays off.
+	 */
+	public static function prepare( array $settings, array $features ) {
+		$stored  = get_option( Settings::OPTION, array() );
+		$stored  = is_array( $stored ) ? $stored : array();
+		$current = isset( $stored['fields']['login_url']['slug'] ) && is_string( $stored['fields']['login_url']['slug'] ) ? $stored['fields']['login_url']['slug'] : '';
+		$input   = array();
+		foreach ( array( 'enabled', 'fields', 'skip' ) as $key ) {
+			$input[ $key ] = isset( $settings[ $key ] ) && is_array( $settings[ $key ] ) ? $settings[ $key ] : array();
+		}
+		$login_off = false;
+		if ( isset( $input['fields']['login_url'] ) && ! is_array( $input['fields']['login_url'] ) ) {
+			$input['fields']['login_url'] = array();
+		}
+		if ( '' !== $current ) {
+			$input['fields']['login_url']['slug'] = $current;
+		} else {
+			$login_off = ! empty( $input['enabled']['login_url'] );
+			unset( $input['enabled']['login_url'], $input['fields']['login_url'] );
+		}
+		$clean = Settings::sanitize( $input, $features );
+		if ( '' === $current ) {
+			// No address here and none in the file: keep the field empty (its check would refuse "" and say so).
+			$clean['fields']['login_url']['slug'] = '';
+		}
+		$prefs          = isset( $settings['prefs'] ) && is_array( $settings['prefs'] ) ? $settings['prefs'] : array();
+		$clean['prefs'] = array( 'menu_count' => ! isset( $prefs['menu_count'] ) || (bool) $prefs['menu_count'] );
+		return array(
+			'settings'  => $clean,
+			'login_off' => $login_off,
+		);
+	}
+
+	/**
+	 * Hooks the form handlers (admin area).
+	 *
+	 * @return void
+	 */
+	public static function register() {
+		add_action( 'admin_post_' . self::ACTION, array( __CLASS__, 'handle' ) );
+	}
+
+	/**
+	 * Who may export and import: the same as who may save the settings.
+	 *
+	 * @return bool
+	 */
+	private static function allowed() {
+		return current_user_can( 'manage_options' );
+	}
+
+	/**
+	 * Export or import pressed.
+	 *
+	 * @return void
+	 */
+	public static function handle() {
+		if ( ! self::allowed() ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to do this.', 'helloadmin-guard' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( self::ACTION );
+		$do = isset( $_POST['hag_do'] ) ? sanitize_key( wp_unslash( $_POST['hag_do'] ) ) : '';
+		if ( 'export' === $do ) {
+			nocache_headers();
+			header( 'Content-Type: application/json; charset=utf-8' );
+			header( 'Content-Disposition: attachment; filename="' . self::file_name() . '"' );
+			echo self::export_json(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON file download.
+			exit;
+		}
+		$back     = add_query_arg(
+			array(
+				'page' => Admin_Page::SLUG,
+				'tab'  => 'advanced',
+			),
+			admin_url( 'admin.php' )
+		) . '#hag-transfer';
+		$messages = self::import_upload();
+		set_transient( self::RESULT . get_current_user_id(), $messages, 5 * MINUTE_IN_SECONDS );
+		wp_safe_redirect( $back );
+		exit;
+	}
+
+	/**
+	 * Imports the uploaded file.
+	 *
+	 * @return array<int, array{0: string, 1: string}> Messages: type, text.
+	 */
+	private static function import_upload() {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- checked in handle().
+		if ( empty( $_POST['hag_confirm'] ) ) {
+			return array( array( 'error', __( 'Nothing was imported: tick the box to confirm first.', 'helloadmin-guard' ) ) );
+		}
+		$file = isset( $_FILES['hag_file'] ) && is_array( $_FILES['hag_file'] ) ? $_FILES['hag_file'] : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- the file is read as text and parsed as JSON below.
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		$tmp = isset( $file['tmp_name'] ) && is_string( $file['tmp_name'] ) ? $file['tmp_name'] : '';
+		if ( '' === $tmp || ! empty( $file['error'] ) || ! is_uploaded_file( $tmp ) ) {
+			return array( array( 'error', __( 'Nothing was imported: choose the exported .json file first.', 'helloadmin-guard' ) ) );
+		}
+		if ( (int) filesize( $tmp ) > self::MAX_BYTES ) {
+			return array( array( 'error', __( 'The file is too big for a settings export of this plugin.', 'helloadmin-guard' ) ) );
+		}
+		$json     = (string) file_get_contents( $tmp ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- uploaded temp file.
+		$settings = self::parse( $json );
+		if ( is_wp_error( $settings ) ) {
+			return array( array( 'error', $settings->get_error_message() ) );
+		}
+		$prepared = self::prepare( $settings, Plugin::instance()->features() );
+		// Through the registered sanitize callback (Admin_Page::sanitize, full option): server rules written and checked
+		// like a save of the settings page; its messages are collected below.
+		update_option( Settings::OPTION, $prepared['settings'] );
+		Status::forget();
+		$messages = array();
+		foreach ( get_settings_errors( Settings::OPTION ) as $error ) {
+			$messages[] = array( 'updated' === $error['type'] ? 'success' : (string) $error['type'], (string) $error['message'] );
+		}
+		array_unshift( $messages, array( 'success', __( 'Settings imported.', 'helloadmin-guard' ) ) );
+		if ( $prepared['login_off'] ) {
+			$messages[] = array( 'warning', __( 'The file has "Custom login address" on, but this site has no address of its own yet, so it stays off. Turn it on on the General tab and choose an address for this site.', 'helloadmin-guard' ) );
+		}
+		return $messages;
+	}
+
+	/**
+	 * The block on the Advanced tab.
+	 *
+	 * @return void
+	 */
+	public static function render_block() {
+		$key      = self::RESULT . get_current_user_id();
+		$messages = get_transient( $key );
+		if ( is_array( $messages ) ) {
+			delete_transient( $key );
+			foreach ( $messages as $message ) {
+				if ( is_array( $message ) && 2 === count( $message ) ) {
+					wp_admin_notice(
+						esc_html( (string) $message[1] ),
+						array(
+							'type'        => in_array( $message[0], array( 'error', 'warning', 'info', 'success' ), true ) ? (string) $message[0] : 'info',
+							'dismissible' => true,
+						)
+					);
+				}
+			}
+		}
+		if ( ! self::allowed() ) {
+			return;
+		}
+		$form = '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"%s><input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '">' . wp_nonce_field( self::ACTION, '_wpnonce', true, false );
+		echo '<div class="hag-card hag-transfer" id="hag-transfer">';
+		echo '<h2>' . esc_html__( 'Copy the settings to another site', 'helloadmin-guard' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Export saves the switches and their fields of both tabs to a .json file; import on another site with HelloAdmin Guard turns on the same. The login address is not in the file: each site keeps its own. Import checks the server rules like a normal save, and what cannot work on that site stays off.', 'helloadmin-guard' ) . '</p>';
+		printf( $form, '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
+		echo '<input type="hidden" name="hag_do" value="export">';
+		echo '<p><button type="submit" class="button">' . esc_html__( 'Export settings', 'helloadmin-guard' ) . '</button></p>';
+		echo '</form>';
+		printf( $form, ' enctype="multipart/form-data"' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
+		echo '<input type="hidden" name="hag_do" value="import">';
+		echo '<p><input type="file" name="hag_file" accept=".json,application/json" required></p>';
+		echo '<p><label><input type="checkbox" name="hag_confirm" value="1" required> ' . esc_html__( 'I understand that the settings of this site are replaced by the ones in the file.', 'helloadmin-guard' ) . '</label></p>';
+		echo '<p><button type="submit" class="button">' . esc_html__( 'Import settings', 'helloadmin-guard' ) . '</button></p>';
+		echo '</form>';
+		echo '</div>';
+	}
+}

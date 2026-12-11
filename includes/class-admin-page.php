@@ -471,6 +471,7 @@ class Admin_Page {
 		submit_button();
 		echo '</form>';
 		if ( 'advanced' === $tab ) {
+			Transfer::render_block();
 			Pause::render_block();
 		}
 	}

@@ -464,7 +464,8 @@
 	opacity: 0.45;
 }
 
-.hag-pause {
+.hag-pause,
+.hag-transfer {
 	margin-top: 24px;
 	max-width: 960px;
 }

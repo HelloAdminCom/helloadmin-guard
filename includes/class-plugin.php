@@ -123,6 +123,7 @@ final class Plugin {
 			( new Emergency() )->register();
 			( new User_Names() )->register();
 			Pause::register();
+			Transfer::register();
 		}
 	}
 
