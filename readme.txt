@@ -107,7 +107,7 @@ Yes. The plugin checks what the site answers, so when Wordfence, Solid Security 
 
 Every release is tested on WordPress 7.2 together with each of the 100 most popular security plugins, one at a time: logging in through the custom address, the server rules of both plugins, security headers and the pause. The results, plugin by plugin, are in the [compatibility table](https://github.com/HelloAdminCom/helloadmin-guard/blob/main/COMPATIBILITY.md).
 
-Two known conflicts: SiteGuard WP Plugin moves the login page itself by default (keep only one plugin changing the login address), and Stop Spammers refuses logins that are not posted to wp-login.php. Plugins that send the same security headers (HSTS, X-Frame-Options) are named on the Security headers card.
+Two known conflicts: SiteGuard WP Plugin moves the login page itself by default (keep only one plugin changing the login address), and Stop Spammers refuses logins that are not posted to wp-login.php. When another plugin sends the same security headers (HSTS, X-Frame-Options), the Security headers card warns about it.
 
 = Is there a command line? =
 
