@@ -67,9 +67,19 @@ class Probe {
 		foreach ( wp_remote_retrieve_headers( $response ) as $name => $value ) {
 			$headers[ strtolower( (string) $name ) ] = is_array( $value ) ? implode( ', ', $value ) : (string) $value;
 		}
+		// How many times each header came: the joined value above cannot tell two headers from one value with commas
+		// (Permissions-Policy). The Requests response keeps each header as a list.
+		$counts = array();
+		$object = isset( $response['http_response'] ) && is_object( $response['http_response'] ) && method_exists( $response['http_response'], 'get_response_object' ) ? $response['http_response']->get_response_object() : null;
+		if ( $object instanceof \WpOrg\Requests\Response ) {
+			foreach ( (array) $object->headers->getAll() as $name => $values ) {
+				$counts[ strtolower( (string) $name ) ] = is_array( $values ) ? count( $values ) : 1;
+			}
+		}
 		self::$cache[ $key ] = array(
 			'code'    => (int) wp_remote_retrieve_response_code( $response ),
 			'headers' => $headers,
+			'counts'  => $counts,
 			'body'    => (string) wp_remote_retrieve_body( $response ),
 		);
 		return self::$cache[ $key ];

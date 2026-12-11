@@ -36,6 +36,31 @@ class Security_Headers extends Feature {
 	/**
 	 * Directives that are always off: motion sensors and USB devices, which websites do not need.
 	 */
+	/**
+	 * Option: names of the security headers the last check saw more than once on the home page.
+	 */
+	const DUP_OPTION = 'helloadmin_guard_dup_headers';
+
+	/**
+	 * Stores which of the given headers came more than once (written only when the list changes).
+	 *
+	 * @param array<string, mixed> $answer Probe answer.
+	 * @param string[]             $names  Header names as they should be shown.
+	 * @return void
+	 */
+	private static function remember_duplicates( array $answer, array $names ) {
+		$counts = isset( $answer['counts'] ) && is_array( $answer['counts'] ) ? $answer['counts'] : array();
+		$twice  = array();
+		foreach ( $names as $name ) {
+			if ( isset( $counts[ strtolower( $name ) ] ) && $counts[ strtolower( $name ) ] > 1 ) {
+				$twice[] = $name;
+			}
+		}
+		if ( get_option( self::DUP_OPTION, array() ) !== $twice ) {
+			update_option( self::DUP_OPTION, $twice, false );
+		}
+	}
+
 	const ALWAYS_OFF = array( 'accelerometer', 'gyroscope', 'magnetometer', 'usb' );
 
 	/**
@@ -131,6 +156,7 @@ class Security_Headers extends Feature {
 		if ( null === $answer ) {
 			return null;
 		}
+		self::remember_duplicates( $answer, array_merge( array_keys( $this->headers() ), array( 'Strict-Transport-Security' ) ) );
 		foreach ( array_keys( $this->headers() ) as $name ) {
 			if ( ! isset( $answer['headers'][ strtolower( $name ) ] ) ) {
 				return false;
@@ -230,6 +256,11 @@ class Security_Headers extends Feature {
 	 */
 	public function warnings() {
 		$warnings = array();
+		$twice    = get_option( self::DUP_OPTION, array() );
+		if ( is_array( $twice ) && $twice ) {
+			/* translators: %s: header names, for example "X-Frame-Options, Strict-Transport-Security". */
+			$warnings[] = sprintf( __( 'The home page sends these headers twice: %s. Another plugin, the theme or the server sends them too. Same values do no harm; two different values (HSTS, X-Frame-Options) leave the browser to pick one. Turn the same headers off in the other place or turn this setting off.', 'helloadmin-guard' ), implode( ', ', array_map( 'strval', $twice ) ) );
+		}
 		foreach ( array_keys( self::USES ) as $field ) {
 			$found = self::detected( $field );
 			if ( $found && '1' !== $this->value( $field ) ) {
