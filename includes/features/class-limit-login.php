@@ -132,7 +132,7 @@ class Limit_Login extends Feature {
 	 * @return string
 	 */
 	public function undo() {
-		return __( 'Turn this off and save: lockouts end at once. If you are locked out yourself, wait until the time runs out, or rename the folder wp-content/plugins/helloadmin-guard over FTP or in the hosting file manager.', 'helloadmin-guard' );
+		return __( 'Turn this off and save: lockouts end at once. If you are locked out yourself, wait until the time runs out, or rename the folder wp-content/plugins/helloadmin-guard over FTP or in the hosting file manager.', 'helloadmin-guard' ) . ' ' . __( 'With WP-CLI one address can be let in at once: wp helloadmin-guard unlock <IP address>.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -722,6 +722,64 @@ class Limit_Login extends Feature {
 	 * @return string
 	 */
 	private function key( $what ) {
-		return 'hag_login_' . $what . '_' . md5( self::visitor_ip() );
+		return self::key_for( $what, self::visitor_ip() );
+	}
+
+	/**
+	 * Transient key for an address.
+	 *
+	 * @param string $what count or lock.
+	 * @param string $ip   Address as the server reported it.
+	 * @return string
+	 */
+	private static function key_for( $what, $ip ) {
+		return 'hag_login_' . $what . '_' . md5( $ip );
+	}
+
+	/**
+	 * Ends the lockout of one address and clears its failed logins (wp helloadmin-guard unlock <ip>): for an
+	 * integrator, a CRM or an office that locked itself out. IPv6 is tried as typed and in its short form.
+	 *
+	 * @param string $ip Address.
+	 * @return bool Whether the address was locked or had failed logins.
+	 */
+	public static function unlock( $ip ) {
+		$forms  = array( $ip, strtolower( $ip ) );
+		$packed = @inet_pton( $ip ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- false for a bad address, checked below.
+		if ( false !== $packed ) {
+			$forms[] = (string) inet_ntop( $packed );
+		}
+		$found = false;
+		foreach ( array_unique( $forms ) as $form ) {
+			foreach ( array( 'lock', 'count' ) as $what ) {
+				if ( false !== get_transient( self::key_for( $what, $form ) ) ) {
+					$found = true;
+					delete_transient( self::key_for( $what, $form ) );
+				}
+			}
+		}
+		return $found;
+	}
+
+	/**
+	 * Ends every lockout: of each address and the strict mode lock of new devices (wp helloadmin-guard unlock --all).
+	 *
+	 * @return int How many addresses were locked or had failed logins (0 when a persistent object cache keeps the
+	 *             transients: they cannot be listed there, the strict lock still ends).
+	 */
+	public static function unlock_all() {
+		global $wpdb;
+		$names     = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( '_transient_hag_login_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- transients cannot be listed through the API.
+		$addresses = array();
+		foreach ( (array) $names as $name ) {
+			$transient = substr( (string) $name, strlen( '_transient_' ) );
+			if ( self::ALL_COUNTER !== $transient ) {
+				$addresses[ (string) preg_replace( '/^hag_login_(lock|count)_/', '', $transient ) ] = true;
+			}
+			delete_transient( $transient );
+		}
+		delete_transient( self::ALL_COUNTER );
+		delete_option( self::ALL_LOCK_OPTION );
+		return count( $addresses );
 	}
 }

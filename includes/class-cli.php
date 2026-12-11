@@ -1,6 +1,6 @@
 <?php
 /**
- * WP-CLI commands: wp helloadmin-guard status | check | enable | disable | sync | emergency.
+ * WP-CLI commands: wp helloadmin-guard status | check | enable | disable | sync | emergency | unlock.
  *
  * @package HelloAdmin\Guard
  */
@@ -405,6 +405,53 @@ class Cli {
 			\WP_CLI::log( 'A note about it was sent to the site e-mail address.' );
 		} else {
 			\WP_CLI::warning( 'The note to the site e-mail address could not be sent (wp_mail() failed).' );
+		}
+	}
+
+	/**
+	 * Ends the login lockout of an address: for an integrator, a CRM or an office locked out by "Limit login
+	 * attempts". Also clears the failed logins counted for it. With --all: every address and the strict mode lock.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [<ip>...]
+	 * : One or more IP addresses.
+	 *
+	 * [--all]
+	 * : Every locked address and the strict mode lock of new devices.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp helloadmin-guard unlock 203.0.113.7
+	 *     wp helloadmin-guard unlock --all
+	 *
+	 * @param string[]              $args       IP addresses.
+	 * @param array<string, string> $assoc_args Options.
+	 * @return void
+	 */
+	public function unlock( $args, $assoc_args = array() ) {
+		if ( ! empty( $assoc_args['all'] ) ) {
+			if ( $args ) {
+				\WP_CLI::error( 'Give addresses or --all, not both. Nothing changed.' );
+			}
+			$count = Features\Limit_Login::unlock_all();
+			\WP_CLI::success( sprintf( 'Lockouts ended. Addresses cleared: %d. The strict mode lock is off too.', $count ) );
+			return;
+		}
+		if ( ! $args ) {
+			\WP_CLI::error( 'Give an IP address, or --all. Nothing changed.' );
+		}
+		foreach ( $args as $ip ) {
+			if ( ! filter_var( $ip, FILTER_VALIDATE_IP ) ) {
+				\WP_CLI::error( sprintf( '"%s" is not an IP address. Nothing changed.', $ip ) );
+			}
+		}
+		foreach ( $args as $ip ) {
+			if ( Features\Limit_Login::unlock( $ip ) ) {
+				\WP_CLI::success( sprintf( '%s can log in again; its failed logins are cleared.', $ip ) );
+			} else {
+				\WP_CLI::log( sprintf( '%s was not locked and had no failed logins.', $ip ) );
+			}
 		}
 	}
 

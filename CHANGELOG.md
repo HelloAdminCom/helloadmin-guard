@@ -6,6 +6,7 @@ All notable changes to this project are documented here. Versions follow [Semant
 
 ### Added
 - REST API only for logged-in users: "Close for visitors" field. Routes listed there answer 401 to visitors in both modes, also routes a plugin made public (no permission check or `__return_true`), for the days between a hole found in a plugin route and its fixed version (example: Yoast SEO `/yoast/v1/get_head` before 28.9 showed private posts to visitors; in the first mode, and in the second for public routes, Guard did not close it). A route closes everything under it; a route in both fields stays closed; letter case does not matter.
+- WP-CLI: `wp helloadmin-guard unlock <ip>...` ends the login lockout of an address and clears its failed logins (an integrator, a CRM or an office that locked itself out); `--all` ends every lockout and the strict mode lock. IPv6 is matched as typed and in its short form. The Limit login card names the command.
 
 ## [0.9.3] - 2026-12-09
 
