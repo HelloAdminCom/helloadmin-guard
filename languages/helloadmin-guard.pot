@@ -2209,7 +2209,7 @@ msgid "Close for visitors"
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:273
-msgid "Routes closed for every visitor who is not logged in, whatever Mode is chosen above: Core protection or Core and plugin protection."
+msgid "Routes closed for every visitor of the site who is not logged in, whatever Mode is chosen above: Core protection or Core and plugin protection."
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:275

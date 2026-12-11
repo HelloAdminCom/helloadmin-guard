@@ -270,7 +270,7 @@ class Rest_For_Users extends Feature {
 			'type'        => 'text',
 			'default'     => '',
 			'description' => array(
-				__( 'Routes closed for every visitor who is not logged in, whatever Mode is chosen above: Core protection or Core and plugin protection.', 'helloadmin-guard' ),
+				__( 'Routes closed for every visitor of the site who is not logged in, whatever Mode is chosen above: Core protection or Core and plugin protection.', 'helloadmin-guard' ),
 				__( 'If there are several routes, separate them with commas.', 'helloadmin-guard' ),
 				__( 'For example: /yoast/v1/get_head, /contact-form-7/v1/contact-forms', 'helloadmin-guard' ),
 				__( 'While a hole found in a plugin route has no fix yet, put that route here. When the plugin developer releases the fix, update the plugin and remove the route from this field.', 'helloadmin-guard' ),
