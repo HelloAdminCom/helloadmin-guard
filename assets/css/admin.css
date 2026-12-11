@@ -493,3 +493,9 @@
 .js .hag-help-more:not(.is-open) {
 	display: none;
 }
+
+/* The help "Details" link looks like the card one: same size and colours, the focus ring only from the keyboard. */
+.hag .hag-help-toggle { font-size: 13px; color: #2271b1; text-decoration: underline; cursor: pointer; }
+.hag .hag-help-toggle:hover, .hag .hag-help-toggle:focus { color: #135e96; }
+.hag .hag-help-toggle:focus { box-shadow: none; outline: none; }
+.hag .hag-help-toggle:focus-visible { outline: 2px solid #2271b1; outline-offset: 2px; border-radius: 2px; }
