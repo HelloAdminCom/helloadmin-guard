@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * The login address goes into the file only when asked for (the same address on several sites is handy for an
  * agency, but the file then tells where every login page is). On import the form offers this site's address, or a
  * new random one, to change or keep; "take it from the file" uses the file's address when it has one. Empty =
- * "Custom login address" stays off. A refused address stops the import before anything changes.
+ * "Custom login URL" stays off. A refused address stops the import before anything changes.
  * Values that point at things of the other site (a blog page by its ID) fall back to this site's default when the
  * field cleans them. The import runs through the same checks as a save on the settings page: server rules are
  * written and checked, what cannot be applied stays off.
@@ -268,7 +268,7 @@ class Transfer {
 		}
 		array_unshift( $messages, array( 'success', __( 'Settings imported.', 'helloadmin-guard' ) ) );
 		if ( $prepared['login_off'] ) {
-			$messages[] = array( 'warning', __( 'The file has "Custom login address" on, but the login address field was empty, so it stays off. Turn it on on the General tab with an address for this site.', 'helloadmin-guard' ) );
+			$messages[] = array( 'warning', __( 'The file has "Custom login URL" on, but the login address field was empty, so it stays off. Turn it on on the General tab with an address for this site.', 'helloadmin-guard' ) );
 		} elseif ( ! empty( $prepared['settings']['enabled']['login_url'] ) ) {
 			/* translators: %s: login page URL. */
 			$messages[] = array( 'info', sprintf( __( 'Login page of this site: %s. Bookmark it.', 'helloadmin-guard' ), home_url( '/' . $prepared['slug'] . '/' ) ) );
@@ -317,7 +317,7 @@ class Transfer {
 			'<p><label for="hag-import-slug">%1$s</label><br><input type="text" id="hag-import-slug" name="hag_slug" class="regular-text" value="%2$s" autocomplete="off" spellcheck="false"><br><span class="description">%3$s</span></p>',
 			esc_html__( 'Login address of this site', 'helloadmin-guard' ),
 			esc_attr( self::suggested_slug() ),
-			esc_html__( 'Used when the file turns "Custom login address" on. Filled with the current address of this site, or a new random one. Change it if you like and note it before importing. Empty: the setting stays off.', 'helloadmin-guard' )
+			esc_html__( 'Used when the file turns "Custom login URL" on. Filled with the current address of this site, or a new random one. Change it if you like and note it before importing. Empty: the setting stays off.', 'helloadmin-guard' )
 		);
 		echo '<p><label><input type="checkbox" name="hag_login_from_file" value="1"> ' . esc_html__( 'Take the login address from the file instead, if the file has one', 'helloadmin-guard' ) . '</label></p>';
 		echo '<p><label><input type="checkbox" name="hag_confirm" value="1" required> ' . esc_html__( 'I understand that the settings of this site are replaced by the ones in the file.', 'helloadmin-guard' ) . '</label></p>';
