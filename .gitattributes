@@ -12,3 +12,4 @@
 /tools           export-ignore
 /languages     export-ignore
 /psalm.xml export-ignore
+/COMPATIBILITY.md export-ignore

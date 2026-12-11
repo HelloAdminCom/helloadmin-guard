@@ -24,6 +24,8 @@ Everything is off until you turn it on. No paid version, no locked features, no 
 | Advanced (tools) | Copy the settings to another site (export / import JSON) · Something broke? Pause the plugin (settings kept, Resume brings everything back) |
 | If hacked | Log out everyone else and delete all application passwords with one button (or `wp helloadmin-guard emergency`), plus a short checklist |
 
+Tested together with each of the 100 most popular security plugins: see [COMPATIBILITY.md](COMPATIBILITY.md).
+
 Server rules are written to `.htaccess` on Apache and LiteSpeed. On Nginx the plugin shows the same rules to copy into the server block.
 
 WP-CLI: `wp helloadmin-guard status | check | enable | disable | sync | emergency | unlock | pause | resume | export | import`. `enable login_url --slug=<address>` sets the login address; `--server=apache|nginx` tells the plugin the web server when the admin area was never opened on that site; `unlock <ip>` (or `--all`) ends a login lockout; `export --with-login` / `import <file> --slug=<address>` copy the settings between sites.
