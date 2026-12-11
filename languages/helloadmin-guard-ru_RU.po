@@ -3711,8 +3711,13 @@ msgid "If there are several routes, separate them with commas."
 msgstr "Если таких маршрутов несколько, запишите их через запятую."
 
 #: includes/features/class-rest-for-users.php:262
-msgid "For example: /wp/v2/posts, /wp/v2/search"
-msgstr "Например: /wp/v2/posts, /wp/v2/search"
+#: includes/features/class-rest-for-users.php:275
+msgid ""
+"For example: /wp/v2/posts, /wp/v2/search, /yoast/v1/get_head, /contact-"
+"form-7/v1/contact-forms"
+msgstr ""
+"Например: /wp/v2/posts, /wp/v2/search, /yoast/v1/get_head, /contact-form-7/"
+"v1/contact-forms"
 
 #: includes/features/class-rest-for-users.php:263
 msgid ""
@@ -3773,10 +3778,6 @@ msgstr ""
 "Маршруты, которые будут закрыты для всех неавторизованных посетителей сайта "
 "независимо от выбранного выше режима – «Защита ядра» или «Защита ядра и "
 "плагинов»."
-
-#: includes/features/class-rest-for-users.php:275
-msgid "For example: /yoast/v1/get_head, /contact-form-7/v1/contact-forms"
-msgstr "Например: /yoast/v1/get_head, /contact-form-7/v1/contact-forms"
 
 #: includes/features/class-rest-for-users.php:276
 msgid ""

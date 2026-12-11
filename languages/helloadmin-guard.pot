@@ -2184,7 +2184,8 @@ msgid "If there are several routes, separate them with commas."
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:262
-msgid "For example: /wp/v2/posts, /wp/v2/search"
+#: includes/features/class-rest-for-users.php:275
+msgid "For example: /wp/v2/posts, /wp/v2/search, /yoast/v1/get_head, /contact-form-7/v1/contact-forms"
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:263
@@ -2210,10 +2211,6 @@ msgstr ""
 
 #: includes/features/class-rest-for-users.php:273
 msgid "Routes closed for every visitor of the site who is not logged in, whatever Mode is chosen above: Core protection or Core and plugin protection."
-msgstr ""
-
-#: includes/features/class-rest-for-users.php:275
-msgid "For example: /yoast/v1/get_head, /contact-form-7/v1/contact-forms"
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:276
