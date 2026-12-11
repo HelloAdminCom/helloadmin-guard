@@ -1,0 +1,802 @@
+[
+ {
+  "slug": "wordfence",
+  "name": "Wordfence Security &#8211; Firewall, Malware Scan, and Login Security",
+  "installs": 5000000,
+  "version": "9.2.1",
+  "tested": "7.2",
+  "updated": "2026-12-09 4:30pm GMT"
+ },
+ {
+  "slug": "jetpack",
+  "name": "Jetpack &#8211; AI Agents &amp; MCP, Security, Backup &amp; Analytics",
+  "installs": 3000000,
+  "version": "16.5",
+  "tested": "7.1.5",
+  "updated": "2026-12-09 4:58pm GMT"
+ },
+ {
+  "slug": "really-simple-ssl",
+  "name": "Really Simple Security &#8211; Simple and Performant Security (formerly Really Simple SSL)",
+  "installs": 3000000,
+  "version": "9.8.5",
+  "tested": "7.1.5",
+  "updated": "2026-11-26 8:43am GMT"
+ },
+ {
+  "slug": "hostinger",
+  "name": "Hostinger Tools",
+  "installs": 3000000,
+  "version": "3.0.85",
+  "tested": "7.2",
+  "updated": "2026-12-08 10:30am GMT"
+ },
+ {
+  "slug": "wps-hide-login",
+  "name": "WPS Hide Login",
+  "installs": 2000000,
+  "version": "1.9.20",
+  "tested": "7.2",
+  "updated": "2026-11-12 3:41pm GMT"
+ },
+ {
+  "slug": "limit-login-attempts-reloaded",
+  "name": "Limit Login Attempts Security &#8211; Login Security, 2FA, Firewall, Brute Force Prevention",
+  "installs": 1000000,
+  "version": "3.4.13",
+  "tested": "7.2",
+  "updated": "2026-12-11 10:48am GMT"
+ },
+ {
+  "slug": "loginizer",
+  "name": "Loginizer",
+  "installs": 1000000,
+  "version": "2.1.4",
+  "tested": "7.1.5",
+  "updated": "2026-11-19 8:14am GMT"
+ },
+ {
+  "slug": "sg-security",
+  "name": "Security Optimizer &#8211; The All-In-One Protection Plugin",
+  "installs": 1000000,
+  "version": "1.7.1",
+  "tested": "7.2",
+  "updated": "2026-11-30 9:59am GMT"
+ },
+ {
+  "slug": "safe-svg",
+  "name": "Safe SVG",
+  "installs": 1000000,
+  "version": "2.5.2",
+  "tested": "7.1.5",
+  "updated": "2026-10-26 10:32pm GMT"
+ },
+ {
+  "slug": "all-in-one-wp-security-and-firewall",
+  "name": "All-In-One Security (AIOS) – Security and Firewall",
+  "installs": 1000000,
+  "version": "5.5.1",
+  "tested": "7.2",
+  "updated": "2026-11-18 3:43pm GMT"
+ },
+ {
+  "slug": "worker",
+  "name": "ManageWP Worker",
+  "installs": 1000000,
+  "version": "4.9.39",
+  "tested": "7.1.5",
+  "updated": "2026-11-02 11:28am GMT"
+ },
+ {
+  "slug": "better-wp-security",
+  "name": "Kadence Security – Password, Two Factor Authentication, and Brute Force Protection",
+  "installs": 700000,
+  "version": "10.0.8",
+  "tested": "7.1.5",
+  "updated": "2026-12-08 5:55pm GMT"
+ },
+ {
+  "slug": "user-role-editor",
+  "name": "User Role Editor",
+  "installs": 600000,
+  "version": "4.68",
+  "tested": "7.2",
+  "updated": "2026-11-30 12:35pm GMT"
+ },
+ {
+  "slug": "sucuri-scanner",
+  "name": "Sucuri Security &#8211; Auditing, Malware Scanner and Security Hardening",
+  "installs": 600000,
+  "version": "2.8.2",
+  "tested": "7.1.5",
+  "updated": "2026-12-03 6:35pm GMT"
+ },
+ {
+  "slug": "siteguard",
+  "name": "SiteGuard WP Plugin",
+  "installs": 600000,
+  "version": "1.8.11",
+  "tested": "7.2",
+  "updated": "2026-11-27 2:31am GMT"
+ },
+ {
+  "slug": "admin-menu-editor",
+  "name": "Admin Menu Editor",
+  "installs": 300000,
+  "version": "1.15.3",
+  "tested": "7.1.5",
+  "updated": "2026-11-16 9:24am GMT"
+ },
+ {
+  "slug": "wp-security-audit-log",
+  "name": "WP Activity Log",
+  "installs": 300000,
+  "version": "5.7.0",
+  "tested": "7.1.5",
+  "updated": "2026-11-05 11:11am GMT"
+ },
+ {
+  "slug": "simple-history",
+  "name": "Simple History – Track, Log, and Audit WordPress Changes",
+  "installs": 300000,
+  "version": "5.38.0",
+  "tested": "7.2",
+  "updated": "2026-12-11 5:27pm GMT"
+ },
+ {
+  "slug": "limit-login-attempts",
+  "name": "Limit Login Attempts",
+  "installs": 200000,
+  "version": "1.7.2",
+  "tested": "6.2.16",
+  "updated": "2023-04-04 7:15pm GMT"
+ },
+ {
+  "slug": "aryo-activity-log",
+  "name": "Activity Log – Monitor User and Agent Changes",
+  "installs": 200000,
+  "version": "2.19.0",
+  "tested": "7.1.5",
+  "updated": "2026-11-22 12:24pm GMT"
+ },
+ {
+  "slug": "cloudsecure-wp-security",
+  "name": "CloudSecure WP Security",
+  "installs": 200000,
+  "version": "1.4.21",
+  "tested": "7.2",
+  "updated": "2026-12-09 2:54am GMT"
+ },
+ {
+  "slug": "two-factor",
+  "name": "Two Factor",
+  "installs": 200000,
+  "version": "0.17.0",
+  "tested": "7.1.5",
+  "updated": "2026-09-28 4:57am GMT"
+ },
+ {
+  "slug": "patchstack",
+  "name": "Patchstack &#8211; WordPress &amp; Plugins Security",
+  "installs": 200000,
+  "version": "2.3.8",
+  "tested": "7.0.9",
+  "updated": "2026-11-16 12:26pm GMT"
+ },
+ {
+  "slug": "iwp-client",
+  "name": "InfiniteWP Client",
+  "installs": 200000,
+  "version": "1.13.10",
+  "tested": "7.0.9",
+  "updated": "2026-08-19 4:46pm GMT"
+ },
+ {
+  "slug": "disable-xml-rpc",
+  "name": "Disable XML-RPC",
+  "installs": 200000,
+  "version": "1.0.1",
+  "tested": "7.0.9",
+  "updated": "2026-05-27 11:12pm GMT"
+ },
+ {
+  "slug": "cleantalk-spam-protect",
+  "name": "Anti-Spam, Honeypot, CAPTCHA Free Spam Protection by CleanTalk",
+  "installs": 200000,
+  "version": "6.94",
+  "tested": "7.2",
+  "updated": "2026-12-10 8:13am GMT"
+ },
+ {
+  "slug": "admin-site-enhancements",
+  "name": "Admin and Site Enhancements (ASE)",
+  "installs": 200000,
+  "version": "9.5.1",
+  "tested": "7.2",
+  "updated": "2026-12-06 11:52pm GMT"
+ },
+ {
+  "slug": "gotmls",
+  "name": "Anti-Malware Security and Brute-Force Firewall",
+  "installs": 100000,
+  "version": "4.23.92",
+  "tested": "7.1.5",
+  "updated": "2026-10-27 1:58am GMT"
+ },
+ {
+  "slug": "wps-limit-login",
+  "name": "WPS Limit Login",
+  "installs": 100000,
+  "version": "1.5.9.5",
+  "tested": "7.2",
+  "updated": "2026-11-18 9:42am GMT"
+ },
+ {
+  "slug": "ninjafirewall",
+  "name": "NinjaFirewall (WP Edition) &#8211; Advanced Security Plugin and Firewall",
+  "installs": 100000,
+  "version": "4.11",
+  "tested": "7.2",
+  "updated": "2026-11-30 9:53am GMT"
+ },
+ {
+  "slug": "block-bad-queries",
+  "name": "BBQ Firewall &#8211; Fast &amp; Powerful Firewall Security",
+  "installs": 100000,
+  "version": "20261106",
+  "tested": "7.2",
+  "updated": "2026-11-06 6:19pm GMT"
+ },
+ {
+  "slug": "jetpack-protect",
+  "name": "Jetpack Protect",
+  "installs": 100000,
+  "version": "8.0.0",
+  "tested": "7.2",
+  "updated": "2026-12-10 8:07pm GMT"
+ },
+ {
+  "slug": "advanced-access-manager",
+  "name": "Access Governance for WordPress (aka AAM)",
+  "installs": 100000,
+  "version": "8.0.2",
+  "tested": "7.1.5",
+  "updated": "2026-10-19 12:17am GMT"
+ },
+ {
+  "slug": "hide-my-wp",
+  "name": "Hide My WP Ghost &#8211; Security &amp; Firewall",
+  "installs": 100000,
+  "version": "7.1.01",
+  "tested": "7.2",
+  "updated": "2026-12-11 9:11am GMT"
+ },
+ {
+  "slug": "wp-2fa",
+  "name": "WP 2FA &#8211; Two-factor authentication for WordPress",
+  "installs": 100000,
+  "version": "4.3.0",
+  "tested": "7.1.5",
+  "updated": "2026-12-04 6:41pm GMT"
+ },
+ {
+  "slug": "malcare-security",
+  "name": "MalCare WordPress Security Plugin &#8211; Malware Scanner, Cleaner, Security Firewall",
+  "installs": 100000,
+  "version": "6.85",
+  "tested": "7.2",
+  "updated": "2026-12-10 5:48am GMT"
+ },
+ {
+  "slug": "login-lockdown",
+  "name": "Login Lockdown &amp; Protection",
+  "installs": 100000,
+  "version": "2.21",
+  "tested": "7.2",
+  "updated": "2026-12-03 4:01pm GMT"
+ },
+ {
+  "slug": "headers-security-advanced-hsts-wp",
+  "name": "Headers Security Advanced &amp; HSTS WP",
+  "installs": 90000,
+  "version": "5.3.6",
+  "tested": "7.0.9",
+  "updated": "2026-10-30 6:29pm GMT"
+ },
+ {
+  "slug": "defender-security",
+  "name": "Defender Security &#8211; Malware Scanner, Login Security &amp; Firewall",
+  "installs": 80000,
+  "version": "6.5.0",
+  "tested": "7.2",
+  "updated": "2026-12-07 12:52pm GMT"
+ },
+ {
+  "slug": "stream",
+  "name": "Stream – Activity Log &amp; Audit Trail",
+  "installs": 70000,
+  "version": "4.5.1",
+  "tested": "7.1.5",
+  "updated": "2026-11-16 2:29pm GMT"
+ },
+ {
+  "slug": "wp-fail2ban",
+  "name": "WP fail2ban &#8211; Advanced Security",
+  "installs": 60000,
+  "version": "5.5.1",
+  "tested": "7.2",
+  "updated": "2026-12-10 12:25am GMT"
+ },
+ {
+  "slug": "stop-user-enumeration",
+  "name": "Stop User Enumeration",
+  "installs": 60000,
+  "version": "1.8.0",
+  "tested": "7.2",
+  "updated": "2026-12-09 10:12am GMT"
+ },
+ {
+  "slug": "login-recaptcha",
+  "name": "Login No Captcha reCAPTCHA",
+  "installs": 50000,
+  "version": "1.8.1",
+  "tested": "7.0.9",
+  "updated": "2026-05-26 3:16pm GMT"
+ },
+ {
+  "slug": "anti-spam",
+  "name": "Titan Anti-spam &amp; Security – Brute Force Protection, 2FA &amp; Spam Filter",
+  "installs": 50000,
+  "version": "7.5.7",
+  "tested": "7.2",
+  "updated": "2026-12-09 2:43pm GMT"
+ },
+ {
+  "slug": "wp-hide-security-enhancer",
+  "name": "WP Hide &amp; Security Enhancer",
+  "installs": 50000,
+  "version": "2.9.5.4",
+  "tested": "7.2",
+  "updated": "2026-12-09 10:17am GMT"
+ },
+ {
+  "slug": "wp-letsencrypt-ssl",
+  "name": "WP Encryption: Free SSL / HTTPS, Security Headers, HTTPS redirect, AI Security",
+  "installs": 40000,
+  "version": "7.8.8.2",
+  "tested": "7.2",
+  "updated": "2026-12-10 12:51pm GMT"
+ },
+ {
+  "slug": "modular-connector",
+  "name": "Modular DS: Monitor, update, and backup multiple websites",
+  "installs": 40000,
+  "version": "3.4.1",
+  "tested": "7.1.5",
+  "updated": "2026-11-13 4:59pm GMT"
+ },
+ {
+  "slug": "companion-auto-update",
+  "name": "Companion Auto Update",
+  "installs": 40000,
+  "version": "3.9.4",
+  "tested": "6.9.12",
+  "updated": "2026-03-21 12:42pm GMT"
+ },
+ {
+  "slug": "security-malware-firewall",
+  "name": "Security Plugin &amp; Malware Removal",
+  "installs": 40000,
+  "version": "2.194",
+  "tested": "7.2",
+  "updated": "2026-12-11 5:27pm GMT"
+ },
+ {
+  "slug": "secupress",
+  "name": "SecuPress Free – Simple and Performant Security",
+  "installs": 40000,
+  "version": "2.7.5",
+  "tested": "7.1.5",
+  "updated": "2026-11-25 4:40pm GMT"
+ },
+ {
+  "slug": "simply-static",
+  "name": "Simply Static &#8211; The Static Site Generator",
+  "installs": 40000,
+  "version": "3.9.4",
+  "tested": "7.2",
+  "updated": "2026-12-09 1:25pm GMT"
+ },
+ {
+  "slug": "ninjascanner",
+  "name": "NinjaScanner &#8211; Virus &amp; Malware scan",
+  "installs": 40000,
+  "version": "3.3.1",
+  "tested": "7.1.5",
+  "updated": "2026-08-16 12:26pm GMT"
+ },
+ {
+  "slug": "protect-uploads",
+  "name": "Protect Uploads",
+  "installs": 30000,
+  "version": "0.8.0",
+  "tested": "7.1.5",
+  "updated": "2026-10-07 10:45pm GMT"
+ },
+ {
+  "slug": "underconstruction",
+  "name": "underConstruction",
+  "installs": 30000,
+  "version": "1.22",
+  "tested": "6.4.15",
+  "updated": "2024-03-08 5:10am GMT"
+ },
+ {
+  "slug": "wp-simple-firewall",
+  "name": "Shield – Multi-Layer Site Security &amp; Expert Guidance in One",
+  "installs": 30000,
+  "version": "22.5.2",
+  "tested": "7.2",
+  "updated": "2026-12-04 3:00pm GMT"
+ },
+ {
+  "slug": "xo-security",
+  "name": "XO Security",
+  "installs": 30000,
+  "version": "3.11.0",
+  "tested": "7.0.9",
+  "updated": "2026-07-19 10:16am GMT"
+ },
+ {
+  "slug": "wpfront-user-role-editor",
+  "name": "WPFront User Role Editor",
+  "installs": 30000,
+  "version": "4.2.7",
+  "tested": "7.2",
+  "updated": "2026-12-06 3:44pm GMT"
+ },
+ {
+  "slug": "ithemes-sync",
+  "name": "Kadence Central – Site Management, Backups, Security, and Reporting",
+  "installs": 30000,
+  "version": "4.0.3.1",
+  "tested": "7.1.5",
+  "updated": "2026-11-19 7:06pm GMT"
+ },
+ {
+  "slug": "blackhole-bad-bots",
+  "name": "Blackhole for Bad Bots",
+  "installs": 30000,
+  "version": "3.9",
+  "tested": "7.2",
+  "updated": "2026-11-06 7:14pm GMT"
+ },
+ {
+  "slug": "stop-spammer-registrations-plugin",
+  "name": "Stop Spammers Classic",
+  "installs": 20000,
+  "version": "2026.8",
+  "tested": "7.1.5",
+  "updated": "2026-12-08 11:33am GMT"
+ },
+ {
+  "slug": "google-authenticator",
+  "name": "Google Authenticator",
+  "installs": 20000,
+  "version": "0.59",
+  "tested": "7.2",
+  "updated": "2026-11-26 2:25pm GMT"
+ },
+ {
+  "slug": "zero-spam",
+  "name": "Zero Spam for WordPress",
+  "installs": 20000,
+  "version": "6.0.2",
+  "tested": "7.1.5",
+  "updated": "2026-11-23 12:43am GMT"
+ },
+ {
+  "slug": "lws-hide-login",
+  "name": "LWS Hide Login",
+  "installs": 20000,
+  "version": "2.2.6",
+  "tested": "7.1.5",
+  "updated": "2026-12-07 9:08am GMT"
+ },
+ {
+  "slug": "inactive-logout",
+  "name": "Inactive Logout",
+  "installs": 20000,
+  "version": "3.7.2",
+  "tested": "7.2",
+  "updated": "2026-12-03 7:56am GMT"
+ },
+ {
+  "slug": "restricted-site-access",
+  "name": "Restricted Site Access",
+  "installs": 10000,
+  "version": "7.6.4",
+  "tested": "7.1.5",
+  "updated": "2026-10-14 2:49pm GMT"
+ },
+ {
+  "slug": "lws-tools",
+  "name": "LWS Tools",
+  "installs": 10000,
+  "version": "2.6.5",
+  "tested": "7.1.5",
+  "updated": "2026-11-10 2:16pm GMT"
+ },
+ {
+  "slug": "wps-cleaner",
+  "name": "WPS Cleaner",
+  "installs": 10000,
+  "version": "1.6.11",
+  "tested": "7.1.5",
+  "updated": "2026-08-14 1:55pm GMT"
+ },
+ {
+  "slug": "login-with-ajax",
+  "name": "AJAX Auth &#8211; Fast Logins, 2FA, Redirects",
+  "installs": 10000,
+  "version": "4.6.2",
+  "tested": "7.1.5",
+  "updated": "2026-11-26 2:46am GMT"
+ },
+ {
+  "slug": "daggerhart-openid-connect-generic",
+  "name": "OpenID Connect Generic Client",
+  "installs": 10000,
+  "version": "3.11.7",
+  "tested": "7.1.5",
+  "updated": "2026-12-04 2:08pm GMT"
+ },
+ {
+  "slug": "wpvulnerability",
+  "name": "WPVulnerability",
+  "installs": 10000,
+  "version": "5.3.0",
+  "tested": "7.2",
+  "updated": "2026-12-06 5:42pm GMT"
+ },
+ {
+  "slug": "fluent-security",
+  "name": "FluentAuth &#8211; Login Security, Two-Factor Authentication, Passkeys &amp; Social Login",
+  "installs": 10000,
+  "version": "3.2.0",
+  "tested": "7.1.5",
+  "updated": "2026-11-28 1:00pm GMT"
+ },
+ {
+  "slug": "trustedsite",
+  "name": "TrustedSite",
+  "installs": 10000,
+  "version": "1.2.6",
+  "tested": "7.1.5",
+  "updated": "2026-09-18 6:37am GMT"
+ },
+ {
+  "slug": "plugin-check",
+  "name": "Plugin Check (PCP)",
+  "installs": 10000,
+  "version": "2.2.0",
+  "tested": "7.0.9",
+  "updated": "2026-11-06 5:04pm GMT"
+ },
+ {
+  "slug": "milesweb-tools",
+  "name": "MilesWeb Tools",
+  "installs": 10000,
+  "version": "1.0.2",
+  "tested": "6.8.13",
+  "updated": "2025-07-25 11:31am GMT"
+ },
+ {
+  "slug": "goodbye-captcha",
+  "name": "WPBruiser Security &#8211; No CAPTCHA Anti-Spam &amp; Login Protection",
+  "installs": 10000,
+  "version": "3.7.2",
+  "tested": "7.2",
+  "updated": "2026-12-10 7:40pm GMT"
+ },
+ {
+  "slug": "lockdown-wp-admin",
+  "name": "Lockdown WP Admin",
+  "installs": 10000,
+  "version": "2.3.2",
+  "tested": "4.3.34",
+  "updated": "2017-11-28 6:00am GMT"
+ },
+ {
+  "slug": "simple-login-captcha",
+  "name": "Simple Login Captcha",
+  "installs": 10000,
+  "version": "1.3.6",
+  "tested": "7.1.5",
+  "updated": "2026-09-03 8:07pm GMT"
+ },
+ {
+  "slug": "captcha-bws",
+  "name": "Captcha by BestWebSoft &#8211; Advanced Spam Protection, Math &amp; OCR-Friendly Captcha for Site Forms",
+  "installs": 10000,
+  "version": "5.3.2",
+  "tested": "7.2",
+  "updated": "2026-12-11 2:42pm GMT"
+ },
+ {
+  "slug": "gdpr-framework",
+  "name": "The GDPR Framework By Data443",
+  "installs": 10000,
+  "version": "2.5.4",
+  "tested": "7.0.9",
+  "updated": "2026-11-25 4:32pm GMT"
+ },
+ {
+  "slug": "wc-password-strength-settings",
+  "name": "Password Strength Settings for WooCommerce",
+  "installs": 10000,
+  "version": "3.0.1",
+  "tested": "6.3.15",
+  "updated": "2023-10-11 8:51pm GMT"
+ },
+ {
+  "slug": "wp-malware-removal",
+  "name": "Malcure Malware Shield — Removal, Repair, Monitor",
+  "installs": 10000,
+  "version": "19.9.9.1",
+  "tested": "7.1.5",
+  "updated": "2026-11-19 2:37pm GMT"
+ },
+ {
+  "slug": "auth0",
+  "name": "Login by Auth0",
+  "installs": 10000,
+  "version": "4.6.2",
+  "tested": "6.5.15",
+  "updated": "2024-07-12 4:57pm GMT"
+ },
+ {
+  "slug": "login-security-recaptcha",
+  "name": "Login Security Captcha",
+  "installs": 10000,
+  "version": "1.9.6",
+  "tested": "7.2",
+  "updated": "2026-11-24 7:37pm GMT"
+ },
+ {
+  "slug": "meta-generator-and-version-info-remover",
+  "name": "Meta Generator and Version Info Remover",
+  "installs": 9000,
+  "version": "17.1",
+  "tested": "6.8.13",
+  "updated": "2025-09-23 5:32pm GMT"
+ },
+ {
+  "slug": "brozzme-db-prefix-change",
+  "name": "Brozzme DB Prefix &amp; Tools Addons",
+  "installs": 9000,
+  "version": "1.3.5",
+  "tested": "6.9.12",
+  "updated": "2026-01-21 4:50pm GMT"
+ },
+ {
+  "slug": "vaultpress",
+  "name": "Jetpack VaultPress",
+  "installs": 9000,
+  "version": "5.0.1",
+  "tested": "7.2",
+  "updated": "2026-12-10 7:18pm GMT"
+ },
+ {
+  "slug": "wp-fingerprint",
+  "name": "WP Fingerprint",
+  "installs": 9000,
+  "version": "2.1.2",
+  "tested": "6.8.13",
+  "updated": "2025-09-03 12:16pm GMT"
+ },
+ {
+  "slug": "forget-spam-comment",
+  "name": "Forget Spam Comment",
+  "installs": 9000,
+  "version": "1.1.20",
+  "tested": "7.2",
+  "updated": "2026-12-09 10:28am GMT"
+ },
+ {
+  "slug": "smntcs-disable-rest-api-user-endpoints",
+  "name": "SMNTCS Disable REST API User Endpoints",
+  "installs": 9000,
+  "version": "2.6",
+  "tested": "7.1.5",
+  "updated": "2026-09-26 4:13am GMT"
+ },
+ {
+  "slug": "wp-recaptcha-integration",
+  "name": "ReCaptcha Integration for WordPress",
+  "installs": 9000,
+  "version": "1.2.8",
+  "tested": "6.8.13",
+  "updated": "2025-10-29 5:41am GMT"
+ },
+ {
+  "slug": "wpscan",
+  "name": "WPScan &#8211; WordPress Security Scanner",
+  "installs": 8000,
+  "version": "1.17",
+  "tested": "7.1.5",
+  "updated": "2026-09-29 6:14pm GMT"
+ },
+ {
+  "slug": "exploit-scanner",
+  "name": "Exploit Scanner",
+  "installs": 8000,
+  "version": "1.5.2",
+  "tested": "4.7.40",
+  "updated": "2017-11-28 6:49am GMT"
+ },
+ {
+  "slug": "security-ninja",
+  "name": "Security Ninja: Firewall &amp; Vulnerability Scanner",
+  "installs": 7000,
+  "version": "5.312",
+  "tested": "7.1.5",
+  "updated": "2026-12-08 6:19pm GMT"
+ },
+ {
+  "slug": "salt-shaker",
+  "name": "Salt Shaker",
+  "installs": 7000,
+  "version": "2.1.2",
+  "tested": "6.9.12",
+  "updated": "2026-10-21 4:20pm GMT"
+ },
+ {
+  "slug": "log-cleaner-for-ithemes-security",
+  "name": "Log cleaner for Kadence Security",
+  "installs": 7000,
+  "version": "1.5.2",
+  "tested": "7.1.5",
+  "updated": "2026-11-06 1:24am GMT"
+ },
+ {
+  "slug": "wp-fail2ban-redux",
+  "name": "WP Fail2Ban Redux",
+  "installs": 7000,
+  "version": "0.9.2",
+  "tested": "6.8.13",
+  "updated": "2025-05-27 5:32am GMT"
+ },
+ {
+  "slug": "ip-geo-block",
+  "name": "IP Geo Block",
+  "installs": 7000,
+  "version": "3.0.17.4",
+  "tested": "5.0.32",
+  "updated": "2019-01-22 3:59am GMT"
+ },
+ {
+  "slug": "booter-bots-crawlers-manager",
+  "name": "Booter &#8211; Bots &amp; Crawlers Manager",
+  "installs": 6000,
+  "version": "1.6.2",
+  "tested": "7.0.9",
+  "updated": "2026-11-21 5:57pm GMT"
+ },
+ {
+  "slug": "prevent-xss-vulnerability",
+  "name": "Prevent XSS Vulnerability",
+  "installs": 6000,
+  "version": "2.2.0",
+  "tested": "7.2",
+  "updated": "2026-12-10 9:53am GMT"
+ },
+ {
+  "slug": "wp-extra",
+  "name": "WP EXtra – One Click Optimize",
+  "installs": 6000,
+  "version": "8.7.8",
+  "tested": "7.2.0",
+  "updated": "2026-12-08 8:52pm GMT"
+ }
+]

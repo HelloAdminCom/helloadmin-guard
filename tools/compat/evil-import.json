@@ -1,0 +1,32 @@
+{
+  "plugin": "helloadmin-guard",
+  "format": 1,
+  "settings": {
+    "enabled": {
+      "rest_for_users": true,
+      "disable_xmlrpc": "yes\nRewriteRule .* http://evil.example/ [R,L]",
+      "block_trace": [1, 2, 3],
+      "no_such_feature": true,
+      "security_headers": true,
+      "admin_alert": true,
+      "limit_login": true
+    },
+    "fields": {
+      "rest_for_users": {
+        "mode": "all\r\nHeader set X-Evil 1",
+        "keep_open": "/wp/v2/users\nRewriteRule .* - [F]",
+        "close": "/yoast/v1/get_head\r\n<script>alert(1)</script>",
+        "open_evil_123456": "1\nDeny from all"
+      },
+      "disable_xmlrpc": { "mode": "limit\nOrder deny,allow" },
+      "admin_alert": { "email": "a@example.com\r\nBcc: victim@example.com" },
+      "limit_login": { "attempts": "99999999999999999999", "minutes": "-5", "strict": "1\n", "strict_attempts": {"x": 1} },
+      "user_enumeration": { "blog_page": "custom", "blog_custom": "https://evil.example/\nx" },
+      "security_headers": { "payment": "1\nHeader always set X-Evil 1" },
+      "login_url": { "slug": "door\nRewriteRule .* - [F]" },
+      "no_such_feature": { "x": "y" }
+    },
+    "skip": { "hsts": "\n" },
+    "prefs": { "menu_count": "<b>" }
+  }
+}
