@@ -3727,13 +3727,13 @@ msgstr ""
 
 #: includes/features/class-rest-for-users.php:264
 msgid ""
-"A route also opens every address under it, that is, the ones that continue "
-"it after a slash: /wp/v2/posts opens /wp/v2/posts/123 too, and /wp/v2 opens "
-"every core route with this start (that undoes the protection of the core "
-"routes). Only whole parts between slashes count: /wp/v2/post opens neither /"
-"wp/v2/posts nor anything else."
+"**A route opens** every address under it as well, that is, the ones that "
+"continue it after a slash: /wp/v2/posts opens /wp/v2/posts/123 too, and /wp/"
+"v2 opens every core route with this start (that undoes the protection of the "
+"core routes). Only whole parts between slashes count: /wp/v2/post opens "
+"neither /wp/v2/posts nor anything else."
 msgstr ""
-"Маршрут открывает и все адреса, которые под ним, то есть те, которые "
+"**Маршрут открывает** и все адреса, которые под ним, то есть те, которые "
 "продолжают его после косой черты: /wp/v2/posts открывает и /wp/v2/posts/123, "
 "а /wp/v2 – все маршруты ядра с этим началом (это отменяет защиту маршрутов "
 "ядра). Считаются только целые части между косыми чертами: /wp/v2/post не "
@@ -3752,13 +3752,13 @@ msgstr ""
 "и плагина."
 
 #: includes/features/class-rest-for-users.php:266
-#: includes/features/class-rest-for-users.php:281
+#: includes/features/class-rest-for-users.php:280
 msgid "Note:"
 msgstr "Внимание:"
 
 #: includes/features/class-rest-for-users.php:266
 msgid ""
-"on most sites this field stays empty. It is needed only when visitors who "
+"on most sites this field stays empty. It is filled in only when visitors who "
 "are not logged in read the site through the core API: a headless front end "
 "(Next.js, Gatsby, a mobile app), a theme or plugin that loads posts in the "
 "browser through /wp/v2/ (\"Load more\" buttons, infinite scroll, live "
@@ -3766,13 +3766,13 @@ msgid ""
 "through the REST API without logging in (an app, an aggregator, a newsletter "
 "service)."
 msgstr ""
-"на большинстве сайтов это поле остаётся пустым. Оно нужно, только если "
-"неавторизованные посетители читают сайт через API ядра: headless-фронтенд "
-"(Next.js, Gatsby, мобильное приложение), тема или плагин, которые подгружают "
-"записи в браузере через /wp/v2/ (кнопки «Загрузить ещё», бесконечная "
-"прокрутка, живой поиск, слайдеры и фильтры записей), или внешний сервис, "
-"который читает записи через REST API без авторизации (приложение, агрегатор, "
-"сервис рассылок)."
+"на большинстве сайтов это поле остаётся пустым. Поле заполняется, только "
+"если неавторизованные посетители читают сайт через API ядра: headless-"
+"фронтенд (Next.js, Gatsby, мобильное приложение), тема или плагин, которые "
+"подгружают записи в браузере через /wp/v2/ (кнопки «Загрузить ещё», "
+"бесконечная прокрутка, живой поиск, слайдеры и фильтры записей), или внешний "
+"сервис, который читает записи через REST API без авторизации (приложение, "
+"агрегатор, сервис рассылок)."
 
 #: includes/features/class-rest-for-users.php:270
 msgid "Close for visitors"
@@ -3790,17 +3790,17 @@ msgstr ""
 
 #: includes/features/class-rest-for-users.php:278
 msgid ""
-"A route also closes every address under it, that is, every address that "
-"continues it after a slash: /yoast/v1/get_head closes /yoast/v1/get_head/123 "
+"**A route closes** every address under it as well, that is, the ones that "
+"continue it after a slash: /yoast/v1/get_head closes /yoast/v1/get_head/123 "
 "too, and /yoast/v1 closes every route of the plugin under that prefix. Only "
 "whole parts between slashes count: /yoast/v1/get closes neither /yoast/v1/"
 "get_head nor anything else."
 msgstr ""
-"Маршрут закрывает и все адреса, которые под ним, то есть продолжают его "
-"после косой черты: /yoast/v1/get_head закрывает и /yoast/v1/get_head/123, а /"
-"yoast/v1 – все маршруты плагина с этим началом. Считаются только целые части "
-"между косыми чертами: /yoast/v1/get не закрывает ни /yoast/v1/get_head, ни "
-"что-либо ещё."
+"**Маршрут закрывает** и все адреса, которые под ним, то есть те, которые "
+"продолжают его после косой черты: /yoast/v1/get_head закрывает и /yoast/v1/"
+"get_head/123, а /yoast/v1 – все маршруты плагина с этим началом. Считаются "
+"только целые части между косыми чертами: /yoast/v1/get не закрывает ни /"
+"yoast/v1/get_head, ни что-либо ещё."
 
 #: includes/features/class-rest-for-users.php:279
 msgid ""
@@ -3812,55 +3812,53 @@ msgstr ""
 
 #: includes/features/class-rest-for-users.php:280
 msgid ""
-"While a hole found in a plugin route has no fix yet, put that route here. "
-"When the plugin developer releases the fix, update the plugin and remove the "
-"route from this field."
+"by default this field is empty. It is used for a while only: as long as a "
+"hole found in a plugin route has no fix. All that time keep the potentially "
+"dangerous route closed. When the plugin developer releases the fix, update "
+"the plugin, then remove the route you added."
 msgstr ""
-"Пока для дыры, найденной в маршруте плагина, нет исправления, рекомендуется "
-"внести этот потенциально опасный маршрут в это поле. Когда разработчик "
-"плагина выпустит исправление, обновите плагин и удалите добавленный ранее "
-"маршрут."
-
-#: includes/features/class-rest-for-users.php:281
-msgid "by default this field is empty."
-msgstr "по умолчанию это поле должно быть пустым."
+"по умолчанию это поле должно быть пустым. Поле используется временно – до "
+"тех пор, пока для дыры, найденной в маршруте плагина, нет исправления. Всё "
+"это время рекомендуется держать потенциально опасный маршрут закрытым. Когда "
+"разработчик плагина выпустит исправление, обновите плагин, после чего "
+"удалите добавленный ранее маршрут."
 
 #. translators: %s: name of an outside service, for example WordPress.com or PayPal.
-#: includes/features/class-rest-for-users.php:297
+#: includes/features/class-rest-for-users.php:296
 #, php-format
 msgid "%s connects to the site"
 msgstr "%s подключается к сайту"
 
-#: includes/features/class-rest-for-users.php:300
+#: includes/features/class-rest-for-users.php:299
 msgid "embedding your posts on other sites"
 msgstr "встраивание ваших записей на других сайтах"
 
-#: includes/features/class-rest-for-users.php:301
+#: includes/features/class-rest-for-users.php:300
 msgid "sends the form"
 msgstr "отправляет форму"
 
-#: includes/features/class-rest-for-users.php:302
+#: includes/features/class-rest-for-users.php:301
 msgid "cart and checkout"
 msgstr "корзина и оформление заказа"
 
-#: includes/features/class-rest-for-users.php:303
+#: includes/features/class-rest-for-users.php:302
 msgid "calendar navigation"
 msgstr "переход по календарю"
 
-#: includes/features/class-rest-for-users.php:304
+#: includes/features/class-rest-for-users.php:303
 msgid "PayPal payment notifications"
 msgstr "уведомления PayPal об оплатах"
 
-#: includes/features/class-rest-for-users.php:305
+#: includes/features/class-rest-for-users.php:304
 msgid "payment through WooPay"
 msgstr "оплата через WooPay"
 
-#: includes/features/class-rest-for-users.php:306
+#: includes/features/class-rest-for-users.php:305
 msgid "Microsoft sign-in when connecting Outlook"
 msgstr "вход Microsoft при подключении Outlook"
 
 #. translators: 1: number of routes open to visitors, 2: number of all routes of the plugin namespace.
-#: includes/features/class-rest-for-users.php:322
+#: includes/features/class-rest-for-users.php:321
 #, php-format
 msgid "open routes: %1$d of %2$d"
 msgstr "открыто маршрутов: %1$d из %2$d"
