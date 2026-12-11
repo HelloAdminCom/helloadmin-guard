@@ -60,7 +60,13 @@ class Pause {
 	 * @return bool
 	 */
 	public static function active() {
-		return self::by_constant() || is_array( get_option( self::OPTION, null ) );
+		$value = get_option( self::OPTION, null );
+		if ( null === $value ) {
+			// Missing row (an update that ran in the background, before any admin visit): store it empty once, so the
+			// next requests read it with the autoloaded options instead of one query each.
+			self::ensure_option();
+		}
+		return self::by_constant() || is_array( $value );
 	}
 
 	/**
