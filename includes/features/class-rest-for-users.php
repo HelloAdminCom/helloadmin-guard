@@ -257,7 +257,7 @@ class Rest_For_Users extends Feature {
 			'type'        => 'text',
 			'default'     => '',
 			'description' => array(
-				__( 'Core routes that visitors who are not logged in need.', 'helloadmin-guard' ),
+				__( 'Routes that visitors who are not logged in need.', 'helloadmin-guard' ),
 				__( 'If there are several routes, separate them with commas.', 'helloadmin-guard' ),
 				__( 'For example: /wp/v2/posts, /wp/v2/search', 'helloadmin-guard' ),
 				__( 'A route also opens every address under it, that is, the ones that continue it after a slash: /wp/v2/posts opens /wp/v2/posts/123 too, and /wp/v2 opens every core route with this start (that undoes the protection of the core routes). Only whole parts between slashes count: /wp/v2/post opens neither /wp/v2/posts nor anything else.', 'helloadmin-guard' ),

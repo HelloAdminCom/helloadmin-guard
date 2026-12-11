@@ -2175,7 +2175,7 @@ msgid "Keep open for visitors"
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:260
-msgid "Core routes that visitors who are not logged in need."
+msgid "Routes that visitors who are not logged in need."
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:261

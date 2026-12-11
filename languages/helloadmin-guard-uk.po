@@ -3683,8 +3683,8 @@ msgid "Keep open for visitors"
 msgstr "Лишити відкритими для відвідувачів"
 
 #: includes/features/class-rest-for-users.php:260
-msgid "Core routes that visitors who are not logged in need."
-msgstr "Маршрути ядра, потрібні неавторизованим відвідувачам сайту."
+msgid "Routes that visitors who are not logged in need."
+msgstr "Маршрути, потрібні неавторизованим відвідувачам сайту."
 
 #: includes/features/class-rest-for-users.php:261
 #: includes/features/class-rest-for-users.php:274
