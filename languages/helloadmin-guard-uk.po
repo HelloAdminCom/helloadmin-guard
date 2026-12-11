@@ -1573,38 +1573,65 @@ msgstr "Перенести налаштування на інший сайт"
 
 #: includes/class-transfer.php:307
 msgid ""
-"Export saves the current settings of the plugin to a .json file; import on "
-"another site with HelloAdmin Guard active turns on the same. Import checks "
-"the server rules like a normal save, and what cannot work on that site stays "
-"off."
+"The \"Export settings\" function saves the current settings of the plugin to "
+"a .json file."
 msgstr ""
-"Експорт зберігає поточні налаштування плагіна у файл .json; імпорт на іншому "
-"сайті з активним HelloAdmin Guard вмикає те саме. Імпорт перевіряє серверні "
-"правила так само, як звичайне збереження, і те, що на тому сайті працювати "
-"не може, лишається вимкненим."
+"Функція «Експортувати налаштування» дозволяє зберегти поточні налаштування "
+"плагіна у файл .json."
 
-#: includes/class-transfer.php:310
+#: includes/class-transfer.php:308
 msgid ""
-"Add the custom login URL to the export file. It saves time when you set up a "
-"site: the settings move in two clicks, for example from a local copy to the "
-"live site. Careful: a secret login address in a file is not safe, whoever "
-"gets the file knows where the login page of each of those sites is."
+"The \"Import settings\" function applies the settings saved in a .json file "
+"on another site with HelloAdmin Guard active."
 msgstr ""
-"Додати свою адресу входу у файл експорту. Пришвидшує розгортання сайту: "
-"налаштування переносяться у два кліки, наприклад з локальної копії на "
-"робочий сайт. Увага: зберігати секретну адресу входу у файлі небезпечно – "
-"той, до кого потрапить файл, дізнається, де сторінка входу кожного з цих "
-"сайтів."
+"Функція «Імпортувати налаштування» дозволяє розгорнути налаштування, "
+"збережені у файлі .json, на іншому сайті з активним HelloAdmin Guard."
 
-#: includes/class-transfer.php:311
+#: includes/class-transfer.php:309
+#: includes/features/class-rest-for-users.php:267
+#: includes/features/class-rest-for-users.php:282
+msgid "Note:"
+msgstr "Увага:"
+
+#: includes/class-transfer.php:309
+msgid ""
+"on import the server rules are checked on that server, so whatever cannot "
+"work on the site stays off."
+msgstr ""
+"під час імпорту налаштувань перевіряються серверні правила середовища, тож "
+"усе, що на сайті працювати не може, лишається вимкненим."
+
+#: includes/class-transfer.php:312
+msgid ""
+"Add the custom login URL to the export file. This option speeds up setting "
+"up a site: the settings move in two clicks, for example from a local copy to "
+"the live website."
+msgstr ""
+"Додати свою адресу входу у файл експорту. Ця опція пришвидшує розгортання "
+"сайту, бо налаштування переносяться у два кліки, наприклад з локальної копії "
+"на робочий вебсайт."
+
+#: includes/class-transfer.php:312
+msgid "Careful:"
+msgstr "Увага:"
+
+#: includes/class-transfer.php:312
+msgid ""
+"keeping the custom login URL in a file is not safe: whoever gets the file "
+"learns where the login page of the site is."
+msgstr ""
+"зберігати свою адресу входу у файлі небезпечно – той, до кого потрапить "
+"файл, дізнається, де сторінка входу сайту."
+
+#: includes/class-transfer.php:313
 msgid "Export settings"
 msgstr "Експортувати налаштування"
 
-#: includes/class-transfer.php:318
+#: includes/class-transfer.php:320
 msgid "Custom login URL of this site"
 msgstr "Своя адреса входу цього сайту"
 
-#: includes/class-transfer.php:320
+#: includes/class-transfer.php:322
 msgid ""
 "Used when the file turns \"Custom login URL\" on. Filled with the current "
 "address of this site, or a new random one. Change it if you like and note it "
@@ -1614,18 +1641,22 @@ msgstr ""
 "поточною адресою цього сайту або новою випадковою. За бажання змініть її та "
 "запишіть до імпорту. Порожнє поле – налаштування лишається вимкненим."
 
-#: includes/class-transfer.php:322
+#: includes/class-transfer.php:323
+msgid "No custom login URL set"
+msgstr "Своя адреса входу не задана"
+
+#: includes/class-transfer.php:325
 msgid "Take the custom login URL from the file instead, if the file has one"
 msgstr "Взяти свою адресу входу з файлу, якщо вона там є"
 
-#: includes/class-transfer.php:323
+#: includes/class-transfer.php:326
 msgid ""
 "I understand that the settings of this site are replaced by the ones in the "
 "file."
 msgstr ""
 "Я розумію, що налаштування цього сайту заміняться налаштуваннями з файлу."
 
-#: includes/class-transfer.php:324
+#: includes/class-transfer.php:327
 msgid "Import settings"
 msgstr "Імпортувати налаштування"
 
@@ -3732,11 +3763,6 @@ msgstr ""
 "маршрути плагінів у цьому режимі не закриваються, тож вони й так відкриті. "
 "Якщо вибрано другий режим, у поле можна додати будь-який маршрут, як ядра, "
 "так і плагіна."
-
-#: includes/features/class-rest-for-users.php:267
-#: includes/features/class-rest-for-users.php:282
-msgid "Note:"
-msgstr "Увага:"
 
 #: includes/features/class-rest-for-users.php:267
 msgid ""
