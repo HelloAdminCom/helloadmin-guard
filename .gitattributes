@@ -11,3 +11,4 @@
 /tests export-ignore
 /tools           export-ignore
 /languages     export-ignore
+/psalm.xml export-ignore

@@ -503,7 +503,8 @@ class Admin_Alert extends Feature {
 			return;
 		}
 		foreach ( $now as $id => $current ) {
-			if ( isset( $known[ $id ] ) && is_array( $known[ $id ] ) && $known[ $id ] !== $current ) {
+			// Constant-time compare of the stored and the current fingerprint (they hold an HMAC of the password).
+			if ( isset( $known[ $id ] ) && is_array( $known[ $id ] ) && ! hash_equals( (string) wp_json_encode( $known[ $id ] ), (string) wp_json_encode( $current ) ) ) {
 				$this->send_creds_alert( (int) $id, $known[ $id ], $current );
 			}
 		}

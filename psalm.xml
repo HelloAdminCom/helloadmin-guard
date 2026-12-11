@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!-- Psalm is used for taint analysis only (composer taint): paths from request data to dangerous sinks.
+     Type checks stay with PHPStan, so the error level is the loosest. -->
+<psalm
+    errorLevel="8"
+    resolveFromConfigFile="true"
+    findUnusedCode="false"
+    findUnusedBaselineEntry="false"
+    phpVersion="7.4"
+>
+    <projectFiles>
+        <directory name="includes" />
+        <file name="helloadmin-guard.php" />
+        <file name="uninstall.php" />
+    </projectFiles>
+    <stubs>
+        <file name="vendor/php-stubs/wordpress-stubs/wordpress-stubs.php" />
+        <file name="tests/wp-cli-stubs.php" />
+        <file name="tests/phpstan-bootstrap.php" />
+    </stubs>
+    <!-- Not security: the plugin supports PHP 7.4 (no #[Override]); WordPress constants are defined at runtime;
+         uninstall.php runs in the global scope when WordPress includes it. -->
+    <issueHandlers>
+        <MissingOverrideAttribute errorLevel="suppress" />
+        <UndefinedConstant errorLevel="suppress" />
+        <InvalidGlobal errorLevel="suppress" />
+    </issueHandlers>
+</psalm>

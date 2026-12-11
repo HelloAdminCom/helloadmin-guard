@@ -68,6 +68,8 @@ The settings stay; remove the line (or press Resume) to turn everything back on.
 composer install
 composer lint      # PHPCS: WordPress Coding Standards + PHP 7.4+ compatibility
 composer analyse   # PHPStan
+composer taint     # Psalm taint analysis: request data reaching dangerous sinks
+composer check     # all three
 ```
 
 ## Author

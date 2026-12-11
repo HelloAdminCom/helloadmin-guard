@@ -12,7 +12,8 @@
 		"phpcompatibility/phpcompatibility-wp": "^2.1",
 		"phpstan/phpstan": "^2.1",
 		"szepeviktor/phpstan-wordpress": "^2.0",
-		"phpstan/extension-installer": "^1.4"
+		"phpstan/extension-installer": "^1.4",
+		"vimeo/psalm": "^7.36"
 	},
 	"config": {
 		"allow-plugins": {
@@ -24,6 +25,11 @@
 		"lint": "phpcs",
 		"fix": "phpcbf",
 		"analyse": "phpstan analyse --memory-limit=1G",
-		"check": ["@lint", "@analyse"]
+		"check": [
+			"@lint",
+			"@analyse",
+			"@taint"
+		],
+		"taint": "psalm --taint-analysis --no-cache --no-progress"
 	}
 }
