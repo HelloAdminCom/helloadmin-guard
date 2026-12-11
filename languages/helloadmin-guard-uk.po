@@ -374,7 +374,7 @@ msgstr ""
 "застосунків: %3$d."
 
 #: includes/class-emergency.php:59 includes/class-pause.php:347
-#: includes/class-transfer.php:205 includes/class-user-names.php:93
+#: includes/class-transfer.php:215 includes/class-user-names.php:93
 #: includes/class-user-names.php:367
 msgid "Sorry, you are not allowed to do this."
 msgstr "Вибачте, вам не можна це робити."
@@ -695,26 +695,31 @@ msgstr ""
 #: includes/class-pause.php:313
 msgid ""
 "An e-mail goes to the administration address of the site (Settings → General "
-"→ Administration Email Address): who paused the plugin and from which IP "
-"address. Someone who got into the admin area would turn the protection off "
-"first."
+"→ Administration Email Address): which user paused the plugin and from which "
+"IP address. An attacker who got into the site turns the protection off first."
 msgstr ""
 "На e-mail адміністратора сайту (Налаштування → Загальні → Адміністративна "
-"email адреса) приходить лист: хто поставив плагін на паузу і з якої IP-"
-"адреси. Той, хто пробрався в адмінку, насамперед вимкнув би захист."
+"email адреса) приходить лист: який користувач поставив плагін на паузу і з "
+"якої IP-адреси. Зловмисник, який пробрався на сайт, насамперед вимикає "
+"захист."
+
+#: includes/class-pause.php:314
+msgid "No access to the admin area?"
+msgstr "Немає доступу до адмінки?"
 
 #: includes/class-pause.php:314
 msgid ""
-"No access to the admin area? Add this line to wp-config.php above \"That's "
-"all, stop editing!\": the next page view removes the server rules. Removing "
-"the line resumes: the PHP part at once, the server rules with the next visit "
-"to the admin area or the login page."
+"Add this line to wp-config.php above \"That's all, stop editing!\": on the "
+"next page view the server rules are removed and the plugin is paused. To "
+"take the plugin off pause, remove the line: the PHP part works again at "
+"once, the server rules with the next visit to the admin area or the login "
+"page."
 msgstr ""
-"Немає доступу до адмінки? Додайте цей рядок у wp-config.php над рядком "
-"«That's all, stop editing!»: під час наступного відкриття будь-якої сторінки "
-"серверні правила буде видалено. Видаліть рядок, щоб зняти паузу: PHP-частина "
-"запрацює одразу, серверні правила – під час наступного входу в адмінку або "
-"на сторінку входу."
+"Додайте цей рядок у wp-config.php над рядком «That's all, stop editing!»: "
+"під час наступного відкриття будь-якої сторінки серверні правила буде "
+"видалено і плагін стане на паузу. Щоб зняти плагін з паузи, видаліть рядок: "
+"PHP-частина запрацює одразу, а серверні правила – під час наступного входу в "
+"адмінку або на сторінку входу."
 
 #: includes/class-pause.php:317
 msgid ""
@@ -1520,7 +1525,7 @@ msgstr ""
 "але не зупиняє їх. Коли звіти виглядатимуть чистими, переходьте на "
 "p=quarantine."
 
-#: includes/class-transfer.php:108 includes/class-transfer.php:246
+#: includes/class-transfer.php:108 includes/class-transfer.php:256
 msgid "The file is too big for a settings export of this plugin."
 msgstr "Файл завеликий для експорту налаштувань цього плагіна."
 
@@ -1536,23 +1541,23 @@ msgstr ""
 "Файл створено новішою версією HelloAdmin Guard. Спершу оновіть плагін на "
 "цьому сайті."
 
-#: includes/class-transfer.php:237
+#: includes/class-transfer.php:247
 msgid "Nothing was imported: tick the box to confirm first."
 msgstr "Нічого не імпортовано: спершу поставте позначку для підтвердження."
 
-#: includes/class-transfer.php:243
+#: includes/class-transfer.php:253
 msgid "Nothing was imported: choose the exported .json file first."
 msgstr "Нічого не імпортовано: спершу виберіть файл .json з експортом."
 
-#: includes/class-transfer.php:259
+#: includes/class-transfer.php:269
 msgid "Nothing was imported:"
 msgstr "Нічого не імпортовано:"
 
-#: includes/class-transfer.php:269
+#: includes/class-transfer.php:279
 msgid "Settings imported."
 msgstr "Налаштування імпортовано."
 
-#: includes/class-transfer.php:271
+#: includes/class-transfer.php:281
 msgid ""
 "The file has \"Custom login URL\" on, but the login address field was empty, "
 "so it stays off. Turn it on on the General tab with an address for this site."
@@ -1562,38 +1567,40 @@ msgstr ""
 "адресою для цього сайту."
 
 #. translators: %s: login page URL.
-#: includes/class-transfer.php:274
+#: includes/class-transfer.php:284
 #, php-format
 msgid "Login page of this site: %s. Bookmark it."
 msgstr "Сторінка входу цього сайту: %s. Додайте її в закладки."
 
-#: includes/class-transfer.php:306
+#: includes/class-transfer.php:326
 msgid "Copy the settings to another site"
 msgstr "Перенести налаштування на інший сайт"
 
-#: includes/class-transfer.php:307
+#. translators: keep the ** around the button name: it is shown in bold.
+#: includes/class-transfer.php:328
 msgid ""
-"The \"Export settings\" function saves the current settings of the plugin to "
-"a .json file."
+"The **\"Export settings\"** function saves the current settings of the "
+"plugin to a .json file."
 msgstr ""
-"Функція «Експортувати налаштування» дозволяє зберегти поточні налаштування "
-"плагіна у файл .json."
+"Функція **«Експортувати налаштування»** дозволяє зберегти поточні "
+"налаштування плагіна у файл .json."
 
-#: includes/class-transfer.php:308
+#. translators: keep the ** around the button name: it is shown in bold.
+#: includes/class-transfer.php:330
 msgid ""
-"The \"Import settings\" function applies the settings saved in a .json file "
-"on another site with HelloAdmin Guard active."
+"The **\"Import settings\"** function applies the settings saved in a .json "
+"file on another site with HelloAdmin Guard active."
 msgstr ""
-"Функція «Імпортувати налаштування» дозволяє розгорнути налаштування, "
+"Функція **«Імпортувати налаштування»** дозволяє розгорнути налаштування, "
 "збережені у файлі .json, на іншому сайті з активним HelloAdmin Guard."
 
-#: includes/class-transfer.php:309
+#: includes/class-transfer.php:331
 #: includes/features/class-rest-for-users.php:267
 #: includes/features/class-rest-for-users.php:282
 msgid "Note:"
 msgstr "Увага:"
 
-#: includes/class-transfer.php:309
+#: includes/class-transfer.php:331
 msgid ""
 "on import the server rules are checked on that server, so whatever cannot "
 "work on the site stays off."
@@ -1601,7 +1608,7 @@ msgstr ""
 "під час імпорту налаштувань перевіряються серверні правила середовища, тож "
 "усе, що на сайті працювати не може, лишається вимкненим."
 
-#: includes/class-transfer.php:312
+#: includes/class-transfer.php:334
 msgid ""
 "Add the custom login URL to the export file. This option speeds up setting "
 "up a site: the settings move in two clicks, for example from a local copy to "
@@ -1611,11 +1618,11 @@ msgstr ""
 "сайту, бо налаштування переносяться у два кліки, наприклад з локальної копії "
 "на робочий вебсайт."
 
-#: includes/class-transfer.php:312
+#: includes/class-transfer.php:334
 msgid "Careful:"
 msgstr "Увага:"
 
-#: includes/class-transfer.php:312
+#: includes/class-transfer.php:334
 msgid ""
 "keeping the custom login URL in a file is not safe: whoever gets the file "
 "learns where the login page of the site is."
@@ -1623,40 +1630,40 @@ msgstr ""
 "зберігати свою адресу входу у файлі небезпечно – той, до кого потрапить "
 "файл, дізнається, де сторінка входу сайту."
 
-#: includes/class-transfer.php:313
+#: includes/class-transfer.php:335
 msgid "Export settings"
 msgstr "Експортувати налаштування"
 
-#: includes/class-transfer.php:320
+#: includes/class-transfer.php:342
 msgid "Custom login URL of this site"
 msgstr "Своя адреса входу цього сайту"
 
-#: includes/class-transfer.php:322
+#: includes/class-transfer.php:344
 msgid ""
 "Used when the file turns \"Custom login URL\" on. Filled with the current "
-"address of this site, or a new random one. Change it if you like and note it "
-"before importing. Empty: the setting stays off."
+"address of this site. Empty: the setting stays off; to turn it on, type an "
+"address. Note it before importing."
 msgstr ""
 "Використовується, якщо у файлі ввімкнено «Своя адреса входу». Заповнено "
-"поточною адресою цього сайту або новою випадковою. За бажання змініть її та "
-"запишіть до імпорту. Порожнє поле – налаштування лишається вимкненим."
+"поточною адресою цього сайту. Порожнє поле – налаштування лишається "
+"вимкненим; щоб увімкнути його, впишіть адресу. Запишіть її до імпорту."
 
-#: includes/class-transfer.php:323
+#: includes/class-transfer.php:345
 msgid "No custom login URL set"
 msgstr "Своя адреса входу не задана"
 
-#: includes/class-transfer.php:325
+#: includes/class-transfer.php:347
 msgid "Take the custom login URL from the file instead, if the file has one"
 msgstr "Взяти свою адресу входу з файлу, якщо вона там є"
 
-#: includes/class-transfer.php:326
+#: includes/class-transfer.php:348
 msgid ""
 "I understand that the settings of this site are replaced by the ones in the "
 "file."
 msgstr ""
 "Я розумію, що налаштування цього сайту заміняться налаштуваннями з файлу."
 
-#: includes/class-transfer.php:327
+#: includes/class-transfer.php:349
 msgid "Import settings"
 msgstr "Імпортувати налаштування"
 

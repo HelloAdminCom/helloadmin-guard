@@ -118,15 +118,25 @@ class Transfer {
 	}
 
 	/**
-	 * Login address of this site, or a new random one when it has none: the value offered in the import form and
-	 * used by WP-CLI without --slug.
+	 * Login address of this site, or a new random one when it has none: used by WP-CLI without --slug, and kept in the
+	 * login field when an import leaves the setting off.
 	 *
 	 * @return string
 	 */
 	public static function suggested_slug() {
-		$stored = get_option( Settings::OPTION, array() );
-		$slug   = is_array( $stored ) && isset( $stored['fields']['login_url']['slug'] ) && is_string( $stored['fields']['login_url']['slug'] ) ? $stored['fields']['login_url']['slug'] : '';
+		$slug = self::current_slug();
 		return '' !== $slug ? $slug : 'login-' . strtolower( wp_generate_password( 6, false ) );
+	}
+
+	/**
+	 * Login address saved on this site, or empty: the value of the import form field (empty shows the placeholder
+	 * "No custom login URL set").
+	 *
+	 * @return string
+	 */
+	public static function current_slug() {
+		$stored = get_option( Settings::OPTION, array() );
+		return is_array( $stored ) && isset( $stored['fields']['login_url']['slug'] ) && is_string( $stored['fields']['login_url']['slug'] ) ? $stored['fields']['login_url']['slug'] : '';
 	}
 
 	/**
@@ -277,6 +287,16 @@ class Transfer {
 	}
 
 	/**
+	 * Escapes a text and shows **word** in bold.
+	 *
+	 * @param string $text Text.
+	 * @return string
+	 */
+	private static function bold( $text ) {
+		return (string) preg_replace( '/\*\*(.+?)\*\*/u', '<strong>$1</strong>', esc_html( $text ) );
+	}
+
+	/**
 	 * The block on the Advanced tab.
 	 *
 	 * @return void
@@ -304,8 +324,10 @@ class Transfer {
 		$form = '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"%s><input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '">' . wp_nonce_field( self::ACTION, '_wpnonce', true, false );
 		echo '<div class="hag-card hag-transfer" id="hag-transfer">';
 		echo '<h2>' . esc_html__( 'Copy the settings to another site', 'helloadmin-guard' ) . '</h2>';
-		echo '<p>' . esc_html__( 'The "Export settings" function saves the current settings of the plugin to a .json file.', 'helloadmin-guard' ) . '</p>';
-		echo '<p>' . esc_html__( 'The "Import settings" function applies the settings saved in a .json file on another site with HelloAdmin Guard active.', 'helloadmin-guard' ) . '</p>';
+		/* translators: keep the ** around the button name: it is shown in bold. */
+		echo '<p>' . self::bold( __( 'The **"Export settings"** function saves the current settings of the plugin to a .json file.', 'helloadmin-guard' ) ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- bold() escapes.
+		/* translators: keep the ** around the button name: it is shown in bold. */
+		echo '<p>' . self::bold( __( 'The **"Import settings"** function applies the settings saved in a .json file on another site with HelloAdmin Guard active.', 'helloadmin-guard' ) ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- bold() escapes.
 		echo '<p><strong>' . esc_html__( 'Note:', 'helloadmin-guard' ) . '</strong> ' . esc_html__( 'on import the server rules are checked on that server, so whatever cannot work on the site stays off.', 'helloadmin-guard' ) . '</p>';
 		printf( $form, '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
 		echo '<input type="hidden" name="hag_do" value="export">';
@@ -318,8 +340,8 @@ class Transfer {
 		printf(
 			'<p><label for="hag-import-slug">%1$s</label><br><input type="text" id="hag-import-slug" name="hag_slug" class="hag-input" value="%2$s" placeholder="%4$s" autocomplete="off" spellcheck="false"><br><span class="description">%3$s</span></p>',
 			esc_html__( 'Custom login URL of this site', 'helloadmin-guard' ),
-			esc_attr( self::suggested_slug() ),
-			esc_html__( 'Used when the file turns "Custom login URL" on. Filled with the current address of this site, or a new random one. Change it if you like and note it before importing. Empty: the setting stays off.', 'helloadmin-guard' ),
+			esc_attr( self::current_slug() ),
+			esc_html__( 'Used when the file turns "Custom login URL" on. Filled with the current address of this site. Empty: the setting stays off; to turn it on, type an address. Note it before importing.', 'helloadmin-guard' ),
 			esc_attr__( 'No custom login URL set', 'helloadmin-guard' )
 		);
 		echo '<p><label><input type="checkbox" name="hag_login_from_file" value="1"> ' . esc_html__( 'Take the custom login URL from the file instead, if the file has one', 'helloadmin-guard' ) . '</label></p>';
