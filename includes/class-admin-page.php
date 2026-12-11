@@ -608,7 +608,21 @@ class Admin_Page {
 				$has_hint ? ' aria-describedby="' . esc_attr( $field_id . '-help' ) . '"' : '',
 				$when // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped above.
 			);
-			if ( $has_hint ) {
+			if ( $has_hint && is_array( $args['description'] ) ) {
+				// A list of lines, each its own paragraph; a line given as array( label, text ) starts with the label
+				// in bold (the same as group_hint).
+				printf( '<div class="hag-help" id="%s">', esc_attr( $field_id . '-help' ) );
+				$lines = array_values( $args['description'] );
+				foreach ( $lines as $n => $line ) {
+					$tail = $field === $last_hint && count( $lines ) - 1 === $n ? $more : '';
+					if ( is_array( $line ) && 2 === count( $line ) ) {
+						printf( '<p class="description"><strong>%s</strong> %s%s</p>', esc_html( (string) reset( $line ) ), esc_html( (string) end( $line ) ), $tail ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $tail built from escaped parts above.
+					} else {
+						printf( '<p class="description">%s%s</p>', esc_html( is_scalar( $line ) ? (string) $line : '' ), $tail ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $tail built from escaped parts above.
+					}
+				}
+				echo '</div>';
+			} elseif ( $has_hint ) {
 				printf(
 					'<p class="description" id="%s">%s%s</p>',
 					esc_attr( $field_id . '-help' ),

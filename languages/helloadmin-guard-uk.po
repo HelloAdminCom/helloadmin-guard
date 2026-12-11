@@ -127,36 +127,36 @@ msgstr "Ризики"
 msgid "How to undo"
 msgstr "Як повернути"
 
-#: includes/class-admin-page.php:628
+#: includes/class-admin-page.php:642
 msgid "I do not need this on this site (it stops counting as an open gap)"
 msgstr ""
 "Мені це не потрібно на цьому сайті (прогалина перестане рахуватися відкритою)"
 
-#: includes/class-admin-page.php:638 includes/class-card-view.php:101
+#: includes/class-admin-page.php:652 includes/class-card-view.php:101
 msgid "Details"
 msgstr "Докладніше"
 
-#: includes/class-admin-page.php:745
+#: includes/class-admin-page.php:759
 msgid "high risk"
 msgstr "високий ризик"
 
-#: includes/class-admin-page.php:746
+#: includes/class-admin-page.php:760
 msgid "medium risk"
 msgstr "середній ризик"
 
-#: includes/class-admin-page.php:747
+#: includes/class-admin-page.php:761
 msgid "low risk"
 msgstr "низький ризик"
 
-#: includes/class-admin-page.php:751
+#: includes/class-admin-page.php:765
 msgid "Closed by this plugin"
 msgstr "Закрито цим плагіном"
 
-#: includes/class-admin-page.php:753
+#: includes/class-admin-page.php:767
 msgid "Not working"
 msgstr "Не працює"
 
-#: includes/class-admin-page.php:753
+#: includes/class-admin-page.php:767
 msgid ""
 "The setting is on, but the last check still found this gap open. Server "
 "rules may not work on this server, or another plugin undoes the setting."
@@ -166,13 +166,13 @@ msgstr ""
 "плагін скасовує налаштування."
 
 #. translators: %s: what closes the gap, for example "wp-config.php (DISALLOW_FILE_EDIT)".
-#: includes/class-admin-page.php:759
+#: includes/class-admin-page.php:773
 #, php-format
 msgid "Closed by %s. You can leave this off."
 msgstr "Закрито: %s. Це налаштування можна не вмикати."
 
 #. translators: %s: names of active security plugins.
-#: includes/class-admin-page.php:762
+#: includes/class-admin-page.php:776
 #, php-format
 msgid ""
 "Probably by %s, the theme or the server settings. You can leave this off."
@@ -180,88 +180,88 @@ msgstr ""
 "Імовірно, це робить %s, тема або налаштування сервера. Це налаштування можна "
 "не вмикати."
 
-#: includes/class-admin-page.php:764
+#: includes/class-admin-page.php:778
 msgid ""
 "By the theme, the server settings or another plugin. You can leave this off."
 msgstr ""
 "Це роблять тема, налаштування сервера або інший плагін. Це налаштування "
 "можна не вмикати."
 
-#: includes/class-admin-page.php:766
+#: includes/class-admin-page.php:780
 msgid "Already closed"
 msgstr "Уже закрито"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-admin-page.php:769
+#: includes/class-admin-page.php:783
 #, php-format
 msgid "Open, %s"
 msgstr "Відкрито, %s"
 
-#: includes/class-admin-page.php:771
+#: includes/class-admin-page.php:785
 msgid "Not needed"
 msgstr "Не потрібно"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-admin-page.php:774
+#: includes/class-admin-page.php:788
 #, php-format
 msgid "Off, %s"
 msgstr "Вимкнено, %s"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-admin-page.php:777
+#: includes/class-admin-page.php:791
 #, php-format
 msgid "Not checked yet, %s"
 msgstr "Ще не перевірено, %s"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-admin-page.php:777
+#: includes/class-admin-page.php:791
 #, php-format
 msgid "Cannot be checked, %s"
 msgstr "Не вдається перевірити, %s"
 
-#: includes/class-admin-page.php:790
+#: includes/class-admin-page.php:804
 msgid "Checking what your site answers to visitors..."
 msgstr "Перевіряю, що ваш сайт відповідає відвідувачам..."
 
 #. translators: %s: time since the last check, for example "5 minutes".
-#: includes/class-admin-page.php:793
+#: includes/class-admin-page.php:807
 #, php-format
 msgid "Last check: %s ago."
 msgstr "Остання перевірка: %s тому."
 
-#: includes/class-admin-page.php:798
+#: includes/class-admin-page.php:812
 msgid "Check again"
 msgstr "Перевірити знову"
 
-#: includes/class-admin-page.php:814
+#: includes/class-admin-page.php:828
 msgid "Optional: the same for Nginx, to add to the server block"
 msgstr "Необов’язково: те саме для Nginx, додати в блок server"
 
-#: includes/class-admin-page.php:814
+#: includes/class-admin-page.php:828
 msgid "Rules to add to the server block, above the PHP location"
 msgstr "Правила для блоку server, над location для PHP"
 
-#: includes/class-admin-page.php:818
+#: includes/class-admin-page.php:832
 msgid "Also added to .htaccess, so the server answers before PHP starts"
 msgstr "Також додається в .htaccess, щоб сервер відповідав ще до запуску PHP"
 
-#: includes/class-admin-page.php:818
+#: includes/class-admin-page.php:832
 msgid "Optional: the same in .htaccess, to add by hand"
 msgstr "Необов’язково: те саме в .htaccess, додати вручну"
 
-#: includes/class-admin-page.php:820
+#: includes/class-admin-page.php:834
 msgid "Rules to add to .htaccess by hand"
 msgstr "Правила, які треба додати в .htaccess вручну"
 
-#: includes/class-admin-page.php:820
+#: includes/class-admin-page.php:834
 msgid "Rules the plugin adds to .htaccess"
 msgstr "Правила, які плагін додає в .htaccess"
 
-#: includes/class-admin-page.php:825
+#: includes/class-admin-page.php:839
 msgid "This setting needs Apache, LiteSpeed or Nginx."
 msgstr "Для цього налаштування потрібен Apache, LiteSpeed або Nginx."
 
-#: includes/class-admin-page.php:848
+#: includes/class-admin-page.php:862
 msgid ""
 "Some settings on this tab write rules into the .htaccess file in the site "
 "root. Before every change the plugin keeps a copy of the file and then opens "
@@ -273,7 +273,7 @@ msgstr ""
 "відкриває головну сторінку; якщо вона відповідає помилкою сервера, старий "
 "файл повертається."
 
-#: includes/class-admin-page.php:850
+#: includes/class-admin-page.php:864
 msgid ""
 "WordPress cannot write the .htaccess file on this site, so the rules below "
 "cannot be switched on here. Copy them into .htaccess by hand, or ask your "
@@ -283,7 +283,7 @@ msgstr ""
 "тут не ввімкнути. Скопіюйте їх у .htaccess вручну або попросіть хостинг "
 "дозволити запис у файл."
 
-#: includes/class-admin-page.php:852
+#: includes/class-admin-page.php:866
 msgid ""
 "This site runs on Nginx, which does not read .htaccess files. Copy the rules "
 "from each card into the server block of your site, or send them to your host."
@@ -291,22 +291,22 @@ msgstr ""
 "Цей сайт працює на Nginx, а він не читає файли .htaccess. Скопіюйте правила "
 "з кожної картки в блок server вашого сайту або надішліть їх хостингу."
 
-#: includes/class-admin-page.php:854
+#: includes/class-admin-page.php:868
 msgid "The server rules below need Apache, LiteSpeed or Nginx."
 msgstr "Для серверних правил нижче потрібен Apache, LiteSpeed або Nginx."
 
-#: includes/class-admin-page.php:866
+#: includes/class-admin-page.php:880
 msgid "HelloAdmin Guard is free and will stay free."
 msgstr "HelloAdmin Guard безкоштовний і залишиться безкоштовним."
 
-#: includes/class-admin-page.php:867
+#: includes/class-admin-page.php:881
 msgid ""
 "No paid version, no locked settings, no ads, no calls to outside servers."
 msgstr ""
 "Без платної версії, без заблокованих налаштувань, без реклами, без запитів "
 "до сторонніх серверів."
 
-#: includes/class-admin-page.php:868
+#: includes/class-admin-page.php:882
 msgid ""
 "Every setting tells you what it changes, what may break and how to turn it "
 "back, because a security setting you do not understand is a risk too."
@@ -314,11 +314,11 @@ msgstr ""
 "Кожне налаштування пояснює, що воно змінює, що може зламатися і як усе "
 "повернути. Налаштування безпеки, якого ви не розумієте, теж ризик."
 
-#: includes/class-admin-page.php:869
+#: includes/class-admin-page.php:883
 msgid "Need help with your site?"
 msgstr "Потрібна допомога із сайтом?"
 
-#: includes/class-admin-page.php:870
+#: includes/class-admin-page.php:884
 msgid ""
 "This plugin was built and is maintained by a developer with more than 10 "
 "years of experience with WordPress and WooCommerce. Is your site slow, "
@@ -330,15 +330,15 @@ msgstr ""
 "працювати після оновлення або його зламали? Потрібна людина, яка стежитиме "
 "за ним? Напишіть мені."
 
-#: includes/class-admin-page.php:874
+#: includes/class-admin-page.php:888
 msgid "Contact HelloAdmin"
 msgstr "Написати HelloAdmin"
 
-#: includes/class-admin-page.php:876
+#: includes/class-admin-page.php:890
 msgid "Report a problem"
 msgstr "Повідомити про проблему"
 
-#: includes/class-admin-page.php:878
+#: includes/class-admin-page.php:892
 msgid "Show the welcome message again"
 msgstr "Показати привітання ще раз"
 
@@ -3701,60 +3701,96 @@ msgstr ""
 msgid "Close for visitors"
 msgstr "Закрити для відвідувачів"
 
-#: includes/features/class-rest-for-users.php:265
+#: includes/features/class-rest-for-users.php:266
 msgid ""
-"Routes closed for visitors whatever Mode is chosen above, Core protection or "
-"Core and plugin protection, also routes a plugin made public. Separate them "
-"by commas, for example: /yoast/v1/get_head. For the days when a hole is "
-"found in a plugin route and the fixed version is not out yet: close the "
-"route, update the plugin when the fix comes, then remove the route from "
-"here. A route also closes everything under it. A route in both fields stays "
-"closed. Usually empty."
+"Routes closed for every visitor who is not logged in, whatever Mode is "
+"chosen above: Core protection or Core and plugin protection."
 msgstr ""
-"Маршрути, які закриваються для відвідувачів незалежно від вибраного вище "
-"режиму – «Захист ядра» або «Захист ядра й плагінів», зокрема маршрути, які "
-"плагін зробив публічними. Через кому, наприклад: /yoast/v1/get_head. На ті "
-"дні, коли в маршруті плагіна знайшли діру, а виправленої версії ще немає: "
-"закрийте маршрут, оновіть плагін, коли вийде виправлення, і приберіть "
-"маршрут звідси. Маршрут закриває і все, що під ним. Маршрут, указаний в обох "
-"полях, лишається закритим. Зазвичай порожньо."
+"Маршрути, які буде закрито для всіх неавторизованих відвідувачів незалежно "
+"від вибраного вище режиму – «Захист ядра» або «Захист ядра й плагінів»."
+
+#: includes/features/class-rest-for-users.php:267
+msgid ""
+"For several routes, separate them with commas. For example: /yoast/v1/"
+"get_head, /contact-form-7/v1/contact-forms"
+msgstr ""
+"Якщо таких маршрутів кілька, запишіть їх через кому. Наприклад: /yoast/v1/"
+"get_head, /contact-form-7/v1/contact-forms"
+
+#: includes/features/class-rest-for-users.php:268
+msgid ""
+"While a hole found in a plugin route has no fix yet, put that route here. "
+"When the plugin developer releases the fix, update the plugin and remove the "
+"route from this field."
+msgstr ""
+"Доки для діри, знайденої в маршруті плагіна, немає виправлення, радимо "
+"внести цей потенційно небезпечний маршрут у це поле. Коли розробник плагіна "
+"випустить виправлення, оновіть плагін і видаліть доданий раніше маршрут."
+
+#: includes/features/class-rest-for-users.php:269
+msgid ""
+"A route also closes every address that continues it after a slash: /yoast/v1/"
+"get_head closes /yoast/v1/get_head/anything too, and /yoast/v1 closes every "
+"route of the plugin under that prefix. Only whole parts between slashes "
+"count: /yoast/v1/get closes neither /yoast/v1/get_head nor anything else."
+msgstr ""
+"Маршрут закриває і всі адреси, які продовжують його після скісної риски: /"
+"yoast/v1/get_head закриває і /yoast/v1/get_head/будь-що, а /yoast/v1 – усі "
+"маршрути плагіна з цим початком. Враховуються лише цілі частини між скісними "
+"рисками: /yoast/v1/get не закриває ні /yoast/v1/get_head, ні щось інше."
+
+#: includes/features/class-rest-for-users.php:270
+msgid ""
+"A route in both fields, \"Keep open for visitors\" and \"Close for "
+"visitors\", stays closed."
+msgstr ""
+"Маршрут, указаний в обох полях – «Лишити відкритими для відвідувачів» і "
+"«Закрити для відвідувачів», лишається закритим."
+
+#: includes/features/class-rest-for-users.php:271
+msgid "Note:"
+msgstr "Увага:"
+
+#: includes/features/class-rest-for-users.php:271
+msgid "by default this field is empty."
+msgstr "за замовчуванням це поле має бути порожнім."
 
 #. translators: %s: name of an outside service, for example WordPress.com or PayPal.
-#: includes/features/class-rest-for-users.php:280
+#: includes/features/class-rest-for-users.php:287
 #, php-format
 msgid "%s connects to the site"
 msgstr "%s підключається до сайту"
 
-#: includes/features/class-rest-for-users.php:283
+#: includes/features/class-rest-for-users.php:290
 msgid "embedding your posts on other sites"
 msgstr "вбудовування ваших записів на інших сайтах"
 
-#: includes/features/class-rest-for-users.php:284
+#: includes/features/class-rest-for-users.php:291
 msgid "sends the form"
 msgstr "надсилає форму"
 
-#: includes/features/class-rest-for-users.php:285
+#: includes/features/class-rest-for-users.php:292
 msgid "cart and checkout"
 msgstr "кошик і оформлення замовлення"
 
-#: includes/features/class-rest-for-users.php:286
+#: includes/features/class-rest-for-users.php:293
 msgid "calendar navigation"
 msgstr "перехід календарем"
 
-#: includes/features/class-rest-for-users.php:287
+#: includes/features/class-rest-for-users.php:294
 msgid "PayPal payment notifications"
 msgstr "сповіщення PayPal про оплати"
 
-#: includes/features/class-rest-for-users.php:288
+#: includes/features/class-rest-for-users.php:295
 msgid "payment through WooPay"
 msgstr "оплата через WooPay"
 
-#: includes/features/class-rest-for-users.php:289
+#: includes/features/class-rest-for-users.php:296
 msgid "Microsoft sign-in when connecting Outlook"
 msgstr "вхід Microsoft під час підключення Outlook"
 
 #. translators: 1: number of routes open to visitors, 2: number of all routes of the plugin namespace.
-#: includes/features/class-rest-for-users.php:305
+#: includes/features/class-rest-for-users.php:312
 #, php-format
 msgid "open routes: %1$d of %2$d"
 msgstr "відкрито маршрутів: %1$d з %2$d"

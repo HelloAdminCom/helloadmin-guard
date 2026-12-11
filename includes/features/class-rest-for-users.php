@@ -262,7 +262,14 @@ class Rest_For_Users extends Feature {
 			'label'       => __( 'Close for visitors', 'helloadmin-guard' ),
 			'type'        => 'text',
 			'default'     => '',
-			'description' => __( 'Routes closed for visitors whatever Mode is chosen above, Core protection or Core and plugin protection, also routes a plugin made public. Separate them by commas, for example: /yoast/v1/get_head. For the days when a hole is found in a plugin route and the fixed version is not out yet: close the route, update the plugin when the fix comes, then remove the route from here. A route also closes everything under it. A route in both fields stays closed. Usually empty.', 'helloadmin-guard' ),
+			'description' => array(
+				__( 'Routes closed for every visitor who is not logged in, whatever Mode is chosen above: Core protection or Core and plugin protection.', 'helloadmin-guard' ),
+				__( 'For several routes, separate them with commas. For example: /yoast/v1/get_head, /contact-form-7/v1/contact-forms', 'helloadmin-guard' ),
+				__( 'While a hole found in a plugin route has no fix yet, put that route here. When the plugin developer releases the fix, update the plugin and remove the route from this field.', 'helloadmin-guard' ),
+				__( 'A route also closes every address that continues it after a slash: /yoast/v1/get_head closes /yoast/v1/get_head/anything too, and /yoast/v1 closes every route of the plugin under that prefix. Only whole parts between slashes count: /yoast/v1/get closes neither /yoast/v1/get_head nor anything else.', 'helloadmin-guard' ),
+				__( 'A route in both fields, "Keep open for visitors" and "Close for visitors", stays closed.', 'helloadmin-guard' ),
+				array( __( 'Note:', 'helloadmin-guard' ), __( 'by default this field is empty.', 'helloadmin-guard' ) ),
+			),
 		);
 		return $fields;
 	}
