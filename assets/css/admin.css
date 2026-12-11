@@ -464,11 +464,20 @@
 	opacity: 0.45;
 }
 
-.hag-pause,
-.hag-transfer {
+/* Copy settings + Pause under the Advanced cards: the same grid as the cards (two in a row on wide screens, one
+   under the other on smaller ones). */
+.hag-tools {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 640px), 1fr));
+	gap: 16px;
+	align-items: stretch;
 	margin-top: 24px;
-	max-width: 960px;
 }
+
+.hag-tools .hag-card {
+	margin: 0;
+}
+
 
 .hag-is-paused .hag-pause {
 	border-left: 4px solid #dba617;

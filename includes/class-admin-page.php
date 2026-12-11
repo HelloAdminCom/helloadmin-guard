@@ -122,7 +122,7 @@ class Admin_Page {
 		$title = esc_html__( 'HeAd Guard', 'helloadmin-guard' );
 		if ( Pause::active() ) {
 			// A pause sign instead of the number: while paused every gap is open, the number would only alarm.
-			return $title . sprintf( ' <span class="awaiting-mod hag-paused-mark" title="%1$s"><span aria-hidden="true">&#10074;&#10074;</span><span class="screen-reader-text">%1$s</span></span>', esc_attr__( 'paused', 'helloadmin-guard' ) );
+			return $title . sprintf( ' <span class="awaiting-mod hag-paused-mark" title="%1$s"><span class="hag-bars" aria-hidden="true"></span><span class="screen-reader-text">%1$s</span></span>', esc_attr__( 'paused', 'helloadmin-guard' ) );
 		}
 		$count = $this->settings->menu_count() ? $this->status->count() : 0;
 		if ( $count > 0 ) {
@@ -306,7 +306,7 @@ class Admin_Page {
 	 */
 	public function enqueue( $hook_suffix ) {
 		// The open gaps number in the menu stays red in every admin color scheme, also on the plugin's own page.
-		wp_add_inline_style( 'admin-menu', '#adminmenu #toplevel_page_' . self::SLUG . ' .awaiting-mod{background:#d63638;color:#fff}#adminmenu #toplevel_page_' . self::SLUG . ' .awaiting-mod.hag-paused-mark{background:#dba617;color:#1d2327;font-size:8px;letter-spacing:-1px}.hag-paused-notice{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.hag-paused-notice .hag-inline-form{margin:6px 0}' );
+		wp_add_inline_style( 'admin-menu', '#adminmenu #toplevel_page_' . self::SLUG . ' .awaiting-mod{background:#d63638;color:#fff}#adminmenu #toplevel_page_' . self::SLUG . ' .awaiting-mod.hag-paused-mark{background:#dba617;color:#1d2327}#adminmenu .hag-paused-mark .hag-bars{display:inline-block;width:7px;height:8px;border-left:2px solid currentColor;border-right:2px solid currentColor;box-sizing:border-box;vertical-align:-.5px}.hag-paused-notice{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.hag-paused-notice .hag-inline-form{margin:6px 0}' );
 		if ( ! in_array( $hook_suffix, array( 'toplevel_page_' . self::SLUG ), true ) ) {
 			return;
 		}
@@ -471,8 +471,10 @@ class Admin_Page {
 		submit_button();
 		echo '</form>';
 		if ( 'advanced' === $tab ) {
+			echo '<div class="hag-tools">';
 			Transfer::render_block();
 			Pause::render_block();
+			echo '</div>';
 		}
 	}
 
