@@ -8,6 +8,7 @@ All notable changes to this project are documented here. Versions follow [Semant
 - Security headers: the check counts how many times each security header comes on the home page and the card warns when one comes twice (another plugin, the theme or the server sends it too), naming the headers. Found by the compatibility test site: with Headers Security Advanced & HSTS WP the home page sent HSTS, X-Frame-Options and X-Content-Type-Options twice, with SG Security X-Content-Type-Options twice; on the test site WPForms doubles Permissions-Policy.
 
 ### Fixed
+- Turn off Application Passwords: the filter now runs last. Hostinger Tools returns true from the same filter without looking at the value it gets, which switched application passwords back on (the card showed "Not working"). Found by the compatibility test with the 100 most popular security plugins.
 - E-mail alert addresses ("Also send to" of the three alert cards, also from an imported settings file): a value with spaces or control characters inside is refused, not glued into another address. Before, "a@example.com<CR><LF>Bcc: x@y" was saved as a valid-looking "a@example.comBccxy" (no header injection: WordPress sends to the address only). Found in the 0.10 security self-check.
 - Administrator alert: the stored and the current account fingerprints (they hold an HMAC of the password) are compared in constant time (hash_equals). Not reachable by an attacker (both values are the plugin's own), flagged by Psalm.
 

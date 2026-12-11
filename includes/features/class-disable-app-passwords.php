@@ -111,6 +111,8 @@ class Disable_App_Passwords extends Feature {
 	 * @return void
 	 */
 	public function enable( Settings $settings ) {
-		add_filter( 'wp_is_application_passwords_available', '__return_false' );
+		// Last: a plugin whose callback returns true without looking at the value it gets (Hostinger Tools does) would
+		// otherwise switch application passwords back on.
+		add_filter( 'wp_is_application_passwords_available', '__return_false', PHP_INT_MAX );
 	}
 }
