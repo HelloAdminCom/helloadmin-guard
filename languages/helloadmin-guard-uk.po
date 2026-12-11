@@ -3682,26 +3682,69 @@ msgstr ""
 msgid "Keep open for visitors"
 msgstr "Лишити відкритими для відвідувачів"
 
-#: includes/features/class-rest-for-users.php:259
-msgid ""
-"Core routes your visitors need, separated by commas, for example: /wp/v2/"
-"posts, /wp/v2/search. A route also opens everything under it (/wp/v2/posts "
-"opens /wp/v2/posts/123). Usually empty."
-msgstr ""
-"Маршрути ядра, потрібні вашим відвідувачам, через кому, наприклад: /wp/v2/"
-"posts, /wp/v2/search. Маршрут відкриває й усе під ним (/wp/v2/posts "
-"відкриває /wp/v2/posts/123). Зазвичай порожньо."
+#: includes/features/class-rest-for-users.php:260
+msgid "Core routes your visitors need."
+msgstr "Маршрути ядра, потрібні вашим відвідувачам."
 
-#: includes/features/class-rest-for-users.php:259
-msgid "In the second mode any route can go here, also of a plugin."
-msgstr ""
-"У другому режимі сюди можна додати будь-який маршрут, зокрема й плагіна."
+#: includes/features/class-rest-for-users.php:261
+#: includes/features/class-rest-for-users.php:274
+msgid "If there are several routes, separate them with commas."
+msgstr "Якщо таких маршрутів кілька, запишіть їх через кому."
 
 #: includes/features/class-rest-for-users.php:262
+msgid "For example: /wp/v2/posts, /wp/v2/search"
+msgstr "Наприклад: /wp/v2/posts, /wp/v2/search"
+
+#: includes/features/class-rest-for-users.php:263
+msgid ""
+"A route also opens every address under it, that is, every address that "
+"continues it after a slash: /wp/v2/posts opens /wp/v2/posts/123 too. Only "
+"whole parts between slashes count: /wp/v2/post opens neither /wp/v2/posts "
+"nor anything else."
+msgstr ""
+"Маршрут відкриває і всі адреси, які під ним, тобто продовжують його після "
+"скісної риски: /wp/v2/posts відкриває і /wp/v2/posts/123. Враховуються лише "
+"цілі частини між скісними рисками: /wp/v2/post не відкриває ні /wp/v2/posts, "
+"ні щось інше."
+
+#: includes/features/class-rest-for-users.php:264
+msgid ""
+"In the first mode only core routes make sense here: plugin routes are not "
+"closed in that mode, so they are open anyway. In the second mode any route "
+"can go here, also of a plugin."
+msgstr ""
+"У першому режимі сюди має сенс вписувати лише маршрути ядра: маршрути "
+"плагінів у цьому режимі не закриваються, тож вони й так відкриті. У другому "
+"режимі сюди можна додати будь-який маршрут, зокрема плагіна."
+
+#: includes/features/class-rest-for-users.php:265
+#: includes/features/class-rest-for-users.php:279
+msgid "Note:"
+msgstr "Увага:"
+
+#: includes/features/class-rest-for-users.php:265
+msgid ""
+"on most sites this field stays empty. It is needed only when visitors who "
+"are not logged in read the site through the core API: a headless front end "
+"(Next.js, Gatsby, a mobile app), a theme or plugin that loads posts in the "
+"browser through /wp/v2/ (\"Load more\" buttons, infinite scroll, live "
+"search, post sliders and filters), or an outside service that reads posts "
+"through the REST API without logging in (an app, an aggregator, a newsletter "
+"service)."
+msgstr ""
+"на більшості сайтів це поле лишається порожнім. Воно потрібне, лише якщо "
+"неавторизовані відвідувачі читають сайт через API ядра: headless-фронтенд "
+"(Next.js, Gatsby, мобільний застосунок), тема або плагін, що підвантажують "
+"записи в браузері через /wp/v2/ (кнопки «Завантажити ще», нескінченне "
+"прокручування, живий пошук, слайдери та фільтри записів), або зовнішній "
+"сервіс, який читає записи через REST API без авторизації (застосунок, "
+"агрегатор, сервіс розсилок)."
+
+#: includes/features/class-rest-for-users.php:269
 msgid "Close for visitors"
 msgstr "Закрити для відвідувачів"
 
-#: includes/features/class-rest-for-users.php:266
+#: includes/features/class-rest-for-users.php:273
 msgid ""
 "Routes closed for every visitor who is not logged in, whatever Mode is "
 "chosen above: Core protection or Core and plugin protection."
@@ -3709,15 +3752,11 @@ msgstr ""
 "Маршрути, які буде закрито для всіх неавторизованих відвідувачів незалежно "
 "від вибраного вище режиму – «Захист ядра» або «Захист ядра й плагінів»."
 
-#: includes/features/class-rest-for-users.php:267
-msgid ""
-"For several routes, separate them with commas. For example: /yoast/v1/"
-"get_head, /contact-form-7/v1/contact-forms"
-msgstr ""
-"Якщо таких маршрутів кілька, запишіть їх через кому. Наприклад: /yoast/v1/"
-"get_head, /contact-form-7/v1/contact-forms"
+#: includes/features/class-rest-for-users.php:275
+msgid "For example: /yoast/v1/get_head, /contact-form-7/v1/contact-forms"
+msgstr "Наприклад: /yoast/v1/get_head, /contact-form-7/v1/contact-forms"
 
-#: includes/features/class-rest-for-users.php:268
+#: includes/features/class-rest-for-users.php:276
 msgid ""
 "While a hole found in a plugin route has no fix yet, put that route here. "
 "When the plugin developer releases the fix, update the plugin and remove the "
@@ -3727,19 +3766,21 @@ msgstr ""
 "внести цей потенційно небезпечний маршрут у це поле. Коли розробник плагіна "
 "випустить виправлення, оновіть плагін і видаліть доданий раніше маршрут."
 
-#: includes/features/class-rest-for-users.php:269
+#: includes/features/class-rest-for-users.php:277
 msgid ""
-"A route also closes every address that continues it after a slash: /yoast/v1/"
-"get_head closes /yoast/v1/get_head/anything too, and /yoast/v1 closes every "
-"route of the plugin under that prefix. Only whole parts between slashes "
-"count: /yoast/v1/get closes neither /yoast/v1/get_head nor anything else."
+"A route also closes every address under it, that is, every address that "
+"continues it after a slash: /yoast/v1/get_head closes /yoast/v1/get_head/123 "
+"too, and /yoast/v1 closes every route of the plugin under that prefix. Only "
+"whole parts between slashes count: /yoast/v1/get closes neither /yoast/v1/"
+"get_head nor anything else."
 msgstr ""
-"Маршрут закриває і всі адреси, які продовжують його після скісної риски: /"
-"yoast/v1/get_head закриває і /yoast/v1/get_head/будь-що, а /yoast/v1 – усі "
-"маршрути плагіна з цим початком. Враховуються лише цілі частини між скісними "
-"рисками: /yoast/v1/get не закриває ні /yoast/v1/get_head, ні щось інше."
+"Маршрут закриває і всі адреси, які під ним, тобто продовжують його після "
+"скісної риски: /yoast/v1/get_head закриває і /yoast/v1/get_head/123, а /"
+"yoast/v1 – усі маршрути плагіна з цим початком. Враховуються лише цілі "
+"частини між скісними рисками: /yoast/v1/get не закриває ні /yoast/v1/"
+"get_head, ні щось інше."
 
-#: includes/features/class-rest-for-users.php:270
+#: includes/features/class-rest-for-users.php:278
 msgid ""
 "A route in both fields, \"Keep open for visitors\" and \"Close for "
 "visitors\", stays closed."
@@ -3747,50 +3788,46 @@ msgstr ""
 "Маршрут, указаний в обох полях – «Лишити відкритими для відвідувачів» і "
 "«Закрити для відвідувачів», лишається закритим."
 
-#: includes/features/class-rest-for-users.php:271
-msgid "Note:"
-msgstr "Увага:"
-
-#: includes/features/class-rest-for-users.php:271
+#: includes/features/class-rest-for-users.php:279
 msgid "by default this field is empty."
 msgstr "за замовчуванням це поле має бути порожнім."
 
 #. translators: %s: name of an outside service, for example WordPress.com or PayPal.
-#: includes/features/class-rest-for-users.php:287
+#: includes/features/class-rest-for-users.php:295
 #, php-format
 msgid "%s connects to the site"
 msgstr "%s підключається до сайту"
 
-#: includes/features/class-rest-for-users.php:290
+#: includes/features/class-rest-for-users.php:298
 msgid "embedding your posts on other sites"
 msgstr "вбудовування ваших записів на інших сайтах"
 
-#: includes/features/class-rest-for-users.php:291
+#: includes/features/class-rest-for-users.php:299
 msgid "sends the form"
 msgstr "надсилає форму"
 
-#: includes/features/class-rest-for-users.php:292
+#: includes/features/class-rest-for-users.php:300
 msgid "cart and checkout"
 msgstr "кошик і оформлення замовлення"
 
-#: includes/features/class-rest-for-users.php:293
+#: includes/features/class-rest-for-users.php:301
 msgid "calendar navigation"
 msgstr "перехід календарем"
 
-#: includes/features/class-rest-for-users.php:294
+#: includes/features/class-rest-for-users.php:302
 msgid "PayPal payment notifications"
 msgstr "сповіщення PayPal про оплати"
 
-#: includes/features/class-rest-for-users.php:295
+#: includes/features/class-rest-for-users.php:303
 msgid "payment through WooPay"
 msgstr "оплата через WooPay"
 
-#: includes/features/class-rest-for-users.php:296
+#: includes/features/class-rest-for-users.php:304
 msgid "Microsoft sign-in when connecting Outlook"
 msgstr "вхід Microsoft під час підключення Outlook"
 
 #. translators: 1: number of routes open to visitors, 2: number of all routes of the plugin namespace.
-#: includes/features/class-rest-for-users.php:312
+#: includes/features/class-rest-for-users.php:320
 #, php-format
 msgid "open routes: %1$d of %2$d"
 msgstr "відкрито маршрутів: %1$d з %2$d"
