@@ -120,6 +120,10 @@ class Admin_Page {
 	private function menu_title() {
 		/* translators: Short plugin name in the admin menu. HeAd = He(llo) Ad(min), reads as "head guard". */
 		$title = esc_html__( 'HeAd Guard', 'helloadmin-guard' );
+		if ( Pause::active() ) {
+			// A pause sign instead of the number: while paused every gap is open, the number would only alarm.
+			return $title . sprintf( ' <span class="awaiting-mod hag-paused-mark" title="%1$s"><span aria-hidden="true">&#10074;&#10074;</span><span class="screen-reader-text">%1$s</span></span>', esc_attr__( 'paused', 'helloadmin-guard' ) );
+		}
 		$count = $this->settings->menu_count() ? $this->status->count() : 0;
 		if ( $count > 0 ) {
 			// Same markup as the number of pending comments, so it looks like the rest of the menu.
@@ -302,7 +306,7 @@ class Admin_Page {
 	 */
 	public function enqueue( $hook_suffix ) {
 		// The open gaps number in the menu stays red in every admin color scheme, also on the plugin's own page.
-		wp_add_inline_style( 'admin-menu', '#adminmenu #toplevel_page_' . self::SLUG . ' .awaiting-mod{background:#d63638;color:#fff}' );
+		wp_add_inline_style( 'admin-menu', '#adminmenu #toplevel_page_' . self::SLUG . ' .awaiting-mod{background:#d63638;color:#fff}#adminmenu #toplevel_page_' . self::SLUG . ' .awaiting-mod.hag-paused-mark{background:#dba617;color:#1d2327;font-size:8px;letter-spacing:-1px}.hag-paused-notice{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.hag-paused-notice .hag-inline-form{margin:6px 0}' );
 		if ( ! in_array( $hook_suffix, array( 'toplevel_page_' . self::SLUG ), true ) ) {
 			return;
 		}
@@ -368,7 +372,7 @@ class Admin_Page {
 			return;
 		}
 		$tab = $this->current_tab();
-		echo '<div class="wrap hag hag-tab-' . esc_attr( $tab ) . '">';
+		echo '<div class="wrap hag hag-tab-' . esc_attr( $tab ) . ( Pause::active() ? ' hag-is-paused' : '' ) . '">';
 		printf(
 			'<h1 class="hag-heading"><img class="hag-logo" src="%s" width="32" height="32" alt="">%s</h1>',
 			esc_url( add_query_arg( 'ver', (string) filemtime( HELLOADMIN_GUARD_DIR . 'assets/img/icon.svg' ), HELLOADMIN_GUARD_URL . 'assets/img/icon.svg' ) ),
@@ -466,6 +470,9 @@ class Admin_Page {
 		}
 		submit_button();
 		echo '</form>';
+		if ( 'advanced' === $tab ) {
+			Pause::render_block();
+		}
 	}
 
 	/**

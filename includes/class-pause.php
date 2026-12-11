@@ -1,0 +1,412 @@
+<?php
+/**
+ * Pause: every protection stops for a while, the settings stay, Resume brings them back.
+ *
+ * @package HelloAdmin\Guard
+ */
+
+namespace HelloAdmin\Guard;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * When something on the site breaks after a setting was turned on, the quickest check is to pause the plugin:
+ * nothing it does runs (no PHP hooks, no server rules in .htaccess, no upgrade.php file), but the settings are kept,
+ * so Resume restores everything with one click instead of switching each card back on.
+ *
+ * Two ways to pause:
+ * - the button on the Advanced tab or wp helloadmin-guard pause: stored in its own option (not in the settings, so
+ *   saving a tab or importing settings cannot end it); an e-mail tells who paused it and from which address, since
+ *   an attacker with administrator rights would pause the protection first;
+ * - define( 'HELLOADMIN_GUARD_PAUSE', true ); in wp-config.php, for when the admin area cannot be reached: the next
+ *   PHP request removes the plugin's block from .htaccess. Resume = remove the line.
+ *
+ * Rules copied by hand into an Nginx config are not touched: the server does not ask WordPress about them.
+ */
+class Pause {
+
+	/**
+	 * Option: when, who and from where the plugin was paused. Empty = not paused by the button.
+	 */
+	const OPTION = 'helloadmin_guard_pause';
+
+	/**
+	 * Option set once the e-mail about a pause by the wp-config.php line was sent.
+	 */
+	const CONSTANT_MAILED = 'helloadmin_guard_pause_const_mailed';
+
+	/**
+	 * Action name for admin-post.php and the nonces.
+	 */
+	const ACTION = 'helloadmin_guard_pause';
+
+	/**
+	 * Transient prefix for the result message (one per user, shown once).
+	 */
+	const RESULT = 'helloadmin_guard_pause_result_';
+
+	/**
+	 * Paused by the line in wp-config.php?
+	 *
+	 * @return bool
+	 */
+	public static function by_constant() {
+		return defined( 'HELLOADMIN_GUARD_PAUSE' ) && HELLOADMIN_GUARD_PAUSE;
+	}
+
+	/**
+	 * Is the plugin paused (button, WP-CLI or wp-config.php)?
+	 *
+	 * @return bool
+	 */
+	public static function active() {
+		return self::by_constant() || is_array( get_option( self::OPTION, null ) );
+	}
+
+	/**
+	 * Who paused it and when.
+	 *
+	 * @return array{time: int, user: string, ip: string, source: string}|null Null when not paused by the button
+	 *                                                                         or WP-CLI.
+	 */
+	public static function info() {
+		$info = get_option( self::OPTION, null );
+		if ( ! is_array( $info ) ) {
+			return null;
+		}
+		return array(
+			'time'   => isset( $info['time'] ) ? (int) $info['time'] : 0,
+			'user'   => isset( $info['user'] ) ? (string) $info['user'] : '',
+			'ip'     => isset( $info['ip'] ) ? (string) $info['ip'] : '',
+			'source' => isset( $info['source'] ) ? (string) $info['source'] : 'admin',
+		);
+	}
+
+	/**
+	 * Who may pause and resume. On multisite the .htaccess file is shared by the network: network admins only.
+	 *
+	 * @return bool
+	 */
+	public static function allowed() {
+		return is_multisite() ? is_super_admin() : current_user_can( 'manage_options' );
+	}
+
+	/**
+	 * Pauses the plugin: stores who and when, removes the server rules and the upgrade.php file, sends the e-mail.
+	 *
+	 * @param string $source admin or cli.
+	 * @return bool|\WP_Error False when it was paused already; a WP_Error when the server rules could not be removed
+	 *                        (the plugin is paused in PHP anyway).
+	 */
+	public static function start( $source = 'admin' ) {
+		$user = wp_get_current_user();
+		$info = array(
+			'time'   => time(),
+			'user'   => $user->exists() ? (string) $user->user_login : '',
+			'ip'     => 'cli' === $source ? '' : Feature::visitor_ip(),
+			'source' => 'cli' === $source ? 'cli' : 'admin',
+		);
+		if ( ! self::claim( $info ) ) {
+			return false;
+		}
+		$result = self::strip();
+		self::mail( $info );
+		return is_wp_error( $result ) ? $result : true;
+	}
+
+	/**
+	 * Resumes: deletes the pause and writes the server rules of the saved settings back.
+	 *
+	 * @return bool|\WP_Error False when it was not paused by the button (or the wp-config.php line keeps it paused);
+	 *                        a WP_Error from writing .htaccess (the PHP part runs again on the next request anyway).
+	 */
+	public static function resume() {
+		if ( self::by_constant() || ! is_array( get_option( self::OPTION, null ) ) ) {
+			return false;
+		}
+		update_option( self::OPTION, '', true );
+		$settings = new Settings();
+		Upgrade_Helper::sync( $settings->is_enabled( Upgrade_Helper::SETTING ) );
+		$result = 'apache' === Htaccess::server() ? Plugin::instance()->sync_htaccess() : true;
+		delete_option( Plugin::HEAL_SEEN );
+		Status::forget();
+		return is_wp_error( $result ) && 'not_checked' !== $result->get_error_code() ? $result : true;
+	}
+
+	/**
+	 * Makes sure the option row exists (empty = not paused), autoloaded: then reading it on every request costs no
+	 * query. A missing option would cost one query per request (WordPress looks for it in the database each time).
+	 *
+	 * @return void
+	 */
+	public static function ensure_option() {
+		add_option( self::OPTION, '', '', true );
+	}
+
+	/**
+	 * Stores the pause only when the plugin is not paused yet, in one statement: two clicks at once pause once and
+	 * send one e-mail.
+	 *
+	 * @param array<string, mixed> $info Who, when, from where.
+	 * @return bool Whether this call paused it.
+	 */
+	private static function claim( array $info ) {
+		global $wpdb;
+		self::ensure_option();
+		$done = (int) $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- compare-and-swap, must hit the database.
+			$wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND option_value = ''", maybe_serialize( $info ), self::OPTION )
+		);
+		wp_cache_delete( 'alloptions', 'options' );
+		wp_cache_delete( self::OPTION, 'options' );
+		return 1 === $done;
+	}
+
+	/**
+	 * Removes what works outside PHP: the .htaccess block and the upgrade.php file. Runs on the pause, and on each
+	 * request while paused until both are gone (the wp-config.php line, or a .htaccess copied back by hand).
+	 *
+	 * @return true|\WP_Error
+	 */
+	public static function strip() {
+		Upgrade_Helper::sync( false );
+		if ( 'apache' !== Htaccess::server() || ! Htaccess::ids_in_file() ) {
+			return true;
+		}
+		$result = Plugin::instance()->sync_htaccess( true, 0 );
+		delete_option( Plugin::HEAL_SEEN );
+		return $result;
+	}
+
+	/**
+	 * Hooks while the plugin is paused: leftovers removed, notices, the e-mail for the wp-config.php line.
+	 *
+	 * @return void
+	 */
+	public static function register_paused() {
+		add_action( 'init', array( __CLASS__, 'on_paused_request' ), 1 );
+		add_action( 'admin_notices', array( __CLASS__, 'notice' ) );
+		add_action( 'network_admin_notices', array( __CLASS__, 'notice' ) );
+	}
+
+	/**
+	 * Each request while paused: .htaccess block or upgrade.php file still there -> removed (cheap when gone: one
+	 * file_exists and a read of the block markers). The wp-config.php line sends one e-mail.
+	 *
+	 * @return void
+	 */
+	public static function on_paused_request() {
+		if ( Htaccess::ids_in_file() || file_exists( Upgrade_Helper::path() ) ) {
+			self::strip();
+		}
+		if ( self::by_constant() && add_option( self::CONSTANT_MAILED, time(), '', false ) ) {
+			add_action(
+				'shutdown',
+				static function () {
+					self::mail(
+						array(
+							'time'   => time(),
+							'user'   => '',
+							'ip'     => '',
+							'source' => 'constant',
+						)
+					);
+				}
+			);
+		}
+	}
+
+	/**
+	 * Not paused: forgets that the wp-config.php line was mailed, so the next time it is added mails again.
+	 *
+	 * @return void
+	 */
+	public static function forget_constant() {
+		if ( false !== get_option( self::CONSTANT_MAILED, false ) ) {
+			delete_option( self::CONSTANT_MAILED );
+		}
+	}
+
+	/**
+	 * The yellow line on every admin page while paused.
+	 *
+	 * @return void
+	 */
+	public static function notice() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		$text = self::status_text();
+		if ( self::by_constant() ) {
+			$text .= ' ' . __( 'To resume, remove the line define( \'HELLOADMIN_GUARD_PAUSE\', true ); from wp-config.php.', 'helloadmin-guard' );
+			wp_admin_notice( esc_html( $text ), array( 'type' => 'warning' ) );
+			return;
+		}
+		// Own markup, not wp_admin_notice(): its wp_kses_post() strips the form of the Resume button.
+		echo '<div class="notice notice-warning hag-paused-notice"><p class="hag-paused-text">' . esc_html( $text ) . '</p>' . ( self::allowed() ? self::resume_form() : '' ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- resume_form() is built from escaped parts.
+	}
+
+	/**
+	 * "HelloAdmin Guard is paused since ... by ...: protection is off."
+	 *
+	 * @return string
+	 */
+	public static function status_text() {
+		if ( self::by_constant() ) {
+			return __( 'HelloAdmin Guard is paused by the line in wp-config.php: no protection works, the settings are kept.', 'helloadmin-guard' );
+		}
+		$info = self::info();
+		$when = $info && $info['time'] ? Mail::time( $info['time'] ) : '';
+		if ( $info && '' !== $info['user'] ) {
+			/* translators: 1: date and time, 2: user name. */
+			return sprintf( __( 'HelloAdmin Guard is paused since %1$s by %2$s: no protection works, the settings are kept.', 'helloadmin-guard' ), $when, $info['user'] );
+		}
+		/* translators: %s: date and time. */
+		return sprintf( __( 'HelloAdmin Guard is paused since %s: no protection works, the settings are kept.', 'helloadmin-guard' ), $when );
+	}
+
+	/**
+	 * Resume button as a small form.
+	 *
+	 * @return string
+	 */
+	public static function resume_form() {
+		return '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="hag-inline-form">'
+			. '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '">'
+			. '<input type="hidden" name="hag_do" value="resume">'
+			. wp_nonce_field( self::ACTION, '_wpnonce', true, false )
+			. '<button type="submit" class="button button-primary">' . esc_html__( 'Resume protection', 'helloadmin-guard' ) . '</button>'
+			. '</form>';
+	}
+
+	/**
+	 * The block at the bottom of the Advanced tab: "Something broke?" with the Pause button, or the state and Resume.
+	 *
+	 * @return void
+	 */
+	public static function render_block() {
+		$key    = self::RESULT . get_current_user_id();
+		$result = get_transient( $key );
+		if ( is_array( $result ) && 2 === count( $result ) ) {
+			delete_transient( $key );
+			wp_admin_notice(
+				esc_html( (string) $result[1] ),
+				array(
+					'type'        => (string) $result[0],
+					'dismissible' => true,
+				)
+			);
+		}
+		echo '<div class="hag-card hag-pause" id="hag-pause">';
+		echo '<h2>' . esc_html__( 'Something broke? Pause the plugin', 'helloadmin-guard' ) . '</h2>';
+		if ( self::active() ) {
+			echo '<p><strong>' . esc_html( self::status_text() ) . '</strong></p>';
+			if ( self::by_constant() ) {
+				echo '<p>' . esc_html__( 'To resume, remove the line define( \'HELLOADMIN_GUARD_PAUSE\', true ); from wp-config.php.', 'helloadmin-guard' ) . '</p>';
+			} elseif ( self::allowed() ) {
+				echo '<p>' . esc_html__( 'Resume turns on again everything that was on, and writes the server rules back into .htaccess.', 'helloadmin-guard' ) . '</p>';
+				echo self::resume_form(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.
+			}
+			echo '</div>';
+			return;
+		}
+		echo '<p>' . esc_html__( 'If something on the site stopped working and you think it may be this plugin, pause it instead of turning the cards off one by one. While paused, nothing of the plugin works: no PHP checks and no server rules (the block is removed from .htaccess). The settings stay, so one click on Resume brings everything back. Log in at the usual /wp-login.php address while paused: the custom login address works again after Resume.', 'helloadmin-guard' ) . '</p>';
+		echo '<p>' . esc_html__( 'An e-mail tells the site address who paused the plugin and from where: someone who got into the admin area would turn the protection off first.', 'helloadmin-guard' ) . '</p>';
+		echo '<p>' . esc_html__( 'No access to the admin area? Add this line to wp-config.php above "That\'s all, stop editing!": the next page view removes the server rules. Removing the line resumes: the PHP part at once, the server rules with the next visit to the admin area or the login page.', 'helloadmin-guard' ) . '</p>';
+		echo '<p><code>define( \'HELLOADMIN_GUARD_PAUSE\', true );</code></p>';
+		if ( 'nginx' === Htaccess::server() ) {
+			echo '<p>' . esc_html__( 'This site runs on Nginx: rules you copied into the server config stay there while paused. Comment them out by hand if needed.', 'helloadmin-guard' ) . '</p>';
+		}
+		if ( self::allowed() ) {
+			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+			echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '">';
+			echo '<input type="hidden" name="hag_do" value="pause">';
+			wp_nonce_field( self::ACTION );
+			echo '<p><label><input type="checkbox" name="hag_confirm" value="1" required> ' . esc_html__( 'I understand that the site has no protection from this plugin until I press Resume.', 'helloadmin-guard' ) . '</label></p>';
+			echo '<p><button type="submit" class="button">' . esc_html__( 'Pause the plugin', 'helloadmin-guard' ) . '</button></p>';
+			echo '</form>';
+		}
+		echo '</div>';
+	}
+
+	/**
+	 * Hooks the form handler (admin area, also while paused).
+	 *
+	 * @return void
+	 */
+	public static function register() {
+		add_action( 'admin_post_' . self::ACTION, array( __CLASS__, 'handle' ) );
+	}
+
+	/**
+	 * Pause or Resume pressed.
+	 *
+	 * @return void
+	 */
+	public static function handle() {
+		if ( ! self::allowed() ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to do this.', 'helloadmin-guard' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( self::ACTION );
+		$back = add_query_arg(
+			array(
+				'page' => Admin_Page::SLUG,
+				'tab'  => 'advanced',
+			),
+			admin_url( 'admin.php' )
+		) . '#hag-pause';
+		$key  = self::RESULT . get_current_user_id();
+		$do   = isset( $_POST['hag_do'] ) ? sanitize_key( wp_unslash( $_POST['hag_do'] ) ) : '';
+		if ( 'pause' === $do ) {
+			if ( empty( $_POST['hag_confirm'] ) ) {
+				set_transient( $key, array( 'error', __( 'Nothing was done: tick the box to confirm first.', 'helloadmin-guard' ) ), 5 * MINUTE_IN_SECONDS );
+			} else {
+				$result = self::start( 'admin' );
+				if ( is_wp_error( $result ) ) {
+					set_transient( $key, array( 'warning', __( 'The plugin is paused, but its block could not be removed from .htaccess. Delete everything between "# BEGIN HelloAdmin Guard" and "# END HelloAdmin Guard" in .htaccess by hand.', 'helloadmin-guard' ) ), 5 * MINUTE_IN_SECONDS );
+				} else {
+					set_transient( $key, array( 'success', __( 'The plugin is paused. The settings are kept: press Resume to turn them on again.', 'helloadmin-guard' ) ), 5 * MINUTE_IN_SECONDS );
+				}
+			}
+		} elseif ( 'resume' === $do ) {
+			$result = self::resume();
+			if ( is_wp_error( $result ) ) {
+				set_transient( $key, array( 'warning', __( 'Protection is on again, but the server rules could not be written into .htaccess. Save the Advanced tab to try again.', 'helloadmin-guard' ) ), 5 * MINUTE_IN_SECONDS );
+			} else {
+				set_transient( $key, array( 'success', __( 'Protection is on again: every setting that was on works again.', 'helloadmin-guard' ) ), 5 * MINUTE_IN_SECONDS );
+			}
+		}
+		wp_safe_redirect( $back );
+		exit;
+	}
+
+	/**
+	 * The e-mail about a pause.
+	 *
+	 * @param array{time: int, user: string, ip: string, source: string} $info Who, when, from where.
+	 * @return bool Whether WordPress accepted the e-mail.
+	 */
+	public static function mail( array $info ) {
+		if ( 'constant' === $info['source'] ) {
+			/* translators: %s: site name and address. */
+			$first = sprintf( __( 'On the site %s, the HelloAdmin Guard plugin was paused by the line **HELLOADMIN_GUARD_PAUSE** in wp-config.php.', 'helloadmin-guard' ), Mail::site() );
+		} elseif ( 'cli' === $info['source'] ) {
+			/* translators: 1: site name and address, 2: user name or "no user". */
+			$first = sprintf( __( 'On the site %1$s, the HelloAdmin Guard plugin was paused from WP-CLI (user: %2$s).', 'helloadmin-guard' ), Mail::site(), Mail::b( '' !== $info['user'] ? $info['user'] : '-' ) );
+		} else {
+			/* translators: 1: site name and address, 2: user name, 3: IP address. */
+			$first = sprintf( __( 'On the site %1$s, user %2$s paused the HelloAdmin Guard plugin from the address %3$s.', 'helloadmin-guard' ), Mail::site(), Mail::b( $info['user'] ), Mail::b( $info['ip'] ) );
+		}
+		$lines = array(
+			$first,
+			'',
+			__( '**No protection of the plugin works until it is resumed.** The settings are kept.', 'helloadmin-guard' ),
+			'',
+			__( 'If this was not you or your team, someone else has administrator access: log in, resume the protection, change your password and check the list of administrators.', 'helloadmin-guard' ),
+			'',
+			Mail::link( __( 'Resume on the Advanced tab', 'helloadmin-guard' ), add_query_arg( array( 'page' => Admin_Page::SLUG, 'tab' => 'advanced' ), admin_url( 'admin.php' ) ) . '#hag-pause' ), // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- short.
+		);
+		$to    = is_multisite() ? (string) get_site_option( 'admin_email' ) : (string) get_option( 'admin_email' );
+		$to    = array_values( array_unique( array_merge( array( $to ), Plugin::instance()->alert_addresses() ) ) );
+		return Mail::send( $to, __( 'HelloAdmin Guard was paused', 'helloadmin-guard' ), $lines, __( 'This e-mail was sent by the HelloAdmin Guard plugin.', 'helloadmin-guard' ) );
+	}
+}

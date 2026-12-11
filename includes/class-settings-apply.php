@@ -99,6 +99,25 @@ class Settings_Apply {
 
 		$rolled = array();
 		$kept   = array();
+		if ( Pause::active() ) {
+			// Paused: the settings are saved as they are and applied on Resume; .htaccess stays without the block.
+			$out                = array(
+				'settings'          => $settings,
+				'rolled_back'       => array(),
+				'kept'              => array(),
+				'messages'          => array(
+					array(
+						'type' => 'warning',
+						'code' => 'paused',
+						'text' => self::text( 'paused', (string) $context['source'] ),
+						'data' => array(),
+					),
+				),
+				'skipped_duplicate' => false,
+			);
+			$this->done[ $key ] = $out;
+			return $out;
+		}
 		$result = Htaccess::sync( $rules );
 		if ( is_wp_error( $result ) ) {
 			$code = (string) $result->get_error_code();
@@ -175,6 +194,7 @@ class Settings_Apply {
 				'not_checked'    => 'Server rules were written, but the home page could not be opened to check them. Open the site to make sure it works.',
 				'not_apache'     => self::cli_not_apache(),
 				'busy'           => 'Server rules were not written: another request was writing .htaccess for more than 15 seconds. .htaccess is unchanged; run the command again.',
+				'paused'         => 'Saved. The plugin is paused, so nothing of it works now: the settings apply after wp helloadmin-guard resume.',
 			);
 			return isset( $cli[ $code ] ) ? $cli[ $code ] : 'Server rules were not written (' . $code . '). .htaccess is unchanged: new server rule settings stay off.';
 		}
@@ -186,6 +206,7 @@ class Settings_Apply {
 			'restore_failed' => __( 'After writing the server rules the home page answered with a server error, and the old .htaccess file could not be written back. Open .htaccess in the site root over FTP or in the hosting file manager and delete everything between "# BEGIN HelloAdmin Guard" and "# END HelloAdmin Guard".', 'helloadmin-guard' ),
 			'not_checked'    => __( 'Server rules were saved, but the plugin could not open your home page to check them (some hosts block such requests). Open the site in a new tab to make sure it works.', 'helloadmin-guard' ),
 			'busy'           => __( 'Server rules were not saved: another request was writing the .htaccess file at the same time, so the file was not changed. The other settings were saved; save again to write the server rules.', 'helloadmin-guard' ),
+			'paused'         => __( 'Settings saved. The plugin is paused, so they start working after Resume (bottom of the Advanced tab).', 'helloadmin-guard' ),
 		);
 		return isset( $admin[ $code ] ) ? $admin[ $code ] : $code;
 	}

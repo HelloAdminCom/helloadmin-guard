@@ -1,6 +1,6 @@
 <?php
 /**
- * WP-CLI commands: wp helloadmin-guard status | check | enable | disable | sync | emergency | unlock.
+ * WP-CLI commands: wp helloadmin-guard status | check | enable | disable | sync | emergency | unlock | pause | resume.
  *
  * @package HelloAdmin\Guard
  */
@@ -346,6 +346,9 @@ class Cli {
 	 */
 	public function sync( $args = array(), $assoc_args = array() ) {
 		unset( $args );
+		if ( Pause::active() ) {
+			\WP_CLI::error( 'The plugin is paused: its server rules stay out of .htaccess. Run wp helloadmin-guard resume first.' );
+		}
 		self::take_server( $assoc_args );
 		$before = Htaccess::ids_in_file();
 		$was    = is_readable( Htaccess::path() ) ? md5_file( Htaccess::path() ) : '';
@@ -406,6 +409,68 @@ class Cli {
 		} else {
 			\WP_CLI::warning( 'The note to the site e-mail address could not be sent (wp_mail() failed).' );
 		}
+	}
+
+	/**
+	 * Pauses the plugin: nothing of it works (no PHP checks, no server rules in .htaccess), the settings stay.
+	 * Sends an e-mail about it. Undo with wp helloadmin-guard resume.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--yes]
+	 * : Do not ask for confirmation.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp helloadmin-guard pause --yes
+	 *
+	 * @param string[]              $args       Positional arguments.
+	 * @param array<string, string> $assoc_args Options.
+	 * @return void
+	 */
+	public function pause( $args, $assoc_args = array() ) {
+		unset( $args );
+		if ( Pause::by_constant() ) {
+			\WP_CLI::error( 'Already paused by HELLOADMIN_GUARD_PAUSE in wp-config.php.' );
+		}
+		if ( Pause::active() ) {
+			\WP_CLI::error( 'Already paused. Nothing changed.' );
+		}
+		\WP_CLI::confirm( 'Pause HelloAdmin Guard? The site has no protection from it until wp helloadmin-guard resume.', $assoc_args );
+		$result = Pause::start( 'cli' );
+		if ( false === $result ) {
+			\WP_CLI::error( 'Already paused. Nothing changed.' );
+		}
+		if ( is_wp_error( $result ) ) {
+			\WP_CLI::warning( 'Paused, but the block could not be removed from .htaccess (' . $result->get_error_code() . '). Delete everything between "# BEGIN HelloAdmin Guard" and "# END HelloAdmin Guard" in ' . Htaccess::path() . ' by hand.' );
+			return;
+		}
+		\WP_CLI::success( 'Paused. The settings are kept; an e-mail about it went to the site address. Log in at /wp-login.php while paused.' );
+	}
+
+	/**
+	 * Resumes the plugin after wp helloadmin-guard pause (or the button): every setting that was on works again and the
+	 * server rules are written back.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp helloadmin-guard resume
+	 *
+	 * @return void
+	 */
+	public function resume() {
+		if ( Pause::by_constant() ) {
+			\WP_CLI::error( 'Paused by HELLOADMIN_GUARD_PAUSE in wp-config.php: remove that line to resume.' );
+		}
+		$result = Pause::resume();
+		if ( false === $result ) {
+			\WP_CLI::error( 'Not paused. Nothing changed.' );
+		}
+		if ( is_wp_error( $result ) ) {
+			\WP_CLI::warning( 'Resumed, but the server rules were not written (' . $result->get_error_code() . '). Run wp helloadmin-guard sync.' );
+			return;
+		}
+		\WP_CLI::success( 'Resumed: every setting that was on works again.' );
 	}
 
 	/**

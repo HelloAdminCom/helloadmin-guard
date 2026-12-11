@@ -68,11 +68,18 @@ final class Plugin {
 			}
 		}
 
+		// Paused (button, WP-CLI or the wp-config.php line): no feature runs, the settings stay as they are.
+		$paused = Pause::active();
 		foreach ( $this->features as $id => $feature ) {
 			$feature->set_values( $this->settings->fields_of( $id ) );
-			if ( $this->settings->is_enabled( $id ) ) {
+			if ( ! $paused && $this->settings->is_enabled( $id ) ) {
 				$feature->enable( $this->settings );
 			}
+		}
+		if ( $paused ) {
+			Pause::register_paused();
+		} elseif ( is_admin() ) {
+			add_action( 'admin_init', array( Pause::class, 'forget_constant' ) );
 		}
 
 		// Settings switched on (settings page or WP-CLI) start from what the site has now.
@@ -95,7 +102,7 @@ final class Plugin {
 			'admin_init',
 			function () {
 				// Not on AJAX (heartbeat): saving the setting syncs the file at once, this only catches what was missed.
-				if ( ! wp_doing_ajax() ) {
+				if ( ! wp_doing_ajax() && ! Pause::active() ) {
 					Upgrade_Helper::sync( $this->settings->is_enabled( Upgrade_Helper::SETTING ) );
 				}
 			}
@@ -115,6 +122,7 @@ final class Plugin {
 			( new Card_View() )->register();
 			( new Emergency() )->register();
 			( new User_Names() )->register();
+			Pause::register();
 		}
 	}
 
@@ -176,7 +184,7 @@ final class Plugin {
 	 * @return void
 	 */
 	public function heal_htaccess() {
-		if ( wp_doing_ajax() || 'apache' !== Htaccess::server() || get_transient( self::HEAL_WAIT ) ) {
+		if ( wp_doing_ajax() || Pause::active() || 'apache' !== Htaccess::server() || get_transient( self::HEAL_WAIT ) ) {
 			return;
 		}
 		$want = array();
@@ -255,7 +263,8 @@ final class Plugin {
 			return;
 		}
 		update_option( self::VERSION_OPTION, HELLOADMIN_GUARD_VERSION, true );
-		if ( (array) get_option( Htaccess::WRITTEN_OPTION, array() ) ) {
+		Pause::ensure_option();
+		if ( (array) get_option( Htaccess::WRITTEN_OPTION, array() ) && ! Pause::active() ) {
 			$this->sync_htaccess();
 		}
 		Status::forget();

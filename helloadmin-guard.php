@@ -56,7 +56,11 @@ add_action(
 register_activation_hook(
 	__FILE__,
 	static function () {
-		Plugin::instance()->sync_htaccess();
+		Pause::ensure_option();
+		// Turned off and on again while paused: stays paused, so no server rules.
+		if ( ! Pause::active() ) {
+			Plugin::instance()->sync_htaccess();
+		}
 	}
 );
 register_deactivation_hook(

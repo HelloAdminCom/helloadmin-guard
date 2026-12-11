@@ -458,3 +458,17 @@
 .hag-head .hag-title { margin-top: 2px; }
 /* A field group shown only for one option of a radio field (admin.js). */
 .hag [data-hag-when-name][hidden] { display: none; }
+
+/* Pause: switches dimmed while paused (the settings still save, they apply on Resume); the pause block. */
+.hag-is-paused .hag-switch {
+	opacity: 0.45;
+}
+
+.hag-pause {
+	margin-top: 24px;
+	max-width: 960px;
+}
+
+.hag-is-paused .hag-pause {
+	border-left: 4px solid #dba617;
+}
