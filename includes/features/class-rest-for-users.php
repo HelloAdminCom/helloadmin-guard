@@ -257,9 +257,10 @@ class Rest_For_Users extends Feature {
 			'type'        => 'text',
 			'default'     => '',
 			'description' => array(
-				__( 'Routes that visitors who are not logged in need.', 'helloadmin-guard' ),
+				/* translators: keep the ** around the word: it is shown in bold. */
+				__( 'Routes **open** for every visitor of the site who is not logged in, whatever Mode is chosen above: Core protection or Core and plugin protection.', 'helloadmin-guard' ),
 				__( 'If there are several routes, separate them with commas.', 'helloadmin-guard' ),
-				__( 'For example: /wp/v2/posts, /wp/v2/search, /yoast/v1/get_head, /contact-form-7/v1/contact-forms', 'helloadmin-guard' ),
+				__( '**For example:** /wp/v2/posts, /wp/v2/search, /yoast/v1/get_head, /contact-form-7/v1/contact-forms', 'helloadmin-guard' ),
 				__( 'A route also opens every address under it, that is, the ones that continue it after a slash: /wp/v2/posts opens /wp/v2/posts/123 too, and /wp/v2 opens every core route with this start (that undoes the protection of the core routes). Only whole parts between slashes count: /wp/v2/post opens neither /wp/v2/posts nor anything else.', 'helloadmin-guard' ),
 				__( 'In the first mode only core routes make sense here: plugin routes are not closed in that mode, so they are open anyway. In the second mode any route can go here, both of the core and of a plugin.', 'helloadmin-guard' ),
 				array( __( 'Note:', 'helloadmin-guard' ), __( 'on most sites this field stays empty. It is needed only when visitors who are not logged in read the site through the core API: a headless front end (Next.js, Gatsby, a mobile app), a theme or plugin that loads posts in the browser through /wp/v2/ ("Load more" buttons, infinite scroll, live search, post sliders and filters), or an outside service that reads posts through the REST API without logging in (an app, an aggregator, a newsletter service).', 'helloadmin-guard' ) ),
@@ -270,9 +271,10 @@ class Rest_For_Users extends Feature {
 			'type'        => 'text',
 			'default'     => '',
 			'description' => array(
-				__( 'Routes closed for every visitor of the site who is not logged in, whatever Mode is chosen above: Core protection or Core and plugin protection.', 'helloadmin-guard' ),
+				/* translators: keep the ** around the word: it is shown in bold. */
+				__( 'Routes **closed** for every visitor of the site who is not logged in, whatever Mode is chosen above: Core protection or Core and plugin protection.', 'helloadmin-guard' ),
 				__( 'If there are several routes, separate them with commas.', 'helloadmin-guard' ),
-				__( 'For example: /wp/v2/posts, /wp/v2/search, /yoast/v1/get_head, /contact-form-7/v1/contact-forms', 'helloadmin-guard' ),
+				__( '**For example:** /wp/v2/posts, /wp/v2/search, /yoast/v1/get_head, /contact-form-7/v1/contact-forms', 'helloadmin-guard' ),
 				__( 'While a hole found in a plugin route has no fix yet, put that route here. When the plugin developer releases the fix, update the plugin and remove the route from this field.', 'helloadmin-guard' ),
 				__( 'A route also closes every address under it, that is, every address that continues it after a slash: /yoast/v1/get_head closes /yoast/v1/get_head/123 too, and /yoast/v1 closes every route of the plugin under that prefix. Only whole parts between slashes count: /yoast/v1/get closes neither /yoast/v1/get_head nor anything else.', 'helloadmin-guard' ),
 				__( 'A route in both fields, "Keep open for visitors" and "Close for visitors", stays closed.', 'helloadmin-guard' ),

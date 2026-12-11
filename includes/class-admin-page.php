@@ -610,7 +610,7 @@ class Admin_Page {
 			);
 			if ( $has_hint && is_array( $args['description'] ) ) {
 				// A list of lines, each its own paragraph; a line given as array( label, text ) starts with the label
-				// in bold (the same as group_hint).
+				// in bold (the same as group_hint); **word** inside a line is bold too.
 				printf( '<div class="hag-help" id="%s">', esc_attr( $field_id . '-help' ) );
 				$lines = array_values( $args['description'] );
 				foreach ( $lines as $n => $line ) {
@@ -618,7 +618,9 @@ class Admin_Page {
 					if ( is_array( $line ) && 2 === count( $line ) ) {
 						printf( '<p class="description"><strong>%s</strong> %s%s</p>', esc_html( (string) reset( $line ) ), esc_html( (string) end( $line ) ), $tail ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $tail built from escaped parts above.
 					} else {
-						printf( '<p class="description">%s%s</p>', esc_html( is_scalar( $line ) ? (string) $line : '' ), $tail ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $tail built from escaped parts above.
+						// **word** inside a line is shown in bold (after escaping, so no other markup gets through).
+						$text = (string) preg_replace( '/\*\*(.+?)\*\*/u', '<strong>$1</strong>', esc_html( is_scalar( $line ) ? (string) $line : '' ) );
+						printf( '<p class="description">%s%s</p>', $text, $tail ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above, only <strong> added; $tail built from escaped parts.
 					}
 				}
 				echo '</div>';
