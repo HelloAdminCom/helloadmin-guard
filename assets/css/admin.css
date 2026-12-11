@@ -476,6 +476,12 @@
 
 .hag-tools .hag-card {
 	margin: 0;
+	min-width: 0;
+}
+
+/* The file field has a fixed width in browsers: on narrow phones it pushed the page sideways. */
+.hag-transfer input[type="file"] {
+	max-width: 100%;
 }
 
 

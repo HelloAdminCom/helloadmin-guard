@@ -413,12 +413,15 @@ class Cli {
 
 	/**
 	 * Prints the settings as JSON (or writes them to a file), to import on another site. The login address is left
-	 * out: each site keeps its own.
+	 * out unless --with-login.
 	 *
 	 * ## OPTIONS
 	 *
 	 * [--file=<file>]
 	 * : Write to this file instead of the screen.
+	 *
+	 * [--with-login]
+	 * : Include the login address (for the same address on several sites; whoever gets the file knows it).
 	 *
 	 * ## EXAMPLES
 	 *
@@ -431,7 +434,7 @@ class Cli {
 	 */
 	public function export( $args, $assoc_args = array() ) {
 		unset( $args );
-		$json = Transfer::export_json();
+		$json = Transfer::export_json( ! empty( $assoc_args['with-login'] ) );
 		if ( empty( $assoc_args['file'] ) ) {
 			\WP_CLI::log( $json );
 			return;
@@ -450,6 +453,16 @@ class Cli {
 	 *
 	 * <file>
 	 * : The .json file made by export.
+	 *
+	 * [--slug=<slug>]
+	 * : Login address for this site, used when the file turns login_url on. Without it: the current address, or a
+	 * new random one (printed at the end).
+	 *
+	 * [--login-from-file]
+	 * : Take the login address from the file when it has one (exported with --with-login).
+	 *
+	 * [--skip-login]
+	 * : Keep login_url off on this site, whatever the file says.
 	 *
 	 * [--yes]
 	 * : Do not ask for confirmation.
@@ -482,14 +495,20 @@ class Cli {
 		}
 		\WP_CLI::confirm( 'Replace the HelloAdmin Guard settings of this site with the ones in ' . $file . '?', $assoc_args );
 		self::take_server( $assoc_args );
-		$prepared = Transfer::prepare( $settings, $this->features );
-		$result   = ( new Settings_Apply( $this->features ) )->apply( $prepared['settings'], array( 'source' => 'cli' ) );
+		$slug     = ! empty( $assoc_args['skip-login'] ) ? '' : ( isset( $assoc_args['slug'] ) ? (string) $assoc_args['slug'] : Transfer::suggested_slug() );
+		$prepared = Transfer::prepare( $settings, $this->features, $slug, ! empty( $assoc_args['login-from-file'] ) );
+		if ( is_wp_error( $prepared ) ) {
+			\WP_CLI::error( $prepared->get_error_message() . ' Nothing changed.' );
+		}
+		$result = ( new Settings_Apply( $this->features ) )->apply( $prepared['settings'], array( 'source' => 'cli' ) );
 		self::print_messages( $result );
 		update_option( Settings::OPTION, $result['settings'] );
 		Status::forget();
 		\WP_CLI::success( 'Settings imported. On: ' . implode( ', ', array_keys( array_filter( (array) $result['settings']['enabled'] ) ) ) . '.' );
 		if ( $prepared['login_off'] ) {
-			\WP_CLI::warning( 'The file has login_url on, but this site has no login address yet, so it stays off: wp helloadmin-guard enable login_url --slug=<address>.' );
+			\WP_CLI::warning( 'The file has login_url on, but it stays off here (--skip-login or an empty --slug): wp helloadmin-guard enable login_url --slug=<address>.' );
+		} elseif ( ! empty( $result['settings']['enabled']['login_url'] ) ) {
+			\WP_CLI::log( 'Log in at ' . home_url( '/' . $prepared['slug'] . '/' ) . ' from now on.' );
 		}
 	}
 

@@ -306,7 +306,7 @@ class Admin_Page {
 	 */
 	public function enqueue( $hook_suffix ) {
 		// The open gaps number in the menu stays red in every admin color scheme, also on the plugin's own page.
-		wp_add_inline_style( 'admin-menu', '#adminmenu #toplevel_page_' . self::SLUG . ' .awaiting-mod{background:#d63638;color:#fff}#adminmenu #toplevel_page_' . self::SLUG . ' .awaiting-mod.hag-paused-mark{background:#dba617;color:#1d2327}#adminmenu .hag-paused-mark .hag-bars{display:inline-block;width:7px;height:8px;border-left:2px solid currentColor;border-right:2px solid currentColor;box-sizing:border-box;vertical-align:-.5px}.hag-paused-notice{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.hag-paused-notice .hag-inline-form{margin:6px 0}' );
+		wp_add_inline_style( 'admin-menu', '#adminmenu #toplevel_page_' . self::SLUG . ' .awaiting-mod{background:#d63638;color:#fff}#adminmenu #toplevel_page_' . self::SLUG . ' .awaiting-mod.hag-paused-mark{background:#dba617;color:#1d2327}#adminmenu .hag-paused-mark .hag-bars{display:inline-block;width:8px;height:8px;border-left:3px solid currentColor;border-right:3px solid currentColor;box-sizing:border-box;vertical-align:-.5px}.hag-paused-notice{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.hag-paused-notice .hag-inline-form{margin:6px 0}' );
 		if ( ! in_array( $hook_suffix, array( 'toplevel_page_' . self::SLUG ), true ) ) {
 			return;
 		}

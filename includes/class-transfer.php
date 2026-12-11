@@ -13,8 +13,10 @@ defined( 'ABSPATH' ) || exit;
  * Agencies and freelancers set up many sites the same way. The file holds the switches, their fields, the
  * "not needed" marks and the display preferences, nothing else: no user data, no lists the alerts watch.
  *
- * The login address is never written into the file: each site keeps its own secret address. On import the site keeps
- * the address it has; a site without one gets "Custom login address" off (turn it on there with its own address).
+ * The login address goes into the file only when asked for (the same address on several sites is handy for an
+ * agency, but the file then tells where every login page is). On import the form offers this site's address, or a
+ * new random one, to change or keep; "take it from the file" uses the file's address when it has one. Empty =
+ * "Custom login address" stays off. A refused address stops the import before anything changes.
  * Values that point at things of the other site (a blog page by its ID) fall back to this site's default when the
  * field cleans them. The import runs through the same checks as a save on the settings page: server rules are
  * written and checked, what cannot be applied stays off.
@@ -46,18 +48,23 @@ class Transfer {
 	const MAX_BYTES = 200000;
 
 	/**
-	 * The export: the stored settings without the login address.
+	 * The export: the stored settings, without the login address unless asked for.
 	 *
+	 * @param bool $with_login Include the login address.
 	 * @return array<string, mixed>
 	 */
-	public static function export_data() {
+	public static function export_data( $with_login = false ) {
 		$option = get_option( Settings::OPTION, array() );
 		$option = is_array( $option ) ? $option : array();
 		$out    = array();
 		foreach ( array( 'enabled', 'fields', 'skip', 'prefs' ) as $key ) {
 			$out[ $key ] = isset( $option[ $key ] ) && is_array( $option[ $key ] ) ? $option[ $key ] : array();
 		}
-		unset( $out['fields']['login_url']['slug'] );
+		// The login address only when asked for: whoever gets the file then knows the login page of every site that
+		// imports it with "take the address from the file".
+		if ( ! $with_login || empty( $out['fields']['login_url']['slug'] ) ) {
+			unset( $out['fields']['login_url']['slug'] );
+		}
 		return array(
 			'plugin'   => 'helloadmin-guard',
 			'format'   => self::FORMAT,
@@ -71,10 +78,11 @@ class Transfer {
 	/**
 	 * The export as pretty JSON.
 	 *
+	 * @param bool $with_login Include the login address.
 	 * @return string
 	 */
-	public static function export_json() {
-		return (string) wp_json_encode( self::export_data(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
+	public static function export_json( $with_login = false ) {
+		return (string) wp_json_encode( self::export_data( $with_login ), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
 	}
 
 	/**
@@ -110,42 +118,62 @@ class Transfer {
 	}
 
 	/**
-	 * Cleans the imported settings for this site: unknown settings and fields dropped, every value through the field's
-	 * own check, the login address of this site kept.
+	 * Login address of this site, or a new random one when it has none: the value offered in the import form and
+	 * used by WP-CLI without --slug.
 	 *
-	 * @param array<string, mixed>   $settings The "settings" part of the file.
-	 * @param array<string, Feature> $features Registered features.
-	 * @return array{settings: array<string, mixed>, login_off: bool} login_off: the file turns the login address on,
-	 *                                                               but this site has none, so it stays off.
+	 * @return string
 	 */
-	public static function prepare( array $settings, array $features ) {
-		$stored  = get_option( Settings::OPTION, array() );
-		$stored  = is_array( $stored ) ? $stored : array();
-		$current = isset( $stored['fields']['login_url']['slug'] ) && is_string( $stored['fields']['login_url']['slug'] ) ? $stored['fields']['login_url']['slug'] : '';
-		$input   = array();
+	public static function suggested_slug() {
+		$stored = get_option( Settings::OPTION, array() );
+		$slug   = is_array( $stored ) && isset( $stored['fields']['login_url']['slug'] ) && is_string( $stored['fields']['login_url']['slug'] ) ? $stored['fields']['login_url']['slug'] : '';
+		return '' !== $slug ? $slug : 'login-' . strtolower( wp_generate_password( 6, false ) );
+	}
+
+	/**
+	 * Cleans the imported settings for this site: unknown settings and fields dropped, every value through the field's
+	 * own check, and the login address chosen for this site.
+	 *
+	 * @param array<string, mixed>   $settings  The "settings" part of the file.
+	 * @param array<string, Feature> $features  Registered features.
+	 * @param string                 $slug      Login address for this site (form field or --slug); empty = the
+	 *                                          custom login address stays off.
+	 * @param bool                   $from_file Take the login address from the file when it has a valid one.
+	 * @return array{settings: array<string, mixed>, login_off: bool, slug: string}|\WP_Error login_off: the file
+	 *         turns the login address on but no address was given, so it stays off. A WP_Error when the address is
+	 *         refused: nothing is imported then.
+	 */
+	public static function prepare( array $settings, array $features, $slug, $from_file = false ) {
+		$input = array();
 		foreach ( array( 'enabled', 'fields', 'skip' ) as $key ) {
 			$input[ $key ] = isset( $settings[ $key ] ) && is_array( $settings[ $key ] ) ? $settings[ $key ] : array();
 		}
-		$login_off = false;
 		if ( isset( $input['fields']['login_url'] ) && ! is_array( $input['fields']['login_url'] ) ) {
 			$input['fields']['login_url'] = array();
 		}
-		if ( '' !== $current ) {
-			$input['fields']['login_url']['slug'] = $current;
-		} else {
-			$login_off = ! empty( $input['enabled']['login_url'] );
-			unset( $input['enabled']['login_url'], $input['fields']['login_url'] );
+		$in_file = isset( $input['fields']['login_url']['slug'] ) && is_string( $input['fields']['login_url']['slug'] ) ? Features\Login_Url::clean_slug( $input['fields']['login_url']['slug'] ) : '';
+		$slug    = $from_file && '' !== $in_file ? $in_file : Features\Login_Url::clean_slug( $slug );
+		if ( '' !== $slug ) {
+			$problem = Features\Login_Url::slug_problem( $slug );
+			if ( '' !== $problem ) {
+				return new \WP_Error( 'bad_slug', $problem );
+			}
 		}
+		$login_off = '' === $slug && ! empty( $input['enabled']['login_url'] );
+		if ( '' === $slug ) {
+			unset( $input['enabled']['login_url'] );
+		}
+		// Checked above: the field's own check would refuse "" and say so, and keep the old address over a new one.
+		unset( $input['fields']['login_url'] );
 		$clean = Settings::sanitize( $input, $features );
-		if ( '' === $current ) {
-			// No address here and none in the file: keep the field empty (its check would refuse "" and say so).
-			$clean['fields']['login_url']['slug'] = '';
-		}
-		$prefs          = isset( $settings['prefs'] ) && is_array( $settings['prefs'] ) ? $settings['prefs'] : array();
-		$clean['prefs'] = array( 'menu_count' => ! isset( $prefs['menu_count'] ) || (bool) $prefs['menu_count'] );
+		// No address: the setting is off; the field keeps this site's address (or a new random one), so the next save
+		// does not refuse an empty one.
+		$clean['fields']['login_url']['slug'] = '' !== $slug ? $slug : self::suggested_slug();
+		$prefs                                = isset( $settings['prefs'] ) && is_array( $settings['prefs'] ) ? $settings['prefs'] : array();
+		$clean['prefs']                       = array( 'menu_count' => ! isset( $prefs['menu_count'] ) || (bool) $prefs['menu_count'] );
 		return array(
 			'settings'  => $clean,
 			'login_off' => $login_off,
+			'slug'      => $slug,
 		);
 	}
 
@@ -182,7 +210,7 @@ class Transfer {
 			nocache_headers();
 			header( 'Content-Type: application/json; charset=utf-8' );
 			header( 'Content-Disposition: attachment; filename="' . self::file_name() . '"' );
-			echo self::export_json(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON file download.
+			echo self::export_json( ! empty( $_POST['hag_with_login'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON file download.
 			exit;
 		}
 		$back     = add_query_arg(
@@ -222,7 +250,14 @@ class Transfer {
 		if ( is_wp_error( $settings ) ) {
 			return array( array( 'error', $settings->get_error_message() ) );
 		}
-		$prepared = self::prepare( $settings, Plugin::instance()->features() );
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- checked in handle().
+		$slug      = isset( $_POST['hag_slug'] ) ? sanitize_text_field( wp_unslash( $_POST['hag_slug'] ) ) : '';
+		$from_file = ! empty( $_POST['hag_login_from_file'] );
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		$prepared = self::prepare( $settings, Plugin::instance()->features(), $slug, $from_file );
+		if ( is_wp_error( $prepared ) ) {
+			return array( array( 'error', __( 'Nothing was imported:', 'helloadmin-guard' ) . ' ' . $prepared->get_error_message() ) );
+		}
 		// Through the registered sanitize callback (Admin_Page::sanitize, full option): server rules written and checked
 		// like a save of the settings page; its messages are collected below.
 		update_option( Settings::OPTION, $prepared['settings'] );
@@ -233,7 +268,10 @@ class Transfer {
 		}
 		array_unshift( $messages, array( 'success', __( 'Settings imported.', 'helloadmin-guard' ) ) );
 		if ( $prepared['login_off'] ) {
-			$messages[] = array( 'warning', __( 'The file has "Custom login address" on, but this site has no address of its own yet, so it stays off. Turn it on on the General tab and choose an address for this site.', 'helloadmin-guard' ) );
+			$messages[] = array( 'warning', __( 'The file has "Custom login address" on, but the login address field was empty, so it stays off. Turn it on on the General tab with an address for this site.', 'helloadmin-guard' ) );
+		} elseif ( ! empty( $prepared['settings']['enabled']['login_url'] ) ) {
+			/* translators: %s: login page URL. */
+			$messages[] = array( 'info', sprintf( __( 'Login page of this site: %s. Bookmark it.', 'helloadmin-guard' ), home_url( '/' . $prepared['slug'] . '/' ) ) );
 		}
 		return $messages;
 	}
@@ -266,14 +304,22 @@ class Transfer {
 		$form = '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"%s><input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '">' . wp_nonce_field( self::ACTION, '_wpnonce', true, false );
 		echo '<div class="hag-card hag-transfer" id="hag-transfer">';
 		echo '<h2>' . esc_html__( 'Copy the settings to another site', 'helloadmin-guard' ) . '</h2>';
-		echo '<p>' . esc_html__( 'Export saves the switches and their fields of both tabs to a .json file; import on another site with HelloAdmin Guard turns on the same. The login address is not in the file: each site keeps its own. Import checks the server rules like a normal save, and what cannot work on that site stays off.', 'helloadmin-guard' ) . '</p>';
+		echo '<p>' . esc_html__( 'Export saves the switches and their fields of both tabs to a .json file; import on another site with HelloAdmin Guard turns on the same. Import checks the server rules like a normal save, and what cannot work on that site stays off.', 'helloadmin-guard' ) . '</p>';
 		printf( $form, '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
 		echo '<input type="hidden" name="hag_do" value="export">';
+		echo '<p><label><input type="checkbox" name="hag_with_login" value="1"> ' . esc_html__( 'Include the login address, for the same address on several sites. Safer without: whoever gets the file knows where the login page of each of those sites is.', 'helloadmin-guard' ) . '</label></p>';
 		echo '<p><button type="submit" class="button">' . esc_html__( 'Export settings', 'helloadmin-guard' ) . '</button></p>';
 		echo '</form>';
 		printf( $form, ' enctype="multipart/form-data"' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
 		echo '<input type="hidden" name="hag_do" value="import">';
 		echo '<p><input type="file" name="hag_file" accept=".json,application/json" required></p>';
+		printf(
+			'<p><label for="hag-import-slug">%1$s</label><br><input type="text" id="hag-import-slug" name="hag_slug" class="regular-text" value="%2$s" autocomplete="off" spellcheck="false"><br><span class="description">%3$s</span></p>',
+			esc_html__( 'Login address of this site', 'helloadmin-guard' ),
+			esc_attr( self::suggested_slug() ),
+			esc_html__( 'Used when the file turns "Custom login address" on. Filled with the current address of this site, or a new random one. Change it if you like and note it before importing. Empty: the setting stays off.', 'helloadmin-guard' )
+		);
+		echo '<p><label><input type="checkbox" name="hag_login_from_file" value="1"> ' . esc_html__( 'Take the login address from the file instead, if the file has one', 'helloadmin-guard' ) . '</label></p>';
 		echo '<p><label><input type="checkbox" name="hag_confirm" value="1" required> ' . esc_html__( 'I understand that the settings of this site are replaced by the ones in the file.', 'helloadmin-guard' ) . '</label></p>';
 		echo '<p><button type="submit" class="button">' . esc_html__( 'Import settings', 'helloadmin-guard' ) . '</button></p>';
 		echo '</form>';
