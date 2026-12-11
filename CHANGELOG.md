@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- REST API only for logged-in users: "Close for visitors" field. Routes listed there answer 401 to visitors in both modes, also routes a plugin made public (no permission check or `__return_true`), for the days between a hole found in a plugin route and its fixed version (example: Yoast SEO `/yoast/v1/get_head` before 28.9 showed private posts to visitors; in the first mode, and in the second for public routes, Guard did not close it). A route closes everything under it; a route in both fields stays closed; letter case does not matter.
+
 ## [0.9.3] - 2026-12-09
 
 ### Changed

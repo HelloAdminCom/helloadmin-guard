@@ -26,6 +26,9 @@ defined( 'ABSPATH' ) || exit;
  * A namespace that shows up after the last save gets the same default. Namespace roots (/wp-json/yoast/v1) are left to "Hide the REST API
  * index", so a closed plugin does not answer 401 where a missing one answers 404.
  *
+ * In both modes routes listed under "Close for visitors" answer 401, also when a plugin made them public: for a hole
+ * in a plugin route until its fix is out. Closing wins over "Keep open", ticked namespaces and public routes.
+ *
  * Each request of a batch call (/batch/v1) is checked on its own. Requests that a plugin runs from PHP on a normal
  * page (rest_do_request) are not touched.
  */
@@ -105,6 +108,13 @@ class Rest_For_Users extends Feature {
 	 * @var string[]|null
 	 */
 	private $open = null;
+
+	/**
+	 * Routes closed by hand, parsed together with $open.
+	 *
+	 * @var string[]
+	 */
+	private $closed = array();
 
 	/**
 	 * Decision per lowercase namespace in this request: true = the whole namespace is open for visitors.
@@ -247,6 +257,12 @@ class Rest_For_Users extends Feature {
 			'type'        => 'text',
 			'default'     => '',
 			'description' => __( 'Core routes your visitors need, separated by commas, for example: /wp/v2/posts, /wp/v2/search. A route also opens everything under it (/wp/v2/posts opens /wp/v2/posts/123). Usually empty.', 'helloadmin-guard' ) . ' ' . __( 'In the second mode any route can go here, also of a plugin.', 'helloadmin-guard' ),
+		);
+		$fields['close']     = array(
+			'label'       => __( 'Close for visitors', 'helloadmin-guard' ),
+			'type'        => 'text',
+			'default'     => '',
+			'description' => __( 'Routes to close for visitors in both modes, also routes a plugin made public, separated by commas, for example: /yoast/v1/get_head. For the days when a hole is found in a plugin route and the fixed version is not out yet: close the route, update the plugin when the fix comes, then remove the route from here. A route also closes everything under it. A route in both fields stays closed. Usually empty.', 'helloadmin-guard' ),
 		);
 		return $fields;
 	}
@@ -567,7 +583,15 @@ class Rest_For_Users extends Feature {
 		// Letter case does not matter to the REST server: /WP/V2/posts reaches the same route.
 		$route = strtolower( '/' . ltrim( $request->get_route(), '/' ) );
 		if ( null === $this->open ) {
-			$this->open = self::routes( $this->saved_value( 'keep_open', '' ) ); // Once per request, not per batch item.
+			// Once per request, not per batch item.
+			$this->open   = self::routes( $this->saved_value( 'keep_open', '' ) );
+			$this->closed = self::routes( $this->saved_value( 'close', '' ) );
+		}
+		// Closed by hand wins over everything below: Keep open, ticked namespaces and public routes, in both modes.
+		foreach ( $this->closed as $closed ) {
+			if ( $route === $closed || 0 === strpos( $route, $closed . '/' ) ) {
+				return self::not_logged_in();
+			}
 		}
 		foreach ( $this->open as $open ) {
 			if ( $route === $open || 0 === strpos( $route, $open . '/' ) ) {
