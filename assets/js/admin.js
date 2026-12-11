@@ -309,6 +309,17 @@ function hagScrollToTop( element, done ) {
 			link.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
 			link.textContent = open ? data.hideText : data.showText;
 		}
+		if ( ! open ) {
+			// Closing the card closes the field help opened inside it too, so it opens next time as it first did.
+			Array.prototype.forEach.call( card.querySelectorAll( '.hag-help-toggle[aria-expanded="true"]' ), function ( help ) {
+				var more = document.getElementById( help.getAttribute( 'aria-controls' ) );
+				if ( more ) {
+					more.classList.remove( 'is-open' );
+				}
+				help.setAttribute( 'aria-expanded', 'false' );
+				help.textContent = data.showText;
+			} );
+		}
 	}
 	var byMouse = true;
 	cards.addEventListener( 'click', function ( event ) {
