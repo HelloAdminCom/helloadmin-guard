@@ -253,10 +253,11 @@ class Rest_For_Users extends Feature {
 			$fields[ self::field_name( $namespace ) ] = $field;
 		}
 		$fields['keep_open'] = array(
-			'label'       => __( 'Keep open for visitors', 'helloadmin-guard' ),
-			'type'        => 'text',
-			'default'     => '',
-			'description' => array(
+			'label'            => __( 'Keep open for visitors', 'helloadmin-guard' ),
+			'type'             => 'text',
+			'default'          => '',
+			'description_more' => 1,
+			'description'      => array(
 				/* translators: keep the ** around the word: it is shown in bold. */
 				__( 'Routes **open** for every visitor of the site who is not logged in, whatever Mode is chosen above: Core protection or Core and plugin protection.', 'helloadmin-guard' ),
 				__( 'If there are several routes, separate them with commas.', 'helloadmin-guard' ),
@@ -267,10 +268,11 @@ class Rest_For_Users extends Feature {
 			),
 		);
 		$fields['close']     = array(
-			'label'       => __( 'Close for visitors', 'helloadmin-guard' ),
-			'type'        => 'text',
-			'default'     => '',
-			'description' => array(
+			'label'            => __( 'Close for visitors', 'helloadmin-guard' ),
+			'type'             => 'text',
+			'default'          => '',
+			'description_more' => 1,
+			'description'      => array(
 				/* translators: keep the ** around the word: it is shown in bold. */
 				__( 'Routes **closed** for every visitor of the site who is not logged in, whatever Mode is chosen above: Core protection or Core and plugin protection.', 'helloadmin-guard' ),
 				__( 'If there are several routes, separate them with commas.', 'helloadmin-guard' ),

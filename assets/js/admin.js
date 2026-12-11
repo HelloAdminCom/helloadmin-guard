@@ -488,3 +488,22 @@ function hagScrollToTop( element, done ) {
 		}
 	} );
 }() );
+
+// Field help with a "Details" button (description_more): opens and closes the lines after it.
+( function () {
+	var data = window.helloadminGuard || {};
+	document.addEventListener( 'click', function ( event ) {
+		var button = event.target.closest( '.hag-help-toggle' );
+		if ( ! button ) {
+			return;
+		}
+		var more = document.getElementById( button.getAttribute( 'aria-controls' ) );
+		if ( ! more ) {
+			return;
+		}
+		var open = ! more.classList.contains( 'is-open' );
+		more.classList.toggle( 'is-open', open );
+		button.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+		button.textContent = open ? ( data.hideText || button.textContent ) : ( data.showText || button.textContent );
+	} );
+}() );

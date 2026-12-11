@@ -613,8 +613,21 @@ class Admin_Page {
 				// in bold (the same as group_hint); **word** inside a line is bold too.
 				printf( '<div class="hag-help" id="%s">', esc_attr( $field_id . '-help' ) );
 				$lines = array_values( $args['description'] );
+				// 'description_more' => N: only the first N lines show, a "Details" button at the end of line N opens
+				// the rest (like the cards). Without JavaScript everything shows and the button is hidden.
+				$shown = isset( $args['description_more'] ) ? max( 1, (int) $args['description_more'] ) : 0;
 				foreach ( $lines as $n => $line ) {
 					$tail = $field === $last_hint && count( $lines ) - 1 === $n ? $more : '';
+					if ( $shown && $shown === $n ) {
+						printf( '<div class="hag-help-more" id="%s">', esc_attr( $field_id . '-more' ) );
+					}
+					if ( $shown && $shown - 1 === $n && count( $lines ) > $shown ) {
+						$tail .= sprintf(
+							' <button type="button" class="button-link hag-help-toggle hide-if-no-js" aria-expanded="false" aria-controls="%s">%s</button>',
+							esc_attr( $field_id . '-more' ),
+							esc_html__( 'Details', 'helloadmin-guard' )
+						);
+					}
 					if ( is_array( $line ) && 2 === count( $line ) ) {
 						printf( '<p class="description"><strong>%s</strong> %s%s</p>', esc_html( (string) reset( $line ) ), esc_html( (string) end( $line ) ), $tail ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $tail built from escaped parts above.
 					} else {
@@ -622,6 +635,9 @@ class Admin_Page {
 						$text = (string) preg_replace( '/\*\*(.+?)\*\*/u', '<strong>$1</strong>', esc_html( is_scalar( $line ) ? (string) $line : '' ) );
 						printf( '<p class="description">%s%s</p>', $text, $tail ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above, only <strong> added; $tail built from escaped parts.
 					}
+				}
+				if ( $shown && count( $lines ) > $shown ) {
+					echo '</div>';
 				}
 				echo '</div>';
 			} elseif ( $has_hint ) {

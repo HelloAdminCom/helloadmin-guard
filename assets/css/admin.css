@@ -488,3 +488,8 @@
 .hag-is-paused .hag-pause {
 	border-left: 4px solid #dba617;
 }
+
+/* Field help with a "Details" button: the lines after it stay closed until it is pressed (admin.js). */
+.js .hag-help-more:not(.is-open) {
+	display: none;
+}
