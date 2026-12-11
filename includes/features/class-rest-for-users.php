@@ -257,11 +257,11 @@ class Rest_For_Users extends Feature {
 			'type'        => 'text',
 			'default'     => '',
 			'description' => array(
-				__( 'Core routes your visitors need.', 'helloadmin-guard' ),
+				__( 'Core routes that visitors who are not logged in need.', 'helloadmin-guard' ),
 				__( 'If there are several routes, separate them with commas.', 'helloadmin-guard' ),
 				__( 'For example: /wp/v2/posts, /wp/v2/search', 'helloadmin-guard' ),
-				__( 'A route also opens every address under it, that is, every address that continues it after a slash: /wp/v2/posts opens /wp/v2/posts/123 too. Only whole parts between slashes count: /wp/v2/post opens neither /wp/v2/posts nor anything else.', 'helloadmin-guard' ),
-				__( 'In the first mode only core routes make sense here: plugin routes are not closed in that mode, so they are open anyway. In the second mode any route can go here, also of a plugin.', 'helloadmin-guard' ),
+				__( 'A route also opens every address under it, that is, the ones that continue it after a slash: /wp/v2/posts opens /wp/v2/posts/123 too, and /wp/v2 opens every core route with this start (that undoes the protection of the core routes). Only whole parts between slashes count: /wp/v2/post opens neither /wp/v2/posts nor anything else.', 'helloadmin-guard' ),
+				__( 'In the first mode only core routes make sense here: plugin routes are not closed in that mode, so they are open anyway. In the second mode any route can go here, both of the core and of a plugin.', 'helloadmin-guard' ),
 				array( __( 'Note:', 'helloadmin-guard' ), __( 'on most sites this field stays empty. It is needed only when visitors who are not logged in read the site through the core API: a headless front end (Next.js, Gatsby, a mobile app), a theme or plugin that loads posts in the browser through /wp/v2/ ("Load more" buttons, infinite scroll, live search, post sliders and filters), or an outside service that reads posts through the REST API without logging in (an app, an aggregator, a newsletter service).', 'helloadmin-guard' ) ),
 			),
 		);

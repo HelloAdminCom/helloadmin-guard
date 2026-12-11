@@ -3702,8 +3702,8 @@ msgid "Keep open for visitors"
 msgstr "Оставить открытыми для посетителей"
 
 #: includes/features/class-rest-for-users.php:260
-msgid "Core routes your visitors need."
-msgstr "Маршруты ядра, которые нужны вашим посетителям."
+msgid "Core routes that visitors who are not logged in need."
+msgstr "Маршруты ядра, которые нужны неавторизованным посетителям сайта."
 
 #: includes/features/class-rest-for-users.php:261
 #: includes/features/class-rest-for-users.php:274
@@ -3716,25 +3716,27 @@ msgstr "Например: /wp/v2/posts, /wp/v2/search"
 
 #: includes/features/class-rest-for-users.php:263
 msgid ""
-"A route also opens every address under it, that is, every address that "
-"continues it after a slash: /wp/v2/posts opens /wp/v2/posts/123 too. Only "
-"whole parts between slashes count: /wp/v2/post opens neither /wp/v2/posts "
-"nor anything else."
+"A route also opens every address under it, that is, the ones that continue "
+"it after a slash: /wp/v2/posts opens /wp/v2/posts/123 too, and /wp/v2 opens "
+"every core route with this start (that undoes the protection of the core "
+"routes). Only whole parts between slashes count: /wp/v2/post opens neither /"
+"wp/v2/posts nor anything else."
 msgstr ""
-"Маршрут открывает и все адреса, которые под ним, то есть продолжают его "
-"после косой черты: /wp/v2/posts открывает и /wp/v2/posts/123. Считаются "
-"только целые части между косыми чертами: /wp/v2/post не открывает ни /wp/v2/"
-"posts, ни что-либо ещё."
+"Маршрут открывает и все адреса, которые под ним, то есть те, которые "
+"продолжают его после косой черты: /wp/v2/posts открывает и /wp/v2/posts/123, "
+"а /wp/v2 – все маршруты ядра с этим началом (это отменяет защиту маршрутов "
+"ядра). Считаются только целые части между косыми чертами: /wp/v2/post не "
+"открывает ни /wp/v2/posts, ни что-либо ещё."
 
 #: includes/features/class-rest-for-users.php:264
 msgid ""
 "In the first mode only core routes make sense here: plugin routes are not "
 "closed in that mode, so they are open anyway. In the second mode any route "
-"can go here, also of a plugin."
+"can go here, both of the core and of a plugin."
 msgstr ""
 "В первом режиме сюда имеет смысл вписывать только маршруты ядра: маршруты "
 "плагинов в этом режиме не закрываются, поэтому они и так открыты. Во втором "
-"режиме сюда можно добавить любой маршрут, в том числе плагина."
+"режиме сюда можно добавить любой маршрут, как ядра, так и плагина."
 
 #: includes/features/class-rest-for-users.php:265
 #: includes/features/class-rest-for-users.php:279

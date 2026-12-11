@@ -2175,7 +2175,7 @@ msgid "Keep open for visitors"
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:260
-msgid "Core routes your visitors need."
+msgid "Core routes that visitors who are not logged in need."
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:261
@@ -2188,11 +2188,11 @@ msgid "For example: /wp/v2/posts, /wp/v2/search"
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:263
-msgid "A route also opens every address under it, that is, every address that continues it after a slash: /wp/v2/posts opens /wp/v2/posts/123 too. Only whole parts between slashes count: /wp/v2/post opens neither /wp/v2/posts nor anything else."
+msgid "A route also opens every address under it, that is, the ones that continue it after a slash: /wp/v2/posts opens /wp/v2/posts/123 too, and /wp/v2 opens every core route with this start (that undoes the protection of the core routes). Only whole parts between slashes count: /wp/v2/post opens neither /wp/v2/posts nor anything else."
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:264
-msgid "In the first mode only core routes make sense here: plugin routes are not closed in that mode, so they are open anyway. In the second mode any route can go here, also of a plugin."
+msgid "In the first mode only core routes make sense here: plugin routes are not closed in that mode, so they are open anyway. In the second mode any route can go here, both of the core and of a plugin."
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:265
