@@ -66,7 +66,11 @@ class Cli {
 				'status' => $status->of( $feature->id() ),
 			);
 		}
-		\WP_CLI\Utils\format_items( isset( $assoc_args['format'] ) ? $assoc_args['format'] : 'table', $rows, array( 'id', 'tab', 'risk', 'on', 'status' ) );
+		$format = isset( $assoc_args['format'] ) ? $assoc_args['format'] : 'table';
+		\WP_CLI\Utils\format_items( $format, $rows, array( 'id', 'tab', 'risk', 'on', 'status' ) );
+		if ( 'table' !== $format ) {
+			return; // JSON, CSV and YAML stay machine-readable: no summary line after them.
+		}
 		$cached = Status::cached();
 		\WP_CLI::log( null === $cached ? 'Not checked yet: run wp helloadmin-guard check.' : 'Last check: ' . wp_date( 'Y-m-d H:i', $cached['time'] ) . '. Open gaps: ' . $status->count() . '.' );
 	}
