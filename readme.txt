@@ -17,6 +17,11 @@ Most WordPress sites leave the same things open: a login page anyone can hit, pu
 What makes it different:
 
 * Every setting tells you what it does, what may break and how to turn it back, right next to the switch.
+* It checks what your site really answers to visitors. Each card shows whether the gap is closed by this plugin, already closed by another plugin or the server, or still open.
+* A hole found in one REST route of a plugin, and no fix yet? Close that one route for visitors until the update is out, the rest of the site keeps working.
+* Something broke? Pause the plugin instead of turning the cards off one by one. The settings stay, and Resume brings everything back. A line in wp-config.php does the same when the admin area is out of reach.
+* Copy the settings to another site with an export file.
+* Tested alongside the 25 most popular security plugins on WordPress 7.2: logins, server rules and the pause keep working with each of them.
 * Everything is off until you turn it on. Nothing changes on activation.
 * No paid version, no locked settings, no ads, no calls to outside servers. The only lookup is a DNS check of your own domain, and only when you press its button on the Tips tab.
 
@@ -99,6 +104,8 @@ Without access to wp-config.php: rename the folder wp-content/plugins/helloadmin
 = Does it work together with other security plugins? =
 
 Yes. The plugin checks what the site answers, so when Wordfence, Solid Security or your host already closes a gap, the card says so and you can leave that switch off. Do not turn on the same login URL change in two plugins: they will get in each other's way.
+
+Each release is tested on a WordPress 7.2 site together with each of the 25 most popular security plugins: Wordfence, Really Simple Security, WPS Hide Login, Security Optimizer, Loginizer, Limit Login Attempts Reloaded, All-In-One Security, Solid Security, Sucuri, WP Activity Log, Simple History, Two Factor, Patchstack, Disable XML-RPC, CleanTalk, Admin and Site Enhancements, WP 2FA, NinjaFirewall, MalCare, Login Lockdown, Jetpack Protect, Block Bad Queries, Headers Security Advanced & HSTS WP, Defender and WP Hide. Logins through the custom address, the server rules of both plugins and the pause keep working with each. Two of them send the same security headers as this plugin (HSTS, X-Frame-Options, X-Content-Type-Options): turn those headers on in one plugin only.
 
 = Is there a command line? =
 
