@@ -583,6 +583,23 @@ abstract class Feature {
 	}
 
 	/**
+	 * An e-mail address for the alerts, or empty. A value with spaces or control characters inside (a line break
+	 * that would smuggle a "Bcc:" header) is refused whole: sanitize_email() would only cut those characters out
+	 * and glue the rest into another, valid-looking address.
+	 *
+	 * @param mixed $value Raw value.
+	 * @return string
+	 */
+	public static function clean_email( $value ) {
+		$value = trim( is_scalar( $value ) ? (string) $value : '' );
+		if ( '' === $value || preg_match( '/[\s\x00-\x1F\x7F]/', $value ) ) {
+			return '';
+		}
+		$email = sanitize_email( $value );
+		return $email === $value && is_email( $email ) ? $email : '';
+	}
+
+	/**
 	 * Whether a REST request came over HTTP: the route of this REST request, or any item of a batch call. Requests that
 	 * code dispatches inside PHP (rest_do_request, WP-CLI commands that read the index) are not from HTTP.
 	 *

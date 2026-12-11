@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- E-mail alert addresses ("Also send to" of the three alert cards, also from an imported settings file): a value with spaces or control characters inside is refused, not glued into another address. Before, "a@example.com<CR><LF>Bcc: x@y" was saved as a valid-looking "a@example.comBccxy" (no header injection: WordPress sends to the address only). Found in the 0.10 security self-check.
+
 ## [0.10.0] - 2026-12-11
 
 ### Changed

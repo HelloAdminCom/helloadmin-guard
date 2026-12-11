@@ -184,7 +184,7 @@ class Mu_Plugins_Watch extends Feature {
 	 */
 	public function sanitize_field( $field, $value ) {
 		unset( $field );
-		return sanitize_email( is_scalar( $value ) ? (string) $value : '' );
+		return Feature::clean_email( $value );
 	}
 
 	/**
