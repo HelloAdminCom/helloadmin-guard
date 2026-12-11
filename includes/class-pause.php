@@ -309,8 +309,8 @@ class Pause {
 			echo '</div>';
 			return;
 		}
-		echo '<p>' . esc_html__( 'If something on the site stopped working and you think it may be this plugin, pause it instead of turning the cards off one by one. While paused, nothing of the plugin works: no PHP checks and no server rules (the block is removed from .htaccess). The settings stay, so one click on Resume brings everything back. Log in at the usual /wp-login.php address while paused: the custom login address works again after Resume.', 'helloadmin-guard' ) . '</p>';
-		echo '<p>' . esc_html__( 'An e-mail tells the site address who paused the plugin and from where: someone who got into the admin area would turn the protection off first.', 'helloadmin-guard' ) . '</p>';
+		echo '<p>' . esc_html__( 'If something stopped working on this site and you think it may be this plugin, pause it instead of turning the cards off one by one. While paused, nothing of the plugin works: no PHP checks and no server rules (the block is removed from .htaccess). The settings stay, so one click on Resume brings everything back. While paused, log in at the standard /wp-login.php address: the custom login URL works again after Resume.', 'helloadmin-guard' ) . '</p>';
+		echo '<p>' . esc_html__( 'An e-mail goes to the administration address of the site (Settings → General → Administration Email Address): who paused the plugin and from which IP address. Someone who got into the admin area would turn the protection off first.', 'helloadmin-guard' ) . '</p>';
 		echo '<p>' . esc_html__( 'No access to the admin area? Add this line to wp-config.php above "That\'s all, stop editing!": the next page view removes the server rules. Removing the line resumes: the PHP part at once, the server rules with the next visit to the admin area or the login page.', 'helloadmin-guard' ) . '</p>';
 		echo '<p><code>define( \'HELLOADMIN_GUARD_PAUSE\', true );</code></p>';
 		if ( 'nginx' === Htaccess::server() ) {

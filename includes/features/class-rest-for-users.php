@@ -262,7 +262,7 @@ class Rest_For_Users extends Feature {
 			'label'       => __( 'Close for visitors', 'helloadmin-guard' ),
 			'type'        => 'text',
 			'default'     => '',
-			'description' => __( 'Routes to close for visitors whichever Mode is chosen above, core protection or core and plugin protection, also routes a plugin made public. Separate them by commas, for example: /yoast/v1/get_head. For the days when a hole is found in a plugin route and the fixed version is not out yet: close the route, update the plugin when the fix comes, then remove the route from here. A route also closes everything under it. A route in both fields stays closed. Usually empty.', 'helloadmin-guard' ),
+			'description' => __( 'Routes closed for visitors whatever Mode is chosen above, Core protection or Core and plugin protection, also routes a plugin made public. Separate them by commas, for example: /yoast/v1/get_head. For the days when a hole is found in a plugin route and the fixed version is not out yet: close the route, update the plugin when the fix comes, then remove the route from here. A route also closes everything under it. A route in both fields stays closed. Usually empty.', 'helloadmin-guard' ),
 		);
 		return $fields;
 	}
