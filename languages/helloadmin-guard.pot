@@ -2190,7 +2190,7 @@ msgid "**For example:** /wp/v2/posts, /wp/v2/search, /yoast/v1/get_head, /contac
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:264
-msgid "**A route opens** every address under it as well, that is, the ones that continue it after a slash: /wp/v2/posts opens /wp/v2/posts/123 too, and /wp/v2 opens every core route with this start (that undoes the protection of the core routes). Only whole parts between slashes count: /wp/v2/post opens neither /wp/v2/posts nor anything else."
+msgid "A route **opens** every address under it as well, that is, the ones that continue it after a slash: /wp/v2/posts opens /wp/v2/posts/123 too, and /wp/v2 opens every core route with this start (that undoes the protection of the core routes). Only whole parts between slashes count: /wp/v2/post opens neither /wp/v2/posts nor anything else."
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:265
@@ -2216,7 +2216,7 @@ msgid "Routes **closed** for every visitor of the site who is not logged in, wha
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:278
-msgid "**A route closes** every address under it as well, that is, the ones that continue it after a slash: /yoast/v1/get_head closes /yoast/v1/get_head/123 too, and /yoast/v1 closes every route of the plugin under that prefix. Only whole parts between slashes count: /yoast/v1/get closes neither /yoast/v1/get_head nor anything else."
+msgid "A route **closes** every address under it as well, that is, the ones that continue it after a slash: /yoast/v1/get_head closes /yoast/v1/get_head/123 too, and /yoast/v1 closes every route of the plugin under that prefix. Only whole parts between slashes count: /yoast/v1/get closes neither /yoast/v1/get_head nor anything else."
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:279
