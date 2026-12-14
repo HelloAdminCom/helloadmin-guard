@@ -39,7 +39,7 @@ class Disable_Users {
 	 * @return void
 	 */
 	public static function register() {
-		add_filter( 'determine_current_user', array( __CLASS__, 'current_user' ), 99 );
+		add_filter( 'determine_current_user', array( __CLASS__, 'current_user' ), 1000 ); // After every login method, core and plugins.
 		add_filter( 'authenticate', array( __CLASS__, 'authenticate' ), 99 );
 		add_filter( 'allow_password_reset', array( __CLASS__, 'allow_reset' ), 10, 2 );
 		add_filter( 'user_row_actions', array( __CLASS__, 'row_action' ), 10, 2 );
