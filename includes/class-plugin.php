@@ -86,6 +86,9 @@ final class Plugin {
 		add_action( 'add_option_' . Settings::OPTION, array( $this, 'settings_added' ), 10, 2 );
 		add_action( 'update_option_' . Settings::OPTION, array( $this, 'settings_updated' ), 10, 2 );
 
+		// Turned-off logins stay off also while the plugin is paused: an account choice, not a protection setting.
+		Disable_Users::register();
+
 		// New salts in wp-config.php break the signatures of every watch list at once: one e-mail, not one per list.
 		add_action( 'init', array( $this, 'check_salts' ), 1 );
 
