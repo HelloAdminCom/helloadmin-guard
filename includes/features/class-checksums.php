@@ -71,6 +71,11 @@ class Checksums extends Feature {
 	const NEXT = 5;
 
 	/**
+	 * PHP files in the site root that belong to the site setup, not to WordPress (wp-config*.php is left out too).
+	 */
+	const ROOT_OWN = array( 'wordfence-waf.php', 'local-config.php', 'db-config.php' );
+
+	/**
 	 * Files of one kind listed in full; the rest is counted.
 	 */
 	const SHOW = 20;
@@ -99,7 +104,7 @@ class Checksums extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function what() {
-		return __( 'An update that stops halfway leaves old and new files mixed, and the site shows a white screen or errors; a file changed by an attacker looks the same from outside. After every update (from the admin area, the automatic updates at night, WP-CLI, or files copied by your host or a deploy) and once a day, this setting compares the WordPress files and the plugins from WordPress.org with the official checksums from WordPress.org. The result is on this card; the administration address (Settings → General) gets an e-mail when a file differs, is missing, or a PHP file that is not part of WordPress shows up in wp-admin or wp-includes. Plugins from other places are not checked: WordPress.org has no checksums for them.', 'helloadmin-guard' );
+		return __( 'An update that stops halfway leaves old and new files mixed, and the site shows a white screen or errors; a file changed by an attacker looks the same from outside. After every update (from the admin area, the automatic updates at night, WP-CLI, or files copied by your host or a deploy) and once a day, this setting compares the WordPress files and the plugins from WordPress.org with the official checksums from WordPress.org. The result is on this card; the administration address (Settings → General) gets an e-mail when a file differs, is missing, or a PHP file that is not part of WordPress shows up in the site root, wp-admin or wp-includes. Plugins from other places are not checked: WordPress.org has no checksums for them.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -441,6 +446,14 @@ class Checksums extends Feature {
 				$out['missing'][] = $file;
 			} elseif ( md5_file( $path ) !== $md5 ) {
 				$out['modified'][] = $file;
+			}
+		}
+		// The site root, without subfolders (other apps may live there): a favourite place for a backdoor next to
+		// wp-config.php. Known files of the site setup itself are left out.
+		foreach ( (array) glob( ABSPATH . '*.php' ) as $path ) {
+			$file = basename( (string) $path );
+			if ( ! isset( $sums[ $file ] ) && ! in_array( $file, self::ROOT_OWN, true ) && 0 !== strpos( $file, 'wp-config' ) ) {
+				$out['extra'][] = $file;
 			}
 		}
 		foreach ( array( 'wp-admin', 'wp-includes' ) as $dir ) {

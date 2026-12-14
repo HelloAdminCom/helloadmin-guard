@@ -5,6 +5,7 @@ All notable changes to this project are documented here. Versions follow [Semant
 ## [Unreleased]
 
 ### Fixed (outside review 14.12)
+- File check also lists PHP files in the site root (no subfolders) that are not part of WordPress, a common place for a backdoor next to wp-config.php; wp-config*.php and known setup files (wordfence-waf.php, local-config.php, db-config.php) are left out.
 - File check: a stored e-mail list changed or deleted outside the plugin no longer silences the alert (every finding counts as new); WordPress files that could not be checked (no checksums from WordPress.org) are a finding with their own e-mail subject; a folder that cannot be read is skipped instead of stopping the check.
 - "Clear the list" of the outgoing requests works while the setting is off.
 - Rename of an easy login: a login made only of signs (..., ___) is refused (the author address would be empty); the "Hide user names" list forgets the old login at once; custom roles with administrator powers are listed too.
