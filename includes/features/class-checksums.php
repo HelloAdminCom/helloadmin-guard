@@ -66,6 +66,11 @@ class Checksums extends Feature {
 	const BUDGET = 20;
 
 	/**
+	 * Most plugin names shown in the progress line (the next step checks about as many as this one did).
+	 */
+	const NEXT = 5;
+
+	/**
 	 * Files of one kind listed in full; the rest is counted.
 	 */
 	const SHOW = 20;
@@ -276,7 +281,7 @@ class Checksums extends Feature {
 			delete_option( self::RESULT_OPTION );
 			wp_clear_scheduled_hook( self::HOOK );
 		}
-		wp_send_json_success( $this->run( 'button', 4, false ) );
+		wp_send_json_success( $this->run( 'button', 2, false ) );
 	}
 
 	/**
@@ -306,17 +311,19 @@ class Checksums extends Feature {
 			);
 			$result['total'] = count( $result['todo'] );
 		}
+		$batch = 0;
 		while ( $result['todo'] ) {
 			if ( microtime( true ) - $start > $budget ) {
 				update_option( self::RESULT_OPTION, $result, false );
 				if ( $go_on ) {
 					wp_schedule_single_event( time() + MINUTE_IN_SECONDS, self::HOOK );
 				}
-				return self::progress( $result );
+				return self::progress( $result, $batch );
 			}
 			$file = (string) key( $result['todo'] );
 			$item = array_shift( $result['todo'] );
-			$res  = self::check_plugin( $file, $item['slug'], $item['version'] );
+			++$batch;
+			$res = self::check_plugin( $file, $item['slug'], $item['version'] );
 			if ( null !== $res ) {
 				$res['name']                = $item['name'];
 				$res['version']             = $item['version'];
@@ -333,16 +340,21 @@ class Checksums extends Feature {
 	 * Where a check stands, for the progress bar.
 	 *
 	 * @param array<string, mixed> $result Check result so far.
+	 * @param int                  $batch  Plugins checked in this run: the next run checks about as many.
 	 * @return array{done: bool, total: int, left: int, next: string}
 	 */
-	private static function progress( array $result ) {
+	private static function progress( array $result, $batch = self::NEXT ) {
 		$todo = isset( $result['todo'] ) ? (array) $result['todo'] : array();
-		$next = $todo ? reset( $todo ) : array();
+		$next = array();
+		// The plugins of the next step (one step checks several), so the line changes with each step.
+		foreach ( array_slice( $todo, 0, max( 1, min( self::NEXT, $batch ) ) ) as $item ) {
+			$next[] = isset( $item['name'] ) ? (string) $item['name'] : '';
+		}
 		return array(
 			'done'  => ! $todo,
 			'total' => isset( $result['total'] ) ? (int) $result['total'] : 0,
 			'left'  => count( $todo ),
-			'next'  => isset( $next['name'] ) ? (string) $next['name'] : '',
+			'next'  => implode( ', ', array_filter( $next ) ),
 		);
 	}
 
