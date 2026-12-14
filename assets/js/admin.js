@@ -518,3 +518,72 @@ function hagScrollToTop( element, done ) {
 		button.textContent = open ? ( data.hideText || button.textContent ) : ( data.showText || button.textContent );
 	} );
 }() );
+
+/* File check: "Check now" runs the check in short steps and fills the progress bar, then reloads the card.
+   Without JavaScript the button is a plain link that runs the check on the server and comes back. */
+( function () {
+	var data = window.helloadminGuard;
+	var button = document.querySelector( '.hag-checksums-run' );
+	if ( ! data || ! button || ! window.fetch || ! data.filesAction ) {
+		return;
+	}
+	var box = button.parentNode.querySelector( '.hag-check-progress' );
+	var bar = box.querySelector( 'progress' );
+	var text = box.querySelector( '.hag-check-progress-text' );
+	var running = false;
+	function fill( p ) {
+		if ( ! p.total ) {
+			bar.removeAttribute( 'value' );
+			text.textContent = data.filesCore;
+			return;
+		}
+		bar.max = p.total;
+		bar.value = p.total - p.left;
+		text.textContent = data.filesPlugin.replace( '%1$s', String( p.total - p.left ) ).replace( '%2$s', String( p.total ) ).replace( '%3$s', p.next || '' );
+	}
+	function fail() {
+		running = false;
+		button.removeAttribute( 'aria-disabled' );
+		bar.value = 0;
+		text.textContent = data.filesFailed;
+	}
+	function step( start ) {
+		var body = new URLSearchParams( { action: data.filesAction, nonce: data.filesNonce } );
+		if ( start ) {
+			body.append( 'start', '1' );
+		}
+		window.fetch( data.ajaxUrl, { method: 'POST', credentials: 'same-origin', body: body } )
+			.then( function ( response ) {
+				return response.json();
+			} )
+			.then( function ( result ) {
+				if ( ! result || ! result.success ) {
+					fail();
+					return;
+				}
+				if ( result.data.done ) {
+					bar.max = 1;
+					bar.value = 1;
+					text.textContent = data.filesDone;
+					window.location.hash = 'hag-checksums';
+					window.location.reload();
+					return;
+				}
+				fill( result.data );
+				step( false );
+			} )
+			.catch( fail );
+	}
+	button.addEventListener( 'click', function ( event ) {
+		event.preventDefault();
+		if ( running ) {
+			return;
+		}
+		running = true;
+		button.setAttribute( 'aria-disabled', 'true' );
+		box.hidden = false;
+		bar.removeAttribute( 'value' );
+		text.textContent = data.filesCore;
+		step( true );
+	} );
+}() );

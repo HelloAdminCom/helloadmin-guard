@@ -173,10 +173,11 @@ class Checksums extends Feature {
 	 * @return void
 	 */
 	public function enable( Settings $settings ) {
-		add_action( self::HOOK, array( $this, 'run' ) );
+		add_action( self::HOOK, array( $this, 'cron' ) );
 		add_action( 'upgrader_process_complete', array( __CLASS__, 'soon' ), 99, 0 );
 		add_action( 'automatic_updates_complete', array( __CLASS__, 'soon' ), 99, 0 );
 		add_action( 'admin_post_' . self::ACTION, array( $this, 'handle' ) );
+		add_action( 'wp_ajax_' . self::ACTION, array( $this, 'step' ) );
 		$this->watch( array( __CLASS__, 'tick' ), self::TICK_OPTION );
 	}
 
@@ -232,7 +233,7 @@ class Checksums extends Feature {
 	 * @return void
 	 */
 	public function handle() {
-		if ( ! ( is_multisite() ? is_super_admin() : current_user_can( 'manage_options' ) ) ) {
+		if ( ! self::allowed() ) {
 			wp_die( esc_html__( 'Sorry, you are not allowed to do this.', 'helloadmin-guard' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( self::ACTION );
@@ -243,19 +244,57 @@ class Checksums extends Feature {
 	}
 
 	/**
-	 * One run of the check: starts a new check, or goes on with the plugins left from the last run.
+	 * The WP-Cron run.
 	 *
-	 * @param string $why button, or empty for WP-Cron.
 	 * @return void
 	 */
-	public function run( $why = '' ) {
+	public function cron() {
+		$this->run();
+	}
+
+	/**
+	 * Who may run the check by hand.
+	 *
+	 * @return bool
+	 */
+	private static function allowed() {
+		return is_multisite() ? is_super_admin() : current_user_can( 'manage_options' );
+	}
+
+	/**
+	 * "Check now" with JavaScript: one short step per request, so the page can show the progress. The first step
+	 * (start=1) drops the last result and any planned background run.
+	 *
+	 * @return void
+	 */
+	public function step() {
+		if ( ! self::allowed() ) {
+			wp_send_json_error( null, 403 );
+		}
+		check_ajax_referer( self::ACTION, 'nonce' );
+		if ( ! empty( $_POST['start'] ) ) {
+			delete_option( self::RESULT_OPTION );
+			wp_clear_scheduled_hook( self::HOOK );
+		}
+		wp_send_json_success( $this->run( 'button', 4, false ) );
+	}
+
+	/**
+	 * One run of the check: starts a new check, or goes on with the plugins left from the last run.
+	 *
+	 * @param string $why      button, or empty for WP-Cron.
+	 * @param int    $budget   Seconds of work in this run.
+	 * @param bool   $go_on Plan the rest in WP-Cron (the JavaScript button asks for the next step itself).
+	 * @return array{done: bool, total: int, left: int, next: string}
+	 */
+	public function run( $why = '', $budget = self::BUDGET, $go_on = true ) {
 		$start  = microtime( true );
 		$result = get_option( self::RESULT_OPTION );
 		if ( ! is_array( $result ) || empty( $result['todo'] ) ) {
 			$first   = 'first' === get_option( self::VERSIONS_OPTION );
 			$version = self::core_version();
 			update_option( self::VERSIONS_OPTION, self::versions(), false );
-			$result = array(
+			$result          = array(
 				'started' => time(),
 				'checked' => 0,
 				'why'     => $first ? 'first' : ( 'button' === $why ? 'button' : 'auto' ),
@@ -265,12 +304,15 @@ class Checksums extends Feature {
 				'plugins' => array(),
 				'todo'    => self::wporg_plugins(),
 			);
+			$result['total'] = count( $result['todo'] );
 		}
 		while ( $result['todo'] ) {
-			if ( microtime( true ) - $start > self::BUDGET ) {
+			if ( microtime( true ) - $start > $budget ) {
 				update_option( self::RESULT_OPTION, $result, false );
-				wp_schedule_single_event( time() + MINUTE_IN_SECONDS, self::HOOK );
-				return;
+				if ( $go_on ) {
+					wp_schedule_single_event( time() + MINUTE_IN_SECONDS, self::HOOK );
+				}
+				return self::progress( $result );
 			}
 			$file = (string) key( $result['todo'] );
 			$item = array_shift( $result['todo'] );
@@ -284,6 +326,24 @@ class Checksums extends Feature {
 		$result['checked'] = time();
 		update_option( self::RESULT_OPTION, $result, false );
 		$this->mail_new( $result );
+		return self::progress( $result );
+	}
+
+	/**
+	 * Where a check stands, for the progress bar.
+	 *
+	 * @param array<string, mixed> $result Check result so far.
+	 * @return array{done: bool, total: int, left: int, next: string}
+	 */
+	private static function progress( array $result ) {
+		$todo = isset( $result['todo'] ) ? (array) $result['todo'] : array();
+		$next = $todo ? reset( $todo ) : array();
+		return array(
+			'done'  => ! $todo,
+			'total' => isset( $result['total'] ) ? (int) $result['total'] : 0,
+			'left'  => count( $todo ),
+			'next'  => isset( $next['name'] ) ? (string) $next['name'] : '',
+		);
 	}
 
 	/**
@@ -598,52 +658,77 @@ class Checksums extends Feature {
 	}
 
 	/**
-	 * The result on the card.
+	 * Problems found by the last finished check, one line each (the summary above them is render_head()).
 	 *
 	 * @return string[]
 	 */
 	public function warnings() {
 		$result = get_option( self::RESULT_OPTION );
-		if ( ! is_array( $result ) || empty( $result['checked'] ) ) {
-			return array( __( 'Not checked yet: the first check runs in the background a few minutes after the setting is turned on, or use "Check now".', 'helloadmin-guard' ) );
-		}
-		return self::lines( $result );
+		return is_array( $result ) && ! empty( $result['checked'] ) ? self::lines( $result ) : array();
 	}
 
 	/**
-	 * Time of the last check and the "Check now" link.
+	 * Always visible on the card (not under Details): the result of the last check, the "Check now" button and the
+	 * progress bar the button fills. Without JavaScript the button is a link that runs the check and comes back.
 	 *
 	 * @return void
 	 */
-	public function render_extra() {
+	public function render_head() {
+		if ( ! $this->is_on() ) {
+			return;
+		}
 		$result = get_option( self::RESULT_OPTION );
-		if ( is_array( $result ) && ! empty( $result['checked'] ) ) {
+		$class  = 'none';
+		if ( is_array( $result ) && ! empty( $result['todo'] ) ) {
+			/* translators: 1: plugins left, 2: all plugins of the check. */
+			$text = sprintf( __( 'A check is running in the background: %1$d of %2$d plugins left.', 'helloadmin-guard' ), count( (array) $result['todo'] ), isset( $result['total'] ) ? (int) $result['total'] : 0 );
+		} elseif ( is_array( $result ) && ! empty( $result['checked'] ) ) {
 			$count = isset( $result['plugins'] ) ? count( (array) $result['plugins'] ) : 0;
-			/* translators: 1: date and time, 2: number of plugins checked. */
-			$text = sprintf( _n( 'Last check: %1$s (WordPress and %2$d plugin from WordPress.org).', 'Last check: %1$s (WordPress and %2$d plugins from WordPress.org).', $count, 'helloadmin-guard' ), Mail::time( (int) $result['checked'] ), $count );
-			if ( ! self::lines( $result ) ) {
-				$text .= ' ' . __( 'All checked files match.', 'helloadmin-guard' );
+			$found = count( self::lines( $result ) );
+			if ( 0 === $found ) {
+				$class = 'ok';
+				/* translators: 1: date and time, 2: WordPress version, 3: number of plugins. */
+				$text = sprintf( _n( 'All files match WordPress.org. Last check: %1$s, WordPress %2$s and %3$d plugin.', 'All files match WordPress.org. Last check: %1$s, WordPress %2$s and %3$d plugins.', $count, 'helloadmin-guard' ), Mail::time( (int) $result['checked'] ), (string) $result['version'], $count );
+			} else {
+				$class = 'bad';
+				/* translators: 1: date and time, 2: number of problems. */
+				$text = sprintf( _n( 'Last check: %1$s. Found %2$d problem: the files are listed in this card (Details).', 'Last check: %1$s. Found %2$d problems: the files are listed in this card (Details).', $found, 'helloadmin-guard' ), Mail::time( (int) $result['checked'] ), $found );
 			}
-			printf( '<p class="description">%s</p>', esc_html( $text ) );
-		} elseif ( is_array( $result ) && ! empty( $result['todo'] ) ) {
-			printf( '<p class="description">%s</p>', esc_html__( 'A check is running in the background.', 'helloadmin-guard' ) );
+		} else {
+			$text = __( 'Not checked yet: the first check runs in the background a few minutes after the setting is turned on, or press Check now.', 'helloadmin-guard' );
 		}
-		if ( $this->is_on() ) {
-			printf(
-				'<p><a class="button" href="%s">%s</a></p>',
-				esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=' . self::ACTION ), self::ACTION ) ),
-				esc_html__( 'Check now', 'helloadmin-guard' )
-			);
-		}
+		printf( '<div class="hag-check-result" id="hag-checksums-result"><p class="hag-check-%s">%s</p>', esc_attr( $class ), esc_html( $text ) );
+		printf(
+			'<p><a class="button hag-checksums-run" href="%s">%s</a> <span class="hag-check-progress" hidden><progress max="1" value="0"></progress> <span class="hag-check-progress-text" aria-live="polite"></span></span></p></div>',
+			esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=' . self::ACTION ), self::ACTION ) ),
+			esc_html__( 'Check now', 'helloadmin-guard' )
+		);
 	}
 
 	/**
-	 * Whether the setting is on (the link works only then: the handler is hooked by enable()).
+	 * Data for the "Check now" button script.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function script_data() {
+		return array(
+			'filesAction' => self::ACTION,
+			'filesNonce'  => wp_create_nonce( self::ACTION ),
+			'filesCore'   => __( 'Checking the WordPress files…', 'helloadmin-guard' ),
+			/* translators: 1: plugins checked, 2: all plugins, 3: plugin name. */
+			'filesPlugin' => __( 'Plugins: %1$s of %2$s (%3$s)', 'helloadmin-guard' ),
+			'filesDone'   => __( 'Done. Loading the result…', 'helloadmin-guard' ),
+			'filesFailed' => __( 'The check stopped: the server did not answer. Reload the page and press Check now again.', 'helloadmin-guard' ),
+		);
+	}
+
+	/**
+	 * Whether the setting is on (the button works only then: its handlers are hooked by enable()).
 	 *
 	 * @return bool
 	 */
 	private function is_on() {
-		return has_action( 'admin_post_' . self::ACTION, array( $this, 'handle' ) ) !== false;
+		return false !== has_action( 'wp_ajax_' . self::ACTION, array( $this, 'step' ) );
 	}
 
 	/**

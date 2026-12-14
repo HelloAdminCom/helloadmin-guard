@@ -188,6 +188,14 @@ abstract class Feature {
 	}
 
 	/**
+	 * Optional block right under the card head, always visible (a result with its own button). Nothing by default.
+	 *
+	 * @return void
+	 */
+	public function render_head() {
+	}
+
+	/**
 	 * Extra controls inside the card, after the warnings (prints escaped HTML). Nothing by default.
 	 *
 	 * @return void

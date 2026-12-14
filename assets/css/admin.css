@@ -501,3 +501,20 @@
 .hag .hag-help-toggle:hover, .hag .hag-help-toggle:focus { color: #135e96; }
 .hag .hag-help-toggle:focus { box-shadow: none; outline: none; }
 .hag .hag-help-toggle:focus-visible { outline: 2px solid #2271b1; outline-offset: 2px; border-radius: 2px; }
+
+/* File check: the result line and the progress bar of "Check now", visible without opening Details. */
+.hag-check-result p { margin: 8px 0; }
+.hag-check-ok { padding: 6px 10px; border-left: 4px solid #00a32a; background: #edfaef; }
+.hag-check-bad { padding: 6px 10px; border-left: 4px solid #d63638; background: #fcf0f1; }
+.hag-check-progress { display: inline-flex; align-items: center; gap: 8px; margin-left: 8px; vertical-align: middle; }
+.hag-check-progress[hidden] { display: none; }
+.hag-check-progress progress { width: 160px; height: 12px; }
+.hag-checksums-run[aria-disabled="true"] { pointer-events: none; opacity: .6; }
+/* Closed card of fixed height: the result line and the button take the place of the warnings and the description
+   (the list of files is in Details); the compact view keeps only the result line. */
+.hag-view-brief .hag-card:not(.hag-open) .hag-check-result ~ .hag-warning,
+.hag-view-brief .hag-card:not(.hag-open) .hag-check-result ~ .hag-lead,
+.hag-view-compact .hag-card:not(.hag-open) .hag-check-result p + p { display: none; }
+.hag-view-brief .hag-card:not(.hag-open) .hag-check-result p:first-child,
+.hag-view-compact .hag-card:not(.hag-open) .hag-check-result p:first-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; margin: 6px 0 0; }
+.hag-view-brief .hag-card:not(.hag-open) .hag-check-result p + p { margin: 8px 0 0; }

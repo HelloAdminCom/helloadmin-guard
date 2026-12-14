@@ -315,7 +315,7 @@ class Admin_Page {
 		$js  = HELLOADMIN_GUARD_VERSION . '.' . (int) filemtime( HELLOADMIN_GUARD_DIR . 'assets/js/admin.js' );
 		wp_enqueue_style( 'helloadmin-guard-admin', HELLOADMIN_GUARD_URL . 'assets/css/admin.css', array(), $css );
 		wp_enqueue_script( 'helloadmin-guard-admin', HELLOADMIN_GUARD_URL . 'assets/js/admin.js', array(), $js, array( 'in_footer' => true ) );
-		wp_localize_script( 'helloadmin-guard-admin', 'helloadminGuard', array_merge( Welcome::script_data(), Status::script_data(), User_Names::script_data(), Card_View::script_data() ) );
+		wp_localize_script( 'helloadmin-guard-admin', 'helloadminGuard', array_merge( Welcome::script_data(), Status::script_data(), User_Names::script_data(), Card_View::script_data(), Features\Checksums::script_data() ) );
 	}
 
 	/**
@@ -512,6 +512,7 @@ class Admin_Page {
 		if ( '' !== $note ) {
 			printf( '<p class="hag-note">%s</p>', esc_html( $note ) );
 		}
+		$feature->render_head();
 		foreach ( $feature->warnings() as $warning ) {
 			printf( '<p class="hag-warning">%s</p>', esc_html( $warning ) );
 		}
