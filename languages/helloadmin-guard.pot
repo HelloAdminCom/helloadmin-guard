@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T21:58:51+02:00\n"
+"POT-Creation-Date: 2026-12-14T21:59:38+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: helloadmin-guard\n"
@@ -2501,6 +2501,12 @@ msgstr[1] ""
 
 #: includes/features/class-outgoing.php:499
 msgid "(this site)"
+msgstr ""
+
+#. translators: 1: average time, 2: longest time, in milliseconds.
+#: includes/features/class-outgoing.php:502
+#, php-format
+msgid "%1$d / %2$d ms"
 msgstr ""
 
 #: includes/features/class-outgoing.php:511

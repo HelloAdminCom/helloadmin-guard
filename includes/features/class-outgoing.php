@@ -499,7 +499,7 @@ class Outgoing extends Feature {
 				esc_html( $entry['host'] . ( self::is_wordpress_org( $entry['host'] ) ? ' (WordPress.org)' : ( self::is_this_site( $entry['host'] ) ? ' ' . __( '(this site)', 'helloadmin-guard' ) : '' ) ) ),
 				esc_html( self::who_name( $entry['who'] ) ),
 				esc_html( self::where_text( $entry['where'] ) . $errors ),
-				esc_html( sprintf( '%d / %d ms', (int) round( $entry['ms'] / max( 1, $entry['count'] ) ), $entry['max'] ) ),
+				esc_html( sprintf( /* translators: 1: average time, 2: longest time, in milliseconds. */ __( '%1$d / %2$d ms', 'helloadmin-guard' ), (int) round( $entry['ms'] / max( 1, $entry['count'] ) ), $entry['max'] ) ),
 				esc_html( self::connection( $entry ) ),
 				esc_html( Mail::time( $entry['last'] ) )
 			);

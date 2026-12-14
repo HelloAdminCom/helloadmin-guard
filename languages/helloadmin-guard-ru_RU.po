@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/"
 "issues\n"
-"POT-Creation-Date: 2026-12-14T21:58:51+02:00\n"
+"POT-Creation-Date: 2026-12-14T21:59:38+02:00\n"
 "PO-Revision-Date: 2026-11-19 10:00+0200\n"
 "Last-Translator: HelloAdmin\n"
 "Language-Team: \n"
@@ -4091,6 +4091,12 @@ msgstr[2] "(%d с ошибкой)"
 #: includes/features/class-outgoing.php:499
 msgid "(this site)"
 msgstr "(этот сайт)"
+
+#. translators: 1: average time, 2: longest time, in milliseconds.
+#: includes/features/class-outgoing.php:502
+#, php-format
+msgid "%1$d / %2$d ms"
+msgstr "%1$d / %2$d мс"
 
 #: includes/features/class-outgoing.php:511
 msgid "Clear the list"
