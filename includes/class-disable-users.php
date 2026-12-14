@@ -247,7 +247,15 @@ class Disable_Users {
 		if ( ! is_array( $meta ) ) {
 			return '';
 		}
-		/* translators: %s: date. */
-		return '<strong>' . esc_html( sprintf( __( 'Turned off %s', 'helloadmin-guard' ), date_i18n( get_option( 'date_format' ), isset( $meta['time'] ) ? (int) $meta['time'] : time() ) ) ) . '</strong>';
+		$date = date_i18n( (string) get_option( 'date_format' ), isset( $meta['time'] ) ? (int) $meta['time'] : time() );
+		$by   = isset( $meta['by'] ) ? get_userdata( (int) $meta['by'] ) : false;
+		if ( $by ) {
+			/* translators: 1: date, 2: login of the user who turned it off. */
+			$text = sprintf( __( 'Turned off %1$s by %2$s', 'helloadmin-guard' ), $date, $by->user_login );
+		} else {
+			/* translators: %s: date. */
+			$text = sprintf( __( 'Turned off %s', 'helloadmin-guard' ), $date );
+		}
+		return '<strong>' . esc_html( $text ) . '</strong>';
 	}
 }

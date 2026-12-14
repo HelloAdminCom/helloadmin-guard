@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T21:59:38+02:00\n"
+"POT-Creation-Date: 2026-12-14T22:00:42+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: helloadmin-guard\n"
@@ -365,8 +365,14 @@ msgstr ""
 msgid "Login"
 msgstr ""
 
+#. translators: 1: date, 2: login of the user who turned it off.
+#: includes/class-disable-users.php:254
+#, php-format
+msgid "Turned off %1$s by %2$s"
+msgstr ""
+
 #. translators: %s: date.
-#: includes/class-disable-users.php:251
+#: includes/class-disable-users.php:257
 #, php-format
 msgid "Turned off %s"
 msgstr ""
