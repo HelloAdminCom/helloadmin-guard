@@ -1,0 +1,717 @@
+<?php
+/**
+ * Compares the WordPress files and the plugins from WordPress.org with the official checksums after every update.
+ *
+ * @package HelloAdmin\Guard
+ */
+
+namespace HelloAdmin\Guard\Features;
+
+use HelloAdmin\Guard\Admin_Page;
+use HelloAdmin\Guard\Feature;
+use HelloAdmin\Guard\Mail;
+use HelloAdmin\Guard\Settings;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * When the check runs (an update can happen without anyone in the admin area):
+ *
+ * - after an update by any road that uses the WordPress upgrader: the Updates screen, the nightly automatic
+ *   updates, WP-CLI (upgrader_process_complete, automatic_updates_complete);
+ * - when the versions on the site changed without that hook: files copied by a deploy, the host's panel, SFTP, or
+ *   an update that died before its end (the regular tick compares a fingerprint of the versions);
+ * - once a day, for a file changed with no update at all;
+ * - by the "Check now" link on the card.
+ *
+ * The check itself runs from WP-Cron (or the button), never while a visitor waits: it reads every file once. Long
+ * checks go on in the next WP-Cron run (BUDGET seconds each). Results are kept in RESULT_OPTION; the findings that
+ * were already e-mailed are kept, signed, in LIST_OPTION, so each finding is e-mailed once.
+ */
+class Checksums extends Feature {
+
+	/**
+	 * Option with the last result (not autoloaded).
+	 */
+	const RESULT_OPTION = 'helloadmin_guard_checksums';
+
+	/**
+	 * Signed list of the findings already e-mailed (finding key => 1).
+	 */
+	const LIST_OPTION = 'helloadmin_guard_checksums_mailed';
+
+	/**
+	 * Fingerprint of the versions the last check started from.
+	 */
+	const VERSIONS_OPTION = 'helloadmin_guard_checksums_versions';
+
+	/**
+	 * Option with the time of the last regular tick (Feature::watch()).
+	 */
+	const TICK_OPTION = 'helloadmin_guard_checksums_tick';
+
+	/**
+	 * WP-Cron hook of one check run.
+	 */
+	const HOOK = 'helloadmin_guard_checksums';
+
+	/**
+	 * Admin-post action of the "Check now" link.
+	 */
+	const ACTION = 'helloadmin_guard_checksums_now';
+
+	/**
+	 * Seconds of work per run; the rest goes on in the next WP-Cron run.
+	 */
+	const BUDGET = 20;
+
+	/**
+	 * Files of one kind listed in full; the rest is counted.
+	 */
+	const SHOW = 20;
+
+	/**
+	 * A .maintenance file older than this means the update stopped (WordPress itself ignores it after 10 minutes,
+	 * but the file stays).
+	 */
+	const STUCK = 10 * MINUTE_IN_SECONDS;
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function id() {
+		return 'checksums';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function title() {
+		return __( 'Check WordPress and plugin files after updates', 'helloadmin-guard' );
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function what() {
+		return __( 'An update that stops halfway leaves old and new files mixed, and the site shows a white screen or errors; a file changed by an attacker looks the same from outside. After every update (from the admin area, the automatic updates at night, WP-CLI, or files copied by your host or a deploy) and once a day, this setting compares the WordPress files and the plugins from WordPress.org with the official checksums from WordPress.org. The result is on this card; the administration address (Settings → General) gets an e-mail when a file differs, is missing, or a PHP file that is not part of WordPress shows up in wp-admin or wp-includes. Plugins from other places are not checked: WordPress.org has no checksums for them.', 'helloadmin-guard' );
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function may_break() {
+		return __( 'Nothing changes on the site: files are only read. The check reads every WordPress file once, so it runs in the background (WP-Cron), not while a visitor waits for a page.', 'helloadmin-guard' );
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function undo() {
+		return __( 'Turn this off and save. No files are changed.', 'helloadmin-guard' );
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function group() {
+		return 'files';
+	}
+
+	/**
+	 * Sends e-mails, nothing to check from outside.
+	 *
+	 * @return bool
+	 */
+	public function is_alert() {
+		return true;
+	}
+
+	/**
+	 * Risk while off.
+	 *
+	 * @return string
+	 */
+	public function risk() {
+		return 'medium';
+	}
+
+	/**
+	 * Place on the tab: after the abandoned plugins alert.
+	 *
+	 * @return int
+	 */
+	public function priority() {
+		return 48;
+	}
+
+	/**
+	 * Extra address for the alert.
+	 *
+	 * @return array<string, array<string, string>>
+	 */
+	public function fields() {
+		return self::email_field();
+	}
+
+	/**
+	 * Keeps only a valid e-mail address.
+	 *
+	 * @param string $field Field name.
+	 * @param mixed  $value Raw value.
+	 * @return string
+	 */
+	public function sanitize_field( $field, $value ) {
+		unset( $field );
+		return Feature::clean_email( $value );
+	}
+
+	/**
+	 * Hooks the triggers, the WP-Cron run and the "Check now" link.
+	 *
+	 * @param Settings $settings Plugin settings.
+	 * @return void
+	 */
+	public function enable( Settings $settings ) {
+		add_action( self::HOOK, array( $this, 'run' ) );
+		add_action( 'upgrader_process_complete', array( __CLASS__, 'soon' ), 99, 0 );
+		add_action( 'automatic_updates_complete', array( __CLASS__, 'soon' ), 99, 0 );
+		add_action( 'admin_post_' . self::ACTION, array( $this, 'handle' ) );
+		$this->watch( array( __CLASS__, 'tick' ), self::TICK_OPTION );
+	}
+
+	/**
+	 * The first check right after the setting is turned on; it e-mails the result also when all files match.
+	 *
+	 * @return void
+	 */
+	public function switched_on() {
+		delete_option( self::RESULT_OPTION );
+		self::save_list( self::LIST_OPTION, array() );
+		update_option( self::VERSIONS_OPTION, 'first', false );
+		self::soon();
+	}
+
+	/**
+	 * The stored list holds no salted values: after new salts it is only signed again.
+	 *
+	 * @return array<string, callable|null>
+	 */
+	public function signed_lists() {
+		return array( self::LIST_OPTION => null );
+	}
+
+	/**
+	 * Plans a check in two minutes (the update finishes first), once.
+	 *
+	 * @return void
+	 */
+	public static function soon() {
+		if ( ! wp_next_scheduled( self::HOOK ) ) {
+			wp_schedule_single_event( time() + 2 * MINUTE_IN_SECONDS, self::HOOK );
+		}
+	}
+
+	/**
+	 * Regular tick: a check when the versions changed without the upgrader, when an update is stuck in maintenance
+	 * mode, or when the last check is a day old.
+	 *
+	 * @return void
+	 */
+	public static function tick() {
+		$result = get_option( self::RESULT_OPTION );
+		$last   = is_array( $result ) && isset( $result['checked'] ) ? (int) $result['checked'] : 0;
+		if ( self::versions() !== get_option( self::VERSIONS_OPTION ) || null !== self::stuck_since() || time() - $last > DAY_IN_SECONDS ) {
+			self::soon();
+		}
+	}
+
+	/**
+	 * "Check now": runs the check at once (as much as fits in the time budget) and goes back to the card.
+	 *
+	 * @return void
+	 */
+	public function handle() {
+		if ( ! ( is_multisite() ? is_super_admin() : current_user_can( 'manage_options' ) ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to do this.', 'helloadmin-guard' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( self::ACTION );
+		delete_option( self::RESULT_OPTION );
+		$this->run( 'button' );
+		wp_safe_redirect( add_query_arg( array( 'page' => Admin_Page::SLUG ), admin_url( 'admin.php' ) ) . '#hag-checksums' );
+		exit;
+	}
+
+	/**
+	 * One run of the check: starts a new check, or goes on with the plugins left from the last run.
+	 *
+	 * @param string $why button, or empty for WP-Cron.
+	 * @return void
+	 */
+	public function run( $why = '' ) {
+		$start  = microtime( true );
+		$result = get_option( self::RESULT_OPTION );
+		if ( ! is_array( $result ) || empty( $result['todo'] ) ) {
+			$first   = 'first' === get_option( self::VERSIONS_OPTION );
+			$version = self::core_version();
+			update_option( self::VERSIONS_OPTION, self::versions(), false );
+			$result = array(
+				'started' => time(),
+				'checked' => 0,
+				'why'     => $first ? 'first' : ( 'button' === $why ? 'button' : 'auto' ),
+				'stuck'   => self::stuck_since(),
+				'core'    => self::check_core( $version['version'], $version['locale'] ),
+				'version' => $version['version'],
+				'plugins' => array(),
+				'todo'    => self::wporg_plugins(),
+			);
+		}
+		while ( $result['todo'] ) {
+			if ( microtime( true ) - $start > self::BUDGET ) {
+				update_option( self::RESULT_OPTION, $result, false );
+				wp_schedule_single_event( time() + MINUTE_IN_SECONDS, self::HOOK );
+				return;
+			}
+			$file = (string) key( $result['todo'] );
+			$item = array_shift( $result['todo'] );
+			$res  = self::check_plugin( $file, $item['slug'], $item['version'] );
+			if ( null !== $res ) {
+				$res['name']                = $item['name'];
+				$res['version']             = $item['version'];
+				$result['plugins'][ $file ] = $res;
+			}
+		}
+		$result['checked'] = time();
+		update_option( self::RESULT_OPTION, $result, false );
+		$this->mail_new( $result );
+	}
+
+	/**
+	 * WordPress version and package language from wp-includes/version.php (the file, not the loaded value: during
+	 * a stuck update the two may differ).
+	 *
+	 * @return array{version: string, locale: string}
+	 */
+	private static function core_version() {
+		$code    = (string) file_get_contents( ABSPATH . 'wp-includes/version.php' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local core file.
+		$version = preg_match( '/\$wp_version\s*=\s*\'([^\']+)\'/', $code, $m ) ? $m[1] : (string) get_bloginfo( 'version' );
+		$locale  = preg_match( '/\$wp_local_package\s*=\s*\'([^\']+)\'/', $code, $m ) ? $m[1] : 'en_US';
+		return array(
+			'version' => $version,
+			'locale'  => $locale,
+		);
+	}
+
+	/**
+	 * Fingerprint of the WordPress version and the versions of all plugins.
+	 *
+	 * @return string
+	 */
+	private static function versions() {
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+		$list = array( 'core' => self::core_version()['version'] );
+		foreach ( get_plugins() as $file => $info ) {
+			$list[ $file ] = isset( $info['Version'] ) ? (string) $info['Version'] : '';
+		}
+		ksort( $list );
+		return md5( (string) wp_json_encode( $list ) );
+	}
+
+	/**
+	 * Since when a .maintenance file has been in the site root, if longer than STUCK.
+	 *
+	 * @return int|null
+	 */
+	private static function stuck_since() {
+		$file = ABSPATH . '.maintenance';
+		if ( ! file_exists( $file ) ) {
+			return null;
+		}
+		$time = (int) filemtime( $file );
+		return time() - $time > self::STUCK ? $time : null;
+	}
+
+	/**
+	 * Core files against the checksums of this version (in the package language, else en_US).
+	 *
+	 * @param string $version WordPress version.
+	 * @param string $locale  Package language.
+	 * @return array{ok: bool, modified: string[], missing: string[], extra: string[]}
+	 */
+	private static function check_core( $version, $locale ) {
+		$out = array(
+			'ok'       => false,
+			'modified' => array(),
+			'missing'  => array(),
+			'extra'    => array(),
+		);
+		if ( ! function_exists( 'get_core_checksums' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/update.php';
+		}
+		$sums = get_core_checksums( $version, $locale );
+		if ( ! is_array( $sums ) && 'en_US' !== $locale ) {
+			$sums = get_core_checksums( $version, 'en_US' );
+		}
+		if ( ! is_array( $sums ) || ! $sums ) {
+			return $out;
+		}
+		$out['ok'] = true;
+		foreach ( $sums as $file => $md5 ) {
+			$file = (string) $file;
+			// wp-content is yours (themes, plugins, uploads); wp-config-sample.php may be edited or removed.
+			if ( 0 === strpos( $file, 'wp-content/' ) || 'wp-config-sample.php' === $file ) {
+				continue;
+			}
+			$path = ABSPATH . $file;
+			if ( ! file_exists( $path ) ) {
+				$out['missing'][] = $file;
+			} elseif ( md5_file( $path ) !== $md5 ) {
+				$out['modified'][] = $file;
+			}
+		}
+		foreach ( array( 'wp-admin', 'wp-includes' ) as $dir ) {
+			foreach ( self::php_files( ABSPATH . $dir ) as $file ) {
+				$rel = $dir . '/' . $file;
+				if ( ! isset( $sums[ $rel ] ) ) {
+					$out['extra'][] = $rel;
+				}
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Plugins WordPress.org answers for (from WordPress's own update data) and that live in a folder.
+	 *
+	 * @return array<string, array{slug: string, version: string, name: string}>
+	 */
+	private static function wporg_plugins() {
+		$data = get_site_transient( 'update_plugins' );
+		if ( ! is_object( $data ) ) {
+			return array();
+		}
+		$answered = array_merge(
+			isset( $data->no_update ) && is_array( $data->no_update ) ? $data->no_update : array(),
+			isset( $data->response ) && is_array( $data->response ) ? $data->response : array()
+		);
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+		$list = array();
+		foreach ( get_plugins() as $file => $info ) {
+			if ( ! isset( $answered[ $file ] ) || false === strpos( (string) $file, '/' ) ) {
+				continue;
+			}
+			$item = (array) $answered[ $file ];
+			$slug = isset( $item['slug'] ) ? (string) $item['slug'] : dirname( (string) $file );
+			if ( '' === $slug || dirname( (string) $file ) !== $slug ) {
+				continue;
+			}
+			$list[ (string) $file ] = array(
+				'slug'    => $slug,
+				'version' => isset( $info['Version'] ) ? (string) $info['Version'] : '',
+				'name'    => isset( $info['Name'] ) ? (string) $info['Name'] : (string) $file,
+			);
+		}
+		return $list;
+	}
+
+	/**
+	 * One plugin against its WordPress.org checksums, or null when WordPress.org has none for this version.
+	 *
+	 * @param string $file    Plugin file.
+	 * @param string $slug    Plugin slug (its folder).
+	 * @param string $version Installed version.
+	 * @return array{modified: string[], missing: string[], extra: string[]}|null
+	 */
+	private static function check_plugin( $file, $slug, $version ) {
+		unset( $file );
+		if ( '' === $version ) {
+			return null;
+		}
+		$answer = wp_safe_remote_get( 'https://downloads.wordpress.org/plugin-checksums/' . rawurlencode( $slug ) . '/' . rawurlencode( $version ) . '.json', array( 'timeout' => 10 ) );
+		if ( 200 !== (int) wp_remote_retrieve_response_code( $answer ) ) {
+			return null;
+		}
+		$json = json_decode( (string) wp_remote_retrieve_body( $answer ), true );
+		if ( ! is_array( $json ) || empty( $json['files'] ) || ! is_array( $json['files'] ) ) {
+			return null;
+		}
+		$dir = WP_PLUGIN_DIR . '/' . $slug . '/';
+		$out = array(
+			'modified' => array(),
+			'missing'  => array(),
+			'extra'    => array(),
+		);
+		foreach ( $json['files'] as $rel => $sums ) {
+			$rel  = (string) $rel;
+			$md5s = is_array( $sums ) && isset( $sums['md5'] ) ? (array) $sums['md5'] : array();
+			if ( ! file_exists( $dir . $rel ) ) {
+				$out['missing'][] = $rel;
+			} elseif ( $md5s && ! in_array( md5_file( $dir . $rel ), $md5s, true ) ) {
+				$out['modified'][] = $rel;
+			}
+		}
+		foreach ( self::php_files( $dir ) as $rel ) {
+			if ( ! isset( $json['files'][ $rel ] ) ) {
+				$out['extra'][] = $rel;
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * PHP files under a folder, paths relative to it (symlinks are not followed).
+	 *
+	 * @param string $dir Folder.
+	 * @return string[]
+	 */
+	private static function php_files( $dir ) {
+		$dir = rtrim( $dir, '/' );
+		if ( ! is_dir( $dir ) ) {
+			return array();
+		}
+		$files = array();
+		$walk  = new \RecursiveIteratorIterator( new \RecursiveDirectoryIterator( $dir, \FilesystemIterator::SKIP_DOTS ) );
+		foreach ( $walk as $item ) {
+			/**
+			 * One file of the folder.
+			 *
+			 * @var \SplFileInfo $item
+			 */
+			if ( $item->isFile() && 'php' === strtolower( $item->getExtension() ) ) {
+				$files[] = ltrim( str_replace( '\\', '/', substr( $item->getPathname(), strlen( $dir ) ) ), '/' );
+			}
+		}
+		sort( $files );
+		return $files;
+	}
+
+	/**
+	 * Keys of all findings in a result (one per file), to e-mail each finding once.
+	 *
+	 * @param array<string, mixed> $result Check result.
+	 * @return array<string, int>
+	 */
+	private static function keys( array $result ) {
+		$keys = array();
+		if ( ! empty( $result['stuck'] ) ) {
+			$keys[ 'stuck:' . (int) $result['stuck'] ] = 1;
+		}
+		$groups = array( 'core' => isset( $result['core'] ) ? $result['core'] : array() );
+		foreach ( isset( $result['plugins'] ) ? (array) $result['plugins'] : array() as $file => $res ) {
+			$groups[ 'plugin:' . $file . ':' . $res['version'] ] = $res;
+		}
+		foreach ( $groups as $group => $res ) {
+			foreach ( array( 'modified', 'missing', 'extra' ) as $kind ) {
+				foreach ( isset( $res[ $kind ] ) ? (array) $res[ $kind ] : array() as $file ) {
+					$keys[ $group . ':' . $kind . ':' . $file ] = 1;
+				}
+			}
+		}
+		ksort( $keys );
+		return $keys;
+	}
+
+	/**
+	 * E-mails the findings that were not e-mailed before (all of them, also "all match", on the first check).
+	 *
+	 * @param array<string, mixed> $result Finished check.
+	 * @return void
+	 */
+	private function mail_new( array $result ) {
+		$now                 = self::keys( $result );
+		list( $known, $bad ) = self::load_list( self::LIST_OPTION );
+		$first               = 'first' === $result['why'];
+		if ( $now === $known && ! $bad && ! $first ) {
+			return;
+		}
+		if ( ! self::claim_list( self::LIST_OPTION, $now ) ) {
+			return; // A parallel run stored this result first and sends the e-mail.
+		}
+		$new = $bad ? array() : array_diff_key( $now, $known );
+		if ( ! $first && ! $new ) {
+			return; // Findings went away (files repaired): nothing to warn about.
+		}
+		$this->send( $result, $first );
+	}
+
+	/**
+	 * The lines about a result, for the card and the e-mail.
+	 *
+	 * @param array<string, mixed> $result Check result.
+	 * @return string[]
+	 */
+	private static function lines( array $result ) {
+		$lines = array();
+		if ( ! empty( $result['stuck'] ) ) {
+			/* translators: %s: date and time. */
+			$lines[] = sprintf( __( 'An update stopped: the file .maintenance has been in the site root since %s, and visitors see "Briefly unavailable for scheduled maintenance". Delete the file, then check the files again.', 'helloadmin-guard' ), Mail::time( (int) $result['stuck'] ) );
+		}
+		$core    = isset( $result['core'] ) ? (array) $result['core'] : array();
+		$version = isset( $result['version'] ) ? (string) $result['version'] : '';
+		if ( empty( $core['ok'] ) ) {
+			/* translators: %s: WordPress version. */
+			$lines[] = sprintf( __( 'WordPress.org gave no checksums for WordPress %s, so the WordPress files were not checked.', 'helloadmin-guard' ), $version );
+		} else {
+			/* translators: %s: WordPress version. */
+			$lines = array_merge( $lines, self::group_lines( sprintf( __( 'WordPress %s', 'helloadmin-guard' ), $version ), $core ) );
+		}
+		foreach ( isset( $result['plugins'] ) ? (array) $result['plugins'] : array() as $res ) {
+			$lines = array_merge( $lines, self::group_lines( $res['name'] . ' ' . $res['version'], $res ) );
+		}
+		return $lines;
+	}
+
+	/**
+	 * Lines about one group (WordPress or a plugin): changed, missing, extra files.
+	 *
+	 * @param string                                                           $label Group name.
+	 * @param array{modified?: string[], missing?: string[], extra?: string[]} $res   Its findings.
+	 * @return string[]
+	 */
+	private static function group_lines( $label, array $res ) {
+		$texts = array(
+			/* translators: 1: WordPress or plugin name with version, 2: list of files. */
+			'modified' => __( '%1$s: files that differ from WordPress.org: %2$s', 'helloadmin-guard' ),
+			/* translators: 1: WordPress or plugin name with version, 2: list of files. */
+			'missing'  => __( '%1$s: files missing: %2$s', 'helloadmin-guard' ),
+			/* translators: 1: WordPress or plugin name with version, 2: list of files. */
+			'extra'    => __( '%1$s: PHP files that are not part of it: %2$s', 'helloadmin-guard' ),
+		);
+		$lines = array();
+		foreach ( $texts as $kind => $text ) {
+			$files = isset( $res[ $kind ] ) ? (array) $res[ $kind ] : array();
+			if ( ! $files ) {
+				continue;
+			}
+			$shown = implode( ', ', array_slice( $files, 0, self::SHOW ) );
+			if ( count( $files ) > self::SHOW ) {
+				/* translators: %d: number of files not listed. */
+				$shown .= ' ' . sprintf( _n( 'and %d more', 'and %d more', count( $files ) - self::SHOW, 'helloadmin-guard' ), count( $files ) - self::SHOW );
+			}
+			$lines[] = sprintf( $text, $label, $shown );
+		}
+		return $lines;
+	}
+
+	/**
+	 * The result on the card.
+	 *
+	 * @return string[]
+	 */
+	public function warnings() {
+		$result = get_option( self::RESULT_OPTION );
+		if ( ! is_array( $result ) || empty( $result['checked'] ) ) {
+			return array( __( 'Not checked yet: the first check runs in the background a few minutes after the setting is turned on, or use "Check now".', 'helloadmin-guard' ) );
+		}
+		return self::lines( $result );
+	}
+
+	/**
+	 * Time of the last check and the "Check now" link.
+	 *
+	 * @return void
+	 */
+	public function render_extra() {
+		$result = get_option( self::RESULT_OPTION );
+		if ( is_array( $result ) && ! empty( $result['checked'] ) ) {
+			$count = isset( $result['plugins'] ) ? count( (array) $result['plugins'] ) : 0;
+			/* translators: 1: date and time, 2: number of plugins checked. */
+			$text = sprintf( _n( 'Last check: %1$s (WordPress and %2$d plugin from WordPress.org).', 'Last check: %1$s (WordPress and %2$d plugins from WordPress.org).', $count, 'helloadmin-guard' ), Mail::time( (int) $result['checked'] ), $count );
+			if ( ! self::lines( $result ) ) {
+				$text .= ' ' . __( 'All checked files match.', 'helloadmin-guard' );
+			}
+			printf( '<p class="description">%s</p>', esc_html( $text ) );
+		} elseif ( is_array( $result ) && ! empty( $result['todo'] ) ) {
+			printf( '<p class="description">%s</p>', esc_html__( 'A check is running in the background.', 'helloadmin-guard' ) );
+		}
+		if ( $this->is_on() ) {
+			printf(
+				'<p><a class="button" href="%s">%s</a></p>',
+				esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=' . self::ACTION ), self::ACTION ) ),
+				esc_html__( 'Check now', 'helloadmin-guard' )
+			);
+		}
+	}
+
+	/**
+	 * Whether the setting is on (the link works only then: the handler is hooked by enable()).
+	 *
+	 * @return bool
+	 */
+	private function is_on() {
+		return has_action( 'admin_post_' . self::ACTION, array( $this, 'handle' ) ) !== false;
+	}
+
+	/**
+	 * Sends the e-mail about a finished check.
+	 *
+	 * @param array<string, mixed> $result Finished check.
+	 * @param bool                 $first  First check after the setting was turned on.
+	 * @return void
+	 */
+	private function send( array $result, $first ) {
+		$site  = Mail::site();
+		$found = self::lines( $result );
+		if ( $first ) {
+			/* translators: 1: site name and address, 2: tab and setting name, 3: date and time. */
+			$lines = array( sprintf( __( 'On the site %1$s, the setting "**%2$s**" in the HelloAdmin Guard plugin was turned on, and the first check finished (%3$s).', 'helloadmin-guard' ), $site, __( 'General', 'helloadmin-guard' ) . ' → ' . $this->title(), Mail::time() ), '' );
+		} else {
+			/* translators: 1: site name and address, 2: date and time. */
+			$lines = array( sprintf( __( 'On the site %1$s, the WordPress and plugin files were checked against WordPress.org (%2$s).', 'helloadmin-guard' ), $site, Mail::time() ), '' );
+		}
+		if ( $found ) {
+			foreach ( $found as $line ) {
+				$lines[] = '- ' . $line;
+			}
+		} else {
+			$lines[] = __( 'All checked files match WordPress.org.', 'helloadmin-guard' );
+		}
+		$lines[] = '';
+		$core    = isset( $result['core'] ) ? (array) $result['core'] : array();
+		if ( ! empty( $core['modified'] ) || ! empty( $core['missing'] ) ) {
+			$lines[] = array(
+				'bold' => __( 'WordPress files:', 'helloadmin-guard' ),
+				/* translators: %s: WordPress version. */
+				'text' => sprintf( __( 'most often an update stopped halfway. Put back a full copy of WordPress %1$s: Dashboard → Updates → "Re-install version", or wp core download --version=%1$s --force --skip-content. Your content and settings are not touched. If no update ran, someone changed the files: look at them before you replace them.', 'helloadmin-guard' ), (string) $result['version'] ),
+			);
+			$lines[] = '';
+		}
+		$plugins = false;
+		foreach ( isset( $result['plugins'] ) ? (array) $result['plugins'] : array() as $res ) {
+			$plugins = $plugins || ! empty( $res['modified'] ) || ! empty( $res['missing'] );
+		}
+		if ( $plugins ) {
+			$lines[] = array(
+				'bold' => __( 'Plugin files:', 'helloadmin-guard' ),
+				'text' => __( 'install the same version of the plugin again (wp plugin install <slug> --version=<version> --force), or update it. A plugin you edited yourself will show up here too.', 'helloadmin-guard' ),
+			);
+			$lines[] = '';
+		}
+		$extra = ! empty( $core['extra'] );
+		foreach ( isset( $result['plugins'] ) ? (array) $result['plugins'] : array() as $res ) {
+			$extra = $extra || ! empty( $res['extra'] );
+		}
+		if ( $extra ) {
+			$lines[] = array(
+				'bold' => __( 'Extra PHP files:', 'helloadmin-guard' ),
+				'text' => __( 'often left from an older version. A file you do not know, for example with a random name, can be a backdoor: look inside before you delete it.', 'helloadmin-guard' ),
+			);
+			$lines[] = '';
+		}
+		/* translators: %s: address of the plugin settings page. */
+		$lines[] = sprintf( __( 'The result and the "Check now" button: %s', 'helloadmin-guard' ), add_query_arg( array( 'page' => Admin_Page::SLUG ), admin_url( 'admin.php' ) ) . '#hag-checksums' );
+
+		if ( $first && ! $found ) {
+			$subject = __( 'File check is on: all files match', 'helloadmin-guard' );
+		} elseif ( ! empty( $result['stuck'] ) ) {
+			$subject = __( 'An update stopped: the site is in maintenance mode', 'helloadmin-guard' );
+		} else {
+			$subject = __( 'Files differ from WordPress.org', 'helloadmin-guard' );
+		}
+		$this->send_alert_mail( $subject, $lines );
+	}
+}

@@ -5,6 +5,7 @@ All notable changes to this project are documented here. Versions follow [Semant
 ## [Unreleased]
 
 ### Added
+- Check WordPress and plugin files after updates (General tab, e-mail alert): compares the core files and the plugins from WordPress.org with the official checksums from WordPress.org. Runs in the background (WP-Cron, 20 seconds per run, the rest in the next run) after any update through the upgrader (Updates screen, automatic background updates, WP-CLI), when the versions on the site changed without it (deploy, host panel, SFTP, an update that died), once a day, and by "Check now" on the card. Reports changed and missing files, PHP files in wp-admin, wp-includes and plugin folders that are not part of the package, and an update stuck in maintenance mode (.maintenance older than 10 minutes). Each finding is e-mailed once.
 - REST API only for logged-in users, mode "all": WS Form (form submit) and Easy Digital Downloads (cart and checkout, PayPal and Square payment notifications) are known and stay open for visitors. Before, a guest form submit, "add to cart" and the payment webhooks answered 401 until the box was ticked by hand. A known namespace may now belong to a free or a paid plugin folder (ws-form-pro, easy-digital-downloads-pro).
 
 ### Fixed

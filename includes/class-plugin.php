@@ -142,6 +142,7 @@ final class Plugin {
 			new Features\Admin_Alert(),
 			new Features\Mu_Plugins_Watch(),
 			new Features\Old_Plugins(),
+			new Features\Checksums(),
 			new Features\User_Enumeration(),
 			new Features\Hide_Wp_Version(),
 			new Features\Hide_Rest_Index(),
