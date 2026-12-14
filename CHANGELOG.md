@@ -4,6 +4,12 @@ All notable changes to this project are documented here. Versions follow [Semant
 
 ## [Unreleased]
 
+### Added
+- REST API only for logged-in users, mode "all": WS Form (form submit) and Easy Digital Downloads (cart and checkout, PayPal and Square payment notifications) are known and stay open for visitors. Before, a guest form submit, "add to cart" and the payment webhooks answered 401 until the box was ticked by hand. A known namespace may now belong to a free or a paid plugin folder (ws-form-pro, easy-digital-downloads-pro).
+
+### Fixed
+- "Rules the plugin adds" block: no grey box behind every line and no shift of the first line (the wp-admin style for code is reset inside the block).
+
 ## [0.10.1] - 2026-12-14
 
 ### Added
