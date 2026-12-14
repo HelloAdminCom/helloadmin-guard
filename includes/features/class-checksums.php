@@ -716,7 +716,7 @@ class Checksums extends Feature {
 			'filesNonce'  => wp_create_nonce( self::ACTION ),
 			'filesCore'   => __( 'Checking the WordPress files…', 'helloadmin-guard' ),
 			/* translators: 1: plugins checked, 2: all plugins, 3: plugin name. */
-			'filesPlugin' => __( 'Plugins: %1$s of %2$s (%3$s)', 'helloadmin-guard' ),
+			'filesPlugin' => __( 'Plugins checked: %1$s of %2$s. Now: %3$s', 'helloadmin-guard' ),
 			'filesDone'   => __( 'Done. Loading the result…', 'helloadmin-guard' ),
 			'filesFailed' => __( 'The check stopped: the server did not answer. Reload the page and press Check now again.', 'helloadmin-guard' ),
 		);
