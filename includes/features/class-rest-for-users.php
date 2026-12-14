@@ -55,6 +55,8 @@ class Rest_For_Users extends Feature {
 	 * Checked on a test site (03.12.2026): the 100 most popular plugins on WordPress.org, the browser calls of
 	 * a guest and the code of each permission check. A value "connects:Name" means an outside service calls the
 	 * site with its own key, signature or token (webhooks, OAuth sign-in callbacks, remote apps).
+	 * WS Form and Easy Digital Downloads added 14.12.2026 (guest form submit, cart add, PayPal/Square webhooks
+	 * answered 401 in mode all on a test site).
 	 */
 	const KNOWN = array(
 		'oembed/1.0'         => 'embedding your posts on other sites',
@@ -75,10 +77,13 @@ class Rest_For_Users extends Feature {
 		'hostinger-reach/v1' => 'connects:Hostinger Reach',
 		'sg-ai-studio'       => 'connects:SiteGround AI Studio',
 		'cookie-notice/v1'   => 'connects:Cookie Compliance',
+		'ws-form/v1'         => 'form submit',
+		'edd'                => 'cart and checkout',
+		'edd/webhooks/v1'    => 'PayPal and Square payment notifications',
 	);
 
 	/**
-	 * Plugin folder of each known namespace. Some plugins register their routes only outside wp-admin (WooCommerce
+	 * Plugin folder (or folders: free and paid version) of each known namespace. Some plugins register their routes only outside wp-admin (WooCommerce
 	 * starts the Store API only for the front end and REST requests), so the settings page shows a known namespace
 	 * when its plugin is active, also when the routes are not there in wp-admin.
 	 */
@@ -100,6 +105,9 @@ class Rest_For_Users extends Feature {
 		'hostinger-reach/v1' => 'hostinger-reach',
 		'sg-ai-studio'       => 'sg-ai-studio',
 		'cookie-notice/v1'   => 'cookie-notice',
+		'ws-form/v1'         => array( 'ws-form', 'ws-form-pro' ),
+		'edd'                => array( 'easy-digital-downloads', 'easy-digital-downloads-pro' ),
+		'edd/webhooks/v1'    => array( 'easy-digital-downloads', 'easy-digital-downloads-pro' ),
 	);
 
 	/**
@@ -298,13 +306,14 @@ class Rest_For_Users extends Feature {
 			return sprintf( __( '%s connects to the site', 'helloadmin-guard' ), substr( $key, 9 ) );
 		}
 		$reasons = array(
-			'embedding your posts on other sites' => __( 'embedding your posts on other sites', 'helloadmin-guard' ),
-			'form submit'                         => __( 'sends the form', 'helloadmin-guard' ),
-			'cart and checkout'                   => __( 'cart and checkout', 'helloadmin-guard' ),
-			'calendar navigation'                 => __( 'calendar navigation', 'helloadmin-guard' ),
-			'PayPal payment notifications'        => __( 'PayPal payment notifications', 'helloadmin-guard' ),
-			'WooPay checkout'                     => __( 'payment through WooPay', 'helloadmin-guard' ),
-			'Microsoft sign-in for Outlook'       => __( 'Microsoft sign-in when connecting Outlook', 'helloadmin-guard' ),
+			'embedding your posts on other sites'     => __( 'embedding your posts on other sites', 'helloadmin-guard' ),
+			'form submit'                             => __( 'sends the form', 'helloadmin-guard' ),
+			'cart and checkout'                       => __( 'cart and checkout', 'helloadmin-guard' ),
+			'calendar navigation'                     => __( 'calendar navigation', 'helloadmin-guard' ),
+			'PayPal payment notifications'            => __( 'PayPal payment notifications', 'helloadmin-guard' ),
+			'PayPal and Square payment notifications' => __( 'PayPal and Square payment notifications', 'helloadmin-guard' ),
+			'WooPay checkout'                         => __( 'payment through WooPay', 'helloadmin-guard' ),
+			'Microsoft sign-in for Outlook'           => __( 'Microsoft sign-in when connecting Outlook', 'helloadmin-guard' ),
 		);
 		return isset( $reasons[ $key ] ) ? $reasons[ $key ] : '';
 	}
@@ -398,10 +407,12 @@ class Rest_For_Users extends Feature {
 		);
 		// Registered namespaces keep their case; KNOWN_PLUGIN keys are lowercase: compare in lowercase, no doubles.
 		$registered = array_change_key_case( $found, CASE_LOWER );
-		foreach ( self::KNOWN_PLUGIN as $namespace => $folder ) {
-			if ( ! isset( $registered[ strtolower( $namespace ) ] ) && in_array( $folder, $folders, true ) ) {
+		foreach ( self::KNOWN_PLUGIN as $namespace => $plugin_folders ) {
+			// A free plugin and its paid version live in different folders: the first active one names the owner.
+			$active_folders = array_values( array_intersect( (array) $plugin_folders, $folders ) );
+			if ( ! isset( $registered[ strtolower( $namespace ) ] ) && $active_folders ) {
 				$found[ $namespace ] = array(
-					'owner'  => self::plugin_name( $folder ),
+					'owner'  => self::plugin_name( $active_folders[0] ),
 					'public' => 0,
 					'total'  => 0,
 				);

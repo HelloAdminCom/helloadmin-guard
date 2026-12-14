@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: HelloAdmin Guard 0.10.0\n"
+"Project-Id-Version: HelloAdmin Guard 0.10.1\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T14:40:00+02:00\n"
+"POT-Creation-Date: 2026-12-14T17:15:17+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: helloadmin-guard\n"
@@ -1054,8 +1054,8 @@ msgid "The **\"Import settings\"** function applies the settings saved in a .jso
 msgstr ""
 
 #: includes/class-transfer.php:331
-#: includes/features/class-rest-for-users.php:267
-#: includes/features/class-rest-for-users.php:282
+#: includes/features/class-rest-for-users.php:275
+#: includes/features/class-rest-for-users.php:290
 msgid "Note:"
 msgstr ""
 
@@ -1648,7 +1648,7 @@ msgid "Turn this off and save. Nothing is deleted or changed in the database."
 msgstr ""
 
 #: includes/features/class-disable-xmlrpc.php:108
-#: includes/features/class-rest-for-users.php:206
+#: includes/features/class-rest-for-users.php:214
 msgid "Mode"
 msgstr ""
 
@@ -2151,150 +2151,154 @@ msgid_plural "%d plugins to check"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/features/class-rest-for-users.php:141
+#: includes/features/class-rest-for-users.php:149
 msgid "REST API only for logged-in users"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:150
+#: includes/features/class-rest-for-users.php:158
 msgid "Visitors who are not logged in get \"You are not currently logged in\" from the core REST API routes (/wp-json/wp/v2/...). Without this anyone can read the list of posts, pages and categories through the API, and /wp-json/wp/v2/media lists the address of every uploaded file, also files that no page links to, like a PDF you uploaded but never published. Fewer open routes also means fewer places where the next core bug can be used. In the first mode oEmbed and the routes of plugins stay open: forms, shops and statistics keep working. Logged-in users, the block editor and application passwords are not affected."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:150
+#: includes/features/class-rest-for-users.php:158
 msgid "The second mode closes the routes of plugins too, except the ones ticked below: the admin APIs of SEO, analytics, redirect and shop plugins stop answering visitors."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:159
+#: includes/features/class-rest-for-users.php:167
 msgid "A headless front end (Next.js, Gatsby, a mobile app) that reads posts through the API without logging in stops getting them, and so does a theme or plugin that loads posts in the visitor's browser through /wp/v2/ (\"load more\" buttons, live search, post sliders). If something on the site stops loading for visitors, add its route below. In the first mode plugin routes are not closed, so a plugin with its own security hole is not covered by this."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:159
+#: includes/features/class-rest-for-users.php:167
 msgid "In the second mode a plugin feature that visitors use stops working when its namespace is not ticked: a form that does not send, a cart that does not update, a service that can no longer reach the site. After switching, try your forms, cart and checkout as a visitor."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:168
+#: includes/features/class-rest-for-users.php:176
 msgid "Turn this off and save. The routes answer visitors again at once."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:210
+#: includes/features/class-rest-for-users.php:218
 msgid "Core protection: close the core routes (recommended)"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:211
+#: includes/features/class-rest-for-users.php:219
 msgid "Core and plugin protection: close all routes, except the ones ticked below (for experienced admins)"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:244
+#: includes/features/class-rest-for-users.php:252
 msgid "Keep open in the second mode"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:247
+#: includes/features/class-rest-for-users.php:255
 msgid "Plugins on this site that have REST API routes visitors or outside services may need. All other plugin routes close in the second mode; to open one of them, add it to the \"Open for visitors\" field below. To make the plugins found easier to manage, they are split into two kinds."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:248
+#: includes/features/class-rest-for-users.php:256
 msgid "Ticked:"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:248
+#: includes/features/class-rest-for-users.php:256
 msgid "visitors who are not logged in, or outside services, use these namespaces, so they stay open whole."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:249
+#: includes/features/class-rest-for-users.php:257
 msgid "Unticked:"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:249
+#: includes/features/class-rest-for-users.php:257
 msgid "by default the plugin made only some routes public. Only those routes stay open; if you need the rest, tick to open the whole namespace."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:256
+#: includes/features/class-rest-for-users.php:264
 msgid "Open for visitors"
 msgstr ""
 
 #. translators: keep the ** around the word: it is shown in bold.
-#: includes/features/class-rest-for-users.php:262
+#: includes/features/class-rest-for-users.php:270
 msgid "Routes **open** for every visitor of the site who is not logged in, whatever Mode is chosen above: Core protection or Core and plugin protection."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:263
-#: includes/features/class-rest-for-users.php:278
+#: includes/features/class-rest-for-users.php:271
+#: includes/features/class-rest-for-users.php:286
 msgid "If there are several routes, separate them with commas."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:264
-#: includes/features/class-rest-for-users.php:279
+#: includes/features/class-rest-for-users.php:272
+#: includes/features/class-rest-for-users.php:287
 msgid "**For example:** /wp/v2/posts, /wp/v2/search, /yoast/v1/get_head, /contact-form-7/v1/contact-forms"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:265
+#: includes/features/class-rest-for-users.php:273
 msgid "A route **opens** every address under it as well, that is, the ones that continue it after a slash: /wp/v2/posts opens /wp/v2/posts/123 too, and /wp/v2 opens every core route with this start (that undoes the protection of the core routes). Only whole parts between slashes count: /wp/v2/post opens neither /wp/v2/posts nor anything else."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:266
+#: includes/features/class-rest-for-users.php:274
 msgid "When the first mode is chosen, only core routes make sense in this field: plugin routes are not closed in that mode, so they are open anyway. When the second mode is chosen, any route can go in this field, both of the core and of a plugin."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:267
+#: includes/features/class-rest-for-users.php:275
 msgid "on most sites this field stays empty. It is filled in only when visitors who are not logged in read the site through the core API: a headless front end (Next.js, Gatsby, a mobile app), a theme or plugin that loads posts in the browser through /wp/v2/ (\"Load more\" buttons, infinite scroll, live search, post sliders and filters), or an outside service that reads posts through the REST API without logging in (an app, an aggregator, a newsletter service)."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:271
+#: includes/features/class-rest-for-users.php:279
 msgid "Close for visitors"
 msgstr ""
 
 #. translators: keep the ** around the word: it is shown in bold.
-#: includes/features/class-rest-for-users.php:277
+#: includes/features/class-rest-for-users.php:285
 msgid "Routes **closed** for every visitor of the site who is not logged in, whatever Mode is chosen above: Core protection or Core and plugin protection."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:280
+#: includes/features/class-rest-for-users.php:288
 msgid "A route **closes** every address under it as well, that is, the ones that continue it after a slash: /yoast/v1/get_head closes /yoast/v1/get_head/123 too, and /yoast/v1 closes every route of the plugin under that prefix. Only whole parts between slashes count: /yoast/v1/get closes neither /yoast/v1/get_head nor anything else."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:281
+#: includes/features/class-rest-for-users.php:289
 msgid "A route in both fields, \"Open for visitors\" and \"Close for visitors\", stays closed."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:282
+#: includes/features/class-rest-for-users.php:290
 msgid "by default this field is empty. It is used for a while only: as long as a hole found in a plugin route has no fix. All that time keep the potentially dangerous route closed. When the plugin developer releases the fix, update the plugin, then remove the route you added."
 msgstr ""
 
 #. translators: %s: name of an outside service, for example WordPress.com or PayPal.
-#: includes/features/class-rest-for-users.php:298
+#: includes/features/class-rest-for-users.php:306
 #, php-format
 msgid "%s connects to the site"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:301
+#: includes/features/class-rest-for-users.php:309
 msgid "embedding your posts on other sites"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:302
+#: includes/features/class-rest-for-users.php:310
 msgid "sends the form"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:303
+#: includes/features/class-rest-for-users.php:311
 msgid "cart and checkout"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:304
+#: includes/features/class-rest-for-users.php:312
 msgid "calendar navigation"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:305
+#: includes/features/class-rest-for-users.php:313
 msgid "PayPal payment notifications"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:306
+#: includes/features/class-rest-for-users.php:314
+msgid "PayPal and Square payment notifications"
+msgstr ""
+
+#: includes/features/class-rest-for-users.php:315
 msgid "payment through WooPay"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:307
+#: includes/features/class-rest-for-users.php:316
 msgid "Microsoft sign-in when connecting Outlook"
 msgstr ""
 
 #. translators: 1: number of routes open to visitors, 2: number of all routes of the plugin namespace.
-#: includes/features/class-rest-for-users.php:323
+#: includes/features/class-rest-for-users.php:332
 #, php-format
 msgid "open routes: %1$d of %2$d"
 msgstr ""
