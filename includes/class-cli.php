@@ -256,10 +256,13 @@ class Cli {
 		$option = get_option( Settings::OPTION, array() );
 		$option = is_array( $option ) ? $option : array();
 		// A damaged option (a string instead of a list) would break unset() and the loops below.
-		foreach ( array( 'enabled', 'skip' ) as $key ) {
+		foreach ( array( 'enabled', 'skip', 'fields' ) as $key ) {
 			if ( isset( $option[ $key ] ) && ! is_array( $option[ $key ] ) ) {
 				$option[ $key ] = array();
 			}
+		}
+		if ( isset( $option['fields']['login_url'] ) && ! is_array( $option['fields']['login_url'] ) ) {
+			$option['fields']['login_url'] = array();
 		}
 		if ( $on && in_array( 'login_url', $ids, true ) ) {
 			$option['fields']['login_url']['slug'] = self::login_slug( $option, $assoc_args );

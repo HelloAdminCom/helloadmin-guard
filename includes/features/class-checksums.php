@@ -503,7 +503,7 @@ class Checksums extends Feature {
 		if ( '' === $version ) {
 			return null;
 		}
-		$answer = wp_safe_remote_get( 'https://downloads.wordpress.org/plugin-checksums/' . rawurlencode( $slug ) . '/' . rawurlencode( $version ) . '.json', array( 'timeout' => 10 ) );
+		$answer = wp_safe_remote_get( 'https://downloads.wordpress.org/plugin-checksums/' . rawurlencode( $slug ) . '/' . rawurlencode( $version ) . '.json', array( 'timeout' => 5 ) );
 		if ( 200 !== (int) wp_remote_retrieve_response_code( $answer ) ) {
 			return null;
 		}

@@ -160,6 +160,9 @@ class Disable_Users {
 			wp_die( esc_html__( 'Sorry, you are not allowed to do this.', 'helloadmin-guard' ), '', array( 'response' => 403 ) );
 		}
 		$do = isset( $_GET['do'] ) ? sanitize_key( wp_unslash( $_GET['do'] ) ) : '';
+		if ( ! in_array( $do, array( 'on', 'off' ), true ) ) {
+			wp_die( esc_html__( 'Nothing was changed.', 'helloadmin-guard' ), '', array( 'response' => 400 ) );
+		}
 		if ( 'off' === $do ) {
 			update_user_meta(
 				$id,
