@@ -4,7 +4,7 @@ Tags: hardening, security-headers, xml-rpc, hide-login, user-enumeration
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.10.0
+Stable tag: 0.10.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -181,6 +181,14 @@ I wrote this plugin to close security holes and fix the weak spots in WordPress 
 4. The welcome message on the first visit to the settings page.
 
 == Changelog ==
+
+= 0.10.1 =
+* Security headers: the card warns when the home page sends a security header twice (another plugin, the theme or the server sends it too) and names the headers.
+* Turn off Application Passwords works with Hostinger Tools too: that plugin switched them back on.
+* E-mail alerts: an address with spaces or line breaks inside is refused, also from an imported settings file.
+* WP-CLI: wp helloadmin-guard status --format=json prints clean JSON.
+* Tested with each of the 100 most popular security plugins: results in COMPATIBILITY.md on GitHub.
+* Ukrainian and Russian translations of the new text.
 
 = 0.10.0 =
 * Pause instead of turning everything off: a button at the bottom of the Advanced tab, wp helloadmin-guard pause and resume, or define( 'HELLOADMIN_GUARD_PAUSE', true ); in wp-config.php when the admin area cannot be reached. The settings stay; the server rules are removed and written back on Resume. A notice with a Resume button on every admin page, a pause sign in the menu, and an e-mail about who paused it and from which IP address.

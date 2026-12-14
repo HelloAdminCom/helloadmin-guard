@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/"
 "issues\n"
-"POT-Creation-Date: 2026-12-11 11:06+0000\n"
+"POT-Creation-Date: 2026-12-14T14:40:00+02:00\n"
 "PO-Revision-Date: 2026-11-19 10:00+0200\n"
 "Last-Translator: HelloAdmin\n"
 "Language-Team: \n"
@@ -364,7 +364,7 @@ msgid "Card view"
 msgstr "Вигляд карток"
 
 #. translators: 1: number of sessions, 2: number of users, 3: number of application passwords.
-#: includes/class-cli.php:404
+#: includes/class-cli.php:408
 #, php-format
 msgid ""
 "Done. Sessions ended: %1$d (users: %2$d). Application passwords deleted: "
@@ -373,13 +373,13 @@ msgstr ""
 "Готово. Завершено сесій: %1$d (користувачів: %2$d). Видалено паролів "
 "застосунків: %3$d."
 
-#: includes/class-emergency.php:59 includes/class-pause.php:347
+#: includes/class-emergency.php:59 includes/class-pause.php:353
 #: includes/class-transfer.php:215 includes/class-user-names.php:93
 #: includes/class-user-names.php:367
 msgid "Sorry, you are not allowed to do this."
 msgstr "Вибачте, вам не можна це робити."
 
-#: includes/class-emergency.php:72 includes/class-pause.php:361
+#: includes/class-emergency.php:72 includes/class-pause.php:367
 msgid "Nothing was done: tick the box to confirm first."
 msgstr "Нічого не зроблено: спершу поставте позначку для підтвердження."
 
@@ -435,7 +435,7 @@ msgstr ""
 msgid "Everyone was logged out"
 msgstr "Усі сесії завершено"
 
-#: includes/class-emergency.php:172 includes/class-pause.php:410
+#: includes/class-emergency.php:172 includes/class-pause.php:416
 #: includes/class-plugin.php:365
 msgid "This e-mail was sent by the HelloAdmin Guard plugin."
 msgstr "Цей лист надіслано плагіном HelloAdmin Guard."
@@ -540,15 +540,15 @@ msgstr ""
 "Залиште порожнім, щоб надсилати лише туди."
 
 #. translators: %s: user name.
-#: includes/class-feature.php:291 includes/features/class-admin-alert.php:751
-#: includes/features/class-admin-alert.php:902
+#: includes/class-feature.php:291 includes/features/class-admin-alert.php:752
+#: includes/features/class-admin-alert.php:903
 #, php-format
 msgid "user %s"
 msgstr "користувач %s"
 
 #. translators: %s: user name.
-#: includes/class-feature.php:291 includes/features/class-admin-alert.php:753
-#: includes/features/class-admin-alert.php:904
+#: includes/class-feature.php:291 includes/features/class-admin-alert.php:754
+#: includes/features/class-admin-alert.php:905
 msgid "nobody logged in to WordPress (WP-CLI, a scheduled task or code)"
 msgstr "без авторизації у WordPress (WP-CLI, заплановане завдання або код)"
 
@@ -563,19 +563,19 @@ msgstr ""
 "сповіщення поштою більше не працюють."
 
 #. translators: %s: user name or a short explanation.
-#: includes/class-feature.php:299 includes/features/class-admin-alert.php:542
-#: includes/features/class-admin-alert.php:584
-#: includes/features/class-admin-alert.php:721
-#: includes/features/class-admin-alert.php:922
+#: includes/class-feature.php:299 includes/features/class-admin-alert.php:543
+#: includes/features/class-admin-alert.php:585
+#: includes/features/class-admin-alert.php:722
+#: includes/features/class-admin-alert.php:923
 #, php-format
 msgid "**Changed by:** %s"
 msgstr "**Хто змінив:** %s"
 
 #. translators: %s: IP address.
-#: includes/class-feature.php:302 includes/features/class-admin-alert.php:546
-#: includes/features/class-admin-alert.php:589
-#: includes/features/class-admin-alert.php:725
-#: includes/features/class-admin-alert.php:925
+#: includes/class-feature.php:302 includes/features/class-admin-alert.php:547
+#: includes/features/class-admin-alert.php:590
+#: includes/features/class-admin-alert.php:726
+#: includes/features/class-admin-alert.php:926
 #, php-format
 msgid "**From IP address:** %s"
 msgstr "**З IP-адреси:** %s"
@@ -624,7 +624,7 @@ msgstr ""
 "HelloAdmin Guard\" та \"# END HelloAdmin Guard\" у файлі .htaccess через FTP "
 "або файловий менеджер хостингу."
 
-#: includes/class-pause.php:240 includes/class-pause.php:304
+#: includes/class-pause.php:246 includes/class-pause.php:310
 msgid ""
 "To resume, remove the line define( 'HELLOADMIN_GUARD_PAUSE', true ); from wp-"
 "config.php."
@@ -632,7 +632,7 @@ msgstr ""
 "Щоб зняти паузу, видаліть рядок define( 'HELLOADMIN_GUARD_PAUSE', true ); з "
 "wp-config.php."
 
-#: includes/class-pause.php:255
+#: includes/class-pause.php:261
 msgid ""
 "HelloAdmin Guard is paused by the line in wp-config.php: no protection "
 "works, the settings are kept."
@@ -641,7 +641,7 @@ msgstr ""
 "налаштування збережено."
 
 #. translators: 1: date and time, 2: user name.
-#: includes/class-pause.php:261
+#: includes/class-pause.php:267
 #, php-format
 msgid ""
 "HelloAdmin Guard is paused since %1$s by %2$s: no protection works, the "
@@ -651,7 +651,7 @@ msgstr ""
 "налаштування збережено."
 
 #. translators: %s: date and time.
-#: includes/class-pause.php:264
+#: includes/class-pause.php:270
 #, php-format
 msgid ""
 "HelloAdmin Guard is paused since %s: no protection works, the settings are "
@@ -659,15 +659,15 @@ msgid ""
 msgstr ""
 "HelloAdmin Guard на паузі з %s: захист не працює, налаштування збережено."
 
-#: includes/class-pause.php:277
+#: includes/class-pause.php:283
 msgid "Resume protection"
 msgstr "Увімкнути захист знову"
 
-#: includes/class-pause.php:300
+#: includes/class-pause.php:306
 msgid "Something broke? Pause the plugin"
 msgstr "Щось зламалося? Поставте плагін на паузу"
 
-#: includes/class-pause.php:306
+#: includes/class-pause.php:312
 msgid ""
 "Resume turns on again everything that was on, and writes the server rules "
 "back into .htaccess."
@@ -675,7 +675,7 @@ msgstr ""
 "Кнопка нижче знову вмикає все, що було ввімкнено, і повертає серверні "
 "правила в .htaccess."
 
-#: includes/class-pause.php:312
+#: includes/class-pause.php:318
 msgid ""
 "If something stopped working on this site and you think it may be this "
 "plugin, pause it instead of turning the cards off one by one. While paused, "
@@ -692,7 +692,7 @@ msgstr ""
 "сайт – за стандартною адресою /wp-login.php: своя адреса входу знову "
 "запрацює після зняття паузи."
 
-#: includes/class-pause.php:313
+#: includes/class-pause.php:319
 msgid ""
 "An e-mail goes to the administration address of the site (Settings → General "
 "→ Administration Email Address): which user paused the plugin and from which "
@@ -703,11 +703,11 @@ msgstr ""
 "якої IP-адреси. Зловмисник, який пробрався на сайт, насамперед вимикає "
 "захист."
 
-#: includes/class-pause.php:314
+#: includes/class-pause.php:320
 msgid "No access to the admin area?"
 msgstr "Немає доступу до адмінки?"
 
-#: includes/class-pause.php:314
+#: includes/class-pause.php:320
 msgid ""
 "Add this line to wp-config.php above \"That's all, stop editing!\": on the "
 "next page view the server rules are removed and the plugin is paused. To "
@@ -721,7 +721,7 @@ msgstr ""
 "PHP-частина запрацює одразу, а серверні правила – під час наступного входу в "
 "адмінку або на сторінку входу."
 
-#: includes/class-pause.php:317
+#: includes/class-pause.php:323
 msgid ""
 "This site runs on Nginx: rules you copied into the server config stay there "
 "while paused. Comment them out by hand if needed."
@@ -729,7 +729,7 @@ msgstr ""
 "Цей сайт працює на Nginx: правила, які ви скопіювали в конфігурацію сервера, "
 "на паузі лишаються на місці. За потреби закоментуйте їх вручну."
 
-#: includes/class-pause.php:324
+#: includes/class-pause.php:330
 msgid ""
 "I understand that the site has no protection from this plugin until I press "
 "Resume."
@@ -737,11 +737,11 @@ msgstr ""
 "Я розумію, що сайт лишається без захисту цього плагіна, доки я не зніму "
 "паузу."
 
-#: includes/class-pause.php:325
+#: includes/class-pause.php:331
 msgid "Pause the plugin"
 msgstr "Поставити на паузу"
 
-#: includes/class-pause.php:365
+#: includes/class-pause.php:371
 msgid ""
 "The plugin is paused, but its block could not be removed from .htaccess. "
 "Delete everything between \"# BEGIN HelloAdmin Guard\" and \"# END "
@@ -751,7 +751,7 @@ msgstr ""
 "вручну все між «# BEGIN HelloAdmin Guard» і «# END HelloAdmin Guard» "
 "у .htaccess."
 
-#: includes/class-pause.php:367
+#: includes/class-pause.php:373
 msgid ""
 "The plugin is paused. The settings are kept: press Resume to turn them on "
 "again."
@@ -759,7 +759,7 @@ msgstr ""
 "Плагін на паузі. Налаштування збережено: щоб знову їх увімкнути, натисніть "
 "«Увімкнути захист знову»."
 
-#: includes/class-pause.php:373
+#: includes/class-pause.php:379
 msgid ""
 "Protection is on again, but the server rules could not be written "
 "into .htaccess. Save the Advanced tab to try again."
@@ -767,12 +767,12 @@ msgstr ""
 "Захист знову ввімкнено, але серверні правила не вдалося записати "
 "в .htaccess. Збережіть вкладку «Додатково», щоб спробувати ще раз."
 
-#: includes/class-pause.php:375
+#: includes/class-pause.php:381
 msgid "Protection is on again: every setting that was on works again."
 msgstr "Захист знову ввімкнено: усе, що було ввімкнено, знову працює."
 
 #. translators: %s: site name and address.
-#: includes/class-pause.php:391
+#: includes/class-pause.php:397
 #, php-format
 msgid ""
 "On the site %s, the HelloAdmin Guard plugin was paused by the line "
@@ -782,7 +782,7 @@ msgstr ""
 "**HELLOADMIN_GUARD_PAUSE** у wp-config.php."
 
 #. translators: 1: site name and address, 2: user name or "no user".
-#: includes/class-pause.php:394
+#: includes/class-pause.php:400
 #, php-format
 msgid ""
 "On the site %1$s, the HelloAdmin Guard plugin was paused from WP-CLI (user: "
@@ -792,7 +792,7 @@ msgstr ""
 "(користувач: %2$s)."
 
 #. translators: 1: site name and address, 2: user name, 3: IP address.
-#: includes/class-pause.php:397
+#: includes/class-pause.php:403
 #, php-format
 msgid ""
 "On the site %1$s, user %2$s paused the HelloAdmin Guard plugin from the "
@@ -801,14 +801,14 @@ msgstr ""
 "На сайті %1$s користувач %2$s поставив плагін HelloAdmin Guard на паузу з "
 "адреси %3$s."
 
-#: includes/class-pause.php:402
+#: includes/class-pause.php:408
 msgid ""
 "**No protection of the plugin works until it is resumed.** The settings are "
 "kept."
 msgstr ""
 "**Доки паузу не знято, захист плагіна не працює.** Налаштування збережено."
 
-#: includes/class-pause.php:404
+#: includes/class-pause.php:410
 msgid ""
 "If this was not you or your team, someone else has administrator access: log "
 "in, resume the protection, change your password and check the list of "
@@ -818,11 +818,11 @@ msgstr ""
 "увійдіть, зніміть паузу, змініть свій пароль і перевірте список "
 "адміністраторів."
 
-#: includes/class-pause.php:406
+#: includes/class-pause.php:412
 msgid "Resume on the Advanced tab"
 msgstr "Зняти паузу на вкладці «Додатково»"
 
-#: includes/class-pause.php:410
+#: includes/class-pause.php:416
 msgid "HelloAdmin Guard was paused"
 msgstr "HelloAdmin Guard поставлено на паузу"
 
@@ -860,8 +860,8 @@ msgstr ""
 "Перевірте списки вище, змініть паролі всіх адміністраторів і хостингу."
 
 #: includes/class-plugin.php:359 includes/features/class-admin-alert.php:500
-#: includes/features/class-admin-alert.php:790
-#: includes/features/class-admin-alert.php:934
+#: includes/features/class-admin-alert.php:791
+#: includes/features/class-admin-alert.php:935
 msgid "Users → Administrators"
 msgstr "Користувачі → Адміністратори"
 
@@ -1990,7 +1990,7 @@ msgid "The administrator \"%s\" was added in the last 7 days."
 msgstr "Адміністратора «%s» додано за останні 7 днів."
 
 #: includes/features/class-admin-alert.php:360
-#: includes/features/class-admin-alert.php:777
+#: includes/features/class-admin-alert.php:778
 msgid "Administrators now:"
 msgstr "Адміністратори зараз:"
 
@@ -2016,7 +2016,7 @@ msgstr ""
 "не може сказати, чи змінювалися до цього пошта або пароль."
 
 #: includes/features/class-admin-alert.php:498
-#: includes/features/class-admin-alert.php:775
+#: includes/features/class-admin-alert.php:776
 #: includes/features/class-mu-plugins-watch.php:535
 msgid ""
 "If you changed the WordPress salts in **wp-config.php** or moved the "
@@ -2026,23 +2026,23 @@ msgstr ""
 "даних на інший сайт, так і має бути."
 
 #. translators: 1: site name and address, 2: user name, 3: old e-mail address, 4: new e-mail address.
-#: includes/features/class-admin-alert.php:531
+#: includes/features/class-admin-alert.php:532
 #, php-format
 msgid ""
 "On the site %1$s, the e-mail address of user %2$s, %3$s, was changed to %4$s."
 msgstr "На сайті %1$s поштову скриньку користувача %2$s %3$s змінено на %4$s."
 
 #. translators: 1: site name and address, 2: user name.
-#: includes/features/class-admin-alert.php:535
+#: includes/features/class-admin-alert.php:536
 #, php-format
 msgid "On the site %1$s, **the password of user %2$s was changed.**"
 msgstr "На сайті %1$s **змінено пароль користувача %2$s.**"
 
-#: includes/features/class-admin-alert.php:549
+#: includes/features/class-admin-alert.php:550
 msgid "If you or this administrator made the change, nothing to do."
 msgstr "Якщо зміну зробили ви або цей адміністратор, нічого робити не треба."
 
-#: includes/features/class-admin-alert.php:550
+#: includes/features/class-admin-alert.php:551
 msgid ""
 "**If not:** someone may have taken over this account. Set a new password for "
 "it (\"**Users → Profile**\", or \"**Lost your password?**\" with an address "
@@ -2054,24 +2054,24 @@ msgstr ""
 "ви контролюєте), натисніть «**Якщо зламали**» в налаштуваннях плагіна "
 "HelloAdmin Guard, щоб завершити всі сесії, і перевірте інших адміністраторів."
 
-#: includes/features/class-admin-alert.php:552
+#: includes/features/class-admin-alert.php:553
 msgid "User profile"
 msgstr "Профіль користувача"
 
 #. translators: %s: user name.
-#: includes/features/class-admin-alert.php:556
+#: includes/features/class-admin-alert.php:557
 #, php-format
 msgid "Administrator e-mail changed: %s"
 msgstr "Змінено пошту адміністратора: %s"
 
 #. translators: %s: user name.
-#: includes/features/class-admin-alert.php:558
+#: includes/features/class-admin-alert.php:559
 #, php-format
 msgid "Administrator password changed: %s"
 msgstr "Змінено пароль адміністратора: %s"
 
 #. translators: 1: old e-mail address, 2: new e-mail address.
-#: includes/features/class-admin-alert.php:582
+#: includes/features/class-admin-alert.php:583
 #, php-format
 msgid ""
 "On the site %1$s, the site e-mail address in \"**Settings → General**\" "
@@ -2082,7 +2082,7 @@ msgstr ""
 "була %2$s, стала %3$s. На цю адресу приходять сповіщення безпеки та "
 "посилання для скидання пароля сайту."
 
-#: includes/features/class-admin-alert.php:592
+#: includes/features/class-admin-alert.php:593
 msgid ""
 "If you did not make this change, set your address back in \"**Settings → "
 "General**\" and check the administrators."
@@ -2090,26 +2090,26 @@ msgstr ""
 "Якщо це зробили не ви, поверніть свою адресу в «**Налаштування → Загальні**» "
 "і перевірте адміністраторів."
 
-#: includes/features/class-admin-alert.php:594
-#: includes/features/class-admin-alert.php:731
+#: includes/features/class-admin-alert.php:595
+#: includes/features/class-admin-alert.php:732
 msgid "Settings → General"
 msgstr "Налаштування → Загальні"
 
-#: includes/features/class-admin-alert.php:595
+#: includes/features/class-admin-alert.php:596
 msgid "The site e-mail address changed"
 msgstr "Адреса пошти сайту змінилася"
 
 #. translators: %s: role name.
-#: includes/features/class-admin-alert.php:698
+#: includes/features/class-admin-alert.php:699
 #, php-format
 msgid "The user has the role %s."
 msgstr "Користувач має роль %s."
 
-#: includes/features/class-admin-alert.php:701
+#: includes/features/class-admin-alert.php:702
 msgid "The user is a network Super Admin."
 msgstr "Користувач є суперадміністратором мережі."
 
-#: includes/features/class-admin-alert.php:703
+#: includes/features/class-admin-alert.php:704
 msgid ""
 "The user has no role on this site: administrator rights are given to the "
 "account directly."
@@ -2118,14 +2118,14 @@ msgstr ""
 "обліковому запису напряму."
 
 #. translators: 1: site name and address, 2: role name.
-#: includes/features/class-admin-alert.php:716
+#: includes/features/class-admin-alert.php:717
 #, php-format
 msgid "Anyone can now register on the site %1$s. New users get the role: %2$s."
 msgstr ""
 "Тепер будь-хто може зареєструватися на сайті %1$s. Нові користувачі "
 "отримують роль: %2$s."
 
-#: includes/features/class-admin-alert.php:718
+#: includes/features/class-admin-alert.php:719
 msgid ""
 "This role can change other people's content, users or the site itself. With "
 "it, a stranger who registers can take over the site."
@@ -2133,7 +2133,7 @@ msgstr ""
 "Ця роль може змінювати чужий вміст, користувачів або сам сайт. З нею "
 "незнайомець, який зареєструвався, може захопити сайт."
 
-#: includes/features/class-admin-alert.php:728
+#: includes/features/class-admin-alert.php:729
 msgid ""
 "If you opened registration on purpose (a shop, a membership site), keep the "
 "new user role at **Subscriber** or the role your shop or membership plugin "
@@ -2143,7 +2143,7 @@ msgstr ""
 "для нових користувачів роль **Підписник** або роль, яку ваш плагін магазину "
 "чи членства дає покупцям."
 
-#: includes/features/class-admin-alert.php:729
+#: includes/features/class-admin-alert.php:730
 msgid ""
 "**If not:** turn off \"**Anyone can register**\" and set the new user role "
 "to **Subscriber** in \"**Settings → General**\", then look at the users "
@@ -2155,16 +2155,16 @@ msgstr ""
 "перегляньте користувачів, які зареєструвалися після цього листа, і оновіть "
 "або видаліть плагін, через який змінилися налаштування."
 
-#: includes/features/class-admin-alert.php:734
+#: includes/features/class-admin-alert.php:735
 msgid "Anyone can register, with dangerous rights"
 msgstr "Будь-хто може зареєструватися з небезпечними правами"
 
-#: includes/features/class-admin-alert.php:734
+#: includes/features/class-admin-alert.php:735
 msgid "Anyone can now register"
 msgstr "Тепер будь-хто може зареєструватися"
 
-#: includes/features/class-admin-alert.php:747
-#: includes/features/class-admin-alert.php:899
+#: includes/features/class-admin-alert.php:748
+#: includes/features/class-admin-alert.php:900
 msgid ""
 "the regular check found it – the change was made outside WordPress (for "
 "example straight in the database) while this alert was on"
@@ -2173,7 +2173,7 @@ msgstr ""
 "(наприклад, прямо в базі даних), поки це сповіщення було увімкнене"
 
 #. translators: %s: site name and address.
-#: includes/features/class-admin-alert.php:774
+#: includes/features/class-admin-alert.php:775
 #, php-format
 msgid ""
 "On the site %s, the list of administrators that the HelloAdmin Guard plugin "
@@ -2185,7 +2185,7 @@ msgstr ""
 "змінили або видалили в обхід плагіна, наприклад прямо в базі даних. Можливо, "
 "хтось додав адміністратора і сховав його від цього сповіщення."
 
-#: includes/features/class-admin-alert.php:788
+#: includes/features/class-admin-alert.php:789
 msgid ""
 "**If one of them is not yours:** delete the account, change the passwords of "
 "all administrators and of the hosting, and look at **wp-content/mu-plugins** "
@@ -2195,41 +2195,41 @@ msgstr ""
 "адміністраторів і хостингу та перевірте, чи немає у **wp-content/mu-"
 "plugins** незнайомих файлів."
 
-#: includes/features/class-admin-alert.php:792
+#: includes/features/class-admin-alert.php:793
 msgid "The list of administrators was changed outside the plugin"
 msgstr "Список адміністраторів змінили в обхід плагіна"
 
 #. translators: %s: user name.
-#: includes/features/class-admin-alert.php:909
+#: includes/features/class-admin-alert.php:910
 #, php-format
 msgid "New administrator: %s"
 msgstr "Новий адміністратор: %s"
 
 #. translators: %s: site name and address.
-#: includes/features/class-admin-alert.php:913
+#: includes/features/class-admin-alert.php:914
 #, php-format
 msgid "An account on the site %s now has the \"**Administrator**\" role."
 msgstr "Обліковий запис на сайті %s тепер має роль «**Адміністратор**»."
 
 #. translators: %s: user name.
-#: includes/features/class-admin-alert.php:916
+#: includes/features/class-admin-alert.php:917
 #, php-format
 msgid "User name: %s"
 msgstr "Ім'я користувача: %s"
 
 #. translators: %s: e-mail address.
-#: includes/features/class-admin-alert.php:918
+#: includes/features/class-admin-alert.php:919
 #, php-format
 msgid "E-mail: %s"
 msgstr "Пошта: %s"
 
 #. translators: %s: date and time.
-#: includes/features/class-admin-alert.php:920
+#: includes/features/class-admin-alert.php:921
 #, php-format
 msgid "Account created: %s"
 msgstr "Обліковий запис створено: %s"
 
-#: includes/features/class-admin-alert.php:928
+#: includes/features/class-admin-alert.php:929
 msgid ""
 "Its public name or author page address is the login, so the login shows "
 "under its posts and comments. \"**General → Hide user names**\" in the "
@@ -2240,12 +2240,12 @@ msgstr ""
 "налаштуваннях плагіна HelloAdmin Guard, картка «**Загальні → Приховати імена "
 "користувачів**»."
 
-#: includes/features/class-admin-alert.php:931
+#: includes/features/class-admin-alert.php:932
 msgid "If you or your team added this account, nothing to do."
 msgstr ""
 "Якщо цей обліковий запис додали ви або ваша команда, нічого робити не треба."
 
-#: includes/features/class-admin-alert.php:932
+#: includes/features/class-admin-alert.php:933
 msgid ""
 "**If not:** delete the account, change the passwords of all administrators "
 "and of the hosting, and look at **wp-content/mu-plugins** for files you do "
@@ -3055,7 +3055,7 @@ msgstr[1] "Забагато невдалих спроб входу. Спробу
 msgstr[2] "Забагато невдалих спроб входу. Спробуйте знову через %d хвилин."
 
 #. translators: 1: number of failed logins, 2: minutes, 3: site name and address.
-#: includes/features/class-limit-login.php:605
+#: includes/features/class-limit-login.php:612
 #, php-format
 msgid ""
 "**%1$d failed logins** from different addresses in %2$d minutes: a bot "
@@ -3065,7 +3065,7 @@ msgstr ""
 "на сайті %3$s."
 
 #. translators: %d: minutes.
-#: includes/features/class-limit-login.php:607
+#: includes/features/class-limit-login.php:614
 #, php-format
 msgid ""
 "For the next %d minutes, and longer while the attempts go on, logins from "
@@ -3075,7 +3075,7 @@ msgstr ""
 "Наступні %d хв, а поки спроби тривають, то й довше, входи з нових пристроїв "
 "відхиляються. Браузери, з яких уже входили на цей сайт, входять далі."
 
-#: includes/features/class-limit-login.php:608
+#: includes/features/class-limit-login.php:615
 msgid ""
 "If you need to log in from a new device, use \"**Lost your password?**\" on "
 "the login page: the reset link lets that browser in."
@@ -3083,7 +3083,7 @@ msgstr ""
 "Якщо треба увійти з нового пристрою, скористайтеся «**Забули пароль?**» на "
 "сторінці входу: посилання для скидання пропустить цей браузер."
 
-#: includes/features/class-limit-login.php:610
+#: includes/features/class-limit-login.php:617
 msgid ""
 "**Worth doing now:** check that every administrator has a strong unique "
 "password, and turn on two-factor login if you have not yet."
@@ -3091,7 +3091,7 @@ msgstr ""
 "**Варто зробити зараз:** перевірте, що в кожного адміністратора надійний "
 "унікальний пароль, і увімкніть двофакторний вхід, якщо ще не ввімкнули."
 
-#: includes/features/class-limit-login.php:612
+#: includes/features/class-limit-login.php:619
 msgid "Login attack from many addresses"
 msgstr "Атака на вхід з багатьох адрес"
 
@@ -3878,11 +3878,11 @@ msgstr "вхід Microsoft під час підключення Outlook"
 msgid "open routes: %1$d of %2$d"
 msgstr "відкрито маршрутів: %1$d з %2$d"
 
-#: includes/features/class-security-headers.php:93
+#: includes/features/class-security-headers.php:118
 msgid "Security headers"
 msgstr "Заголовки безпеки"
 
-#: includes/features/class-security-headers.php:100
+#: includes/features/class-security-headers.php:125
 msgid ""
 "Adds four headers: X-Content-Type-Options: nosniff (browsers do not guess "
 "file types), X-Frame-Options: SAMEORIGIN (other sites cannot show your pages "
@@ -3898,7 +3898,7 @@ msgstr ""
 "Policy (ваші сторінки й усе, що в них вбудовано, не можуть використовувати "
 "датчики руху, USB-пристрої та функції браузера, які ви не позначите нижче)."
 
-#: includes/features/class-security-headers.php:107
+#: includes/features/class-security-headers.php:132
 msgid ""
 "If your pages are shown inside a frame on another domain, for example in a "
 "landing page builder or on a partner site, they stop opening there. If you "
@@ -3914,7 +3914,7 @@ msgstr ""
 "Pay, «знайти магазини поруч», відеодзвінки. Перестане працювати перегляд "
 "відео 360° нахилом телефону. Редактор і Customizer це не зачіпає."
 
-#: includes/features/class-security-headers.php:114
+#: includes/features/class-security-headers.php:139
 msgid ""
 "Turn this off and save. Browsers drop these headers on the next page load. "
 "If the server or another plugin also sends them, those copies stay."
@@ -3923,11 +3923,11 @@ msgstr ""
 "заголовки з наступного завантаження сторінки. Якщо їх також надсилає сервер "
 "або інший плагін, ті копії залишаться."
 
-#: includes/features/class-security-headers.php:202
+#: includes/features/class-security-headers.php:228
 msgid "Quick payment buttons (Apple Pay, Google Pay, Link)"
 msgstr "Кнопки швидкої оплати (Apple Pay, Google Pay, Link)"
 
-#: includes/features/class-security-headers.php:203
+#: includes/features/class-security-headers.php:229
 msgid ""
 "Visitor location (store locator, \"near me\" search, map with \"my "
 "location\")"
@@ -3935,21 +3935,21 @@ msgstr ""
 "Місцезнаходження відвідувача (пошук магазинів, пошук «поруч зі мною», карта "
 "з «моє місцезнаходження»)"
 
-#: includes/features/class-security-headers.php:204
+#: includes/features/class-security-headers.php:230
 msgid "Camera and microphone (video calls, recording in the browser)"
 msgstr "Камера та мікрофон (відеодзвінки, запис у браузері)"
 
 #. translators: %s: plugin names.
-#: includes/features/class-security-headers.php:212
+#: includes/features/class-security-headers.php:238
 #, php-format
 msgid "Found: %s."
 msgstr "Знайдено: %s."
 
-#: includes/features/class-security-headers.php:221
+#: includes/features/class-security-headers.php:247
 msgid "What does your site use?"
 msgstr "Що використовує ваш сайт?"
 
-#: includes/features/class-security-headers.php:222
+#: includes/features/class-security-headers.php:248
 msgid ""
 "Permissions-Policy turns off what is not ticked. Boxes for plugins found on "
 "this site are ticked by default."
@@ -3957,8 +3957,18 @@ msgstr ""
 "Permissions-Policy вимикає все, що не позначено. Пункти для плагінів, "
 "знайдених на цьому сайті, позначені за замовчуванням."
 
+#. translators: %s: header names, for example "X-Frame-Options, Strict-Transport-Security".
+#: includes/features/class-security-headers.php:262
+#, php-format
+msgid ""
+"The home page sends these headers twice: %s. Another plugin, the theme or "
+"the server sends them too. Same values do no harm; two different values "
+"(HSTS, X-Frame-Options) leave the browser to pick one. Turn the same headers "
+"off in the other place or turn this setting off."
+msgstr "Головна сторінка надсилає ці заголовки двічі: %s. Їх надсилає ще інший плагін, тема або сервер. Однакові значення не шкодять; якщо значення різні (HSTS, X-Frame-Options), браузер сам вибирає одне з них. Вимкніть ці заголовки в іншому місці або вимкніть це налаштування."
+
 #. translators: %s: plugin names.
-#: includes/features/class-security-headers.php:237
+#: includes/features/class-security-headers.php:268
 #, php-format
 msgid ""
 "%s may need a feature you left unticked below. Tick it if that part of the "

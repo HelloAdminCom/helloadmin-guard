@@ -4,6 +4,8 @@ All notable changes to this project are documented here. Versions follow [Semant
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-14
+
 ### Added
 - Security headers: the check counts how many times each security header comes on the home page and the card warns when one comes twice (another plugin, the theme or the server sends it too), naming the headers. Found by the compatibility test site: with Headers Security Advanced & HSTS WP the home page sent HSTS, X-Frame-Options and X-Content-Type-Options twice, with SG Security X-Content-Type-Options twice; on the test site WPForms doubles Permissions-Policy.
 
