@@ -124,6 +124,8 @@
 	font-size: 12px;
 	line-height: 1.6;
 }
+/* wp-admin styles every <code> (padding + grey background): inside the block that drew a box per line and moved line 1. */
+.hag-rules pre code { padding: 0; margin: 0; background: none; font-size: inherit; }
 .hag-toggle input:disabled + .hag-switch { opacity: 0.4; }
 
 /* Welcome message: part of the page, not a popup. <details> folds it into one line. */
