@@ -546,7 +546,12 @@ class Checksums extends Feature {
 			return array();
 		}
 		$files = array();
-		$walk  = new \RecursiveIteratorIterator( new \RecursiveDirectoryIterator( $dir, \FilesystemIterator::SKIP_DOTS ) );
+		try {
+			// CATCH_GET_CHILD: a subfolder that cannot be read is skipped, not the end of the whole check.
+			$walk = new \RecursiveIteratorIterator( new \RecursiveDirectoryIterator( $dir, \FilesystemIterator::SKIP_DOTS ), \RecursiveIteratorIterator::LEAVES_ONLY, \RecursiveIteratorIterator::CATCH_GET_CHILD );
+		} catch ( \UnexpectedValueException $e ) {
+			return array();
+		}
 		foreach ( $walk as $item ) {
 			/**
 			 * One file of the folder.
@@ -571,6 +576,9 @@ class Checksums extends Feature {
 		$keys = array();
 		if ( ! empty( $result['stuck'] ) ) {
 			$keys[ 'stuck:' . (int) $result['stuck'] ] = 1;
+		}
+		if ( isset( $result['core'] ) && empty( $result['core']['ok'] ) ) {
+			$keys[ 'core:unchecked:' . ( isset( $result['version'] ) ? (string) $result['version'] : '' ) ] = 1;
 		}
 		$groups = array( 'core' => isset( $result['core'] ) ? $result['core'] : array() );
 		foreach ( isset( $result['plugins'] ) ? (array) $result['plugins'] : array() as $file => $res ) {
@@ -603,7 +611,8 @@ class Checksums extends Feature {
 		if ( ! self::claim_list( self::LIST_OPTION, $now ) ) {
 			return; // A parallel run stored this result first and sends the e-mail.
 		}
-		$new = $bad ? array() : array_diff_key( $now, $known );
+		// A list changed or deleted outside the plugin must not silence the alert: then every finding counts as new.
+		$new = $bad ? $now : array_diff_key( $now, $known );
 		if ( ! $first && ! $new ) {
 			return; // Findings went away (files repaired): nothing to warn about.
 		}
@@ -804,6 +813,8 @@ class Checksums extends Feature {
 
 		if ( $first && ! $found ) {
 			$subject = __( 'File check is on: all files match', 'helloadmin-guard' );
+		} elseif ( empty( $core['ok'] ) && 1 === count( $found ) ) {
+			$subject = __( 'File check: the WordPress files could not be checked', 'helloadmin-guard' );
 		} elseif ( ! empty( $result['stuck'] ) ) {
 			$subject = __( 'An update stopped: the site is in maintenance mode', 'helloadmin-guard' );
 		} else {

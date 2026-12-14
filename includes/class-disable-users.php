@@ -47,6 +47,24 @@ class Disable_Users {
 		add_filter( 'manage_users_columns', array( __CLASS__, 'column' ) );
 		add_filter( 'manage_users_custom_column', array( __CLASS__, 'column_value' ), 10, 3 );
 		add_action( 'admin_notices', array( __CLASS__, 'notice' ) );
+		add_action( 'validate_password_reset', array( __CLASS__, 'refuse_reset' ), 10, 2 );
+		// Network Admin → Users on multisite.
+		add_filter( 'ms_user_row_actions', array( __CLASS__, 'row_action' ), 10, 2 );
+		add_filter( 'wpmu_users_columns', array( __CLASS__, 'column' ) );
+		add_action( 'network_admin_notices', array( __CLASS__, 'notice' ) );
+	}
+
+	/**
+	 * A reset link mailed before the login was turned off does not set a new password either.
+	 *
+	 * @param \WP_Error               $errors Errors of the reset form.
+	 * @param \WP_User|\WP_Error|null $user   User of the link.
+	 * @return void
+	 */
+	public static function refuse_reset( $errors, $user ) {
+		if ( $user instanceof \WP_User && self::is_disabled( $user->ID ) ) {
+			$errors->add( 'helloadmin_guard_disabled', __( 'This account is turned off. Ask the site administrator.', 'helloadmin-guard' ) );
+		}
 	}
 
 	/**
@@ -152,6 +170,10 @@ class Disable_Users {
 				)
 			);
 			\WP_Session_Tokens::get_instance( $id )->destroy_all();
+			// Reset links mailed before stop working.
+			global $wpdb;
+			$wpdb->update( $wpdb->users, array( 'user_activation_key' => '' ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- no API clears the reset key.
+			clean_user_cache( $id );
 			$done = 'off';
 		} else {
 			delete_user_meta( $id, self::META );

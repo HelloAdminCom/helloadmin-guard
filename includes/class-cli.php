@@ -606,6 +606,9 @@ class Cli {
 			}
 			$count = Features\Limit_Login::unlock_all();
 			\WP_CLI::success( sprintf( 'Lockouts ended. Addresses cleared: %d. The strict mode lock is off too.', $count ) );
+			if ( wp_using_ext_object_cache() ) {
+				\WP_CLI::warning( 'This site keeps transients in an object cache (Redis, Memcached): the lockouts of single addresses are there and cannot be listed. End them one by one: wp helloadmin-guard unlock <ip>.' );
+			}
 			return;
 		}
 		if ( ! $args ) {

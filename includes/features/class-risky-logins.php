@@ -211,9 +211,10 @@ class Risky_Logins extends Feature {
 	public static function found() {
 		$ids = get_users(
 			array(
-				'role'   => 'administrator',
-				'fields' => 'ID',
-				'number' => 200,
+				// Administrators, and custom roles with the same powers.
+				'capability__in' => array( 'manage_options', 'edit_users', 'promote_users' ),
+				'fields'         => 'ID',
+				'number'         => 200,
 			)
 		);
 		if ( is_multisite() ) {
@@ -321,7 +322,7 @@ class Risky_Logins extends Feature {
 		if ( '' === $login || sanitize_user( $login, true ) !== $login || strlen( $login ) > 60 ) {
 			return new \WP_Error( 'bad_login', __( 'Use 3 to 60 Latin letters, digits and the signs _ . - @ only.', 'helloadmin-guard' ) );
 		}
-		if ( strlen( $login ) < 3 ) {
+		if ( strlen( $login ) < 3 || ! preg_match( '/[a-z0-9]/i', $login ) ) {
 			return new \WP_Error( 'bad_login', __( 'Use 3 to 60 Latin letters, digits and the signs _ . - @ only.', 'helloadmin-guard' ) );
 		}
 		if ( '' !== self::why( $login ) ) {
@@ -341,10 +342,11 @@ class Risky_Logins extends Feature {
 				$try = $slug . '-' . $n;
 				++$n;
 			}
-			$data['user_nicename'] = $try;
+			$data['user_nicename'] = '' !== $slug ? $try : 'user-' . $id;
 		}
 		$wpdb->update( $wpdb->users, $data, array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- WordPress has no function that changes a login.
 		clean_user_cache( $user );
+		\HelloAdmin\Guard\User_Names::forget();
 		if ( is_multisite() && is_super_admin( $id ) ) {
 			$admins = (array) get_site_option( 'site_admins', array() );
 			$key    = array_search( $old, $admins, true );

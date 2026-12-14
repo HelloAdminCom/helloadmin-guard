@@ -126,6 +126,7 @@ final class Plugin {
 			( new Emergency() )->register();
 			( new User_Names() )->register();
 			Features\Risky_Logins::register();
+			Features\Outgoing::register();
 			Pause::register();
 			Transfer::register();
 		}

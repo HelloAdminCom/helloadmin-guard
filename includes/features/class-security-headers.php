@@ -258,8 +258,14 @@ class Security_Headers extends Feature {
 		$warnings = array();
 		$twice    = get_option( self::DUP_OPTION, array() );
 		if ( is_array( $twice ) && $twice ) {
-			/* translators: %s: header names, for example "X-Frame-Options, Strict-Transport-Security". */
-			$warnings[] = sprintf( __( 'The home page sends these headers twice: %s. Another plugin, the theme or the server sends them too. Same values do no harm; two different values (HSTS, X-Frame-Options) leave the browser to pick one. Turn the same headers off in the other place or turn this setting off.', 'helloadmin-guard' ), implode( ', ', array_map( 'strval', $twice ) ) );
+			$names = implode( ', ', array_map( 'strval', $twice ) );
+			if ( \HelloAdmin\Guard\Plugin::instance()->settings()->is_enabled( $this->id() ) ) {
+				/* translators: %s: header names, for example "X-Frame-Options, Strict-Transport-Security". */
+				$warnings[] = sprintf( __( 'The home page sends these headers twice: %s. Another plugin, the theme or the server sends them too. Same values do no harm; two different values (HSTS, X-Frame-Options) leave the browser to pick one. Turn the same headers off in the other place or turn this setting off.', 'helloadmin-guard' ), $names );
+			} else {
+				/* translators: %s: header names, for example "X-Frame-Options, Strict-Transport-Security". */
+				$warnings[] = sprintf( __( 'The home page sends these headers twice: %s. Two other places send them (plugins, the theme or the server); this setting is off. Same values do no harm; two different values leave the browser to pick one. Keep them in one place only.', 'helloadmin-guard' ), $names );
+			}
 		}
 		foreach ( array_keys( self::USES ) as $field ) {
 			$found = self::detected( $field );

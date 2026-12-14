@@ -132,7 +132,15 @@ class Outgoing extends Feature {
 		add_filter( 'pre_http_request', array( $this, 'start' ), PHP_INT_MAX, 3 );
 		add_action( 'http_api_debug', array( $this, 'finish' ), 10, 5 );
 		add_action( 'shutdown', array( $this, 'save' ) );
-		add_action( 'admin_post_' . self::ACTION, array( $this, 'clear' ) );
+	}
+
+	/**
+	 * Hooks "Clear the list" also while the setting is off: the list stays after it is turned off.
+	 *
+	 * @return void
+	 */
+	public static function register() {
+		add_action( 'admin_post_' . self::ACTION, array( __CLASS__, 'clear' ) );
 	}
 
 	/**
@@ -385,7 +393,7 @@ class Outgoing extends Feature {
 	 * @return void
 	 */
 	public function render_head() {
-		if ( false === has_action( 'admin_post_' . self::ACTION, array( $this, 'clear' ) ) ) {
+		if ( ! \HelloAdmin\Guard\Plugin::instance()->settings()->is_enabled( $this->id() ) ) {
 			return;
 		}
 		$stored = get_option( self::OPTION );
@@ -470,13 +478,12 @@ class Outgoing extends Feature {
 	 *
 	 * @return void
 	 */
-	public function clear() {
+	public static function clear() {
 		if ( ! ( is_multisite() ? is_super_admin() : current_user_can( 'manage_options' ) ) ) {
 			wp_die( esc_html__( 'Sorry, you are not allowed to do this.', 'helloadmin-guard' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( self::ACTION );
 		delete_option( self::OPTION );
-		$this->seen = array();
 		wp_safe_redirect( add_query_arg( array( 'page' => Admin_Page::SLUG ), admin_url( 'admin.php' ) ) . '#hag-outgoing' );
 		exit;
 	}

@@ -102,11 +102,13 @@ class Settings {
 	/**
 	 * Builds a clean option value from the submitted form. Unknown keys are dropped.
 	 *
-	 * @param mixed     $input    Raw $_POST data for the option.
-	 * @param Feature[] $features Registered features.
+	 * @param mixed     $input     Raw $_POST data for the option.
+	 * @param Feature[] $features  Registered features.
+	 * @param bool      $from_file The input is an imported file that replaces everything: fields kept for plugins that
+	 *                             are not on the site now come from the file, not from the settings stored here.
 	 * @return array{enabled: array<string, bool>, fields: array<string, array<string, string>>}
 	 */
-	public static function sanitize( $input, array $features ) {
+	public static function sanitize( $input, array $features, $from_file = false ) {
 		$input  = is_array( $input ) ? $input : array();
 		$clean  = array(
 			'enabled' => array(),
@@ -129,6 +131,9 @@ class Settings {
 				$clean['fields'][ $id ][ $name ] = $feature->sanitize_field( $name, $value );
 			}
 			$saved = isset( $stored[ $id ] ) && is_array( $stored[ $id ] ) ? $stored[ $id ] : array();
+			if ( $from_file ) {
+				$saved = isset( $input['fields'][ $id ] ) && is_array( $input['fields'][ $id ] ) ? array_filter( $input['fields'][ $id ], 'is_scalar' ) : array();
+			}
 			foreach ( $saved as $name => $value ) {
 				if ( ! isset( $clean['fields'][ $id ][ $name ] ) && $feature->keeps_unlisted_field( (string) $name ) ) {
 					$clean['fields'][ $id ][ $name ] = $feature->sanitize_field( (string) $name, $value );

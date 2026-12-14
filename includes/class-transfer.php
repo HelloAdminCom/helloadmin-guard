@@ -174,7 +174,7 @@ class Transfer {
 		}
 		// Checked above: the field's own check would refuse "" and say so, and keep the old address over a new one.
 		unset( $input['fields']['login_url'] );
-		$clean = Settings::sanitize( $input, $features );
+		$clean = Settings::sanitize( $input, $features, true );
 		// No address: the setting is off; the field keeps this site's address (or a new random one), so the next save
 		// does not refuse an empty one.
 		$clean['fields']['login_url']['slug'] = '' !== $slug ? $slug : self::suggested_slug();

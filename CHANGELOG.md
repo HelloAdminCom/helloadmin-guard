@@ -4,6 +4,15 @@ All notable changes to this project are documented here. Versions follow [Semant
 
 ## [Unreleased]
 
+### Fixed (outside review 14.12)
+- File check: a stored e-mail list changed or deleted outside the plugin no longer silences the alert (every finding counts as new); WordPress files that could not be checked (no checksums from WordPress.org) are a finding with their own e-mail subject; a folder that cannot be read is skipped instead of stopping the check.
+- "Clear the list" of the outgoing requests works while the setting is off.
+- Rename of an easy login: a login made only of signs (..., ___) is refused (the author address would be empty); the "Hide user names" list forgets the old login at once; custom roles with administrator powers are listed too.
+- Settings import: fields of plugins that are not on the site yet (REST "open" boxes) come from the file, not from the settings stored on the site.
+- Turned-off login: reset links mailed before stop working, the reset form refuses them; row action and column on Network Admin → Users.
+- Security headers: when this setting is off, the doubled-headers warning no longer says to turn it off.
+- WP-CLI unlock --all: a warning when the site keeps transients in an object cache, where single-address lockouts cannot be listed.
+
 ### Added
 - Turn off the login of one user without deleting the account: Users → row action "Turn off login" / "Turn on login", a "Login" column shows "Turned off <date>". A turned-off user is no user for WordPress (determine_current_user at the end of the chain gives 0: login cookies, application passwords, REST and XML-RPC logins made before stop working), the login form says the account is turned off, password reset is refused, every open session ends at once. Not for yourself or a super admin. Stays in force while the plugin is paused.
 - Log in with the e-mail address only (Login tab): the login form, XML-RPC and REST basic logins accept the e-mail address, not the login; the form label says "Email address". The card lists administrators (and super admins) whose login is easy to guess (admin, administrator and 20+ others, also with digits at the end, the site name, the domain) with a "Rename" button each: WordPress cannot change a login. Rename checks the new login (allowed characters, not easy, not taken), moves the author address made from the old login, updates the super admin list on multisite, and keeps the current user logged in.
