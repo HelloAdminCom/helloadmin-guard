@@ -132,6 +132,90 @@ class Outgoing extends Feature {
 		add_filter( 'pre_http_request', array( $this, 'start' ), PHP_INT_MAX, 3 );
 		add_action( 'http_api_debug', array( $this, 'finish' ), 10, 5 );
 		add_action( 'shutdown', array( $this, 'save' ) );
+		if ( '1' === $this->value( 'strict_tls' ) ) {
+			add_filter( 'http_request_args', array( __CLASS__, 'verify_certificate' ), PHP_INT_MAX, 2 );
+			add_filter( 'pre_http_request', array( __CLASS__, 'upgrade_http' ), PHP_INT_MAX - 1, 3 );
+		}
+	}
+
+	/**
+	 * The switch under the list.
+	 *
+	 * @return array<string, array<string, string>>
+	 */
+	public function fields() {
+		$unsafe = 0;
+		foreach ( self::stored() as $entry ) {
+			if ( ( ! empty( $entry['http'] ) || ! empty( $entry['noverify'] ) ) && ! self::is_local( $entry['host'] ) ) {
+				++$unsafe;
+			}
+		}
+		return array(
+			'strict_tls' => array(
+				'label'       => __( 'Require verified HTTPS for outside servers', 'helloadmin-guard' ),
+				'type'        => 'checkbox',
+				'default'     => '0',
+				'description' => __( 'Every request to an outside server goes over HTTPS with the certificate checked: a plugin that turned the check off gets it back, an http:// address is sent as https://. A server without a valid certificate then gives no answer, and that plugin may lose its updates, licence or news. This site, localhost and local network addresses are left as they are.', 'helloadmin-guard' ) . ' ' . sprintf( /* translators: %d: number of rows in the list. */ _n( 'Rows in the list above that this changes: %d.', 'Rows in the list above that this changes: %d.', $unsafe, 'helloadmin-guard' ), $unsafe ),
+			),
+		);
+	}
+
+	/**
+	 * A box is either ticked or not.
+	 *
+	 * @param string $field Field name.
+	 * @param mixed  $value Raw value.
+	 * @return string
+	 */
+	public function sanitize_field( $field, $value ) {
+		unset( $field );
+		return empty( $value ) ? '0' : '1';
+	}
+
+	/**
+	 * Whether a server is this site or a local address, where a checked certificate cannot be expected.
+	 *
+	 * @param string $host Server name.
+	 * @return bool
+	 */
+	private static function is_local( $host ) {
+		$host = strtolower( trim( (string) $host, '[]' ) );
+		if ( self::is_this_site( $host ) || 'localhost' === $host || preg_match( '/\.(localhost|local|test|internal|lan)$/', $host ) ) {
+			return true;
+		}
+		// An IP address in a private or reserved range (127.0.0.1, 10.x, 192.168.x, ::1).
+		return false !== filter_var( $host, FILTER_VALIDATE_IP ) && false === filter_var( $host, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE );
+	}
+
+	/**
+	 * Turns the certificate check back on for an outside server.
+	 *
+	 * @param array<string, mixed> $args Request arguments.
+	 * @param string               $url  Address.
+	 * @return array<string, mixed>
+	 */
+	public static function verify_certificate( $args, $url ) {
+		if ( ! self::is_local( (string) wp_parse_url( (string) $url, PHP_URL_HOST ) ) ) {
+			$args['sslverify'] = true;
+		}
+		return $args;
+	}
+
+	/**
+	 * Sends an http:// request to an outside server as https:// (the request goes through WordPress again, with
+	 * the certificate checked).
+	 *
+	 * @param false|array<string, mixed>|\WP_Error $pre  Answer of earlier filters, false to go on.
+	 * @param array<string, mixed>                 $args Request arguments.
+	 * @param string                               $url  Address.
+	 * @return false|array<string, mixed>|\WP_Error
+	 */
+	public static function upgrade_http( $pre, $args, $url ) {
+		$url = (string) $url;
+		if ( false !== $pre || 0 !== stripos( $url, 'http://' ) || self::is_local( (string) wp_parse_url( $url, PHP_URL_HOST ) ) ) {
+			return $pre;
+		}
+		return wp_remote_request( 'https://' . substr( $url, 7 ), $args );
 	}
 
 	/**
@@ -437,7 +521,7 @@ class Outgoing extends Feature {
 		$unsafe = array();
 		foreach ( $list as $entry ) {
 			$hosts[ $entry['host'] ] = true;
-			if ( ( ! empty( $entry['http'] ) || ! empty( $entry['noverify'] ) ) && ! self::is_this_site( $entry['host'] ) ) {
+			if ( ( ! empty( $entry['http'] ) || ! empty( $entry['noverify'] ) ) && ! self::is_local( $entry['host'] ) ) {
 				$unsafe[] = $entry['host'] . ' (' . self::who_name( $entry['who'] ) . ')';
 			}
 			$on_admin = ( isset( $entry['where']['admin'] ) ? (int) $entry['where']['admin'] : 0 ) + ( isset( $entry['where']['ajax'] ) ? (int) $entry['where']['ajax'] : 0 );

@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/"
 "issues\n"
-"POT-Creation-Date: 2026-12-14T22:00:42+02:00\n"
+"POT-Creation-Date: 2026-12-14T22:12:38+02:00\n"
 "PO-Revision-Date: 2026-11-19 10:00+0200\n"
 "Last-Translator: HelloAdmin\n"
 "Language-Team: \n"
@@ -389,7 +389,7 @@ msgstr "Отключить вход"
 #: includes/class-pause.php:353 includes/class-transfer.php:215
 #: includes/class-user-names.php:93 includes/class-user-names.php:367
 #: includes/features/class-checksums.php:247
-#: includes/features/class-outgoing.php:522
+#: includes/features/class-outgoing.php:606
 #: includes/features/class-risky-logins.php:375
 #: includes/features/class-risky-logins.php:398
 msgid "Sorry, you are not allowed to do this."
@@ -3972,70 +3972,97 @@ msgstr ""
 "Выключите эту настройку и сохраните. Список остаётся, пока вы его не "
 "очистите."
 
-#: includes/features/class-outgoing.php:334
+#: includes/features/class-outgoing.php:155
+msgid "Require verified HTTPS for outside servers"
+msgstr "Требовать проверенный HTTPS для внешних серверов"
+
+#: includes/features/class-outgoing.php:158
+msgid ""
+"Every request to an outside server goes over HTTPS with the certificate "
+"checked: a plugin that turned the check off gets it back, an http:// address "
+"is sent as https://. A server without a valid certificate then gives no "
+"answer, and that plugin may lose its updates, licence or news. This site, "
+"localhost and local network addresses are left as they are."
+msgstr ""
+"Каждый запрос к внешнему серверу идёт по HTTPS с проверкой сертификата: "
+"плагину, который отключил проверку, её возвращают, адрес http:// "
+"отправляется как https://. Сервер без действительного сертификата тогда не "
+"отвечает, и этот плагин может потерять обновления, лицензию или новости. "
+"Этот сайт, localhost и адреса локальной сети остаются как есть."
+
+#. translators: %d: number of rows in the list.
+#: includes/features/class-outgoing.php:158
+#, php-format
+msgid "Rows in the list above that this changes: %d."
+msgid_plural "Rows in the list above that this changes: %d."
+msgstr[0] "Строк в списке выше, которые это изменит: %d."
+msgstr[1] "Строк в списке выше, которые это изменит: %d."
+msgstr[2] "Строк в списке выше, которые это изменит: %d."
+
+#: includes/features/class-outgoing.php:418
 msgid "WordPress"
 msgstr "WordPress"
 
 #. translators: %s: theme name.
-#: includes/features/class-outgoing.php:351
+#: includes/features/class-outgoing.php:435
 #, php-format
 msgid "theme %s"
 msgstr "тема %s"
 
 #. translators: %s: file name of a must-use plugin.
-#: includes/features/class-outgoing.php:354
+#: includes/features/class-outgoing.php:438
 #, php-format
 msgid "must-use plugin %s"
 msgstr "must-use плагин %s"
 
 #. translators: %d: number of requests.
-#: includes/features/class-outgoing.php:378
+#: includes/features/class-outgoing.php:462
 #, php-format
 msgid "HTTP, not encrypted: %d"
 msgstr "HTTP, без шифрования: %d"
 
 #. translators: %d: number of requests.
-#: includes/features/class-outgoing.php:382
+#: includes/features/class-outgoing.php:466
 #, php-format
 msgid "HTTPS without the certificate check: %d"
 msgstr "HTTPS без проверки сертификата: %d"
 
-#: includes/features/class-outgoing.php:384
+#: includes/features/class-outgoing.php:468
 msgid "HTTPS, certificate checked"
 msgstr "HTTPS, сертификат проверен"
 
-#: includes/features/class-outgoing.php:405
+#: includes/features/class-outgoing.php:489
 msgid "admin pages"
 msgstr "страницы админки"
 
-#: includes/features/class-outgoing.php:406
+#: includes/features/class-outgoing.php:490
 msgid "admin AJAX"
 msgstr "AJAX админки"
 
-#: includes/features/class-outgoing.php:407
+#: includes/features/class-outgoing.php:491
 msgid "background (WP-Cron)"
 msgstr "фон (WP-Cron)"
 
-#: includes/features/class-outgoing.php:408
+#: includes/features/class-outgoing.php:492
 msgid "REST API"
 msgstr "REST API"
 
-#: includes/features/class-outgoing.php:409
+#: includes/features/class-outgoing.php:493
 msgid "WP-CLI"
 msgstr "WP-CLI"
 
-#: includes/features/class-outgoing.php:410
+#: includes/features/class-outgoing.php:494
 msgid "site pages"
 msgstr "страницы сайта"
 
-#: includes/features/class-outgoing.php:432
+#: includes/features/class-outgoing.php:516
 msgid "No outside requests noted yet. Open a few admin pages and come back."
 msgstr ""
 "Внешних запросов пока не замечено. Откройте несколько страниц админки и "
 "вернитесь."
 
 #. translators: 1: date and time, 2: number of servers.
-#: includes/features/class-outgoing.php:456
+#: includes/features/class-outgoing.php:540
 #, php-format
 msgid "Since %1$s the site contacted %2$d server."
 msgid_plural "Since %1$s the site contacted %2$d servers."
@@ -4043,7 +4070,7 @@ msgstr[0] "С %1$s сайт обращался к %2$d серверу."
 msgstr[1] "С %1$s сайт обращался к %2$d серверам."
 msgstr[2] "С %1$s сайт обращался к %2$d серверам."
 
-#: includes/features/class-outgoing.php:460
+#: includes/features/class-outgoing.php:544
 msgid ""
 "Without proof that the server is the one named (no HTTPS or no certificate "
 "check):"
@@ -4052,41 +4079,41 @@ msgstr ""
 "сертификата):"
 
 #. translators: 1: server name, 2: plugin or theme name, 3: number of requests, 4: average time in milliseconds.
-#: includes/features/class-outgoing.php:467
+#: includes/features/class-outgoing.php:551
 #, php-format
 msgid "%1$s (%2$s, %3$d on admin pages, %4$d ms each)"
 msgstr "%1$s (%2$s, %3$d на страницах админки, по %4$d мс)"
 
-#: includes/features/class-outgoing.php:469
+#: includes/features/class-outgoing.php:553
 msgid "Called from admin pages, not WordPress.org:"
 msgstr "Запросы со страниц админки, не к WordPress.org:"
 
-#: includes/features/class-outgoing.php:491
+#: includes/features/class-outgoing.php:575
 msgid "Server"
 msgstr "Сервер"
 
-#: includes/features/class-outgoing.php:491
+#: includes/features/class-outgoing.php:575
 msgid "Plugin"
 msgstr "Плагин"
 
-#: includes/features/class-outgoing.php:491
+#: includes/features/class-outgoing.php:575
 msgid "Where"
 msgstr "Где"
 
-#: includes/features/class-outgoing.php:491
+#: includes/features/class-outgoing.php:575
 msgid "Average / longest"
 msgstr "Среднее / самое долгое"
 
-#: includes/features/class-outgoing.php:491
+#: includes/features/class-outgoing.php:575
 msgid "Connection"
 msgstr "Соединение"
 
-#: includes/features/class-outgoing.php:491
+#: includes/features/class-outgoing.php:575
 msgid "Last"
 msgstr "Последний"
 
 #. translators: %d: failed requests.
-#: includes/features/class-outgoing.php:496
+#: includes/features/class-outgoing.php:580
 #, php-format
 msgid "(%d failed)"
 msgid_plural "(%d failed)"
@@ -4094,17 +4121,17 @@ msgstr[0] "(%d с ошибкой)"
 msgstr[1] "(%d с ошибкой)"
 msgstr[2] "(%d с ошибкой)"
 
-#: includes/features/class-outgoing.php:499
+#: includes/features/class-outgoing.php:583
 msgid "(this site)"
 msgstr "(этот сайт)"
 
 #. translators: 1: average time, 2: longest time, in milliseconds.
-#: includes/features/class-outgoing.php:502
+#: includes/features/class-outgoing.php:586
 #, php-format
 msgid "%1$d / %2$d ms"
 msgstr "%1$d / %2$d мс"
 
-#: includes/features/class-outgoing.php:511
+#: includes/features/class-outgoing.php:595
 msgid "Clear the list"
 msgstr "Очистить список"
 
