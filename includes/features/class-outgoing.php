@@ -49,7 +49,7 @@ class Outgoing extends Feature {
 	/**
 	 * Requests of this page load: "host|who" => entry.
 	 *
-	 * @var array<string, array{host: string, who: string, where: array<string, int>, count: int, ms: int, max: int, errors: int, last: int}>
+	 * @var array<string, array{host: string, who: string, where: array<string, int>, count: int, ms: int, max: int, errors: int, last: int, http?: int, noverify?: int}>
 	 */
 	private $seen = array();
 
@@ -71,14 +71,14 @@ class Outgoing extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function what() {
-		return __( 'Plugins and themes call their own servers: for updates and licences, but also for banners, news and statistics, and some do it on every admin page, which makes the admin area slow and tells them about your site. This setting lists every server the site contacts through WordPress, with the plugin, theme or WordPress itself that made the request, where it happened (admin pages, background tasks, site pages), how often and how long it took. Only the server name is kept, never the address path or data. Nothing is blocked.', 'helloadmin-guard' );
+		return __( 'Plugins and themes call their own servers: for updates and licences, but also for banners, news and statistics, and some do it on every admin page, which makes the admin area slow; with each request they also learn the site address and the WordPress version. This setting lists every server the site contacts through WordPress, with the plugin, theme or WordPress itself that made the request, where it happened (admin pages, background tasks, site pages), how often, how long it took and whether the connection proves the server is the one named (HTTPS with the certificate checked). Only the server name is kept, never the address path or data. Nothing is blocked.', 'helloadmin-guard' );
 	}
 
 	/**
 	 * {@inheritDoc}
 	 */
 	public function may_break() {
-		return __( 'Nothing: requests are only counted. Requests a plugin makes without the WordPress HTTP functions are not seen.', 'helloadmin-guard' );
+		return __( 'None: the requests are only counted. Requests a plugin makes without the WordPress HTTP functions are not shown.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -170,7 +170,7 @@ class Outgoing extends Feature {
 	 * @return void
 	 */
 	public function finish( $response, $context, $transport, $args, $url ) {
-		unset( $context, $transport, $args );
+		unset( $context, $transport );
 		$url = (string) $url;
 		if ( empty( $this->starts[ $url ] ) ) {
 			return; // Answered by a filter, nothing went out.
@@ -184,14 +184,16 @@ class Outgoing extends Feature {
 		$key = $host . '|' . $who;
 		if ( ! isset( $this->seen[ $key ] ) ) {
 			$this->seen[ $key ] = array(
-				'host'   => $host,
-				'who'    => $who,
-				'where'  => array(),
-				'count'  => 0,
-				'ms'     => 0,
-				'max'    => 0,
-				'errors' => 0,
-				'last'   => 0,
+				'host'     => $host,
+				'who'      => $who,
+				'where'    => array(),
+				'count'    => 0,
+				'ms'       => 0,
+				'max'      => 0,
+				'errors'   => 0,
+				'http'     => 0,
+				'noverify' => 0,
+				'last'     => 0,
 			);
 		}
 		$where                    = self::where();
@@ -201,7 +203,13 @@ class Outgoing extends Feature {
 		$entry['ms']             += $ms;
 		$entry['max']             = max( $entry['max'], $ms );
 		$entry['errors']         += is_wp_error( $response ) ? 1 : 0;
-		$entry['last']            = time();
+		// The server proves its name only over HTTPS with the certificate checked: else anyone on the way can answer.
+		if ( 'https' !== strtolower( (string) wp_parse_url( $url, PHP_URL_SCHEME ) ) ) {
+			$entry['http'] += 1;
+		} elseif ( is_array( $args ) && isset( $args['sslverify'] ) && ! $args['sslverify'] ) {
+			$entry['noverify'] += 1;
+		}
+		$entry['last'] = time();
 		unset( $entry );
 	}
 
@@ -224,12 +232,14 @@ class Outgoing extends Feature {
 			foreach ( $new['where'] as $where => $n ) {
 				$old['where'][ $where ] = ( isset( $old['where'][ $where ] ) ? (int) $old['where'][ $where ] : 0 ) + $n;
 			}
-			$old['count']  += $new['count'];
-			$old['ms']     += $new['ms'];
-			$old['max']     = max( (int) $old['max'], $new['max'] );
-			$old['errors'] += $new['errors'];
-			$old['last']    = $new['last'];
-			$list[ $key ]   = $old;
+			$old['count']   += $new['count'];
+			$old['ms']      += $new['ms'];
+			$old['max']      = max( (int) $old['max'], $new['max'] );
+			$old['errors']  += $new['errors'];
+			$old['http']     = ( isset( $old['http'] ) ? (int) $old['http'] : 0 ) + $new['http'];
+			$old['noverify'] = ( isset( $old['noverify'] ) ? (int) $old['noverify'] : 0 ) + $new['noverify'];
+			$old['last']     = $new['last'];
+			$list[ $key ]    = $old;
 		}
 		if ( count( $list ) > self::MAX ) {
 			uasort(
@@ -256,7 +266,7 @@ class Outgoing extends Feature {
 	/**
 	 * The stored list.
 	 *
-	 * @return array<string, array{host: string, who: string, where: array<string, int>, count: int, ms: int, max: int, errors: int, last: int}>
+	 * @return array<string, array{host: string, who: string, where: array<string, int>, count: int, ms: int, max: int, errors: int, last: int, http?: int, noverify?: int}>
 	 */
 	private static function stored() {
 		$stored = get_option( self::OPTION );
@@ -355,6 +365,26 @@ class Outgoing extends Feature {
 	}
 
 	/**
+	 * How the connections went: whether they prove the server is the one named.
+	 *
+	 * @param array<string, mixed> $entry List entry.
+	 * @return string
+	 */
+	private static function connection( array $entry ) {
+		$http     = isset( $entry['http'] ) ? (int) $entry['http'] : 0;
+		$noverify = isset( $entry['noverify'] ) ? (int) $entry['noverify'] : 0;
+		if ( $http ) {
+			/* translators: %d: number of requests. */
+			return sprintf( __( 'HTTP, not encrypted: %d', 'helloadmin-guard' ), $http );
+		}
+		if ( $noverify ) {
+			/* translators: %d: number of requests. */
+			return sprintf( __( 'HTTPS without the certificate check: %d', 'helloadmin-guard' ), $noverify );
+		}
+		return __( 'HTTPS, certificate checked', 'helloadmin-guard' );
+	}
+
+	/**
 	 * Whether a server is this site itself (WP-Cron, Site Health and other loopback requests).
 	 *
 	 * @param string $host Server name.
@@ -402,11 +432,15 @@ class Outgoing extends Feature {
 			printf( '<div class="hag-check-result"><p class="hag-check-none">%s</p></div>', esc_html__( 'No outside requests noted yet. Open a few admin pages and come back.', 'helloadmin-guard' ) );
 			return;
 		}
-		$hosts = array();
-		$admin = array();
+		$hosts  = array();
+		$admin  = array();
+		$unsafe = array();
 		foreach ( $list as $entry ) {
 			$hosts[ $entry['host'] ] = true;
-			$on_admin                = ( isset( $entry['where']['admin'] ) ? (int) $entry['where']['admin'] : 0 ) + ( isset( $entry['where']['ajax'] ) ? (int) $entry['where']['ajax'] : 0 );
+			if ( ( ! empty( $entry['http'] ) || ! empty( $entry['noverify'] ) ) && ! self::is_this_site( $entry['host'] ) ) {
+				$unsafe[] = $entry['host'] . ' (' . self::who_name( $entry['who'] ) . ')';
+			}
+			$on_admin = ( isset( $entry['where']['admin'] ) ? (int) $entry['where']['admin'] : 0 ) + ( isset( $entry['where']['ajax'] ) ? (int) $entry['where']['ajax'] : 0 );
 			if ( $on_admin && ! self::is_wordpress_org( $entry['host'] ) && ! self::is_this_site( $entry['host'] ) ) {
 				$admin[] = $entry + array( 'on_admin' => $on_admin );
 			}
@@ -421,6 +455,10 @@ class Outgoing extends Feature {
 		/* translators: 1: date and time, 2: number of servers. */
 		$text  = sprintf( _n( 'Since %1$s the site contacted %2$d server.', 'Since %1$s the site contacted %2$d servers.', count( $hosts ), 'helloadmin-guard' ), Mail::time( $since ), count( $hosts ) );
 		$class = 'ok';
+		if ( $unsafe ) {
+			$class = 'bad';
+			$text .= ' ' . __( 'Without proof that the server is the one named (no HTTPS or no certificate check):', 'helloadmin-guard' ) . ' ' . implode( '; ', array_slice( array_unique( $unsafe ), 0, 3 ) ) . '.';
+		}
 		if ( $admin ) {
 			$class = 'bad';
 			$top   = array();
@@ -450,18 +488,19 @@ class Outgoing extends Feature {
 			}
 		);
 		echo '<table class="widefat striped hag-outgoing"><thead><tr>';
-		foreach ( array( __( 'Server', 'helloadmin-guard' ), __( 'Who', 'helloadmin-guard' ), __( 'Where', 'helloadmin-guard' ), __( 'Average / longest', 'helloadmin-guard' ), __( 'Last', 'helloadmin-guard' ) ) as $head ) {
+		foreach ( array( __( 'Server', 'helloadmin-guard' ), __( 'Plugin', 'helloadmin-guard' ), __( 'Where', 'helloadmin-guard' ), __( 'Average / longest', 'helloadmin-guard' ), __( 'Connection', 'helloadmin-guard' ), __( 'Last', 'helloadmin-guard' ) ) as $head ) {
 			printf( '<th scope="col">%s</th>', esc_html( $head ) );
 		}
 		echo '</tr></thead><tbody>';
 		foreach ( $list as $entry ) {
 			$errors = $entry['errors'] ? ' ' . sprintf( /* translators: %d: failed requests. */ _n( '(%d failed)', '(%d failed)', $entry['errors'], 'helloadmin-guard' ), $entry['errors'] ) : '';
 			printf(
-				'<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>',
+				'<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>',
 				esc_html( $entry['host'] . ( self::is_wordpress_org( $entry['host'] ) ? ' (WordPress.org)' : ( self::is_this_site( $entry['host'] ) ? ' ' . __( '(this site)', 'helloadmin-guard' ) : '' ) ) ),
 				esc_html( self::who_name( $entry['who'] ) ),
 				esc_html( self::where_text( $entry['where'] ) . $errors ),
 				esc_html( sprintf( '%d / %d ms', (int) round( $entry['ms'] / max( 1, $entry['count'] ) ), $entry['max'] ) ),
+				esc_html( self::connection( $entry ) ),
 				esc_html( Mail::time( $entry['last'] ) )
 			);
 		}

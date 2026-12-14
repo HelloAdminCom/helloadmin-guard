@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/"
 "issues\n"
-"POT-Creation-Date: 2026-12-14T21:46:50+02:00\n"
+"POT-Creation-Date: 2026-12-14T21:58:51+02:00\n"
 "PO-Revision-Date: 2026-11-19 10:00+0200\n"
 "Last-Translator: HelloAdmin\n"
 "Language-Team: \n"
@@ -389,7 +389,7 @@ msgstr "Отключить вход"
 #: includes/class-pause.php:353 includes/class-transfer.php:215
 #: includes/class-user-names.php:93 includes/class-user-names.php:367
 #: includes/features/class-checksums.php:247
-#: includes/features/class-outgoing.php:483
+#: includes/features/class-outgoing.php:522
 #: includes/features/class-risky-logins.php:375
 #: includes/features/class-risky-logins.php:398
 msgid "Sorry, you are not allowed to do this."
@@ -3933,28 +3933,32 @@ msgstr "Показывать, к каким внешним серверам об
 msgid ""
 "Plugins and themes call their own servers: for updates and licences, but "
 "also for banners, news and statistics, and some do it on every admin page, "
-"which makes the admin area slow and tells them about your site. This setting "
-"lists every server the site contacts through WordPress, with the plugin, "
-"theme or WordPress itself that made the request, where it happened (admin "
-"pages, background tasks, site pages), how often and how long it took. Only "
-"the server name is kept, never the address path or data. Nothing is blocked."
+"which makes the admin area slow; with each request they also learn the site "
+"address and the WordPress version. This setting lists every server the site "
+"contacts through WordPress, with the plugin, theme or WordPress itself that "
+"made the request, where it happened (admin pages, background tasks, site "
+"pages), how often, how long it took and whether the connection proves the "
+"server is the one named (HTTPS with the certificate checked). Only the "
+"server name is kept, never the address path or data. Nothing is blocked."
 msgstr ""
 "Плагины и темы обращаются к своим серверам: за обновлениями и лицензиями, но "
 "также за баннерами, новостями и статистикой, а некоторые делают это на "
-"каждой странице админки, что замедляет админку и сообщает им о вашем сайте. "
-"Эта настройка показывает каждый сервер, к которому сайт обращается через "
-"WordPress: какой плагин, тема или сам WordPress сделал запрос, где это "
-"произошло (страницы админки, фоновые задачи, страницы сайта), как часто и "
-"сколько это заняло. Хранится только имя сервера, никогда не путь адреса или "
+"каждой странице админки, что замедляет админку; с каждым запросом они также "
+"узнают адрес сайта и версию WordPress. Эта настройка показывает каждый "
+"сервер, к которому сайт обращается через WordPress: какой плагин, тема или "
+"сам WordPress сделал запрос, где это произошло (страницы админки, фоновые "
+"задачи, страницы сайта), как часто, сколько это заняло и подтверждает ли "
+"соединение, что сервер именно тот, за кого себя выдаёт (HTTPS с проверкой "
+"сертификата). Хранится только имя сервера, никогда не путь адреса или "
 "данные. Ничего не блокируется."
 
 #: includes/features/class-outgoing.php:81
 msgid ""
-"Nothing: requests are only counted. Requests a plugin makes without the "
-"WordPress HTTP functions are not seen."
+"None: the requests are only counted. Requests a plugin makes without the "
+"WordPress HTTP functions are not shown."
 msgstr ""
-"Ничего: запросы только подсчитываются. Запросы, которые плагин делает без "
-"HTTP-функций WordPress, не видны."
+"Нет рисков: выполняется только подсчёт запросов. Запросы, которые плагин "
+"делает без HTTP-функций WordPress, не отображаются."
 
 #: includes/features/class-outgoing.php:88
 msgid "Turn this off and save. The list stays until you clear it."
@@ -3962,54 +3966,70 @@ msgstr ""
 "Выключите эту настройку и сохраните. Список остаётся, пока вы его не "
 "очистите."
 
-#: includes/features/class-outgoing.php:324
+#: includes/features/class-outgoing.php:334
 msgid "WordPress"
 msgstr "WordPress"
 
 #. translators: %s: theme name.
-#: includes/features/class-outgoing.php:341
+#: includes/features/class-outgoing.php:351
 #, php-format
 msgid "theme %s"
 msgstr "тема %s"
 
 #. translators: %s: file name of a must-use plugin.
-#: includes/features/class-outgoing.php:344
+#: includes/features/class-outgoing.php:354
 #, php-format
 msgid "must-use plugin %s"
 msgstr "must-use плагин %s"
 
-#: includes/features/class-outgoing.php:375
+#. translators: %d: number of requests.
+#: includes/features/class-outgoing.php:378
+#, php-format
+msgid "HTTP, not encrypted: %d"
+msgstr "HTTP, без шифрования: %d"
+
+#. translators: %d: number of requests.
+#: includes/features/class-outgoing.php:382
+#, php-format
+msgid "HTTPS without the certificate check: %d"
+msgstr "HTTPS без проверки сертификата: %d"
+
+#: includes/features/class-outgoing.php:384
+msgid "HTTPS, certificate checked"
+msgstr "HTTPS, сертификат проверен"
+
+#: includes/features/class-outgoing.php:405
 msgid "admin pages"
 msgstr "страницы админки"
 
-#: includes/features/class-outgoing.php:376
+#: includes/features/class-outgoing.php:406
 msgid "admin AJAX"
 msgstr "AJAX админки"
 
-#: includes/features/class-outgoing.php:377
+#: includes/features/class-outgoing.php:407
 msgid "background (WP-Cron)"
 msgstr "фон (WP-Cron)"
 
-#: includes/features/class-outgoing.php:378
+#: includes/features/class-outgoing.php:408
 msgid "REST API"
 msgstr "REST API"
 
-#: includes/features/class-outgoing.php:379
+#: includes/features/class-outgoing.php:409
 msgid "WP-CLI"
 msgstr "WP-CLI"
 
-#: includes/features/class-outgoing.php:380
+#: includes/features/class-outgoing.php:410
 msgid "site pages"
 msgstr "страницы сайта"
 
-#: includes/features/class-outgoing.php:402
+#: includes/features/class-outgoing.php:432
 msgid "No outside requests noted yet. Open a few admin pages and come back."
 msgstr ""
 "Внешних запросов пока не замечено. Откройте несколько страниц админки и "
 "вернитесь."
 
 #. translators: 1: date and time, 2: number of servers.
-#: includes/features/class-outgoing.php:422
+#: includes/features/class-outgoing.php:456
 #, php-format
 msgid "Since %1$s the site contacted %2$d server."
 msgid_plural "Since %1$s the site contacted %2$d servers."
@@ -4017,38 +4037,50 @@ msgstr[0] "С %1$s сайт обращался к %2$d серверу."
 msgstr[1] "С %1$s сайт обращался к %2$d серверам."
 msgstr[2] "С %1$s сайт обращался к %2$d серверам."
 
+#: includes/features/class-outgoing.php:460
+msgid ""
+"Without proof that the server is the one named (no HTTPS or no certificate "
+"check):"
+msgstr ""
+"Без подтверждения, что сервер настоящий (без HTTPS или без проверки "
+"сертификата):"
+
 #. translators: 1: server name, 2: plugin or theme name, 3: number of requests, 4: average time in milliseconds.
-#: includes/features/class-outgoing.php:429
+#: includes/features/class-outgoing.php:467
 #, php-format
 msgid "%1$s (%2$s, %3$d on admin pages, %4$d ms each)"
 msgstr "%1$s (%2$s, %3$d на страницах админки, по %4$d мс)"
 
-#: includes/features/class-outgoing.php:431
+#: includes/features/class-outgoing.php:469
 msgid "Called from admin pages, not WordPress.org:"
 msgstr "Запросы со страниц админки, не к WordPress.org:"
 
-#: includes/features/class-outgoing.php:453
+#: includes/features/class-outgoing.php:491
 msgid "Server"
 msgstr "Сервер"
 
-#: includes/features/class-outgoing.php:453
-msgid "Who"
-msgstr "Кто"
+#: includes/features/class-outgoing.php:491
+msgid "Plugin"
+msgstr "Плагин"
 
-#: includes/features/class-outgoing.php:453
+#: includes/features/class-outgoing.php:491
 msgid "Where"
 msgstr "Где"
 
-#: includes/features/class-outgoing.php:453
+#: includes/features/class-outgoing.php:491
 msgid "Average / longest"
 msgstr "Среднее / самое долгое"
 
-#: includes/features/class-outgoing.php:453
+#: includes/features/class-outgoing.php:491
+msgid "Connection"
+msgstr "Соединение"
+
+#: includes/features/class-outgoing.php:491
 msgid "Last"
 msgstr "Последний"
 
 #. translators: %d: failed requests.
-#: includes/features/class-outgoing.php:458
+#: includes/features/class-outgoing.php:496
 #, php-format
 msgid "(%d failed)"
 msgid_plural "(%d failed)"
@@ -4056,11 +4088,11 @@ msgstr[0] "(%d с ошибкой)"
 msgstr[1] "(%d с ошибкой)"
 msgstr[2] "(%d с ошибкой)"
 
-#: includes/features/class-outgoing.php:461
+#: includes/features/class-outgoing.php:499
 msgid "(this site)"
 msgstr "(этот сайт)"
 
-#: includes/features/class-outgoing.php:472
+#: includes/features/class-outgoing.php:511
 msgid "Clear the list"
 msgstr "Очистить список"
 
@@ -4733,3 +4765,32 @@ msgstr "<strong>Ошибка:</strong> неверное имя пользова�
 #: includes/features/class-user-enumeration.php:512
 msgid "Sorry, you are not allowed to list users."
 msgstr "Извините, вам не разрешено просматривать список пользователей."
+
+#~ msgid ""
+#~ "Plugins and themes call their own servers: for updates and licences, but "
+#~ "also for banners, news and statistics, and some do it on every admin "
+#~ "page, which makes the admin area slow and tells them about your site. "
+#~ "This setting lists every server the site contacts through WordPress, with "
+#~ "the plugin, theme or WordPress itself that made the request, where it "
+#~ "happened (admin pages, background tasks, site pages), how often and how "
+#~ "long it took. Only the server name is kept, never the address path or "
+#~ "data. Nothing is blocked."
+#~ msgstr ""
+#~ "Плагины и темы обращаются к своим серверам: за обновлениями и лицензиями, "
+#~ "но также за баннерами, новостями и статистикой, а некоторые делают это на "
+#~ "каждой странице админки, что замедляет админку и сообщает им о вашем "
+#~ "сайте. Эта настройка показывает каждый сервер, к которому сайт обращается "
+#~ "через WordPress: какой плагин, тема или сам WordPress сделал запрос, где "
+#~ "это произошло (страницы админки, фоновые задачи, страницы сайта), как "
+#~ "часто и сколько это заняло. Хранится только имя сервера, никогда не путь "
+#~ "адреса или данные. Ничего не блокируется."
+
+#~ msgid ""
+#~ "Nothing: requests are only counted. Requests a plugin makes without the "
+#~ "WordPress HTTP functions are not seen."
+#~ msgstr ""
+#~ "Ничего: запросы только подсчитываются. Запросы, которые плагин делает без "
+#~ "HTTP-функций WordPress, не видны."
+
+#~ msgid "Who"
+#~ msgstr "Кто"

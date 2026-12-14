@@ -516,7 +516,7 @@
 .hag-view-brief .hag-card:not(.hag-open) .hag-check-result ~ .hag-lead,
 .hag-view-compact .hag-card:not(.hag-open) .hag-check-result p + p { display: none; }
 .hag-view-brief .hag-card:not(.hag-open) .hag-check-result p:first-child,
-.hag-view-compact .hag-card:not(.hag-open) .hag-check-result p:first-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; margin: 6px 0 0; }
+.hag-view-compact .hag-card:not(.hag-open) .hag-check-result p:first-child { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 6px 0 0; }
 .hag-view-brief .hag-card:not(.hag-open) .hag-check-result p + p { margin: 8px 0 0; }
 
 /* Easy logins: the result of "Rename" in the row. */

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T21:46:50+02:00\n"
+"POT-Creation-Date: 2026-12-14T21:58:51+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: helloadmin-guard\n"
@@ -338,7 +338,7 @@ msgstr ""
 #: includes/class-user-names.php:93
 #: includes/class-user-names.php:367
 #: includes/features/class-checksums.php:247
-#: includes/features/class-outgoing.php:483
+#: includes/features/class-outgoing.php:522
 #: includes/features/class-risky-logins.php:375
 #: includes/features/class-risky-logins.php:398
 msgid "Sorry, you are not allowed to do this."
@@ -2374,112 +2374,136 @@ msgid "Show which outside servers the site contacts"
 msgstr ""
 
 #: includes/features/class-outgoing.php:74
-msgid "Plugins and themes call their own servers: for updates and licences, but also for banners, news and statistics, and some do it on every admin page, which makes the admin area slow and tells them about your site. This setting lists every server the site contacts through WordPress, with the plugin, theme or WordPress itself that made the request, where it happened (admin pages, background tasks, site pages), how often and how long it took. Only the server name is kept, never the address path or data. Nothing is blocked."
+msgid "Plugins and themes call their own servers: for updates and licences, but also for banners, news and statistics, and some do it on every admin page, which makes the admin area slow; with each request they also learn the site address and the WordPress version. This setting lists every server the site contacts through WordPress, with the plugin, theme or WordPress itself that made the request, where it happened (admin pages, background tasks, site pages), how often, how long it took and whether the connection proves the server is the one named (HTTPS with the certificate checked). Only the server name is kept, never the address path or data. Nothing is blocked."
 msgstr ""
 
 #: includes/features/class-outgoing.php:81
-msgid "Nothing: requests are only counted. Requests a plugin makes without the WordPress HTTP functions are not seen."
+msgid "None: the requests are only counted. Requests a plugin makes without the WordPress HTTP functions are not shown."
 msgstr ""
 
 #: includes/features/class-outgoing.php:88
 msgid "Turn this off and save. The list stays until you clear it."
 msgstr ""
 
-#: includes/features/class-outgoing.php:324
+#: includes/features/class-outgoing.php:334
 msgid "WordPress"
 msgstr ""
 
 #. translators: %s: theme name.
-#: includes/features/class-outgoing.php:341
+#: includes/features/class-outgoing.php:351
 #, php-format
 msgid "theme %s"
 msgstr ""
 
 #. translators: %s: file name of a must-use plugin.
-#: includes/features/class-outgoing.php:344
+#: includes/features/class-outgoing.php:354
 #, php-format
 msgid "must-use plugin %s"
 msgstr ""
 
-#: includes/features/class-outgoing.php:375
+#. translators: %d: number of requests.
+#: includes/features/class-outgoing.php:378
+#, php-format
+msgid "HTTP, not encrypted: %d"
+msgstr ""
+
+#. translators: %d: number of requests.
+#: includes/features/class-outgoing.php:382
+#, php-format
+msgid "HTTPS without the certificate check: %d"
+msgstr ""
+
+#: includes/features/class-outgoing.php:384
+msgid "HTTPS, certificate checked"
+msgstr ""
+
+#: includes/features/class-outgoing.php:405
 msgid "admin pages"
 msgstr ""
 
-#: includes/features/class-outgoing.php:376
+#: includes/features/class-outgoing.php:406
 msgid "admin AJAX"
 msgstr ""
 
-#: includes/features/class-outgoing.php:377
+#: includes/features/class-outgoing.php:407
 msgid "background (WP-Cron)"
 msgstr ""
 
-#: includes/features/class-outgoing.php:378
+#: includes/features/class-outgoing.php:408
 msgid "REST API"
 msgstr ""
 
-#: includes/features/class-outgoing.php:379
+#: includes/features/class-outgoing.php:409
 msgid "WP-CLI"
 msgstr ""
 
-#: includes/features/class-outgoing.php:380
+#: includes/features/class-outgoing.php:410
 msgid "site pages"
 msgstr ""
 
-#: includes/features/class-outgoing.php:402
+#: includes/features/class-outgoing.php:432
 msgid "No outside requests noted yet. Open a few admin pages and come back."
 msgstr ""
 
 #. translators: 1: date and time, 2: number of servers.
-#: includes/features/class-outgoing.php:422
+#: includes/features/class-outgoing.php:456
 #, php-format
 msgid "Since %1$s the site contacted %2$d server."
 msgid_plural "Since %1$s the site contacted %2$d servers."
 msgstr[0] ""
 msgstr[1] ""
 
+#: includes/features/class-outgoing.php:460
+msgid "Without proof that the server is the one named (no HTTPS or no certificate check):"
+msgstr ""
+
 #. translators: 1: server name, 2: plugin or theme name, 3: number of requests, 4: average time in milliseconds.
-#: includes/features/class-outgoing.php:429
+#: includes/features/class-outgoing.php:467
 #, php-format
 msgid "%1$s (%2$s, %3$d on admin pages, %4$d ms each)"
 msgstr ""
 
-#: includes/features/class-outgoing.php:431
+#: includes/features/class-outgoing.php:469
 msgid "Called from admin pages, not WordPress.org:"
 msgstr ""
 
-#: includes/features/class-outgoing.php:453
+#: includes/features/class-outgoing.php:491
 msgid "Server"
 msgstr ""
 
-#: includes/features/class-outgoing.php:453
-msgid "Who"
+#: includes/features/class-outgoing.php:491
+msgid "Plugin"
 msgstr ""
 
-#: includes/features/class-outgoing.php:453
+#: includes/features/class-outgoing.php:491
 msgid "Where"
 msgstr ""
 
-#: includes/features/class-outgoing.php:453
+#: includes/features/class-outgoing.php:491
 msgid "Average / longest"
 msgstr ""
 
-#: includes/features/class-outgoing.php:453
+#: includes/features/class-outgoing.php:491
+msgid "Connection"
+msgstr ""
+
+#: includes/features/class-outgoing.php:491
 msgid "Last"
 msgstr ""
 
 #. translators: %d: failed requests.
-#: includes/features/class-outgoing.php:458
+#: includes/features/class-outgoing.php:496
 #, php-format
 msgid "(%d failed)"
 msgid_plural "(%d failed)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/features/class-outgoing.php:461
+#: includes/features/class-outgoing.php:499
 msgid "(this site)"
 msgstr ""
 
-#: includes/features/class-outgoing.php:472
+#: includes/features/class-outgoing.php:511
 msgid "Clear the list"
 msgstr ""
 
