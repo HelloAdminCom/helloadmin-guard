@@ -9,18 +9,20 @@ permissions:
 
 jobs:
   lint:
-    name: PHPCS + PHPStan
+    name: PHPCS + PHPStan + Psalm taint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          # Dev tools only (the plugin itself runs on PHP 7.4+): Psalm 7 and its dependencies need PHP 8.4+.
+          php-version: '8.4'
           tools: composer
           coverage: none
       - run: composer install --no-interaction --no-progress
       - run: composer lint
       - run: composer analyse
+      - run: composer taint
 
   syntax:
     name: PHP ${{ matrix.php }} syntax
@@ -29,7 +31,7 @@ jobs:
       matrix:
         php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
