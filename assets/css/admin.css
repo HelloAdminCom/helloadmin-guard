@@ -518,3 +518,7 @@
 .hag-view-brief .hag-card:not(.hag-open) .hag-check-result p:first-child,
 .hag-view-compact .hag-card:not(.hag-open) .hag-check-result p:first-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; margin: 6px 0 0; }
 .hag-view-brief .hag-card:not(.hag-open) .hag-check-result p + p { margin: 8px 0 0; }
+
+/* Easy logins: the result of "Rename" in the row. */
+.hag-rename p.hag-fix-error { color: #b32d2e; margin: 4px 0 0; }
+.hag-rename p.hag-fix-ok { color: #00a32a; margin: 4px 0 0; }

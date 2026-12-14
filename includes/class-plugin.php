@@ -122,6 +122,7 @@ final class Plugin {
 			( new Card_View() )->register();
 			( new Emergency() )->register();
 			( new User_Names() )->register();
+			Features\Risky_Logins::register();
 			Pause::register();
 			Transfer::register();
 		}
@@ -138,6 +139,7 @@ final class Plugin {
 			new Features\Https_Redirect(),
 			new Features\Login_Url(),
 			new Features\Limit_Login(),
+			new Features\Risky_Logins(),
 			new Features\Disable_App_Passwords(),
 			new Features\Admin_Alert(),
 			new Features\Mu_Plugins_Watch(),

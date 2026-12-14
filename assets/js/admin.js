@@ -587,3 +587,59 @@ function hagScrollToTop( element, done ) {
 		step( true );
 	} );
 }() );
+
+/* Easy logins: "Rename" works without reloading the page; the result shows in the row. */
+( function () {
+	var data = window.helloadminGuard;
+	var box = document.querySelector( '.hag-rename' );
+	if ( ! data || ! box || ! window.fetch || ! data.renameAction ) {
+		return;
+	}
+	function note( row, text, ok ) {
+		var cell = row.querySelector( 'input' ).parentNode;
+		var old = cell.querySelector( '.hag-fix-msg' );
+		if ( old ) {
+			old.remove();
+		}
+		var p = document.createElement( 'p' );
+		p.className = 'hag-fix-msg ' + ( ok ? 'hag-fix-ok' : 'hag-fix-error' );
+		p.textContent = text;
+		cell.appendChild( p );
+	}
+	box.addEventListener( 'click', function ( event ) {
+		var button = event.target.closest( 'button[data-user]' );
+		if ( ! button ) {
+			return;
+		}
+		event.preventDefault();
+		var row = button.closest( 'tr' );
+		var input = row.querySelector( 'input' );
+		button.disabled = true;
+		button.classList.add( 'hag-busy' );
+		button.setAttribute( 'aria-label', data.renameWorking );
+		var body = new URLSearchParams( { action: data.renameAction, user: button.getAttribute( 'data-user' ), nonce: button.getAttribute( 'data-nonce' ), login: input.value } );
+		window.fetch( data.ajaxUrl, { method: 'POST', credentials: 'same-origin', body: body } )
+			.then( function ( response ) {
+				return response.json();
+			} )
+			.then( function ( result ) {
+				var message = result && result.data && result.data.message ? result.data.message : data.renameFailed;
+				button.classList.remove( 'hag-busy' );
+				button.removeAttribute( 'aria-label' );
+				if ( result && result.success ) {
+					note( row, message, true );
+					input.readOnly = true;
+					button.hidden = true;
+				} else {
+					button.disabled = false;
+					note( row, message, false );
+				}
+			} )
+			.catch( function () {
+				button.disabled = false;
+				button.classList.remove( 'hag-busy' );
+				button.removeAttribute( 'aria-label' );
+				note( row, data.renameFailed, false );
+			} );
+	} );
+}() );
