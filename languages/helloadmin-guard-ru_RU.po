@@ -2928,8 +2928,8 @@ msgstr[1] "Последняя проверка выполнялась: %1$s. Н�
 msgstr[2] "Последняя проверка выполнялась: %1$s. Найдено %2$s проблем."
 
 #: includes/features/class-checksums.php:830
-msgid "Open the file check log"
-msgstr "Открыть журнал проверки файлов"
+msgid "Open the check log"
+msgstr "Открыть журнал проверки"
 
 #: includes/features/class-checksums.php:834
 msgid ""

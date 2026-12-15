@@ -827,7 +827,7 @@ class Checksums extends Feature {
 					$text = sprintf( esc_html( _n( 'The last check ran: %1$s. Found %2$s problem.', 'The last check ran: %1$s. Found %2$s problems.', $found, 'helloadmin-guard' ) ), self::bold( Mail::time( (int) $result['checked'] ), true ), self::bold( number_format_i18n( $found ), true ) );
 				}
 				if ( $link ) {
-					$text .= sprintf( ' <a href="%s">%s</a>', esc_url( self::tab_url() ), esc_html__( 'Open the file check log', 'helloadmin-guard' ) );
+					$text .= sprintf( ' <a href="%s">%s</a>', esc_url( self::tab_url() ), esc_html__( 'Open the check log', 'helloadmin-guard' ) );
 				}
 			}
 		} else {
