@@ -249,8 +249,44 @@ class Checksums extends Feature {
 		check_admin_referer( self::ACTION );
 		delete_option( self::RESULT_OPTION );
 		$this->run( 'button' );
-		wp_safe_redirect( add_query_arg( array( 'page' => Admin_Page::SLUG ), admin_url( 'admin.php' ) ) . '#hag-checksums' );
+		$back = wp_get_referer();
+		wp_safe_redirect( $back && false !== strpos( $back, 'tab=checksums' ) ? $back : add_query_arg( array( 'page' => Admin_Page::SLUG ), admin_url( 'admin.php' ) ) . '#hag-checksums' );
 		exit;
+	}
+
+	/**
+	 * How many files the check found (changed, missing, extra), WordPress and plugins together.
+	 *
+	 * @param array<string, mixed> $result Check result.
+	 * @return int
+	 */
+	private static function file_count( array $result ) {
+		$groups = isset( $result['plugins'] ) ? array_values( (array) $result['plugins'] ) : array();
+		if ( isset( $result['core'] ) ) {
+			$groups[] = (array) $result['core'];
+		}
+		$n = 0;
+		foreach ( $groups as $res ) {
+			foreach ( array( 'modified', 'missing', 'extra' ) as $kind ) {
+				$n += isset( $res[ $kind ] ) ? count( (array) $res[ $kind ] ) : 0;
+			}
+		}
+		return $n;
+	}
+
+	/**
+	 * Address of the File check tab.
+	 *
+	 * @return string
+	 */
+	public static function tab_url() {
+		return add_query_arg(
+			array(
+				'page' => Admin_Page::SLUG,
+				'tab'  => 'checksums',
+			),
+			admin_url( 'admin.php' )
+		);
 	}
 
 	/**
@@ -636,27 +672,54 @@ class Checksums extends Feature {
 	 * The lines about a result, for the card and the e-mail.
 	 *
 	 * @param array<string, mixed> $result Check result.
+	 * @param bool                 $html   For the card: escaped text with the date, WordPress and plugin names in bold.
+	 *                                     For the e-mail (default): plain text.
+	 * @param bool                 $short  Counts instead of file lists (the card; the files are on the File check tab).
 	 * @return string[]
 	 */
-	private static function lines( array $result ) {
+	private static function lines( array $result, $html = false, $short = false ) {
 		$lines = array();
 		if ( ! empty( $result['stuck'] ) ) {
 			/* translators: %s: date and time. */
-			$lines[] = sprintf( __( 'An update stopped: the file .maintenance has been in the site root since %s, and visitors see "Briefly unavailable for scheduled maintenance". Delete the file, then check the files again.', 'helloadmin-guard' ), Mail::time( (int) $result['stuck'] ) );
+			$text    = __( 'An update stopped: the file .maintenance has been in the site root since %s, and visitors see "Briefly unavailable for scheduled maintenance". Delete the file, then check the files again.', 'helloadmin-guard' );
+			$lines[] = sprintf( self::esc( $text, $html ), self::bold( Mail::time( (int) $result['stuck'] ), $html ) );
 		}
 		$core    = isset( $result['core'] ) ? (array) $result['core'] : array();
 		$version = isset( $result['version'] ) ? (string) $result['version'] : '';
 		if ( empty( $core['ok'] ) ) {
 			/* translators: %s: WordPress version. */
-			$lines[] = sprintf( __( 'WordPress.org gave no checksums for WordPress %s, so the WordPress files were not checked.', 'helloadmin-guard' ), $version );
+			$text    = __( 'WordPress.org gave no checksums for WordPress %s, so the WordPress files were not checked.', 'helloadmin-guard' );
+			$lines[] = sprintf( self::esc( $text, $html ), self::bold( $version, $html ) );
 		} else {
 			/* translators: %s: WordPress version. */
-			$lines = array_merge( $lines, self::group_lines( sprintf( __( 'WordPress %s', 'helloadmin-guard' ), $version ), $core ) );
+			$lines = array_merge( $lines, self::group_lines( sprintf( __( 'WordPress %s', 'helloadmin-guard' ), $version ), $core, $html, $short ) );
 		}
 		foreach ( isset( $result['plugins'] ) ? (array) $result['plugins'] : array() as $res ) {
-			$lines = array_merge( $lines, self::group_lines( $res['name'] . ' ' . $res['version'], $res ) );
+			$lines = array_merge( $lines, self::group_lines( $res['name'] . ' ' . $res['version'], $res, $html, $short ) );
 		}
 		return $lines;
+	}
+
+	/**
+	 * Escaped text for the card, the text as is for the e-mail.
+	 *
+	 * @param string $text Text.
+	 * @param bool   $html For the card.
+	 * @return string
+	 */
+	private static function esc( $text, $html ) {
+		return $html ? esc_html( $text ) : $text;
+	}
+
+	/**
+	 * A value in bold for the card, as is for the e-mail.
+	 *
+	 * @param string $text Value.
+	 * @param bool   $html For the card.
+	 * @return string
+	 */
+	private static function bold( $text, $html ) {
+		return $html ? '<strong>' . esc_html( $text ) . '</strong>' : $text;
 	}
 
 	/**
@@ -664,9 +727,35 @@ class Checksums extends Feature {
 	 *
 	 * @param string                                                           $label Group name.
 	 * @param array{modified?: string[], missing?: string[], extra?: string[]} $res   Its findings.
+	 * @param bool                                                             $html  For the card (see lines()).
+	 * @param bool                                                             $short One line with counts (see lines()).
 	 * @return string[]
 	 */
-	private static function group_lines( $label, array $res ) {
+	private static function group_lines( $label, array $res, $html = false, $short = false ) {
+		if ( $short ) {
+			$counts = array();
+			foreach ( $res as $kind => $files ) {
+				$n = is_array( $files ) ? count( $files ) : 0;
+				if ( ! $n ) {
+					continue;
+				}
+				if ( 'modified' === $kind ) {
+					/* translators: %s: number of files. */
+					$counts[] = sprintf( self::esc( _n( '%s file differs from WordPress.org', '%s files differ from WordPress.org', $n, 'helloadmin-guard' ), $html ), self::bold( number_format_i18n( $n ), $html ) );
+				} elseif ( 'missing' === $kind ) {
+					/* translators: %s: number of files. */
+					$counts[] = sprintf( self::esc( _n( '%s file is missing', '%s files are missing', $n, 'helloadmin-guard' ), $html ), self::bold( number_format_i18n( $n ), $html ) );
+				} elseif ( 'extra' === $kind ) {
+					/* translators: %s: number of files. */
+					$counts[] = sprintf( self::esc( _n( '%s extra PHP file', '%s extra PHP files', $n, 'helloadmin-guard' ), $html ), self::bold( number_format_i18n( $n ), $html ) );
+				}
+			}
+			if ( ! $counts ) {
+				return array();
+			}
+			/* translators: 1: WordPress or plugin name with version, 2: what was found, comma-separated. */
+			return array( sprintf( self::esc( __( '%1$s: %2$s.', 'helloadmin-guard' ), $html ), self::bold( $label, $html ), implode( ', ', $counts ) ) ); // The parts are escaped above.
+		}
 		$texts = array(
 			/* translators: 1: WordPress or plugin name with version, 2: list of files. */
 			'modified' => __( '%1$s: files that differ from WordPress.org: %2$s', 'helloadmin-guard' ),
@@ -686,7 +775,7 @@ class Checksums extends Feature {
 				/* translators: %d: number of files not listed. */
 				$shown .= ' ' . sprintf( _n( 'and %d more', 'and %d more', count( $files ) - self::SHOW, 'helloadmin-guard' ), count( $files ) - self::SHOW );
 			}
-			$lines[] = sprintf( $text, $label, $shown );
+			$lines[] = sprintf( self::esc( $text, $html ), self::bold( $label, $html ), self::esc( $shown, $html ) );
 		}
 		return $lines;
 	}
@@ -698,16 +787,17 @@ class Checksums extends Feature {
 	 */
 	public function warnings() {
 		$result = get_option( self::RESULT_OPTION );
-		return is_array( $result ) && ! empty( $result['checked'] ) ? self::lines( $result ) : array();
+		return is_array( $result ) && ! empty( $result['checked'] ) ? self::lines( $result, true, true ) : array();
 	}
 
 	/**
 	 * Always visible on the card (not under Details): the result of the last check, the "Check now" button and the
 	 * progress bar the button fills. Without JavaScript the button is a link that runs the check and comes back.
 	 *
+	 * @param bool $link Show the link to the File check tab (the card); the tab itself passes false.
 	 * @return void
 	 */
-	public function render_head() {
+	public function render_head( $link = true ) {
 		if ( ! $this->is_on() ) {
 			return;
 		}
@@ -715,23 +805,46 @@ class Checksums extends Feature {
 		$class  = 'none';
 		if ( is_array( $result ) && ! empty( $result['todo'] ) ) {
 			/* translators: 1: plugins left, 2: all plugins of the check. */
-			$text = sprintf( __( 'A check is running in the background: %1$d of %2$d plugins left.', 'helloadmin-guard' ), count( (array) $result['todo'] ), isset( $result['total'] ) ? (int) $result['total'] : 0 );
+			$text = sprintf( esc_html__( 'A check is running in the background: %1$d of %2$d plugins left.', 'helloadmin-guard' ), count( (array) $result['todo'] ), isset( $result['total'] ) ? (int) $result['total'] : 0 );
 		} elseif ( is_array( $result ) && ! empty( $result['checked'] ) ) {
 			$count = isset( $result['plugins'] ) ? count( (array) $result['plugins'] ) : 0;
 			$found = count( self::lines( $result ) );
 			if ( 0 === $found ) {
 				$class = 'ok';
 				/* translators: 1: date and time, 2: WordPress version, 3: number of plugins. */
-				$text = sprintf( _n( 'All files match WordPress.org. Last check: %1$s, WordPress %2$s and %3$d plugin.', 'All files match WordPress.org. Last check: %1$s, WordPress %2$s and %3$d plugins.', $count, 'helloadmin-guard' ), Mail::time( (int) $result['checked'] ), (string) $result['version'], $count );
+				$text = sprintf( esc_html( _n( 'All files match WordPress.org. The last check ran: %1$s, WordPress %2$s and %3$d plugin.', 'All files match WordPress.org. The last check ran: %1$s, WordPress %2$s and %3$d plugins.', $count, 'helloadmin-guard' ) ), self::bold( Mail::time( (int) $result['checked'] ), true ), esc_html( (string) $result['version'] ), $count );
 			} else {
 				$class = 'bad';
 				/* translators: 1: date and time, 2: number of problems. */
-				$text = sprintf( _n( 'Last check: %1$s. Found %2$d problem: the files are listed in this card (Details).', 'Last check: %1$s. Found %2$d problems: the files are listed in this card (Details).', $found, 'helloadmin-guard' ), Mail::time( (int) $result['checked'] ), $found );
+				$files = self::file_count( $result );
+				if ( $files ) {
+					// The same number as the rows of the File check table.
+					/* translators: 1: date and time, 2: number of files. */
+					$text = sprintf( esc_html( _n( 'The last check ran: %1$s. Found %2$s file with problems.', 'The last check ran: %1$s. Found %2$s files with problems.', $files, 'helloadmin-guard' ) ), self::bold( Mail::time( (int) $result['checked'] ), true ), self::bold( number_format_i18n( $files ), true ) );
+				} else {
+					// No file lists, only other findings (an update stuck in maintenance, no checksums for WordPress).
+					/* translators: 1: date and time, 2: number of problems. */
+					$text = sprintf( esc_html( _n( 'The last check ran: %1$s. Found %2$s problem.', 'The last check ran: %1$s. Found %2$s problems.', $found, 'helloadmin-guard' ) ), self::bold( Mail::time( (int) $result['checked'] ), true ), self::bold( number_format_i18n( $found ), true ) );
+				}
+				if ( $link ) {
+					$text .= sprintf( ' <a href="%s">%s</a>', esc_url( self::tab_url() ), esc_html__( 'Open the file check log', 'helloadmin-guard' ) );
+				}
 			}
 		} else {
-			$text = __( 'Not checked yet: the first check runs in the background a few minutes after the setting is turned on, or press Check now.', 'helloadmin-guard' );
+			$text = esc_html__( 'Not checked yet: the first check runs in the background a few minutes after the setting is turned on, or press Check now.', 'helloadmin-guard' );
 		}
-		printf( '<div class="hag-check-result" id="hag-checksums-result"><p class="hag-check-%s">%s</p>', esc_attr( $class ), esc_html( $text ) );
+		// $text is escaped above; only the date and the number are in <strong>, plus the link to the tab.
+		printf(
+			'<div class="hag-check-result" id="hag-checksums-result"><p class="hag-check-%s">%s</p>',
+			esc_attr( $class ),
+			wp_kses(
+				$text,
+				array(
+					'strong' => array(),
+					'a'      => array( 'href' => array() ),
+				)
+			)
+		);
 		printf(
 			'<p><a class="button hag-checksums-run" href="%s">%s</a> <span class="hag-check-progress" hidden><progress max="1" value="0"></progress> <span class="hag-check-progress-text" aria-live="polite"></span></span></p></div>',
 			esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=' . self::ACTION ), self::ACTION ) ),

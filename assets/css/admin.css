@@ -290,14 +290,16 @@
 .hag-view-compact .hag-card:not(.hag-open) .hag-note,
 .hag-view-compact .hag-card:not(.hag-open) .hag-warning,
 .hag-cards .hag-open .hag-lead { display: none; }
-.hag-view-brief .hag-card:not(.hag-open) { height: var(--hag-h); overflow: hidden; }
+.hag-view-brief .hag-card:not(.hag-open) { height: auto; min-height: var(--hag-h); overflow: hidden; }
+/* Lines of a closed card keep their full height: a card with warnings grows a little instead of squeezing them. */
+.hag-view-brief .hag-card:not(.hag-open) > * { flex-shrink: 0; }
 .hag-view-compact .hag-card:not(.hag-open) { height: var(--hag-h); overflow: hidden; }
 .hag-view-brief .hag-card:not(.hag-open) .hag-note,
 .hag-view-brief .hag-card:not(.hag-open) .hag-warning,
 .hag-card .hag-lead { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .hag-card .hag-lead { -webkit-line-clamp: 3; line-clamp: 3; margin: 8px 0 4px; }
 .hag-view-brief .hag-card:not(.hag-open) .hag-note,
-.hag-view-brief .hag-card:not(.hag-open) .hag-warning { -webkit-line-clamp: 1; line-clamp: 1; margin: 6px 0 0; padding-top: 1px; padding-bottom: 1px; }
+.hag-view-brief .hag-card:not(.hag-open) .hag-warning { -webkit-line-clamp: 1; line-clamp: 1; margin: 6px 0 0; padding-top: 3px; padding-bottom: 3px; line-height: 1.5; }
 /* A card with a note or a warning shows one line of the description, so every card fits the same height. */
 .hag-view-brief .hag-card:not(.hag-open):has(.hag-note, .hag-warning) .hag-lead { -webkit-line-clamp: 2; line-clamp: 2; }
 .hag-view-brief .hag-card:not(.hag-open) .hag-head,
@@ -522,3 +524,19 @@
 /* Easy logins: the result of "Rename" in the row. */
 .hag-rename p.hag-fix-error { color: #b32d2e; margin: 4px 0 0; }
 .hag-rename p.hag-fix-ok { color: #00a32a; margin: 4px 0 0; }
+
+/* Outgoing requests: 3 last connections on the card (not on phones), the full table on its own tab. */
+.hag-outgoing-last { margin: 8px 0; }
+@media (max-width: 782px) { .hag-outgoing-last { display: none; } }
+.hag-conn-ok { color: #00a32a; font-weight: 600; }
+.hag-conn-http { color: #d63638; font-weight: 600; }
+.hag-conn-noverify { color: #b26200; font-weight: 600; }
+.hag-outgoing-tab .column-where { line-height: 1.6; }
+.hag-outgoing-tab .tablenav .actions select { max-width: 260px; }
+
+/* File check tab: the problem column, colored like the card warnings. */
+.hag-file-modified { color: #b26200; font-weight: 600; }
+.hag-file-missing,
+.hag-file-extra { color: #d63638; font-weight: 600; }
+.hag-checksums-tab .column-file { word-break: break-all; }
+.hag-checksums-tab .tablenav select { max-width: 260px; }

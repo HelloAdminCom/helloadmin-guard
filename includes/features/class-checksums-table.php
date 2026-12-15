@@ -1,0 +1,310 @@
+<?php
+/**
+ * The File check tab: every file the last check found, as a WordPress list table.
+ *
+ * @package HelloAdmin\Guard
+ */
+
+namespace HelloAdmin\Guard\Features;
+
+use HelloAdmin\Guard\Admin_Page;
+use HelloAdmin\Guard\Mail;
+
+defined( 'ABSPATH' ) || exit;
+
+if ( ! class_exists( '\WP_List_Table' ) ) {
+	require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
+}
+
+/**
+ * One row per file: WordPress or plugin, problem, the time the file was changed on the server. Filters by group and
+ * problem, search in the path, sorting by every column. The rows come from the stored result of the last check.
+ */
+class Checksums_Table extends \WP_List_Table {
+
+	/**
+	 * Rows per page.
+	 */
+	const PER_PAGE = 50;
+
+	/**
+	 * Problem kinds in the stored result.
+	 */
+	const KINDS = array( 'modified', 'missing', 'extra' );
+
+	/**
+	 * Sets the names of the table.
+	 */
+	public function __construct() {
+		parent::__construct(
+			array(
+				'singular' => 'hag-file',
+				'plural'   => 'hag-files',
+				'ajax'     => false,
+			)
+		);
+	}
+
+	/**
+	 * Problem names.
+	 *
+	 * @return array<string, string>
+	 */
+	private static function kind_names() {
+		return array(
+			'modified' => __( 'Differs from WordPress.org', 'helloadmin-guard' ),
+			'missing'  => __( 'Missing', 'helloadmin-guard' ),
+			'extra'    => __( 'Extra PHP file', 'helloadmin-guard' ),
+		);
+	}
+
+	/**
+	 * Groups of the last check: WordPress and each plugin, with the folder their paths start from.
+	 *
+	 * @return array<string, array{label: string, dir: string, res: array<string, mixed>}>
+	 */
+	private static function groups() {
+		$result = get_option( Checksums::RESULT_OPTION );
+		if ( ! is_array( $result ) || empty( $result['checked'] ) ) {
+			return array();
+		}
+		$groups = array();
+		$core   = isset( $result['core'] ) ? (array) $result['core'] : array();
+		if ( ! empty( $core['ok'] ) ) {
+			$groups['core'] = array(
+				/* translators: %s: WordPress version. */
+				'label' => sprintf( __( 'WordPress %s', 'helloadmin-guard' ), isset( $result['version'] ) ? (string) $result['version'] : '' ),
+				'dir'   => ABSPATH,
+				'res'   => $core,
+			);
+		}
+		foreach ( isset( $result['plugins'] ) ? (array) $result['plugins'] : array() as $file => $res ) {
+			$groups[ (string) $file ] = array(
+				'label' => $res['name'] . ' ' . $res['version'],
+				'dir'   => trailingslashit( WP_PLUGIN_DIR . '/' . dirname( (string) $file ) ),
+				'res'   => (array) $res,
+			);
+		}
+		return $groups;
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @return array<string, string>
+	 */
+	public function get_columns() {
+		return array(
+			'file'  => __( 'File', 'helloadmin-guard' ),
+			'group' => __( 'Where', 'helloadmin-guard' ),
+			'kind'  => __( 'Problem', 'helloadmin-guard' ),
+			'mtime' => __( 'Changed', 'helloadmin-guard' ) . '<strong>*</strong>',
+		);
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @return array<string, array{0: string, 1: bool}>
+	 */
+	protected function get_sortable_columns() {
+		return array(
+			'file'  => array( 'file', false ),
+			'group' => array( 'group', false ),
+			'kind'  => array( 'kind', false ),
+			'mtime' => array( 'mtime', true ),
+		);
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @return string
+	 */
+	protected function get_primary_column_name() {
+		return 'file';
+	}
+
+	/**
+	 * A read-only filter from the address.
+	 *
+	 * @param string $name Query variable.
+	 * @return string
+	 */
+	private static function query( $name ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only filter.
+		return isset( $_GET[ $name ] ) && is_string( $_GET[ $name ] ) ? sanitize_text_field( wp_unslash( $_GET[ $name ] ) ) : '';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @return void
+	 */
+	public function prepare_items() {
+		$this->_column_headers = array( $this->get_columns(), array(), $this->get_sortable_columns(), $this->get_primary_column_name() );
+
+		$only_group = self::query( 'hag_group' );
+		$only_kind  = self::query( 'hag_kind' );
+		$search     = strtolower( trim( self::query( 's' ) ) );
+
+		$rows = array();
+		foreach ( self::groups() as $key => $group ) {
+			if ( '' !== $only_group && $only_group !== $key ) {
+				continue;
+			}
+			foreach ( self::KINDS as $kind ) {
+				if ( '' !== $only_kind && $only_kind !== $kind ) {
+					continue;
+				}
+				foreach ( isset( $group['res'][ $kind ] ) ? (array) $group['res'][ $kind ] : array() as $path ) {
+					$path = (string) $path;
+					if ( '' !== $search && false === strpos( strtolower( $path ), $search ) ) {
+						continue;
+					}
+					$full   = $group['dir'] . $path;
+					$rows[] = array(
+						'file'  => $path,
+						'group' => $group['label'],
+						'kind'  => $kind,
+						'mtime' => 'missing' !== $kind && is_file( $full ) ? (int) filemtime( $full ) : 0,
+					);
+				}
+			}
+		}
+
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only sorting.
+		$orderby = isset( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'] ) ) : 'mtime';
+		$order   = isset( $_GET['order'] ) ? ( 'asc' === strtolower( sanitize_key( wp_unslash( $_GET['order'] ) ) ) ? 1 : -1 ) : ( 'mtime' === $orderby ? -1 : 1 );
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+		if ( ! in_array( $orderby, array( 'file', 'group', 'kind', 'mtime' ), true ) ) {
+			$orderby = 'mtime';
+		}
+		usort(
+			$rows,
+			static function ( $a, $b ) use ( $orderby, $order ) {
+				$cmp = 'mtime' === $orderby ? ( $a['mtime'] <=> $b['mtime'] ) : strcasecmp( $a[ $orderby ], $b[ $orderby ] );
+				return $order * ( 0 !== $cmp ? $cmp : strcasecmp( $a['file'], $b['file'] ) );
+			}
+		);
+
+		$total       = count( $rows );
+		$this->items = array_slice( $rows, ( $this->get_pagenum() - 1 ) * self::PER_PAGE, self::PER_PAGE );
+		$this->set_pagination_args(
+			array(
+				'total_items' => $total,
+				'per_page'    => self::PER_PAGE,
+			)
+		);
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @return void
+	 */
+	public function no_items() {
+		esc_html_e( 'No problem files: everything the last check read matches WordPress.org.', 'helloadmin-guard' );
+	}
+
+	/**
+	 * The group and problem filters above the table.
+	 *
+	 * @param string $which Top or bottom.
+	 * @return void
+	 */
+	protected function extra_tablenav( $which ) {
+		if ( 'top' !== $which ) {
+			return;
+		}
+		$groups = array();
+		foreach ( self::groups() as $key => $group ) {
+			foreach ( self::KINDS as $kind ) {
+				if ( ! empty( $group['res'][ $kind ] ) ) {
+					$groups[ $key ] = $group['label'];
+					break;
+				}
+			}
+		}
+		if ( ! $groups ) {
+			return;
+		}
+		$current = self::query( 'hag_group' );
+		echo '<div class="alignleft actions">';
+		printf( '<label class="screen-reader-text" for="hag-group">%s</label>', esc_html__( 'Filter by WordPress or plugin', 'helloadmin-guard' ) );
+		echo '<select name="hag_group" id="hag-group">';
+		printf( '<option value="">%s</option>', esc_html__( 'WordPress and all plugins', 'helloadmin-guard' ) );
+		foreach ( $groups as $key => $label ) {
+			printf( '<option value="%s"%s>%s</option>', esc_attr( $key ), selected( $current, $key, false ), esc_html( $label ) );
+		}
+		echo '</select>';
+		$kind = self::query( 'hag_kind' );
+		printf( '<label class="screen-reader-text" for="hag-kind">%s</label>', esc_html__( 'Filter by problem', 'helloadmin-guard' ) );
+		echo '<select name="hag_kind" id="hag-kind">';
+		printf( '<option value="">%s</option>', esc_html__( 'All problems', 'helloadmin-guard' ) );
+		foreach ( self::kind_names() as $key => $label ) {
+			printf( '<option value="%s"%s>%s</option>', esc_attr( $key ), selected( $kind, $key, false ), esc_html( $label ) );
+		}
+		echo '</select>';
+		submit_button( __( 'Filter', 'helloadmin-guard' ), '', 'hag_filter', false );
+		echo '</div>';
+	}
+
+	/**
+	 * File column.
+	 *
+	 * @param array<string, mixed> $item Row.
+	 * @return string
+	 */
+	protected function column_file( $item ) {
+		return '<strong>' . esc_html( $item['file'] ) . '</strong>';
+	}
+
+	/**
+	 * Other columns.
+	 *
+	 * @param array<string, mixed> $item        Row.
+	 * @param string               $column_name Column.
+	 * @return string
+	 */
+	protected function column_default( $item, $column_name ) {
+		switch ( $column_name ) {
+			case 'group':
+				return esc_html( $item['group'] );
+			case 'kind':
+				$names = self::kind_names();
+				return sprintf( '<span class="hag-file-%s">%s</span>', esc_attr( $item['kind'] ), esc_html( $names[ $item['kind'] ] ) );
+			case 'mtime':
+				return $item['mtime'] ? esc_html( Mail::time( (int) $item['mtime'] ) ) : '—';
+		}
+		return '';
+	}
+
+	/**
+	 * The whole tab: the result line with "Check now", search, filters, table, note.
+	 *
+	 * @param Checksums $feature The File check feature.
+	 * @return void
+	 */
+	public static function render_tab( Checksums $feature ) {
+		$table = new self();
+		$table->prepare_items();
+		echo '<div class="hag-checksums-tab">';
+		$feature->render_head( false );
+		echo '<form method="get">';
+		printf( '<input type="hidden" name="page" value="%s"><input type="hidden" name="tab" value="checksums">', esc_attr( Admin_Page::SLUG ) );
+		$table->search_box( __( 'Search files', 'helloadmin-guard' ), 'hag-checksums' );
+		$table->display();
+		echo '</form>';
+		printf(
+			'<p class="description">%s</p>',
+			sprintf(
+				/* translators: %s: column name in bold. */
+				esc_html__( '%s the time the file was last changed on the server. If it matches the time of an update, the update most likely stopped halfway: put back a full copy of WordPress or the plugin. If nobody updated anything at that time, someone changed the file: look at it before you replace it.', 'helloadmin-guard' ),
+				/* translators: %s: column name. */
+				'<strong>*' . esc_html( sprintf( __( '%s:', 'helloadmin-guard' ), __( 'Changed', 'helloadmin-guard' ) ) ) . '</strong>'
+			)
+		); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped parts.
+		echo '</div>';
+	}
+}

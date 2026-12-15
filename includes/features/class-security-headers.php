@@ -122,7 +122,7 @@ class Security_Headers extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function what() {
-		return __( 'Adds four headers: X-Content-Type-Options: nosniff (browsers do not guess file types), X-Frame-Options: SAMEORIGIN (other sites cannot show your pages in a frame), Referrer-Policy: strict-origin-when-cross-origin (other sites see only your domain, not full URLs) and Permissions-Policy (your pages and anything embedded in them cannot use motion sensors, USB devices, or the browser features you do not tick below).', 'helloadmin-guard' );
+		return __( 'Adds four headers: X-Content-Type-Options: nosniff (the browser cannot guess the file type), X-Frame-Options: SAMEORIGIN (other sites cannot show your pages in a frame), Referrer-Policy: strict-origin-when-cross-origin (other sites see only your domain, not full URLs) and Permissions-Policy (your pages and anything embedded in them cannot use motion sensors, USB devices, or the browser features you do not tick below).', 'helloadmin-guard' );
 	}
 
 	/**
@@ -258,13 +258,18 @@ class Security_Headers extends Feature {
 		$warnings = array();
 		$twice    = get_option( self::DUP_OPTION, array() );
 		if ( is_array( $twice ) && $twice ) {
-			$names = implode( ', ', array_map( 'strval', $twice ) );
+			// Header names in bold, the rest escaped: the card prints warnings with <strong> allowed.
+			$bold = array();
+			foreach ( $twice as $name ) {
+				$bold[] = '<strong>' . esc_html( (string) $name ) . '</strong>';
+			}
+			$names = implode( ', ', $bold );
+			/* translators: %s: header names in bold, for example "X-Frame-Options, Strict-Transport-Security". */
+			$first = sprintf( esc_html( _n( 'The home page of the site sends the header %s twice.', 'The home page of the site sends the headers %s twice.', count( $twice ), 'helloadmin-guard' ) ), $names );
 			if ( \HelloAdmin\Guard\Plugin::instance()->settings()->is_enabled( $this->id() ) ) {
-				/* translators: %s: header names, for example "X-Frame-Options, Strict-Transport-Security". */
-				$warnings[] = sprintf( __( 'The home page sends these headers twice: %s. Another plugin, the theme or the server sends them too. Same values do no harm; two different values (HSTS, X-Frame-Options) leave the browser to pick one. Turn the same headers off in the other place or turn this setting off.', 'helloadmin-guard' ), $names );
+				$warnings[] = $first . ' ' . esc_html( _n( 'Another plugin, the theme or the server sends it too. Same values do no harm; two different values (HSTS, X-Frame-Options) leave the browser to pick one. Turn the header off in the other place or turn this setting off.', 'Another plugin, the theme or the server sends them too. Same values do no harm; two different values (HSTS, X-Frame-Options) leave the browser to pick one. Turn the same headers off in the other place or turn this setting off.', count( $twice ), 'helloadmin-guard' ) );
 			} else {
-				/* translators: %s: header names, for example "X-Frame-Options, Strict-Transport-Security". */
-				$warnings[] = sprintf( __( 'The home page sends these headers twice: %s. Two other places send them (plugins, the theme or the server); this setting is off. Same values do no harm; two different values leave the browser to pick one. Keep them in one place only.', 'helloadmin-guard' ), $names );
+				$warnings[] = $first . ' ' . esc_html( _n( 'Two other places send it (plugins, the theme or the server); this setting is off. Same values do no harm; two different values leave the browser to pick one. Keep it in one place only.', 'Two other places send them (plugins, the theme or the server); this setting is off. Same values do no harm; two different values leave the browser to pick one. Keep them in one place only.', count( $twice ), 'helloadmin-guard' ) );
 			}
 		}
 		foreach ( array_keys( self::USES ) as $field ) {

@@ -158,7 +158,7 @@ class Risky_Logins extends Feature {
 		$lines = array();
 		foreach ( self::found() as $user ) {
 			/* translators: 1: login, 2: why it is easy to guess. */
-			$lines[] = sprintf( __( 'Administrator login "%1$s" is easy to guess: %2$s.', 'helloadmin-guard' ), $user['login'], $user['why'] );
+			$lines[] = sprintf( __( 'Administrator login "%1$s" is easy to guess – %2$s.', 'helloadmin-guard' ), $user['login'], $user['why'] );
 		}
 		return $lines;
 	}
@@ -168,7 +168,7 @@ class Risky_Logins extends Feature {
 	 *
 	 * @return string[]
 	 */
-	private static function site_words() {
+	public static function site_words() {
 		$words = array();
 		$host  = strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
 		$host  = preg_replace( '/^www\./', '', $host );
@@ -195,10 +195,10 @@ class Risky_Logins extends Feature {
 		$login = strtolower( (string) $login );
 		$bare  = (string) preg_replace( '/[\d_.-]+$/', '', $login );
 		if ( in_array( $login, self::COMMON, true ) || in_array( $bare, self::COMMON, true ) ) {
-			return __( 'one of the first logins bots try', 'helloadmin-guard' );
+			return __( 'it is one of the first logins bots use to break into accounts', 'helloadmin-guard' );
 		}
 		if ( in_array( $login, self::site_words(), true ) || in_array( $bare, self::site_words(), true ) ) {
-			return __( 'the site name or the domain', 'helloadmin-guard' );
+			return __( 'it is the site name or the domain', 'helloadmin-guard' );
 		}
 		return '';
 	}
@@ -249,7 +249,7 @@ class Risky_Logins extends Feature {
 	 * @param \WP_User $user User.
 	 * @return string
 	 */
-	private static function proposal( $user ) {
+	public static function proposal( $user ) {
 		foreach ( array( $user->first_name, $user->display_name, strtok( (string) $user->user_email, '@' ) ) as $source ) {
 			$base = strtolower( sanitize_user( remove_accents( (string) $source ), true ) );
 			$base = (string) preg_replace( '/[^a-z0-9]/', '', $base );

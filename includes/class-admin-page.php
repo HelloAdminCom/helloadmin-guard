@@ -69,9 +69,19 @@ class Admin_Page {
 	 * @return array<string, string>
 	 */
 	private function tabs() {
-		return array(
-			'general'   => __( 'General', 'helloadmin-guard' ),
-			'advanced'  => __( 'Advanced', 'helloadmin-guard' ),
+		$tabs = array(
+			'general'  => __( 'General', 'helloadmin-guard' ),
+			'advanced' => __( 'Advanced', 'helloadmin-guard' ),
+		);
+		// The list of outside servers gets its own tab, only while the Outgoing requests card is on.
+		if ( $this->settings->is_enabled( 'outgoing' ) ) {
+			$tabs['outgoing'] = __( 'Outgoing requests', 'helloadmin-guard' );
+		}
+		// The same for the files the file check found.
+		if ( $this->settings->is_enabled( 'checksums' ) && isset( $this->features['checksums'] ) ) {
+			$tabs['checksums'] = __( 'File check', 'helloadmin-guard' );
+		}
+		return $tabs + array(
 			'tips'      => __( 'Tips', 'helloadmin-guard' ),
 			'emergency' => __( 'If hacked', 'helloadmin-guard' ),
 			'about'     => __( 'About', 'helloadmin-guard' ),
@@ -394,7 +404,7 @@ class Admin_Page {
 			$icon = 'emergency' === $slug ? '<span class="dashicons dashicons-warning hag-tab-icon" aria-hidden="true"></span>' : '';
 			printf( '<a href="%s" class="%s">%s%s</a>', esc_url( $url ), esc_attr( $class ), $icon, esc_html( $label ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $icon is a fixed string.
 		}
-		if ( ! in_array( $tab, array( 'about', 'emergency', 'tips' ), true ) ) {
+		if ( ! in_array( $tab, array( 'about', 'emergency', 'tips', 'outgoing', 'checksums' ), true ) ) {
 			Card_View::render_switch();
 		}
 		echo '</nav>';
@@ -405,6 +415,10 @@ class Admin_Page {
 			Emergency::render();
 		} elseif ( 'tips' === $tab ) {
 			Tips::render();
+		} elseif ( 'outgoing' === $tab ) {
+			Features\Outgoing_Table::render_tab();
+		} elseif ( 'checksums' === $tab && $this->features['checksums'] instanceof Features\Checksums ) {
+			Features\Checksums_Table::render_tab( $this->features['checksums'] );
 		} else {
 			$this->render_features( $tab );
 		}
@@ -514,7 +528,8 @@ class Admin_Page {
 		}
 		$feature->render_head();
 		foreach ( $feature->warnings() as $warning ) {
-			printf( '<p class="hag-warning">%s</p>', esc_html( $warning ) );
+			// Warnings may put names in bold; any other markup is removed.
+			printf( '<p class="hag-warning">%s</p>', wp_kses( $warning, array( 'strong' => array() ) ) );
 		}
 		// The short view shows the first sentence of the description; the full one stays in the texts below.
 		printf( '<p class="hag-lead">%s</p>', esc_html( self::lead( $feature->what() ) ) );

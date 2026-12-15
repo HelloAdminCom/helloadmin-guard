@@ -71,21 +71,21 @@ class Outgoing extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function what() {
-		return __( 'Plugins and themes call their own servers: for updates and licences, but also for banners, news and statistics, and some do it on every admin page, which makes the admin area slow; with each request they also learn the site address and the WordPress version. This setting lists every server the site contacts through WordPress, with the plugin, theme or WordPress itself that made the request, where it happened (admin pages, background tasks, site pages), how often, how long it took and whether the connection proves the server is the one named (HTTPS with the certificate checked). Only the server name is kept, never the address path or data. Nothing is blocked.', 'helloadmin-guard' );
+		return __( 'Plugins and themes contact their own servers. They need it to get updates, licences, news and banners or to send statistics about how the plugin works. Some plugins do it on every admin page, which can make the admin area slow; with each request they also send at least the site address and the WordPress version. Once switched on, this setting shows every server your site contacts through the standard WordPress functions: which plugin, theme or WordPress itself made the request, where it happened (inside admin pages, background tasks, outside site pages), how often it happens, how long it took and how safe the connection was (HTTPS with the certificate checked proves that the server is the one it claims to be). The call log keeps only the server name, never the address path or any data. The setting blocks nothing, it only writes these requests to the log. Requests a plugin makes without the WordPress functions do not get into the log.', 'helloadmin-guard' );
 	}
 
 	/**
 	 * {@inheritDoc}
 	 */
 	public function may_break() {
-		return __( 'None: the requests are only counted. Requests a plugin makes without the WordPress HTTP functions are not shown.', 'helloadmin-guard' );
+		return __( 'None: the requests are only recorded and analysed.', 'helloadmin-guard' );
 	}
 
 	/**
 	 * {@inheritDoc}
 	 */
 	public function undo() {
-		return __( 'Turn this off and save. The list stays until you clear it.', 'helloadmin-guard' );
+		return __( 'Turn this off and save. The list stays saved until you clear it.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -120,6 +120,34 @@ class Outgoing extends Feature {
 	 */
 	public function priority() {
 		return 49;
+	}
+
+	/**
+	 * Switched on: a fresh list, with the time and the user who switched it on (shown on the card).
+	 *
+	 * @return void
+	 */
+	public function switched_on() {
+		self::restart( 'on' );
+	}
+
+	/**
+	 * Starts the list from now.
+	 *
+	 * @param string $how 'on' (switched on) or 'cleared'.
+	 * @return void
+	 */
+	private static function restart( $how ) {
+		update_option(
+			self::OPTION,
+			array(
+				'since' => time(),
+				'by'    => get_current_user_id(),
+				'how'   => $how,
+				'list'  => array(),
+			),
+			false
+		);
 	}
 
 	/**
@@ -178,7 +206,7 @@ class Outgoing extends Feature {
 	 * @param string $host Server name.
 	 * @return bool
 	 */
-	private static function is_local( $host ) {
+	public static function is_local( $host ) {
 		$host = strtolower( trim( (string) $host, '[]' ) );
 		if ( self::is_this_site( $host ) || 'localhost' === $host || preg_match( '/\.(localhost|local|test|internal|lan)$/', $host ) ) {
 			return true;
@@ -334,17 +362,14 @@ class Outgoing extends Feature {
 			);
 			$list = array_slice( $list, 0, self::MAX, true );
 		}
-		$stored     = get_option( self::OPTION );
-		$since      = is_array( $stored ) && isset( $stored['since'] ) ? (int) $stored['since'] : time();
-		$this->seen = array();
-		update_option(
-			self::OPTION,
-			array(
-				'since' => $since,
-				'list'  => $list,
-			),
-			false
-		);
+		$stored = get_option( self::OPTION );
+		$stored = is_array( $stored ) ? $stored : array();
+		if ( ! isset( $stored['since'] ) ) {
+			$stored['since'] = time();
+		}
+		$stored['list'] = $list;
+		$this->seen     = array();
+		update_option( self::OPTION, $stored, false );
 	}
 
 	/**
@@ -352,7 +377,7 @@ class Outgoing extends Feature {
 	 *
 	 * @return array<string, array{host: string, who: string, where: array<string, int>, count: int, ms: int, max: int, errors: int, last: int, http?: int, noverify?: int}>
 	 */
-	private static function stored() {
+	public static function stored() {
 		$stored = get_option( self::OPTION );
 		return is_array( $stored ) && isset( $stored['list'] ) && is_array( $stored['list'] ) ? $stored['list'] : array();
 	}
@@ -413,7 +438,7 @@ class Outgoing extends Feature {
 	 * @param string $who plugin:folder, mu:file, theme:folder or core.
 	 * @return string
 	 */
-	private static function who_name( $who ) {
+	public static function who_name( $who ) {
 		if ( 'core' === $who ) {
 			return __( 'WordPress', 'helloadmin-guard' );
 		}
@@ -444,28 +469,50 @@ class Outgoing extends Feature {
 	 * @param string $host Server name.
 	 * @return bool
 	 */
-	private static function is_wordpress_org( $host ) {
+	public static function is_wordpress_org( $host ) {
 		return 'wordpress.org' === $host || 's.w.org' === $host || '.wordpress.org' === substr( $host, -14 );
 	}
 
 	/**
-	 * How the connections went: whether they prove the server is the one named.
+	 * The connection in two parts: the protocol and what it means ("HTTPS" + "certificate checked").
 	 *
 	 * @param array<string, mixed> $entry List entry.
-	 * @return string
+	 * @return array{0: string, 1: string}
 	 */
-	private static function connection( array $entry ) {
+	public static function connection( array $entry ) {
 		$http     = isset( $entry['http'] ) ? (int) $entry['http'] : 0;
 		$noverify = isset( $entry['noverify'] ) ? (int) $entry['noverify'] : 0;
 		if ( $http ) {
-			/* translators: %d: number of requests. */
-			return sprintf( __( 'HTTP, not encrypted: %d', 'helloadmin-guard' ), $http );
+			/* translators: %d: number of requests. Follows the bold word HTTP. */
+			return array( 'HTTP', sprintf( __( 'not encrypted: %d', 'helloadmin-guard' ), $http ) );
 		}
 		if ( $noverify ) {
-			/* translators: %d: number of requests. */
-			return sprintf( __( 'HTTPS without the certificate check: %d', 'helloadmin-guard' ), $noverify );
+			/* translators: %d: number of requests. Follows the bold word HTTPS. */
+			return array( 'HTTPS', sprintf( __( 'without the certificate check: %d', 'helloadmin-guard' ), $noverify ) );
 		}
-		return __( 'HTTPS, certificate checked', 'helloadmin-guard' );
+		/* translators: Follows the bold word HTTPS. */
+		return array( 'HTTPS', __( 'certificate checked', 'helloadmin-guard' ) );
+	}
+
+	/**
+	 * The connection: the protocol in bold (normal text color), then what it means, colored: green = HTTPS with the
+	 * certificate checked, red = plain HTTP, orange = HTTPS without the check. Local addresses stay uncolored (no
+	 * certificate there is normal).
+	 *
+	 * @param array<string, mixed> $entry List entry.
+	 * @return string Escaped HTML.
+	 */
+	public static function connection_html( array $entry ) {
+		$class = 'hag-conn-ok';
+		if ( self::is_local( $entry['host'] ) || self::is_this_site( $entry['host'] ) ) {
+			$class = '';
+		} elseif ( ! empty( $entry['http'] ) ) {
+			$class = 'hag-conn-http';
+		} elseif ( ! empty( $entry['noverify'] ) ) {
+			$class = 'hag-conn-noverify';
+		}
+		list( $protocol, $meaning ) = self::connection( $entry );
+		return sprintf( '<strong>%s</strong> <span class="%s">%s</span>', esc_html( $protocol ), esc_attr( $class ), esc_html( $meaning ) );
 	}
 
 	/**
@@ -474,35 +521,127 @@ class Outgoing extends Feature {
 	 * @param string $host Server name.
 	 * @return bool
 	 */
-	private static function is_this_site( $host ) {
+	public static function is_this_site( $host ) {
 		return in_array( $host, array( strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ), strtolower( (string) wp_parse_url( site_url(), PHP_URL_HOST ) ) ), true );
 	}
 
 	/**
-	 * Where, as words: "admin pages 12, background 3".
+	 * Where, one line per place: "Admin pages: 12", "Background (WP-Cron): 3".
 	 *
 	 * @param array<string, int> $where Counts by place.
-	 * @return string
+	 * @return string[]
 	 */
-	private static function where_text( array $where ) {
+	public static function where_text( array $where ) {
 		$names = array(
-			'admin' => __( 'admin pages', 'helloadmin-guard' ),
-			'ajax'  => __( 'admin AJAX', 'helloadmin-guard' ),
-			'cron'  => __( 'background (WP-Cron)', 'helloadmin-guard' ),
+			'admin' => __( 'Admin pages', 'helloadmin-guard' ),
+			'ajax'  => __( 'Admin AJAX', 'helloadmin-guard' ),
+			'cron'  => __( 'Background (WP-Cron)', 'helloadmin-guard' ),
 			'rest'  => __( 'REST API', 'helloadmin-guard' ),
 			'cli'   => __( 'WP-CLI', 'helloadmin-guard' ),
-			'site'  => __( 'site pages', 'helloadmin-guard' ),
+			'site'  => __( 'Site pages', 'helloadmin-guard' ),
 		);
 		arsort( $where );
 		$parts = array();
 		foreach ( $where as $place => $n ) {
-			$parts[] = ( isset( $names[ $place ] ) ? $names[ $place ] : $place ) . ' ' . (int) $n;
+			/* translators: 1: place, 2: number of requests. */
+			$parts[] = sprintf( __( '%1$s: %2$d', 'helloadmin-guard' ), isset( $names[ $place ] ) ? $names[ $place ] : $place, (int) $n );
 		}
-		return implode( ', ', $parts );
+		return $parts;
 	}
 
 	/**
-	 * Visible on the card: how long the list runs and the servers outside WordPress.org called most from admin pages.
+	 * One line: since when the list runs, how many servers outside WordPress.org, how many without verified HTTPS.
+	 *
+	 * @param bool $long With who turned the setting on and when (the call log tab), not only the date (the card).
+	 * @return string Escaped HTML (numbers and names in bold); empty when nothing was noted yet.
+	 */
+	public static function summary( $long = false ) {
+		$stored = get_option( self::OPTION );
+		$list   = self::stored();
+		if ( ! $list ) {
+			return '';
+		}
+		$hosts  = array();
+		$unsafe = array();
+		foreach ( $list as $entry ) {
+			if ( self::is_wordpress_org( $entry['host'] ) || self::is_this_site( $entry['host'] ) ) {
+				continue;
+			}
+			$hosts[ $entry['host'] ] = true;
+			if ( ( ! empty( $entry['http'] ) || ! empty( $entry['noverify'] ) ) && ! self::is_local( $entry['host'] ) ) {
+				$unsafe[ $entry['host'] ] = true;
+			}
+		}
+		$since = is_array( $stored ) && isset( $stored['since'] ) ? (int) $stored['since'] : time();
+		$start = $long ? self::start_text( is_array( $stored ) ? $stored : array() ) : '';
+		if ( '' !== $start ) {
+			/* translators: %s: number of servers. */
+			$text = $start . ' ' . sprintf( esc_html( _n( 'From that moment until now the site contacted %s server outside WordPress.org.', 'From that moment until now the site contacted %s servers outside WordPress.org.', count( $hosts ), 'helloadmin-guard' ) ), '<strong>' . (int) count( $hosts ) . '</strong>' );
+		} else {
+			// The card: date and number in bold (escaped HTML, see render_head()).
+			/* translators: 1: date and time, 2: number of servers. */
+			$text = sprintf( esc_html( _n( 'Since %1$s the site contacted %2$s server outside WordPress.org.', 'Since %1$s the site contacted %2$s servers outside WordPress.org.', count( $hosts ), 'helloadmin-guard' ) ), '<strong>' . esc_html( Mail::time( $since ) ) . '</strong>', '<strong>' . (int) count( $hosts ) . '</strong>' );
+		}
+		if ( $unsafe ) {
+			/* translators: %d: number of servers. */
+			$more  = sprintf( _n( '%d of them without verified HTTPS.', '%d of them without verified HTTPS.', count( $unsafe ), 'helloadmin-guard' ), count( $unsafe ) );
+			$text .= ' ' . esc_html( $more );
+		}
+		return $text;
+	}
+
+	/**
+	 * When the list started and who started it: "On 15.12.2026 at 20:16 admin switched on General → <card>."
+	 *
+	 * @param array<string, mixed> $stored Stored option.
+	 * @return string Empty for lists from before 0.11 (no user stored).
+	 */
+	private static function start_text( array $stored ) {
+		if ( ! isset( $stored['since'], $stored['by'], $stored['how'] ) ) {
+			return '';
+		}
+		$user = get_userdata( (int) $stored['by'] );
+		/* translators: %s: login in bold. */
+		$who  = $user ? sprintf( esc_html__( 'user %s', 'helloadmin-guard' ), '<strong>' . esc_html( $user->user_login ) . '</strong>' ) : esc_html__( 'WP-CLI or a script', 'helloadmin-guard' );
+		$date = wp_date( (string) get_option( 'date_format' ), (int) $stored['since'] );
+		$time = wp_date( (string) get_option( 'time_format' ), (int) $stored['since'] );
+		/* translators: 1: date, 2: time. */
+		$when = '<strong>' . esc_html( sprintf( __( '%1$s at %2$s', 'helloadmin-guard' ), $date, $time ) ) . '</strong>';
+		if ( 'cleared' === $stored['how'] ) {
+			/* translators: 1: date and time, 2: who ("user admin"). */
+			return sprintf( esc_html__( '%1$s %2$s cleared the list.', 'helloadmin-guard' ), $when, $who );
+		}
+		/* translators: 1: date and time, 2: who ("user admin"), 3: setting name in quotes, 4: tab name in quotes. */
+		return sprintf( esc_html__( '%1$s %2$s turned on the setting %3$s on the %4$s tab.', 'helloadmin-guard' ), $when, $who, '<strong>' . esc_html( self::quoted( ( new self() )->title() ) ) . '</strong>', '<strong>' . esc_html( self::quoted( __( 'General', 'helloadmin-guard' ) ) ) . '</strong>' );
+	}
+
+	/**
+	 * A name in the quotes of the site language.
+	 *
+	 * @param string $name Name.
+	 * @return string
+	 */
+	private static function quoted( $name ) {
+		/* translators: %s: a name; use the quotes of your language. */
+		return sprintf( __( '"%s"', 'helloadmin-guard' ), $name );
+	}
+
+	/**
+	 * Whether a server was contacted without verified HTTPS (the card turns red then).
+	 *
+	 * @return bool
+	 */
+	private static function has_unsafe() {
+		foreach ( self::stored() as $entry ) {
+			if ( ( ! empty( $entry['http'] ) || ! empty( $entry['noverify'] ) ) && ! self::is_local( $entry['host'] ) && ! self::is_this_site( $entry['host'] ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Visible on the card: the summary line and a link to the Outgoing requests tab.
 	 *
 	 * @return void
 	 */
@@ -510,53 +649,37 @@ class Outgoing extends Feature {
 		if ( ! \HelloAdmin\Guard\Plugin::instance()->settings()->is_enabled( $this->id() ) ) {
 			return;
 		}
-		$stored = get_option( self::OPTION );
-		$list   = self::stored();
-		if ( ! $list ) {
+		$text = self::summary();
+		if ( '' === $text ) {
 			printf( '<div class="hag-check-result"><p class="hag-check-none">%s</p></div>', esc_html__( 'No outside requests noted yet. Open a few admin pages and come back.', 'helloadmin-guard' ) );
 			return;
 		}
-		$hosts  = array();
-		$admin  = array();
-		$unsafe = array();
-		foreach ( $list as $entry ) {
-			$hosts[ $entry['host'] ] = true;
-			if ( ( ! empty( $entry['http'] ) || ! empty( $entry['noverify'] ) ) && ! self::is_local( $entry['host'] ) ) {
-				$unsafe[] = $entry['host'] . ' (' . self::who_name( $entry['who'] ) . ')';
-			}
-			$on_admin = ( isset( $entry['where']['admin'] ) ? (int) $entry['where']['admin'] : 0 ) + ( isset( $entry['where']['ajax'] ) ? (int) $entry['where']['ajax'] : 0 );
-			if ( $on_admin && ! self::is_wordpress_org( $entry['host'] ) && ! self::is_this_site( $entry['host'] ) ) {
-				$admin[] = $entry + array( 'on_admin' => $on_admin );
-			}
-		}
-		usort(
-			$admin,
-			static function ( $a, $b ) {
-				return $b['on_admin'] <=> $a['on_admin'];
-			}
+		printf(
+			'<div class="hag-check-result"><p class="hag-check-%s">%s <a href="%s">%s</a></p></div>',
+			self::has_unsafe() ? 'bad' : 'ok',
+			wp_kses( $text, array( 'strong' => array() ) ),
+			esc_url( self::tab_url() ),
+			esc_html__( 'Open the call log', 'helloadmin-guard' )
 		);
-		$since = is_array( $stored ) && isset( $stored['since'] ) ? (int) $stored['since'] : time();
-		/* translators: 1: date and time, 2: number of servers. */
-		$text  = sprintf( _n( 'Since %1$s the site contacted %2$d server.', 'Since %1$s the site contacted %2$d servers.', count( $hosts ), 'helloadmin-guard' ), Mail::time( $since ), count( $hosts ) );
-		$class = 'ok';
-		if ( $unsafe ) {
-			$class = 'bad';
-			$text .= ' ' . __( 'Without proof that the server is the one named (no HTTPS or no certificate check):', 'helloadmin-guard' ) . ' ' . implode( '; ', array_slice( array_unique( $unsafe ), 0, 3 ) ) . '.';
-		}
-		if ( $admin ) {
-			$class = 'bad';
-			$top   = array();
-			foreach ( array_slice( $admin, 0, 3 ) as $entry ) {
-				/* translators: 1: server name, 2: plugin or theme name, 3: number of requests, 4: average time in milliseconds. */
-				$top[] = sprintf( __( '%1$s (%2$s, %3$d on admin pages, %4$d ms each)', 'helloadmin-guard' ), $entry['host'], self::who_name( $entry['who'] ), $entry['on_admin'], (int) round( $entry['ms'] / max( 1, $entry['count'] ) ) );
-			}
-			$text .= ' ' . __( 'Called from admin pages, not WordPress.org:', 'helloadmin-guard' ) . ' ' . implode( '; ', $top ) . '.';
-		}
-		printf( '<div class="hag-check-result"><p class="hag-check-%s">%s</p></div>', esc_attr( $class ), esc_html( $text ) );
 	}
 
 	/**
-	 * The full list under Details, and the "Clear the list" link.
+	 * Address of the Outgoing requests tab.
+	 *
+	 * @return string
+	 */
+	public static function tab_url() {
+		return add_query_arg(
+			array(
+				'page' => Admin_Page::SLUG,
+				'tab'  => 'outgoing',
+			),
+			admin_url( 'admin.php' )
+		);
+	}
+
+	/**
+	 * Under Details: the 3 last connections (the full list is on its own tab; hidden on phones).
 	 *
 	 * @return void
 	 */
@@ -568,32 +691,25 @@ class Outgoing extends Feature {
 		uasort(
 			$list,
 			static function ( $a, $b ) {
-				return $b['count'] <=> $a['count'];
+				return $b['last'] <=> $a['last'];
 			}
 		);
+		printf( '<div class="hag-outgoing-last"><p><strong>%s</strong></p>', esc_html__( 'Last connections', 'helloadmin-guard' ) );
 		echo '<table class="widefat striped hag-outgoing"><thead><tr>';
-		foreach ( array( __( 'Server', 'helloadmin-guard' ), __( 'Plugin', 'helloadmin-guard' ), __( 'Where', 'helloadmin-guard' ), __( 'Average / longest', 'helloadmin-guard' ), __( 'Connection', 'helloadmin-guard' ), __( 'Last', 'helloadmin-guard' ) ) as $head ) {
-			printf( '<th scope="col">%s</th>', esc_html( $head ) );
+		foreach ( array( __( 'Server', 'helloadmin-guard' ), __( 'Plugin', 'helloadmin-guard' ), __( 'Connection', 'helloadmin-guard' ), __( 'Last', 'helloadmin-guard' ) ) as $head ) {
+			printf( '<th scope="col"><strong>%s</strong></th>', esc_html( $head ) );
 		}
 		echo '</tr></thead><tbody>';
-		foreach ( $list as $entry ) {
-			$errors = $entry['errors'] ? ' ' . sprintf( /* translators: %d: failed requests. */ _n( '(%d failed)', '(%d failed)', $entry['errors'], 'helloadmin-guard' ), $entry['errors'] ) : '';
+		foreach ( array_slice( $list, 0, 3 ) as $entry ) {
 			printf(
-				'<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>',
-				esc_html( $entry['host'] . ( self::is_wordpress_org( $entry['host'] ) ? ' (WordPress.org)' : ( self::is_this_site( $entry['host'] ) ? ' ' . __( '(this site)', 'helloadmin-guard' ) : '' ) ) ),
+				'<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>',
+				esc_html( $entry['host'] ),
 				esc_html( self::who_name( $entry['who'] ) ),
-				esc_html( self::where_text( $entry['where'] ) . $errors ),
-				esc_html( sprintf( /* translators: 1: average time, 2: longest time, in milliseconds. */ __( '%1$d / %2$d ms', 'helloadmin-guard' ), (int) round( $entry['ms'] / max( 1, $entry['count'] ) ), $entry['max'] ) ),
-				esc_html( self::connection( $entry ) ),
+				self::connection_html( $entry ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
 				esc_html( Mail::time( $entry['last'] ) )
 			);
 		}
-		echo '</tbody></table>';
-		printf(
-			'<p><a class="button" href="%s">%s</a></p>',
-			esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=' . self::ACTION ), self::ACTION ) ),
-			esc_html__( 'Clear the list', 'helloadmin-guard' )
-		);
+		echo '</tbody></table></div>';
 	}
 
 	/**
@@ -606,8 +722,8 @@ class Outgoing extends Feature {
 			wp_die( esc_html__( 'Sorry, you are not allowed to do this.', 'helloadmin-guard' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( self::ACTION );
-		delete_option( self::OPTION );
-		wp_safe_redirect( add_query_arg( array( 'page' => Admin_Page::SLUG ), admin_url( 'admin.php' ) ) . '#hag-outgoing' );
+		self::restart( 'cleared' );
+		wp_safe_redirect( self::tab_url() );
 		exit;
 	}
 }
