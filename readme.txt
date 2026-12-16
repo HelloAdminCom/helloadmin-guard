@@ -4,7 +4,7 @@ Tags: hardening, security-headers, xml-rpc, hide-login, user-enumeration
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.10.1
+Stable tag: 0.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,7 +23,7 @@ What makes it different:
 * Copy the settings to another site with an export file.
 * Tested together with each of the 100 most popular security plugins on WordPress 7.2: logins, server rules and the pause keep working with almost all of them (the full table is on GitHub).
 * Everything is off until you turn it on. Nothing changes on activation.
-* No paid version, no locked settings, no ads, no calls to outside servers. The only lookup is a DNS check of your own domain, and only when you press its button on the Tips tab.
+* No paid version, no locked settings, no ads. The plugin itself talks only to WordPress.org, for the official file checksums, and only while the file check is on. The DNS check of your own domain runs only when you press its button on the Tips tab.
 
 = Settings in this version =
 
@@ -35,6 +35,7 @@ General tab
 * Turn off the file editor. Removes the theme and plugin file editors from wp-admin, without editing wp-config.php.
 * Custom login URL. The login page moves to your own address; /wp-login.php and /wp-admin/ show a 404 page to visitors who are not logged in.
 * Hide user names. Closes /?author=1, the REST API user list, oEmbed author links and the users sitemap for visitors who are not logged in. Lists users whose login shows on the site, with a Fix button; author pages can redirect to the blog or answer 404.
+* Log in with the e-mail address only. The login form, XML-RPC and the REST API take the e-mail address, not the login, so a login that shows on the site or in a leak is of no use for guessing. The card lists administrators with a login bots try first (admin, administrator, the site name, the domain) and renames them with one button: WordPress itself cannot change a login.
 * Turn off Application Passwords. They stop working for everyone; existing passwords are kept and work again when you turn the setting off.
 * Security headers. X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy. You tick what your site uses (quick payment buttons, visitor location, camera and microphone); the rest is turned off. Boxes for known plugins, like WooCommerce or a store locator, are ticked for you.
 * Limit login attempts. Too many failed logins from one IP address lock it out for a while. A strict mode also stops attacks from many addresses: new devices wait, known browsers get in.
@@ -45,7 +46,15 @@ General tab
 * E-mail me about changed must-use plugins and site files. A message about new and changed files in wp-content/mu-plugins and its subfolders, drop-ins like db.php, wp-config.php, index.php, .user.ini and php.ini, where malware likes to hide.
 * E-mail me about abandoned and closed plugins. Lists plugins that were not tested with the last 3 major WordPress releases and plugins WordPress.org no longer answers for (closed there, or installed from somewhere else), e-mails you the current list when you turn it on, and then each time a new one shows up. It reads the answer WordPress already gets when it checks for updates, so it makes no requests of its own.
 
+* Check WordPress and plugin files after updates. Compares the WordPress files and the plugins from WordPress.org with the official checksums: changed and missing files, PHP files that are not part of the package, an update stuck halfway. Runs after every update (also automatic ones and WP-CLI), when versions change without an update (deploy, SFTP, host panel), once a day, and by "Check now"; a File check tab lists every file found. Each finding is e-mailed once.
+* Show which outside servers the site contacts. Notes every request your site makes through WordPress to an outside server: which plugin or theme made it, from where (admin pages, background tasks, site pages), how often, how long it took and whether the connection was HTTPS with the certificate checked. Only the server name is kept, never the address path or data. Nothing is blocked; a switch can require verified HTTPS for every outside server. An Outgoing requests tab holds the full list.
+
 The administrator and must-use alerts do not depend on WP-Cron: they check after every login, on admin pages and at least once an hour while the site gets visits. The plugin alert follows WordPress's own update check.
+
+Users screen
+
+* Turn off one user's login without deleting the account: former staff, an agency whose work is done. The posts and data stay; logins, application passwords and open sessions stop working at once. A Login column shows who is turned off, when and by whom; it sorts, and a "Turned off" link lists only them.
+* Logins that bots try first are marked with a yellow sign in the Users list; the profile shows why and has a Rename field.
 
 The cards can show the full description, a short one with Details, or only the switches; each admin picks a view with the buttons next to the tabs.
 
@@ -159,7 +168,7 @@ The General tab works on any server. Nginx does not read .htaccess, so on the Ad
 
 = Does the plugin send any data? =
 
-No. It makes no requests to outside servers. The e-mail settings send their messages through your site's own mail to the addresses you set. Otherwise the plugin only sends requests to your own site, as a visitor who is not logged in: to check which gaps are open and, right after writing .htaccess, to check that the site still opens.
+No. The only outside server it contacts is WordPress.org, and only while "Check WordPress and plugin files after updates" is on: it downloads the official checksums of WordPress and of your plugins, the same lists WordPress itself uses. The e-mail settings send their messages through your site's own mail to the addresses you set. Otherwise the plugin only sends requests to your own site, as a visitor who is not logged in: to check which gaps are open and, right after writing .htaccess, to check that the site still opens.
 
 = How do I copy the settings to another site? =
 
@@ -181,6 +190,15 @@ I wrote this plugin to close security holes and fix the weak spots in WordPress 
 4. The welcome message on the first visit to the settings page.
 
 == Changelog ==
+
+= 0.11.0 =
+* Check WordPress and plugin files after updates: official checksums from WordPress.org, changed and missing files, extra PHP files, an update stuck halfway; after every update, once a day and by "Check now", with a File check tab and one e-mail per finding.
+* Show which outside servers the site contacts: server, plugin, where, how often, how long, and whether the connection was verified HTTPS; an Outgoing requests tab, and a switch that requires verified HTTPS for outside servers.
+* Log in with the e-mail address only, and rename easy administrator logins (admin, the site name, the domain) with one button; easy logins are marked on the Users screen and the profile.
+* Turn off one user's login without deleting the account: row action on the Users screen, a sortable Login column and a "Turned off" list.
+* REST API only for logged-in users: WS Form and Easy Digital Downloads stay open for visitors in the "all" mode.
+* Cards next to each other have the same height; warnings and check results use one text size.
+* Ukrainian and Russian translations of the new texts.
 
 = 0.10.1 =
 * Security headers: the card warns when the home page sends a security header twice (another plugin, the theme or the server sends it too) and names the headers.

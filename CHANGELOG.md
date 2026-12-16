@@ -2,7 +2,20 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.11.0] - 2026-12-16
+
+### Added (review 15–16.12)
+- Outgoing requests and File check tabs: WordPress list tables (sort, filter by plugin or problem, search), shown only while their card is on; the cards show one summary line with a link to the tab and the 3 last connections.
+- Easy logins on the WordPress screens (staff roles only, hidden while login by e-mail only is on or the plugin is paused): a yellow sign next to the login in Users, a note under the Username field of the profile with a "New username" row and a Rename button, a hint on Add New User. A notice on the profile when the public display name is the login.
+- Users screen: the Login column shows a green "On" or a yellow "Turned off <date> by <login>", sorts (turned-off first, then last), and a "Turned off (N)" link lists only them; the notice after turning a login off is yellow.
+- Log in with the e-mail address only: one warning line per reason with the logins in bold; the two ways out (the setting, or Rename) above the table.
+
+### Fixed (review 15–16.12)
+- A checkbox field of its own was not shown on its card: "Require verified HTTPS for outside servers" could not be turned on from the admin area.
+- Cards side by side in the short views have the same height; warnings and check result lines use one text size.
+- Connection column: verified HTTPS all green, plain HTTP and HTTPS without the certificate check keep the protocol black.
+- "Turned off (N)" counts with one SQL total instead of loading every ID.
+
 
 ### Fixed (outside review 14.12)
 - File check also lists PHP files in the site root (no subfolders) that are not part of WordPress, a common place for a backdoor next to wp-config.php; wp-config*.php and known setup files (wordfence-waf.php, local-config.php, db-config.php) are left out.

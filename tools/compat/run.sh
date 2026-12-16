@@ -12,6 +12,7 @@ DOOR=compat-door
 UA="Mozilla/5.0 (Macintosh) compat-test"
 cd "$SITE" || exit 1
 PW=$(cat .admin-password)
+# E-mail, not the login: Guard 0.11 "Log in with the e-mail address only" is one of the cards turned on.
 
 rsync -a --delete --exclude=.ddev --exclude=.admin-password ~/Sites/_hag-compat-pristine/ "$SITE/"
 ddev snapshot restore base-wp72-top100 >/dev/null 2>&1
@@ -40,7 +41,7 @@ door=$(code "$URL/$DOOR/")
 # Real login through the custom address: 302 to wp-admin, then the dashboard answers 200 with the cookies.
 JAR=$(mktemp)
 loginpost=$(curl -sk -o /dev/null -w '%{http_code} %{redirect_url}' -A "$UA" -c "$JAR" -b "wordpress_test_cookie=WP%20Cookie%20check" \
-	--data-urlencode "log=admin" --data-urlencode "pwd=$PW" -d "wp-submit=Log+In&testcookie=1" "$URL/$DOOR/")
+	--data-urlencode "log=admin@example.com" --data-urlencode "pwd=$PW" -d "wp-submit=Log+In&testcookie=1" "$URL/$DOOR/")
 dashraw=$(curl -sk -o /dev/null -w '%{http_code} %{redirect_url}' -A "$UA" -b "$JAR" "$URL/wp-admin/")
 # 200, or a redirect to another wp-admin page (first-run wizards of AIOS, CleanTalk, MalCare, WP Activity Log) = logged in.
 case "$dashraw" in

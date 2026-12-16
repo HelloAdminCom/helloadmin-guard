@@ -10,7 +10,7 @@ const { chromium } = require('playwright-core');
   const hasForm = !!(await p.$('#loginform'));
   let out = `GET ${r.status()} form=${hasForm}`;
   if (hasForm) {
-    await p.fill('#user_login', 'admin');
+    await p.fill('#user_login', 'admin@example.com');
     await p.fill('#user_pass', pw);
     await Promise.all([p.waitForLoadState('load'), p.click('#wp-submit')]);
     await p.waitForTimeout(800);
