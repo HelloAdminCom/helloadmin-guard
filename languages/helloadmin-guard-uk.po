@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/helloadmin-guard\n"
-"POT-Creation-Date: 2026-12-15T21:48:14+02:00\n"
+"POT-Creation-Date: 2026-12-16T15:31:38+02:00\n"
 "PO-Revision-Date: 2026-11-19 10:00+0200\n"
 "Last-Translator: HelloAdmin\n"
 "Language-Team: \n"
@@ -383,34 +383,34 @@ msgstr ""
 "Готово. Завершено сесій: %1$d (користувачів: %2$d). Видалено паролів "
 "застосунків: %3$d."
 
-#: includes/class-disable-users.php:66 includes/class-disable-users.php:98
+#: includes/class-disable-users.php:75 includes/class-disable-users.php:107
 msgid "This account is turned off. Ask the site administrator."
 msgstr "Цей обліковий запис вимкнено. Зверніться до адміністратора сайту."
 
-#: includes/class-disable-users.php:147
+#: includes/class-disable-users.php:156
 msgid "Turn on login"
 msgstr "Увімкнути вхід"
 
-#: includes/class-disable-users.php:147
+#: includes/class-disable-users.php:156
 msgid "Turn off login"
 msgstr "Вимкнути вхід"
 
-#: includes/class-disable-users.php:160 includes/class-emergency.php:59
+#: includes/class-disable-users.php:169 includes/class-emergency.php:59
 #: includes/class-pause.php:353 includes/class-transfer.php:215
 #: includes/class-user-names.php:93 includes/class-user-names.php:367
 #: includes/features/class-checksums.php:247
 #: includes/features/class-outgoing.php:722
-#: includes/features/class-risky-logins.php:375
-#: includes/features/class-risky-logins.php:398
+#: includes/features/class-risky-logins.php:407
+#: includes/features/class-risky-logins.php:430
 msgid "Sorry, you are not allowed to do this."
 msgstr "Вибачте, вам не можна це робити."
 
-#: includes/class-disable-users.php:164
+#: includes/class-disable-users.php:173
 msgid "Nothing was changed."
 msgstr "Нічого не змінено."
 
 #. translators: %s: user login.
-#: includes/class-disable-users.php:217
+#: includes/class-disable-users.php:228
 #, php-format
 msgid ""
 "The login of %s is turned off and every open session of this user is ended. "
@@ -420,29 +420,36 @@ msgstr ""
 "Обліковий запис і його записи залишаються."
 
 #. translators: %s: user login.
-#: includes/class-disable-users.php:219
+#: includes/class-disable-users.php:230
 #, php-format
 msgid "The login of %s is turned on again."
 msgstr "Вхід для %s знову увімкнено."
 
-#: includes/class-disable-users.php:230
-#: includes/features/class-risky-logins.php:279
+#: includes/class-disable-users.php:275
+msgid "Turned off"
+msgstr "Вимкнені"
+
+#: includes/class-disable-users.php:301
 msgid "Login"
 msgstr "Вхід"
 
+#: includes/class-disable-users.php:319
+msgid "On"
+msgstr "Увімкнено"
+
 #. translators: 1: date, 2: login of the user who turned it off.
-#: includes/class-disable-users.php:254
+#: includes/class-disable-users.php:325
 #, php-format
 msgid "Turned off %1$s by %2$s"
 msgstr "Вимкнено %1$s користувачем %2$s"
 
 #. translators: %s: date.
-#: includes/class-disable-users.php:257
+#: includes/class-disable-users.php:328
 #, php-format
 msgid "Turned off %s"
 msgstr "Вимкнено %s"
 
-#: includes/class-easy-login-screens.php:113
+#: includes/class-easy-login-screens.php:114
 msgid ""
 "Easy login – a login bots use to break into accounts. Open the profile to "
 "rename it."
@@ -451,56 +458,32 @@ msgstr ""
 "Відкрийте профіль, щоб його перейменувати."
 
 #. translators: 1: login, 2: why it is easy to guess.
-#: includes/class-easy-login-screens.php:159
+#: includes/class-easy-login-screens.php:158
 #, php-format
-msgid "The login \"%1$s\" is easy to guess – %2$s."
-msgstr "Логін «%1$s» легко вгадати – %2$s."
+msgid "The username \"%1$s\" is easy to guess – %2$s."
+msgstr "Ім’я користувача «%1$s» легко вгадати – %2$s."
 
-#. translators: %s: plugin name in bold.
-#: includes/class-easy-login-screens.php:162
-#, php-format
-msgid ""
-"Bots that guess passwords try such logins first, and WordPress itself cannot "
-"change a login. %s can."
-msgstr ""
-"Боти, що підбирають паролі, пробують такі логіни першими, а сам WordPress "
-"змінити логін не вміє. %s уміє."
+#: includes/class-easy-login-screens.php:161
+msgid "Renaming it is recommended."
+msgstr "Рекомендується перейменувати."
 
-#: includes/class-easy-login-screens.php:168
-#: includes/features/class-risky-logins.php:279
-msgid "New login"
-msgstr "Новий логін"
+#: includes/class-easy-login-screens.php:173
+#: includes/features/class-risky-logins.php:297
+msgid "New username"
+msgstr "Нове ім’я користувача"
 
-#: includes/class-easy-login-screens.php:172
-#: includes/features/class-risky-logins.php:302
+#: includes/class-easy-login-screens.php:177
+#: includes/features/class-risky-logins.php:320
 msgid "Rename"
 msgstr "Перейменувати"
 
-#: includes/class-easy-login-screens.php:178
-msgid ""
-"After renaming, log in with the new login or your e-mail address. The "
-"password, the e-mail address and the posts stay. You stay logged in in this "
-"browser; other browsers ask you to log in again."
-msgstr ""
-"Після перейменування входьте з новим логіном або адресою пошти. Пароль, "
-"адреса пошти й записи залишаються. У цьому браузері вхід зберігається, інші "
-"браузери попросять увійти знову."
-
-#: includes/class-easy-login-screens.php:179
-msgid ""
-"After renaming, this user logs in with the new login or the e-mail address: "
-"tell them. The password, the e-mail address and the posts stay."
-msgstr ""
-"Після перейменування цей користувач входить з новим логіном або адресою "
-"пошти: повідомте йому. Пароль, адреса пошти й записи залишаються."
-
 #. translators: %s: login.
-#: includes/class-easy-login-screens.php:202
+#: includes/class-easy-login-screens.php:199
 #, php-format
 msgid "The name shown on the site is the login \"%s\"."
 msgstr "Ім'я, яке видно на сайті, – це логін «%s»."
 
-#: includes/class-easy-login-screens.php:203
+#: includes/class-easy-login-screens.php:200
 msgid ""
 "It is visible under posts and in comments, so anyone can read half of the "
 "login pair. Choose another name in \"Display name publicly as\" below and "
@@ -510,24 +493,24 @@ msgstr ""
 "для входу. Оберіть інше ім'я в полі «Відображати ім’я публічно як» нижче і "
 "збережіть профіль."
 
-#: includes/class-easy-login-screens.php:204
+#: includes/class-easy-login-screens.php:201
 msgid "Go to the field"
 msgstr "Перейти до поля"
 
-#: includes/class-easy-login-screens.php:221
-#: includes/features/class-risky-logins.php:417
+#: includes/class-easy-login-screens.php:225
+#: includes/features/class-risky-logins.php:449
 msgid "Renaming…"
 msgstr "Перейменовуємо…"
 
-#: includes/class-easy-login-screens.php:222
-#: includes/features/class-risky-logins.php:418
+#: includes/class-easy-login-screens.php:226
+#: includes/features/class-risky-logins.php:450
 msgid ""
 "Nothing was changed: the server did not answer. Reload the page and try "
 "again."
 msgstr ""
 "Нічого не змінено: сервер не відповів. Оновіть сторінку й спробуйте ще раз."
 
-#: includes/class-easy-login-screens.php:257
+#: includes/class-easy-login-screens.php:268
 msgid ""
 "Easy login – one of the first logins bots use to break into accounts. Better "
 "choose another one; you can still use it."
@@ -535,7 +518,7 @@ msgstr ""
 "Простий логін – це один із перших логінів, які використовують боти під час "
 "злому акаунта. Краще оберіть інший; цей теж можна залишити."
 
-#: includes/class-easy-login-screens.php:258
+#: includes/class-easy-login-screens.php:269
 msgid ""
 "Easy login – the site name or the domain. Better choose another one; you can "
 "still use it."
@@ -4746,20 +4729,30 @@ msgstr "Вхід лише за адресою пошти"
 #: includes/features/class-risky-logins.php:58
 msgid ""
 "Bots that guess passwords start with the logins \"admin\" and "
-"\"administrator\", the site name and the domain. This card lists "
-"administrators with such a login and renames them with one button (WordPress "
-"itself cannot change a login). The switch goes further: the login form, XML-"
-"RPC and the REST API accept the e-mail address and no longer the login, so a "
-"login that shows on the site or in a leak is of no use for guessing."
+"\"administrator\", the site name and the domain."
 msgstr ""
 "Боти, що підбирають паролі, починають з логінів «admin» і «administrator», "
-"назви сайту й домену. На цій картці – адміністратори з таким логіном, їх "
-"можна перейменувати однією кнопкою (сам WordPress логін змінити не дає). "
-"Перемикач іде далі: форма входу, XML-RPC і REST API приймають адресу пошти, "
-"а не логін, тож логін, який видно на сайті чи в злитій базі, для підбору вже "
-"не годиться."
+"назви сайту й домену."
 
-#: includes/features/class-risky-logins.php:65
+#: includes/features/class-risky-logins.php:60
+msgid ""
+"The table above lists administrators whose usernames (logins) are best "
+"renamed."
+msgstr ""
+"У таблиці вище вказано користувачів з роллю «Адміністратор», імена (логіни) "
+"яких рекомендується перейменувати."
+
+#: includes/features/class-risky-logins.php:62
+msgid ""
+"With this setting on, the login form, XML-RPC and the REST API accept the e-"
+"mail address and no longer the login, so a login that shows on the site or "
+"in a leak is of no use for guessing."
+msgstr ""
+"Коли це налаштування ввімкнено, форма входу, XML-RPC і REST API приймають "
+"адресу пошти, а не логін, тож логін, який видно на сайті чи в злитій базі, "
+"для підбору вже не годиться."
+
+#: includes/features/class-risky-logins.php:69
 msgid ""
 "People who log in with their login have to use their e-mail address instead; "
 "tell them first. Shop and membership login forms that call WordPress accept "
@@ -4769,72 +4762,85 @@ msgstr ""
 "заздалегідь. Форми входу магазинів і клубів, які викликають WordPress, теж "
 "приймають адресу пошти. Паролів застосунків і WP-CLI це не стосується."
 
-#: includes/features/class-risky-logins.php:72
+#: includes/features/class-risky-logins.php:76
 msgid ""
 "Turn this off and save: logins work again. A renamed login stays renamed."
 msgstr ""
 "Вимкніть це налаштування і збережіть: вхід за логіном знову працює. "
 "Перейменований логін залишається новим."
 
-#: includes/features/class-risky-logins.php:136
+#: includes/features/class-risky-logins.php:140
 msgid "Email address"
 msgstr "Адреса пошти"
 
-#. translators: 1: login, 2: why it is easy to guess.
-#: includes/features/class-risky-logins.php:161
+#. translators: 1: logins in bold, comma-separated, 2: why they are easy to guess.
+#: includes/features/class-risky-logins.php:171
 #, php-format
-msgid "Administrator login \"%1$s\" is easy to guess – %2$s."
-msgstr "Логін адміністратора «%1$s» легко вгадати – %2$s."
+msgid "Administrator login %1$s is easy to guess – %2$s."
+msgid_plural "Administrator logins %1$s are easy to guess – %2$s."
+msgstr[0] "Логін адміністратора %1$s легко вгадати – %2$s."
+msgstr[1] "Логіни адміністраторів %1$s легко вгадати – %2$s."
+msgstr[2] "Логіни адміністраторів %1$s легко вгадати – %2$s."
 
-#: includes/features/class-risky-logins.php:198
+#: includes/features/class-risky-logins.php:211
 msgid "it is one of the first logins bots use to break into accounts"
 msgstr ""
 "це один із перших логінів, які використовують боти під час злому акаунта"
 
-#: includes/features/class-risky-logins.php:201
+#: includes/features/class-risky-logins.php:214
 msgid "it is the site name or the domain"
 msgstr "це назва сайту або домен"
 
-#: includes/features/class-risky-logins.php:277
-msgid ""
-"\"Rename\" changes the login; the password, the e-mail address and the posts "
-"stay. The renamed user logs in with the new login (or the e-mail address); "
-"if it is you, you stay logged in in this browser and are logged out in the "
-"others."
-msgstr ""
-"«Перейменувати» змінює логін; пароль, адреса пошти й записи залишаються. "
-"Перейменований користувач входить з новим логіном (або адресою пошти); якщо "
-"це ви, у цьому браузері вхід зберігається, а в інших – завершується."
-
-#: includes/features/class-risky-logins.php:279
-msgid "Why"
-msgstr "Чому"
+#: includes/features/class-risky-logins.php:297
+msgid "Username"
+msgstr "Ім’я користувача"
 
 #. translators: %s: login.
-#: includes/features/class-risky-logins.php:298
+#: includes/features/class-risky-logins.php:316
 #, php-format
-msgid "New login for %s"
-msgstr "Новий логін для %s"
+msgid "New username for %s"
+msgstr "Нове ім’я користувача для %s"
 
-#: includes/features/class-risky-logins.php:320
+#: includes/features/class-risky-logins.php:334
+msgid "Logins that are used everywhere can be dealt with in two ways:"
+msgstr ""
+"Проблему широко використовуваних логінів можна вирішити двома способами:"
+
+#: includes/features/class-risky-logins.php:335
+msgid ""
+"Turn this setting on. Then the login form of the site takes the e-mail "
+"address instead of the username (login)."
+msgstr ""
+"Увімкнути це налаштування. У такому разі у формі входу на сайт замість імені "
+"користувача (логіна) слід використовувати адресу пошти."
+
+#: includes/features/class-risky-logins.php:336
+msgid ""
+"Rename the user. If you rename the user you are logged in as, you stay "
+"logged in in this browser and are logged out in the others."
+msgstr ""
+"Перейменувати користувача. Якщо ви перейменуєте користувача, під яким "
+"увійшли на сайт, у цьому браузері вхід збережеться, а в інших – завершиться."
+
+#: includes/features/class-risky-logins.php:352
 msgid "This user no longer exists."
 msgstr "Цього користувача вже немає."
 
-#: includes/features/class-risky-logins.php:323
-#: includes/features/class-risky-logins.php:326
+#: includes/features/class-risky-logins.php:355
+#: includes/features/class-risky-logins.php:358
 msgid "Use 3 to 60 Latin letters, digits and the signs _ . - @ only."
 msgstr "Лише від 3 до 60 латинських літер, цифр і знаків _ . - @."
 
-#: includes/features/class-risky-logins.php:329
+#: includes/features/class-risky-logins.php:361
 msgid "This login is easy to guess too: choose another one."
 msgstr "Цей логін теж легко вгадати: виберіть інший."
 
-#: includes/features/class-risky-logins.php:332
+#: includes/features/class-risky-logins.php:364
 msgid "This login is taken: choose another one."
 msgstr "Цей логін зайнятий: виберіть інший."
 
 #. translators: 1: old login, 2: new login.
-#: includes/features/class-risky-logins.php:363
+#: includes/features/class-risky-logins.php:395
 #, php-format
 msgid "Renamed: %1$s is now %2$s."
 msgstr "Перейменовано: %1$s тепер %2$s."
@@ -5121,48 +5127,3 @@ msgstr "<strong>Помилка:</strong> неправильне ім’я кор
 #: includes/features/class-user-enumeration.php:512
 msgid "Sorry, you are not allowed to list users."
 msgstr "Вибачте, вам не дозволено переглядати список користувачів."
-
-#, php-format
-#~ msgid ""
-#~ "All files match WordPress.org. Last check: %1$s, WordPress %2$s and %3$d "
-#~ "plugin."
-#~ msgid_plural ""
-#~ "All files match WordPress.org. Last check: %1$s, WordPress %2$s and %3$d "
-#~ "plugins."
-#~ msgstr[0] ""
-#~ "Усі файли збігаються з WordPress.org. Остання перевірка: %1$s, WordPress "
-#~ "%2$s і %3$d плагін."
-#~ msgstr[1] ""
-#~ "Усі файли збігаються з WordPress.org. Остання перевірка: %1$s, WordPress "
-#~ "%2$s і %3$d плагіни."
-#~ msgstr[2] ""
-#~ "Усі файли збігаються з WordPress.org. Остання перевірка: %1$s, WordPress "
-#~ "%2$s і %3$d плагінів."
-
-#, php-format
-#~ msgid ""
-#~ "Last check: %1$s. Found %2$d problem: the files are listed in this card "
-#~ "(Details)."
-#~ msgid_plural ""
-#~ "Last check: %1$s. Found %2$d problems: the files are listed in this card "
-#~ "(Details)."
-#~ msgstr[0] ""
-#~ "Остання перевірка: %1$s. Знайдено %2$d проблему: файли перелічено в цій "
-#~ "картці («Докладніше»)."
-#~ msgstr[1] ""
-#~ "Остання перевірка: %1$s. Знайдено %2$d проблеми: файли перелічено в цій "
-#~ "картці («Докладніше»)."
-#~ msgstr[2] ""
-#~ "Остання перевірка: %1$s. Знайдено %2$d проблем: файли перелічено в цій "
-#~ "картці («Докладніше»)."
-
-#, php-format
-#~ msgid "HTTP, not encrypted: %d"
-#~ msgstr "HTTP, без шифрування: %d"
-
-#, php-format
-#~ msgid "HTTPS without the certificate check: %d"
-#~ msgstr "HTTPS без перевірки сертифіката: %d"
-
-#~ msgid "HTTPS, certificate checked"
-#~ msgstr "HTTPS, сертифікат перевірено"

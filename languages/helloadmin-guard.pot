@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-15T22:02:27+02:00\n"
+"POT-Creation-Date: 2026-12-16T15:31:38+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: helloadmin-guard\n"
@@ -328,20 +328,20 @@ msgstr ""
 msgid "Done. Sessions ended: %1$d (users: %2$d). Application passwords deleted: %3$d."
 msgstr ""
 
-#: includes/class-disable-users.php:66
-#: includes/class-disable-users.php:98
+#: includes/class-disable-users.php:75
+#: includes/class-disable-users.php:107
 msgid "This account is turned off. Ask the site administrator."
 msgstr ""
 
-#: includes/class-disable-users.php:147
+#: includes/class-disable-users.php:156
 msgid "Turn on login"
 msgstr ""
 
-#: includes/class-disable-users.php:147
+#: includes/class-disable-users.php:156
 msgid "Turn off login"
 msgstr ""
 
-#: includes/class-disable-users.php:160
+#: includes/class-disable-users.php:169
 #: includes/class-emergency.php:59
 #: includes/class-pause.php:353
 #: includes/class-transfer.php:215
@@ -349,107 +349,104 @@ msgstr ""
 #: includes/class-user-names.php:367
 #: includes/features/class-checksums.php:247
 #: includes/features/class-outgoing.php:722
-#: includes/features/class-risky-logins.php:375
-#: includes/features/class-risky-logins.php:398
+#: includes/features/class-risky-logins.php:407
+#: includes/features/class-risky-logins.php:430
 msgid "Sorry, you are not allowed to do this."
 msgstr ""
 
-#: includes/class-disable-users.php:164
+#: includes/class-disable-users.php:173
 msgid "Nothing was changed."
 msgstr ""
 
 #. translators: %s: user login.
-#: includes/class-disable-users.php:217
+#: includes/class-disable-users.php:228
 #, php-format
 msgid "The login of %s is turned off and every open session of this user is ended. The account and its posts stay."
 msgstr ""
 
 #. translators: %s: user login.
-#: includes/class-disable-users.php:219
+#: includes/class-disable-users.php:230
 #, php-format
 msgid "The login of %s is turned on again."
 msgstr ""
 
-#: includes/class-disable-users.php:230
-#: includes/features/class-risky-logins.php:279
+#: includes/class-disable-users.php:275
+msgid "Turned off"
+msgstr ""
+
+#: includes/class-disable-users.php:301
 msgid "Login"
 msgstr ""
 
+#: includes/class-disable-users.php:319
+msgid "On"
+msgstr ""
+
 #. translators: 1: date, 2: login of the user who turned it off.
-#: includes/class-disable-users.php:254
+#: includes/class-disable-users.php:325
 #, php-format
 msgid "Turned off %1$s by %2$s"
 msgstr ""
 
 #. translators: %s: date.
-#: includes/class-disable-users.php:257
+#: includes/class-disable-users.php:328
 #, php-format
 msgid "Turned off %s"
 msgstr ""
 
-#: includes/class-easy-login-screens.php:113
+#: includes/class-easy-login-screens.php:114
 msgid "Easy login – a login bots use to break into accounts. Open the profile to rename it."
 msgstr ""
 
 #. translators: 1: login, 2: why it is easy to guess.
-#: includes/class-easy-login-screens.php:159
+#: includes/class-easy-login-screens.php:158
 #, php-format
-msgid "The login \"%1$s\" is easy to guess – %2$s."
+msgid "The username \"%1$s\" is easy to guess – %2$s."
 msgstr ""
 
-#. translators: %s: plugin name in bold.
-#: includes/class-easy-login-screens.php:162
-#, php-format
-msgid "Bots that guess passwords try such logins first, and WordPress itself cannot change a login. %s can."
+#: includes/class-easy-login-screens.php:161
+msgid "Renaming it is recommended."
 msgstr ""
 
-#: includes/class-easy-login-screens.php:168
-#: includes/features/class-risky-logins.php:279
-msgid "New login"
+#: includes/class-easy-login-screens.php:173
+#: includes/features/class-risky-logins.php:297
+msgid "New username"
 msgstr ""
 
-#: includes/class-easy-login-screens.php:172
-#: includes/features/class-risky-logins.php:302
+#: includes/class-easy-login-screens.php:177
+#: includes/features/class-risky-logins.php:320
 msgid "Rename"
 msgstr ""
 
-#: includes/class-easy-login-screens.php:178
-msgid "After renaming, log in with the new login or your e-mail address. The password, the e-mail address and the posts stay. You stay logged in in this browser; other browsers ask you to log in again."
-msgstr ""
-
-#: includes/class-easy-login-screens.php:179
-msgid "After renaming, this user logs in with the new login or the e-mail address: tell them. The password, the e-mail address and the posts stay."
-msgstr ""
-
 #. translators: %s: login.
-#: includes/class-easy-login-screens.php:202
+#: includes/class-easy-login-screens.php:199
 #, php-format
 msgid "The name shown on the site is the login \"%s\"."
 msgstr ""
 
-#: includes/class-easy-login-screens.php:203
+#: includes/class-easy-login-screens.php:200
 msgid "It is visible under posts and in comments, so anyone can read half of the login pair. Choose another name in \"Display name publicly as\" below and save the profile."
 msgstr ""
 
-#: includes/class-easy-login-screens.php:204
+#: includes/class-easy-login-screens.php:201
 msgid "Go to the field"
 msgstr ""
 
-#: includes/class-easy-login-screens.php:221
-#: includes/features/class-risky-logins.php:417
+#: includes/class-easy-login-screens.php:225
+#: includes/features/class-risky-logins.php:449
 msgid "Renaming…"
 msgstr ""
 
-#: includes/class-easy-login-screens.php:222
-#: includes/features/class-risky-logins.php:418
+#: includes/class-easy-login-screens.php:226
+#: includes/features/class-risky-logins.php:450
 msgid "Nothing was changed: the server did not answer. Reload the page and try again."
 msgstr ""
 
-#: includes/class-easy-login-screens.php:257
+#: includes/class-easy-login-screens.php:268
 msgid "Easy login – one of the first logins bots use to break into accounts. Better choose another one; you can still use it."
 msgstr ""
 
-#: includes/class-easy-login-screens.php:258
+#: includes/class-easy-login-screens.php:269
 msgid "Easy login – the site name or the domain. Better choose another one; you can still use it."
 msgstr ""
 
@@ -2960,68 +2957,86 @@ msgid "Log in with the e-mail address only"
 msgstr ""
 
 #: includes/features/class-risky-logins.php:58
-msgid "Bots that guess passwords start with the logins \"admin\" and \"administrator\", the site name and the domain. This card lists administrators with such a login and renames them with one button (WordPress itself cannot change a login). The switch goes further: the login form, XML-RPC and the REST API accept the e-mail address and no longer the login, so a login that shows on the site or in a leak is of no use for guessing."
+msgid "Bots that guess passwords start with the logins \"admin\" and \"administrator\", the site name and the domain."
 msgstr ""
 
-#: includes/features/class-risky-logins.php:65
+#: includes/features/class-risky-logins.php:60
+msgid "The table above lists administrators whose usernames (logins) are best renamed."
+msgstr ""
+
+#: includes/features/class-risky-logins.php:62
+msgid "With this setting on, the login form, XML-RPC and the REST API accept the e-mail address and no longer the login, so a login that shows on the site or in a leak is of no use for guessing."
+msgstr ""
+
+#: includes/features/class-risky-logins.php:69
 msgid "People who log in with their login have to use their e-mail address instead; tell them first. Shop and membership login forms that call WordPress accept the e-mail address too. Application passwords and WP-CLI are not affected."
 msgstr ""
 
-#: includes/features/class-risky-logins.php:72
+#: includes/features/class-risky-logins.php:76
 msgid "Turn this off and save: logins work again. A renamed login stays renamed."
 msgstr ""
 
-#: includes/features/class-risky-logins.php:136
+#: includes/features/class-risky-logins.php:140
 msgid "Email address"
 msgstr ""
 
-#. translators: 1: login, 2: why it is easy to guess.
-#: includes/features/class-risky-logins.php:161
+#. translators: 1: logins in bold, comma-separated, 2: why they are easy to guess.
+#: includes/features/class-risky-logins.php:171
 #, php-format
-msgid "Administrator login \"%1$s\" is easy to guess – %2$s."
-msgstr ""
+msgid "Administrator login %1$s is easy to guess – %2$s."
+msgid_plural "Administrator logins %1$s are easy to guess – %2$s."
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/features/class-risky-logins.php:198
+#: includes/features/class-risky-logins.php:211
 msgid "it is one of the first logins bots use to break into accounts"
 msgstr ""
 
-#: includes/features/class-risky-logins.php:201
+#: includes/features/class-risky-logins.php:214
 msgid "it is the site name or the domain"
 msgstr ""
 
-#: includes/features/class-risky-logins.php:277
-msgid "\"Rename\" changes the login; the password, the e-mail address and the posts stay. The renamed user logs in with the new login (or the e-mail address); if it is you, you stay logged in in this browser and are logged out in the others."
-msgstr ""
-
-#: includes/features/class-risky-logins.php:279
-msgid "Why"
+#: includes/features/class-risky-logins.php:297
+msgid "Username"
 msgstr ""
 
 #. translators: %s: login.
-#: includes/features/class-risky-logins.php:298
+#: includes/features/class-risky-logins.php:316
 #, php-format
-msgid "New login for %s"
+msgid "New username for %s"
 msgstr ""
 
-#: includes/features/class-risky-logins.php:320
+#: includes/features/class-risky-logins.php:334
+msgid "Logins that are used everywhere can be dealt with in two ways:"
+msgstr ""
+
+#: includes/features/class-risky-logins.php:335
+msgid "Turn this setting on. Then the login form of the site takes the e-mail address instead of the username (login)."
+msgstr ""
+
+#: includes/features/class-risky-logins.php:336
+msgid "Rename the user. If you rename the user you are logged in as, you stay logged in in this browser and are logged out in the others."
+msgstr ""
+
+#: includes/features/class-risky-logins.php:352
 msgid "This user no longer exists."
 msgstr ""
 
-#: includes/features/class-risky-logins.php:323
-#: includes/features/class-risky-logins.php:326
+#: includes/features/class-risky-logins.php:355
+#: includes/features/class-risky-logins.php:358
 msgid "Use 3 to 60 Latin letters, digits and the signs _ . - @ only."
 msgstr ""
 
-#: includes/features/class-risky-logins.php:329
+#: includes/features/class-risky-logins.php:361
 msgid "This login is easy to guess too: choose another one."
 msgstr ""
 
-#: includes/features/class-risky-logins.php:332
+#: includes/features/class-risky-logins.php:364
 msgid "This login is taken: choose another one."
 msgstr ""
 
 #. translators: 1: old login, 2: new login.
-#: includes/features/class-risky-logins.php:363
+#: includes/features/class-risky-logins.php:395
 #, php-format
 msgid "Renamed: %1$s is now %2$s."
 msgstr ""

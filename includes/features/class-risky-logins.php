@@ -55,7 +55,11 @@ class Risky_Logins extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function what() {
-		return __( 'Bots that guess passwords start with the logins "admin" and "administrator", the site name and the domain. This card lists administrators with such a login and renames them with one button (WordPress itself cannot change a login). The switch goes further: the login form, XML-RPC and the REST API accept the e-mail address and no longer the login, so a login that shows on the site or in a leak is of no use for guessing.', 'helloadmin-guard' );
+		$text = __( 'Bots that guess passwords start with the logins "admin" and "administrator", the site name and the domain.', 'helloadmin-guard' );
+		if ( self::found() ) {
+			$text .= ' ' . __( 'The table above lists administrators whose usernames (logins) are best renamed.', 'helloadmin-guard' );
+		}
+		return $text . ' ' . __( 'With this setting on, the login form, XML-RPC and the REST API accept the e-mail address and no longer the login, so a login that shows on the site or in a leak is of no use for guessing.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -155,10 +159,19 @@ class Risky_Logins extends Feature {
 	 * @return string[]
 	 */
 	public function warnings() {
-		$lines = array();
+		// One line per reason; the logins in bold, comma-separated (the card allows <strong> in warnings).
+		$by_why = array();
 		foreach ( self::found() as $user ) {
-			/* translators: 1: login, 2: why it is easy to guess. */
-			$lines[] = sprintf( __( 'Administrator login "%1$s" is easy to guess – %2$s.', 'helloadmin-guard' ), $user['login'], $user['why'] );
+			$by_why[ $user['why'] ][] = '<strong>' . esc_html( $user['login'] ) . '</strong>';
+		}
+		$lines = array();
+		foreach ( $by_why as $why => $logins ) {
+			$lines[] = sprintf(
+				/* translators: 1: logins in bold, comma-separated, 2: why they are easy to guess. */
+				esc_html( _n( 'Administrator login %1$s is easy to guess – %2$s.', 'Administrator logins %1$s are easy to guess – %2$s.', count( $logins ), 'helloadmin-guard' ) ),
+				implode( ', ', $logins ),
+				esc_html( (string) $why )
+			);
 		}
 		return $lines;
 	}
@@ -209,6 +222,10 @@ class Risky_Logins extends Feature {
 	 * @return array<int, array{id: int, login: string, why: string}>
 	 */
 	public static function found() {
+		static $cache = null;
+		if ( null !== $cache ) {
+			return $cache;
+		}
 		$ids = get_users(
 			array(
 				// Administrators, and custom roles with the same powers.
@@ -240,6 +257,7 @@ class Risky_Logins extends Feature {
 				);
 			}
 		}
+		$cache = $found;
 		return $found;
 	}
 
@@ -274,9 +292,9 @@ class Risky_Logins extends Feature {
 			return;
 		}
 		echo '<div class="hag-rename">';
-		printf( '<p>%s</p>', esc_html__( '"Rename" changes the login; the password, the e-mail address and the posts stay. The renamed user logs in with the new login (or the e-mail address); if it is you, you stay logged in in this browser and are logged out in the others.', 'helloadmin-guard' ) );
+		echo self::ways_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
 		echo '<table class="widefat striped"><thead><tr>';
-		printf( '<th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th><td></td></tr></thead><tbody>', esc_html__( 'Login', 'helloadmin-guard' ), esc_html__( 'Why', 'helloadmin-guard' ), esc_html__( 'New login', 'helloadmin-guard' ) );
+		printf( '<th scope="col"><strong>%s</strong></th><th scope="col"><strong>%s</strong></th><td></td></tr></thead><tbody>', esc_html__( 'Username', 'helloadmin-guard' ), esc_html__( 'New username', 'helloadmin-guard' ) );
 		foreach ( $found as $item ) {
 			$user  = get_userdata( $item['id'] );
 			$nonce = wp_create_nonce( self::ACTION . '_' . $item['id'] );
@@ -289,13 +307,13 @@ class Risky_Logins extends Feature {
 				admin_url( 'admin.php' )
 			);
 			printf(
-				'<tr><td><a href="%1$s">%2$s</a></td><td>%3$s</td><td><label class="screen-reader-text" for="hag-rename-%4$d">%5$s</label><input type="text" class="regular-text" id="hag-rename-%4$d" name="hag_rename[%4$d]" value="%6$s" maxlength="60" autocomplete="off"></td><td><button type="submit" class="button" formaction="%7$s" formmethod="post" formnovalidate data-user="%4$d" data-nonce="%8$s">%9$s</button></td></tr>',
+				'<tr><td><a href="%1$s" title="%3$s">%2$s</a></td><td><label class="screen-reader-text" for="hag-rename-%4$d">%5$s</label><input type="text" class="regular-text" id="hag-rename-%4$d" name="hag_rename[%4$d]" value="%6$s" maxlength="60" autocomplete="off"></td><td><button type="submit" class="button" formaction="%7$s" formmethod="post" formnovalidate data-user="%4$d" data-nonce="%8$s">%9$s</button></td></tr>',
 				esc_url( get_edit_user_link( $item['id'] ) ),
 				esc_html( $item['login'] ),
-				esc_html( $item['why'] ),
+				esc_attr( $item['why'] ),
 				(int) $item['id'],
 				/* translators: %s: login. */
-				esc_html( sprintf( __( 'New login for %s', 'helloadmin-guard' ), $item['login'] ) ),
+				esc_html( sprintf( __( 'New username for %s', 'helloadmin-guard' ), $item['login'] ) ),
 				esc_attr( $user ? self::proposal( $user ) : '' ),
 				esc_url( $url ),
 				esc_attr( $nonce ),
@@ -303,6 +321,20 @@ class Risky_Logins extends Feature {
 			);
 		}
 		echo '</tbody></table></div>';
+	}
+
+	/**
+	 * The two ways out above the card table: the switch, or renaming.
+	 *
+	 * @return string HTML.
+	 */
+	public static function ways_html() {
+		return sprintf(
+			'<p>%1$s</p><ol><li>%2$s</li><li>%3$s</li></ol>',
+			esc_html__( 'Logins that are used everywhere can be dealt with in two ways:', 'helloadmin-guard' ),
+			esc_html__( 'Turn this setting on. Then the login form of the site takes the e-mail address instead of the username (login).', 'helloadmin-guard' ),
+			esc_html__( 'Rename the user. If you rename the user you are logged in as, you stay logged in in this browser and are logged out in the others.', 'helloadmin-guard' )
+		);
 	}
 
 	/**

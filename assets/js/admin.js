@@ -278,16 +278,53 @@ function hagScrollToTop( element, done ) {
 	function oneColumn( card ) {
 		return card.offsetWidth > cards.offsetWidth * 0.75;
 	}
-	// Two columns side by side: the opened card takes whole rows of the other column (closed cards are all the same
-	// height), so the cards under it line up with their neighbours again.
-	function snap( card, closed ) {
-		var column = card.parentNode;
-		if ( 'flex' !== window.getComputedStyle( column ).display ) {
+	// Two columns side by side (short views on a wide screen): cards that stand next to each other get the same
+	// height, so the rows line up. An opened card ends on the bottom line of a card in the other column; the rows under
+	// it line up again.
+	function equalize() {
+		var columns = cards.querySelectorAll( '.hag-col' );
+		var all = cards.querySelectorAll( '.hag-card' );
+		Array.prototype.forEach.call( all, function ( card ) {
+			card.style.minHeight = '';
+		} );
+		if ( 2 !== columns.length || 'flex' !== window.getComputedStyle( columns[ 0 ] ).display ) {
 			return;
 		}
-		var gap = parseFloat( window.getComputedStyle( column ).rowGap ) || 0;
-		var rows = Math.ceil( ( card.offsetHeight + gap ) / ( closed + gap ) );
-		card.style.minHeight = ( rows * ( closed + gap ) - gap ) + 'px';
+		var gap = parseFloat( window.getComputedStyle( columns[ 0 ] ).rowGap ) || 0;
+		var a = columns[ 0 ].children;
+		var b = columns[ 1 ].children;
+		var heights = new Map();
+		Array.prototype.forEach.call( all, function ( card ) {
+			heights.set( card, card.offsetHeight );
+		} );
+		var i = 0;
+		var j = 0;
+		// The opened card covers as many cards of the other column as it needs; returns how many it took.
+		function cover( card, other, from ) {
+			var height = heights.get( other[ from ] );
+			var k = from + 1;
+			while ( height < heights.get( card ) && k < other.length ) {
+				height += gap + heights.get( other[ k ] );
+				k++;
+			}
+			card.style.minHeight = Math.max( height, heights.get( card ) ) + 'px';
+			return k - from;
+		}
+		while ( i < a.length && j < b.length ) {
+			if ( a[ i ].classList.contains( 'hag-open' ) ) {
+				j += cover( a[ i ], b, j );
+				i++;
+			} else if ( b[ j ].classList.contains( 'hag-open' ) ) {
+				i += cover( b[ j ], a, i );
+				j++;
+			} else {
+				var height = Math.max( heights.get( a[ i ] ), heights.get( b[ j ] ) ) + 'px';
+				a[ i ].style.minHeight = height;
+				b[ j ].style.minHeight = height;
+				i++;
+				j++;
+			}
+		}
 	}
 	function toggle( card, open ) {
 		var link = card.querySelector( '.hag-toggle-body' );
@@ -299,12 +336,8 @@ function hagScrollToTop( element, done ) {
 				}
 			} );
 		}
-		var closed = card.offsetHeight;
-		card.style.minHeight = '';
 		card.classList.toggle( 'hag-open', open );
-		if ( open ) {
-			snap( card, closed );
-		}
+		equalize();
 		if ( link ) {
 			link.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
 			link.textContent = open ? data.hideText : data.showText;
@@ -374,16 +407,28 @@ function hagScrollToTop( element, done ) {
 		} );
 	}
 	hints();
+	equalize();
 	var waiting = 0;
 	window.addEventListener( 'resize', function () {
 		window.clearTimeout( waiting );
-		waiting = window.setTimeout( hints, 150 );
+		waiting = window.setTimeout( function () {
+			hints();
+			equalize();
+		}, 150 );
 	} );
+	window.addEventListener( 'load', equalize );
 	Array.prototype.forEach.call( buttons, function ( button ) {
-		button.addEventListener( 'click', hints );
+		button.addEventListener( 'click', function () {
+			hints();
+			equalize();
+		} );
 	} );
+	// Help opened inside a card changes its height.
 	cards.addEventListener( 'click', function () {
-		window.setTimeout( hints, 0 );
+		window.setTimeout( function () {
+			hints();
+			equalize();
+		}, 0 );
 	} );
 	// A link to a card (#hag-…-card, for example from the gap list) opens it in the short views.
 	if ( window.location.hash ) {

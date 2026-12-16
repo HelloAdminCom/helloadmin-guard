@@ -307,9 +307,9 @@ class User_Names {
 		);
 		printf( '<p class="hag-fix-summary" aria-live="polite" data-more="%d"></p>', (int) ( $leaks['total'] - count( $leaks['users'] ) ) );
 		echo '<table class="widefat striped hag-fix-table"><thead><tr>';
-		printf( '<th scope="col">%s</th>', esc_html__( 'User', 'helloadmin-guard' ) );
-		printf( '<th scope="col">%s</th>', esc_html__( 'Where the login shows', 'helloadmin-guard' ) );
-		printf( '<th scope="col">%s</th><td></td></tr></thead><tbody>', esc_html__( 'New public name', 'helloadmin-guard' ) );
+		printf( '<th scope="col"><strong>%s</strong></th>', esc_html__( 'User', 'helloadmin-guard' ) );
+		printf( '<th scope="col"><strong>%s</strong></th>', esc_html__( 'Where the login shows', 'helloadmin-guard' ) );
+		printf( '<th scope="col"><strong>%s</strong></th><td></td></tr></thead><tbody>', esc_html__( 'New public name', 'helloadmin-guard' ) );
 		foreach ( $leaks['users'] as $user ) {
 			$where = array();
 			if ( $user['name'] ) {

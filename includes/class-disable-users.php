@@ -34,6 +34,16 @@ class Disable_Users {
 	const ACTION = 'helloadmin_guard_user_login';
 
 	/**
+	 * Argument of the "Turned off (N)" view of the Users list.
+	 */
+	const FILTER_ARG = 'hag_login_state';
+
+	/**
+	 * Order key of the Login column.
+	 */
+	const SORT = 'hag_login';
+
+	/**
 	 * Hooks the checks and the Users screen.
 	 *
 	 * @return void
@@ -46,6 +56,13 @@ class Disable_Users {
 		add_action( 'admin_post_' . self::ACTION, array( __CLASS__, 'handle' ) );
 		add_filter( 'manage_users_columns', array( __CLASS__, 'column' ) );
 		add_filter( 'manage_users_custom_column', array( __CLASS__, 'column_value' ), 10, 3 );
+		add_action( 'admin_head-users.php', array( __CLASS__, 'column_style' ) );
+		add_filter( 'views_users', array( __CLASS__, 'view' ) );
+		add_filter( 'views_users-network', array( __CLASS__, 'view' ) );
+		add_filter( 'users_list_table_query_args', array( __CLASS__, 'filter_list' ) );
+		add_filter( 'manage_users_sortable_columns', array( __CLASS__, 'sortable' ) );
+		add_filter( 'manage_users-network_sortable_columns', array( __CLASS__, 'sortable' ) );
+		add_action( 'pre_user_query', array( __CLASS__, 'sort' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'notice' ) );
 		add_action( 'validate_password_reset', array( __CLASS__, 'refuse_reset' ), 10, 2 );
 		// Network Admin → Users on multisite.
@@ -212,12 +229,104 @@ class Disable_Users {
 		if ( ! $user ) {
 			return;
 		}
-		$text = 'off' === $done
+		$login = '<strong>' . esc_html( $user->user_login ) . '</strong>';
+		$off   = 'off' === $done;
+		$text  = $off
 			/* translators: %s: user login. */
-			? sprintf( __( 'The login of %s is turned off and every open session of this user is ended. The account and its posts stay.', 'helloadmin-guard' ), $user->user_login )
+			? sprintf( esc_html__( 'The login of %s is turned off and every open session of this user is ended. The account and its posts stay.', 'helloadmin-guard' ), $login )
 			/* translators: %s: user login. */
-			: sprintf( __( 'The login of %s is turned on again.', 'helloadmin-guard' ), $user->user_login );
-		printf( '<div class="notice notice-success is-dismissible"><p>%s</p></div>', esc_html( $text ) );
+			: sprintf( esc_html__( 'The login of %s is turned on again.', 'helloadmin-guard' ), $login );
+		// Yellow like the dot of a turned-off login, green when it is on again.
+		printf( '<div class="notice %s is-dismissible"><p>%s</p></div>', $off ? 'notice-warning' : 'notice-success', $text ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped parts.
+	}
+
+	/**
+	 * Whether the Users list is filtered to turned-off logins.
+	 *
+	 * @return bool
+	 */
+	private static function filtered() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a list filter, nothing is changed.
+		return isset( $_GET[ self::FILTER_ARG ] ) && 'off' === sanitize_key( wp_unslash( $_GET[ self::FILTER_ARG ] ) );
+	}
+
+	/**
+	 * "Turned off (N)" above the Users list, next to the roles; only when there are such users.
+	 *
+	 * @param array<string, string> $views Links above the list.
+	 * @return array<string, string>
+	 */
+	public static function view( $views ) {
+		if ( ! current_user_can( 'list_users' ) ) {
+			return $views;
+		}
+		$args = array(
+			'meta_key' => self::META, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- only users with the mark, the Users screen.
+			'fields'   => 'ID',
+		);
+		if ( is_network_admin() ) {
+			$args['blog_id'] = 0;
+		}
+		$count = count( get_users( $args ) );
+		if ( ! $count ) {
+			return $views;
+		}
+		$on = self::filtered();
+		if ( $on && isset( $views['all'] ) ) {
+			$views['all'] = str_replace( array( ' class="current"', ' aria-current="page"' ), '', $views['all'] );
+		}
+		$url                    = add_query_arg( self::FILTER_ARG, 'off', is_network_admin() ? network_admin_url( 'users.php' ) : admin_url( 'users.php' ) );
+		$views['hag_login_off'] = sprintf(
+			'<a href="%1$s"%2$s>%3$s <span class="count">(%4$s)</span></a>',
+			esc_url( $url ),
+			$on ? ' class="current" aria-current="page"' : '',
+			esc_html__( 'Turned off', 'helloadmin-guard' ),
+			esc_html( number_format_i18n( $count ) )
+		);
+		return $views;
+	}
+
+	/**
+	 * The Users list with only turned-off logins (the list table query only, not other user queries on the screen).
+	 *
+	 * @param array<string, mixed> $args Query arguments of the Users list.
+	 * @return array<string, mixed>
+	 */
+	public static function filter_list( $args ) {
+		if ( self::filtered() ) {
+			$args['meta_key'] = self::META; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- the filter the owner asked for.
+		}
+		return $args;
+	}
+
+	/**
+	 * The Login column sorts: the first click puts turned-off logins on top, the second one at the bottom.
+	 *
+	 * @param array<string, mixed> $columns Sortable columns.
+	 * @return array<string, mixed>
+	 */
+	public static function sortable( $columns ) {
+		$columns['helloadmin_guard_login'] = array( self::SORT, true );
+		return $columns;
+	}
+
+	/**
+	 * Order of the Users list by the Login column: turned off or not, then by login.
+	 * WP_User_Query does not know this order and falls back to the login; the ORDER BY is set here.
+	 *
+	 * @param \WP_User_Query $query Users query.
+	 * @return void
+	 */
+	public static function sort( $query ) {
+		if ( self::SORT !== $query->get( 'orderby' ) ) {
+			return;
+		}
+		global $wpdb;
+		$order                = 'ASC' === strtoupper( (string) $query->get( 'order' ) ) ? 'ASC' : 'DESC';
+		$query->query_orderby = $wpdb->prepare(
+			"ORDER BY EXISTS (SELECT 1 FROM {$wpdb->usermeta} hag_m WHERE hag_m.user_id = {$wpdb->users}.ID AND hag_m.meta_key = %s) {$order}, {$wpdb->users}.user_login ASC", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names and a fixed ASC/DESC.
+			self::META
+		);
 	}
 
 	/**
@@ -232,7 +341,7 @@ class Disable_Users {
 	}
 
 	/**
-	 * Value of the column: empty, or "Turned off" with the date.
+	 * Value of the column: a green dot "On", or a yellow dot "Turned off" with the date and who, both in bold.
 	 *
 	 * @param string $value   Earlier value.
 	 * @param string $column  Column name.
@@ -245,17 +354,26 @@ class Disable_Users {
 		}
 		$meta = get_user_meta( (int) $user_id, self::META, true );
 		if ( ! is_array( $meta ) ) {
-			return '';
+			return '<span class="hag-login-state hag-login-on">' . esc_html__( 'On', 'helloadmin-guard' ) . '</span>';
 		}
-		$date = date_i18n( (string) get_option( 'date_format' ), isset( $meta['time'] ) ? (int) $meta['time'] : time() );
+		$date = '<strong>' . esc_html( date_i18n( (string) get_option( 'date_format' ), isset( $meta['time'] ) ? (int) $meta['time'] : time() ) ) . '</strong>';
 		$by   = isset( $meta['by'] ) ? get_userdata( (int) $meta['by'] ) : false;
 		if ( $by ) {
 			/* translators: 1: date, 2: login of the user who turned it off. */
-			$text = sprintf( __( 'Turned off %1$s by %2$s', 'helloadmin-guard' ), $date, $by->user_login );
+			$text = sprintf( esc_html__( 'Turned off %1$s by %2$s', 'helloadmin-guard' ), $date, '<strong>' . esc_html( $by->user_login ) . '</strong>' );
 		} else {
 			/* translators: %s: date. */
-			$text = sprintf( __( 'Turned off %s', 'helloadmin-guard' ), $date );
+			$text = sprintf( esc_html__( 'Turned off %s', 'helloadmin-guard' ), $date );
 		}
-		return '<strong>' . esc_html( $text ) . '</strong>';
+		return '<span class="hag-login-state hag-login-off">' . $text . '</span>';
+	}
+
+	/**
+	 * Dots of the column, in the head of the Users screen.
+	 *
+	 * @return void
+	 */
+	public static function column_style() {
+		echo '<style>.hag-login-state{display:inline-block;position:relative;padding-left:16px}.hag-login-state::before{content:"";position:absolute;left:0;top:.45em;width:10px;height:10px;border-radius:50%}.hag-login-on::before{background:#00a32a}.hag-login-off::before{background:#ffcc00}</style>';
 	}
 }

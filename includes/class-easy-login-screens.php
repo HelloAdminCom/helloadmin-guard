@@ -15,7 +15,8 @@ defined( 'ABSPATH' ) || exit;
  * The card lists administrators; the owner also meets logins on the WordPress screens, so they are marked there:
  *
  * - Users: a yellow triangle next to the login, with the reason on hover and a link to the profile;
- * - the profile (own or another user's): a notice with the reason and a "Rename" button (same AJAX as the card);
+ * - the profile (own or another user's): a block under the Username field with the reason and a "Rename" button
+ *   (same AJAX as the card);
  * - Add New User: a hint while the login is typed. Nothing is refused: shops, imports and SSO create users too.
  *
  * Only staff is marked: users who can write posts or run the site. A shop customer or a subscriber with "admin12"
@@ -136,48 +137,44 @@ class Easy_Login_Screens {
 	}
 
 	/**
-	 * The notice above the profile form, with the "Rename" button.
+	 * Notices above the profile form (the easy login has its own block next to the Username field, see profile_script()).
 	 *
 	 * @return void
 	 */
 	public static function profile_notice() {
 		self::name_notice();
-		if ( ! self::active() ) {
-			return;
-		}
-		$user = self::profile_user();
-		$why  = $user ? self::why( $user ) : '';
-		if ( '' === $why ) {
-			return;
-		}
-		$self  = get_current_user_id() === (int) $user->ID;
-		$nonce = wp_create_nonce( Risky_Logins::ACTION . '_' . $user->ID );
-		echo '<div class="notice notice-warning hag-easy-notice" id="hag-easy-login">';
-		printf(
-			'<p><strong>%s</strong> %s &#x1F4AA;</p>',
+	}
+
+	/**
+	 * The yellow note under the Username field: why the login is easy to guess.
+	 *
+	 * @param \WP_User $user User.
+	 * @param string   $why  Why the login is easy to guess.
+	 * @return string
+	 */
+	private static function rename_note( $user, $why ) {
+		return '<p class="hag-easy-note">' . sprintf(
 			/* translators: 1: login, 2: why it is easy to guess. */
-			esc_html( sprintf( __( 'The login "%1$s" is easy to guess – %2$s.', 'helloadmin-guard' ), $user->user_login, $why ) ),
-			sprintf(
-				/* translators: %s: plugin name in bold. */
-				esc_html__( 'Bots that guess passwords try such logins first, and WordPress itself cannot change a login. %s can.', 'helloadmin-guard' ),
-				'<strong>HelloAdmin Guard</strong>'
-			)
-		); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped parts.
-		printf(
-			'<p class="hag-easy-form"><label for="hag-easy-new">%1$s</label> <input type="text" class="regular-text" id="hag-easy-new" value="%2$s" maxlength="60" autocomplete="off"> <button type="button" class="button button-primary" id="hag-easy-rename" data-user="%3$d" data-nonce="%4$s">%5$s</button> <span class="hag-easy-result" role="status"></span></p>',
-			esc_html__( 'New login', 'helloadmin-guard' ),
+			esc_html__( 'The username "%1$s" is easy to guess – %2$s.', 'helloadmin-guard' ),
+			'<strong>' . esc_html( $user->user_login ) . '</strong>',
+			esc_html( $why )
+		) . ' ' . esc_html__( 'Renaming it is recommended.', 'helloadmin-guard' ) . '</p>';
+	}
+
+	/**
+	 * The "New username" row of the profile form: a field like the others and the "Rename" button.
+	 *
+	 * @param \WP_User $user User.
+	 * @return string
+	 */
+	private static function rename_row( $user ) {
+		return sprintf(
+			'<th scope="row"><label for="hag-easy-new">%1$s</label></th><td><input type="text" class="regular-text" id="hag-easy-new" value="%2$s" maxlength="60" autocomplete="off"> <button type="button" class="button" id="hag-easy-rename" data-user="%3$d" data-nonce="%4$s">%5$s</button> <span class="hag-easy-result" role="status"></span></td>',
+			esc_html__( 'New username', 'helloadmin-guard' ),
 			esc_attr( Risky_Logins::proposal( $user ) ),
 			(int) $user->ID,
-			esc_attr( $nonce ),
+			esc_attr( wp_create_nonce( Risky_Logins::ACTION . '_' . $user->ID ) ),
 			esc_html__( 'Rename', 'helloadmin-guard' )
-		);
-		printf(
-			'<p>%s</p></div>',
-			esc_html(
-				$self
-					? __( 'After renaming, log in with the new login or your e-mail address. The password, the e-mail address and the posts stay. You stay logged in in this browser; other browsers ask you to log in again.', 'helloadmin-guard' )
-					: __( 'After renaming, this user logs in with the new login or the e-mail address: tell them. The password, the e-mail address and the posts stay.', 'helloadmin-guard' )
-			)
 		);
 	}
 
@@ -211,17 +208,31 @@ class Easy_Login_Screens {
 	 * @return void
 	 */
 	public static function profile_script() {
-		if ( ! self::active() || ! self::profile_user() ) {
+		if ( ! self::active() ) {
+			return;
+		}
+		$user = self::profile_user();
+		$why  = $user ? self::why( $user ) : '';
+		if ( '' === $why ) {
 			return;
 		}
 		self::style();
-		$data   = array(
+		$data = array(
+			'note'    => self::rename_note( $user, $why ),
+			'row'     => self::rename_row( $user ),
 			'ajax'    => admin_url( 'admin-ajax.php' ),
 			'action'  => Risky_Logins::ACTION,
 			'working' => __( 'Renaming…', 'helloadmin-guard' ),
 			'failed'  => __( 'Nothing was changed: the server did not answer. Reload the page and try again.', 'helloadmin-guard' ),
 		);
-		$script = '(function(d){var b=document.getElementById("hag-easy-rename"),i=document.getElementById("hag-easy-new");if(!b||!i||!window.fetch){return;}var out=b.parentNode.querySelector(".hag-easy-result");'
+		// Under the Username row: the yellow note across the whole form (from the labels' edge), in place of the core
+		// note "Usernames cannot be changed."; then a form row "New username" with the "Rename" button.
+		$script = '(function(d){var f=document.getElementById("user_login"),row=f&&f.closest("tr");if(!row||!window.fetch){return;}'
+			. 'var note=row.querySelector(".description");if(note){note.style.display="none";}'
+			. 'var tr=document.createElement("tr");tr.id="hag-easy-login";tr.className="hag-easy-row";tr.innerHTML=d.row;row.insertAdjacentElement("afterend",tr);'
+			. 'var nt=document.createElement("tr");nt.className="hag-easy-note-row";nt.innerHTML="<td colspan=\\"2\\">"+d.note+"</td>";row.insertAdjacentElement("afterend",nt);'
+			. 'if("#hag-easy-login"===location.hash){row.scrollIntoView({block:"center"});}'
+			. 'var b=document.getElementById("hag-easy-rename"),i=document.getElementById("hag-easy-new"),out=tr.querySelector(".hag-easy-result");'
 			. 'b.addEventListener("click",function(){b.disabled=true;out.textContent=d.working;'
 			. 'fetch(d.ajax,{method:"POST",credentials:"same-origin",body:new URLSearchParams({action:d.action,user:b.getAttribute("data-user"),nonce:b.getAttribute("data-nonce"),login:i.value})})'
 			. '.then(function(r){return r.json();}).then(function(r){out.textContent=r&&r.data&&r.data.message?r.data.message:d.failed;if(r&&r.success){setTimeout(function(){location.reload();},1500);}else{b.disabled=false;}})'
@@ -274,6 +285,6 @@ class Easy_Login_Screens {
 			return;
 		}
 		$done = true;
-		echo '<style>.hag-easy-mark{display:inline-block;margin-left:4px;text-decoration:none;vertical-align:-3px}.hag-easy-mark svg{display:block}.hag-easy-hint{margin:6px 0 0;padding:4px 8px;border-left:4px solid #dba617;background:#fcf9e8;max-width:25em}.hag-easy-form label{font-weight:600}.hag-easy-result{margin-left:6px}</style>';
+		echo '<style>.form-table .hag-easy-note-row td{padding:0}.form-table td .hag-easy-note{display:block;width:fit-content;max-width:100%;box-sizing:border-box;margin:0;padding:6px 12px;border-left:4px solid #dba617;background:#fcf9e8}.hag-easy-mark{display:inline-block;margin-left:4px;text-decoration:none;vertical-align:-3px}.hag-easy-mark svg{display:block}.hag-easy-hint{margin:6px 0 0;padding:4px 8px;border-left:4px solid #dba617;background:#fcf9e8;max-width:25em}.hag-easy-result{margin-left:6px}</style>';
 	}
 }

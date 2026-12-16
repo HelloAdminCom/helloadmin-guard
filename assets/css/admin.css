@@ -239,7 +239,7 @@
 	padding: 6px 10px;
 	background: #fcf9e8;
 	border-left: 4px solid #dba617;
-	font-size: 12px;
+	font-size: 13px; /* Same size as the result lines of the checks (file check, outgoing requests). */
 }
 
 /* Spinner next to "Check again" while the check runs. */
@@ -518,9 +518,16 @@
 .hag-view-brief .hag-card:not(.hag-open) .hag-check-result ~ .hag-lead,
 .hag-view-compact .hag-card:not(.hag-open) .hag-check-result p + p { display: none; }
 .hag-view-brief .hag-card:not(.hag-open) .hag-check-result p:first-child,
-.hag-view-compact .hag-card:not(.hag-open) .hag-check-result p:first-child { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 6px 0 0; }
+.hag-view-compact .hag-card:not(.hag-open) .hag-check-result p:first-child { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 6px 0 0; padding-top: 3px; padding-bottom: 3px; line-height: 1.5; }
 .hag-view-brief .hag-card:not(.hag-open) .hag-check-result p + p { margin: 8px 0 0; }
 
+/* Easy logins: the two ways above the table; the table like the outgoing one (bold heads, zebra rows), cells centred. */
+.hag-rename ol { margin: 0 0 12px 2em; }
+.hag-rename ol li { margin-bottom: 4px; }
+.hag-rename td { vertical-align: middle; }
+.hag-rename th { white-space: nowrap; }
+.hag-rename td .regular-text { width: 100%; }
+.hag-rename td:last-child { width: 1%; white-space: nowrap; }
 /* Easy logins: the result of "Rename" in the row. */
 .hag-rename p.hag-fix-error { color: #b32d2e; margin: 4px 0 0; }
 .hag-rename p.hag-fix-ok { color: #00a32a; margin: 4px 0 0; }
