@@ -470,7 +470,8 @@ class Outgoing extends Feature {
 	 * @return bool
 	 */
 	public static function is_wordpress_org( $host ) {
-		return 'wordpress.org' === $host || 's.w.org' === $host || '.wordpress.org' === substr( $host, -14 );
+		// w.org is the short domain of WordPress.org (its static files and API).
+		return in_array( $host, array( 'wordpress.org', 'w.org' ), true ) || '.wordpress.org' === substr( $host, -14 ) || '.w.org' === substr( $host, -6 );
 	}
 
 	/**
