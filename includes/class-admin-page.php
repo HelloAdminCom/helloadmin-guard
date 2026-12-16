@@ -566,6 +566,7 @@ class Admin_Page {
 			'' === $last_hint ? $more : '' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
 		);
 
+		$in_group = false;
 		foreach ( $fields as $field => $args ) {
 			$field_id = $html . '-' . str_replace( '_', '-', $field );
 			$has_hint = ! empty( $args['description'] );
@@ -581,10 +582,25 @@ class Admin_Page {
 			}
 			if ( isset( $args['type'] ) && 'checkbox' === $args['type'] ) {
 				if ( ! empty( $args['group'] ) ) {
+					$in_group = true;
 					$this->render_checkbox_group( $feature, $field, $html );
+				} elseif ( ! $in_group ) {
+					// A box of its own (no group before it): one row across the card, the box with its label in bold and
+					// the hint under it.
+					printf(
+						'<dd class="hag-wide"%6$s><p class="hag-check-field"><input type="hidden" name="%2$s" value="0"><label for="%1$s"><input type="checkbox" id="%1$s" name="%2$s" value="1"%3$s%4$s> <strong>%5$s</strong></label></p>%7$s</dd>',
+						esc_attr( $field_id ),
+						esc_attr( Settings::OPTION . '[fields][' . $id . '][' . $field . ']' ),
+						checked( '1' === $this->settings->field( $id, $field, $args['default'] ), true, false ),
+						$has_hint ? ' aria-describedby="' . esc_attr( $field_id . '-help' ) . '"' : '',
+						esc_html( $args['label'] ),
+						$when, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped above.
+						$has_hint ? '<p class="description" id="' . esc_attr( $field_id . '-help' ) . '">' . esc_html( (string) $args['description'] ) . '</p>' : ''
+					); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped parts.
 				}
 				continue;
 			}
+			$in_group = false;
 			if ( isset( $args['type'] ) && 'radio' === $args['type'] && ! empty( $args['options'] ) && is_array( $args['options'] ) ) {
 				$current = $this->settings->field( $id, $field, $args['default'] );
 				printf(

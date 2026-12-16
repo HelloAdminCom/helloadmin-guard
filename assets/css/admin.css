@@ -94,6 +94,9 @@
 .hag-explain dt { font-weight: 600; color: #50575e; }
 .hag-explain dd { margin: 0; }
 
+/* A box of its own runs across both columns. */
+.hag-explain .hag-wide { grid-column: 1 / -1; margin: 4px 0 0; }
+.hag-explain .hag-wide p { margin: 0 0 4px; }
 /* Field rows use the same grid: label in the left column, input across the right one. */
 .hag-explain .hag-field-label { padding-top: 6px; }
 .hag-explain .hag-field-label label { font: inherit; color: inherit; }
