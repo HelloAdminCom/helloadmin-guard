@@ -512,7 +512,8 @@ class Outgoing extends Feature {
 			$class = 'hag-conn-noverify';
 		}
 		list( $protocol, $meaning ) = self::connection( $entry );
-		return sprintf( '<strong>%s</strong> <span class="%s">%s</span>', esc_html( $protocol ), esc_attr( $class ), esc_html( $meaning ) );
+		// Verified HTTPS: all green. Plain HTTP or no certificate check: the protocol stays black, the meaning red/orange.
+		return sprintf( '<strong%1$s>%2$s</strong> <span class="%3$s">%4$s</span>', 'hag-conn-ok' === $class ? ' class="hag-conn-ok"' : '', esc_html( $protocol ), esc_attr( $class ), esc_html( $meaning ) );
 	}
 
 	/**
