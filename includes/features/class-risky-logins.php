@@ -425,7 +425,7 @@ class Risky_Logins extends Feature {
 			return;
 		}
 		$id    = absint( $_GET[ self::USER_ARG ] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- checked right below.
-		$nonce = isset( $_GET[ self::NONCE_ARG ] ) ? sanitize_key( wp_unslash( $_GET[ self::NONCE_ARG ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- this is the nonce.
+		$nonce = isset( $_GET[ self::NONCE_ARG ] ) ? sanitize_text_field( wp_unslash( $_GET[ self::NONCE_ARG ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- this is the nonce.
 		if ( ! wp_verify_nonce( $nonce, self::ACTION . '_' . $id ) || ! current_user_can( 'edit_user', $id ) || ! current_user_can( 'edit_users' ) ) {
 			wp_die( esc_html__( 'Sorry, you are not allowed to do this.', 'helloadmin-guard' ), '', array( 'response' => 403 ) );
 		}

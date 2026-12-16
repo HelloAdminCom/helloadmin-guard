@@ -261,13 +261,15 @@ class Disable_Users {
 			return $views;
 		}
 		$args = array(
-			'meta_key' => self::META, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- only users with the mark, the Users screen.
-			'fields'   => 'ID',
+			'meta_key'    => self::META, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- only users with the mark, the Users screen.
+			'fields'      => 'ID',
+			'number'      => 1, // Only the total is needed: one row, the count from SQL.
+			'count_total' => true,
 		);
 		if ( is_network_admin() ) {
 			$args['blog_id'] = 0;
 		}
-		$count = count( get_users( $args ) );
+		$count = ( new \WP_User_Query( $args ) )->get_total();
 		if ( ! $count ) {
 			return $views;
 		}
