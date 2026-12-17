@@ -336,13 +336,32 @@ class Checksums extends Feature {
 		$skin     = new \Automatic_Upgrader_Skin();
 		$upgrader = new \Plugin_Upgrader( $skin );
 		$package  = 'https://downloads.wordpress.org/plugin/' . rawurlencode( $plugin['slug'] ) . '.' . rawurlencode( $plugin['version'] ) . '.zip';
-		$done     = $upgrader->install(
-			$package,
+		// The same way WordPress runs a plugin update (Plugin_Upgrader::upgrade()), only with the zip of the installed
+		// version: the old folder goes to wp-content/upgrade-temp-backup first and comes back by itself if the new
+		// copy does not land (a broken download, a full disk, the time limit), so the plugin is never left half-copied.
+		$upgrader->init();
+		$upgrader->upgrade_strings();
+		add_action( 'upgrader_process_complete', 'wp_clean_plugins_cache', 9, 0 );
+		$done = $upgrader->run(
 			array(
-				'overwrite_package'  => true,
-				'clear_update_cache' => true,
+				'package'           => $package,
+				'destination'       => WP_PLUGIN_DIR,
+				'clear_destination' => true,
+				'clear_working'     => true,
+				'hook_extra'        => array(
+					'plugin'      => $file,
+					'type'        => 'plugin',
+					'action'      => 'update',
+					'temp_backup' => array(
+						'slug' => dirname( $file ),
+						'src'  => WP_PLUGIN_DIR,
+						'dir'  => 'plugins',
+					),
+				),
 			)
 		);
+		remove_action( 'upgrader_process_complete', 'wp_clean_plugins_cache', 9 );
+		$done = is_array( $done ) ? true : $done;
 		if ( true === $done ) {
 			/* translators: 1: plugin name, 2: version. */
 			add_settings_error( Settings::OPTION, 'helloadmin_guard_reinstall', sprintf( __( '%1$s %2$s was reinstalled from WordPress.org. A new file check has started: the result shows here in a few minutes.', 'helloadmin-guard' ), $plugin['name'], $plugin['version'] ), 'success' );
