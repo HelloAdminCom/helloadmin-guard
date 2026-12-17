@@ -62,7 +62,7 @@ class Login_Url extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function title() {
-		return __( 'Custom login URL', 'helloadmin-guard' );
+		return __( 'Change the default login address', 'helloadmin-guard' );
 	}
 
 	/**

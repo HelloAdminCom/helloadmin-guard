@@ -513,10 +513,14 @@
 
 /* File check: the result line and the progress bar of "Check now", visible without opening Details. */
 .hag-check-result p { margin: 8px 0; }
+/* The same room above the button as between the button and the progress bar. */
+.hag-check-result .hag-check-actions { margin-top: 14px; }
 .hag-check-ok { padding: 6px 10px; border-left: 4px solid #00a32a; background: #edfaef; }
 .hag-check-bad { padding: 6px 10px; border-left: 4px solid #d63638; background: #fcf0f1; }
-.hag-check-progress { display: inline-flex; align-items: center; gap: 8px; margin-left: 8px; vertical-align: middle; }
-.hag-check-progress[hidden] { display: none; }
+/* Under the button, from the left edge of the card. */
+.hag-check-progress { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+.hag-check-progress[hidden],
+.hag-warning[hidden] { display: none; }
 .hag-check-progress progress { width: 160px; height: 12px; }
 .hag-checksums-run[aria-disabled="true"] { pointer-events: none; opacity: .6; }
 /* Closed card of fixed height: the result line and the button take the place of the warnings and the description

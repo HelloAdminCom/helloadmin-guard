@@ -846,7 +846,7 @@ class Checksums extends Feature {
 			)
 		);
 		printf(
-			'<p><a class="button hag-checksums-run" href="%s">%s</a> <span class="hag-check-progress" hidden><progress max="1" value="0"></progress> <span class="hag-check-progress-text" aria-live="polite"></span></span></p></div>',
+			'<p class="hag-check-actions"><a class="button hag-checksums-run" href="%s">%s</a> <span class="hag-check-progress" hidden><progress max="1" value="0"></progress> <span class="hag-check-progress-text" aria-live="polite"></span></span></p></div>',
 			esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=' . self::ACTION ), self::ACTION ) ),
 			esc_html__( 'Check now', 'helloadmin-guard' )
 		);

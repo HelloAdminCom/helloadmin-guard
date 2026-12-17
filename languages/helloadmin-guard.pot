@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T20:19:36+02:00\n"
+"POT-Creation-Date: 2026-12-17T21:03:12+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: helloadmin-guard\n"
@@ -17,7 +17,8 @@ msgstr ""
 #. Plugin Name of the plugin
 #: helloadmin-guard.php
 #: includes/class-admin-page.php:115
-#: includes/class-admin-page.php:389
+#: includes/class-admin-page.php:371
+#: includes/class-admin-page.php:395
 #: includes/class-site-health.php:51
 msgid "HelloAdmin Guard"
 msgstr ""
@@ -102,203 +103,203 @@ msgstr ""
 msgid "Settings saved."
 msgstr ""
 
-#: includes/class-admin-page.php:394
+#: includes/class-admin-page.php:400
 msgid "Each setting is off until you turn it on. Read what it does and what may break before you save."
 msgstr ""
 
-#: includes/class-admin-page.php:443
+#: includes/class-admin-page.php:449
 msgid "No settings on this tab yet."
 msgstr ""
 
-#: includes/class-admin-page.php:482
+#: includes/class-admin-page.php:488
 msgid "Show the number of open gaps next to HeAd Guard in the admin menu"
 msgstr ""
 
-#: includes/class-admin-page.php:546
+#: includes/class-admin-page.php:552
 msgid "Learn more"
 msgstr ""
 
-#: includes/class-admin-page.php:560
+#: includes/class-admin-page.php:566
 msgid "Description"
 msgstr ""
 
-#: includes/class-admin-page.php:561
+#: includes/class-admin-page.php:567
 msgid "Downsides"
 msgstr ""
 
-#: includes/class-admin-page.php:564
+#: includes/class-admin-page.php:570
 msgid "How to undo"
 msgstr ""
 
-#: includes/class-admin-page.php:660
-#: includes/class-admin-page.php:702
+#: includes/class-admin-page.php:666
+#: includes/class-admin-page.php:708
 #: includes/class-card-view.php:101
 msgid "Details"
 msgstr ""
 
-#: includes/class-admin-page.php:692
+#: includes/class-admin-page.php:698
 msgid "I do not need this on this site (it stops counting as an open gap)"
 msgstr ""
 
-#: includes/class-admin-page.php:809
+#: includes/class-admin-page.php:819
 msgid "high risk"
 msgstr ""
 
-#: includes/class-admin-page.php:810
+#: includes/class-admin-page.php:820
 msgid "medium risk"
 msgstr ""
 
-#: includes/class-admin-page.php:811
+#: includes/class-admin-page.php:821
 msgid "low risk"
 msgstr ""
 
-#: includes/class-admin-page.php:815
+#: includes/class-admin-page.php:825
 msgid "Closed by this plugin"
 msgstr ""
 
-#: includes/class-admin-page.php:817
+#: includes/class-admin-page.php:827
 msgid "Not working"
 msgstr ""
 
-#: includes/class-admin-page.php:817
+#: includes/class-admin-page.php:827
 msgid "The setting is on, but the last check still found this gap open. Server rules may not work on this server, or another plugin undoes the setting."
 msgstr ""
 
 #. translators: %s: what closes the gap, for example "wp-config.php (DISALLOW_FILE_EDIT)".
-#: includes/class-admin-page.php:823
+#: includes/class-admin-page.php:833
 #, php-format
 msgid "Closed by %s. You can leave this off."
 msgstr ""
 
 #. translators: %s: names of active security plugins.
-#: includes/class-admin-page.php:826
+#: includes/class-admin-page.php:836
 #, php-format
 msgid "Probably by %s, the theme or the server settings. You can leave this off."
 msgstr ""
 
-#: includes/class-admin-page.php:828
+#: includes/class-admin-page.php:838
 msgid "By the theme, the server settings or another plugin. You can leave this off."
 msgstr ""
 
-#: includes/class-admin-page.php:830
+#: includes/class-admin-page.php:840
 msgid "Already closed"
 msgstr ""
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-admin-page.php:833
+#: includes/class-admin-page.php:843
 #, php-format
 msgid "Open, %s"
 msgstr ""
 
-#: includes/class-admin-page.php:835
+#: includes/class-admin-page.php:845
 msgid "Not needed"
 msgstr ""
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-admin-page.php:838
+#: includes/class-admin-page.php:848
 #, php-format
 msgid "Off, %s"
 msgstr ""
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-admin-page.php:841
+#: includes/class-admin-page.php:851
 #, php-format
 msgid "Not checked yet, %s"
 msgstr ""
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-admin-page.php:841
+#: includes/class-admin-page.php:851
 #, php-format
 msgid "Cannot be checked, %s"
 msgstr ""
 
-#: includes/class-admin-page.php:854
+#: includes/class-admin-page.php:864
 msgid "Checking what your site answers to visitors..."
 msgstr ""
 
 #. translators: %s: time since the last check, for example "5 minutes".
-#: includes/class-admin-page.php:857
+#: includes/class-admin-page.php:867
 #, php-format
 msgid "Last check: %s ago."
 msgstr ""
 
-#: includes/class-admin-page.php:862
+#: includes/class-admin-page.php:872
 msgid "Check again"
 msgstr ""
 
-#: includes/class-admin-page.php:878
+#: includes/class-admin-page.php:888
 msgid "Optional: the same for Nginx, to add to the server block"
 msgstr ""
 
-#: includes/class-admin-page.php:878
+#: includes/class-admin-page.php:888
 msgid "Rules to add to the server block, above the PHP location"
 msgstr ""
 
-#: includes/class-admin-page.php:882
+#: includes/class-admin-page.php:892
 msgid "Also added to .htaccess, so the server answers before PHP starts"
 msgstr ""
 
-#: includes/class-admin-page.php:882
+#: includes/class-admin-page.php:892
 msgid "Optional: the same in .htaccess, to add by hand"
 msgstr ""
 
-#: includes/class-admin-page.php:884
+#: includes/class-admin-page.php:894
 msgid "Rules to add to .htaccess by hand"
 msgstr ""
 
-#: includes/class-admin-page.php:884
+#: includes/class-admin-page.php:894
 msgid "Rules the plugin adds to .htaccess"
 msgstr ""
 
-#: includes/class-admin-page.php:889
+#: includes/class-admin-page.php:899
 msgid "This setting needs Apache, LiteSpeed or Nginx."
 msgstr ""
 
-#: includes/class-admin-page.php:912
+#: includes/class-admin-page.php:922
 msgid "Some settings on this tab write rules into the .htaccess file in the site root. Before every change the plugin keeps a copy of the file and then opens your home page; if the page answers with a server error, the old file is put back."
 msgstr ""
 
-#: includes/class-admin-page.php:914
+#: includes/class-admin-page.php:924
 msgid "WordPress cannot write the .htaccess file on this site, so the rules below cannot be switched on here. Copy them into .htaccess by hand, or ask your host to make the file writable."
 msgstr ""
 
-#: includes/class-admin-page.php:916
+#: includes/class-admin-page.php:926
 msgid "This site runs on Nginx, which does not read .htaccess files. Copy the rules from each card into the server block of your site, or send them to your host."
 msgstr ""
 
-#: includes/class-admin-page.php:918
+#: includes/class-admin-page.php:928
 msgid "The server rules below need Apache, LiteSpeed or Nginx."
 msgstr ""
 
-#: includes/class-admin-page.php:930
+#: includes/class-admin-page.php:940
 msgid "HelloAdmin Guard is free and will stay free."
 msgstr ""
 
-#: includes/class-admin-page.php:931
+#: includes/class-admin-page.php:941
 msgid "No paid version, no locked settings, no ads, no calls to outside servers."
 msgstr ""
 
-#: includes/class-admin-page.php:932
+#: includes/class-admin-page.php:942
 msgid "Every setting tells you what it changes, what may break and how to turn it back, because a security setting you do not understand is a risk too."
 msgstr ""
 
-#: includes/class-admin-page.php:933
+#: includes/class-admin-page.php:943
 msgid "Need help with your site?"
 msgstr ""
 
-#: includes/class-admin-page.php:934
+#: includes/class-admin-page.php:944
 msgid "This plugin was built and is maintained by a developer with more than 10 years of experience with WordPress and WooCommerce. Is your site slow, showing errors, broken after an update or hacked? Need someone to look after it? Write to me."
 msgstr ""
 
-#: includes/class-admin-page.php:938
+#: includes/class-admin-page.php:948
 msgid "Contact HelloAdmin"
 msgstr ""
 
-#: includes/class-admin-page.php:940
+#: includes/class-admin-page.php:950
 msgid "Report a problem"
 msgstr ""
 
-#: includes/class-admin-page.php:942
+#: includes/class-admin-page.php:952
 msgid "Show the welcome message again"
 msgstr ""
 
@@ -1157,7 +1158,7 @@ msgid "Settings imported."
 msgstr ""
 
 #: includes/class-transfer.php:281
-msgid "The file has \"Custom login URL\" on, but the login address field was empty, so it stays off. Turn it on on the General tab with an address for this site."
+msgid "The file has \"Change the default login address\" on, but the login address field was empty, so it stays off. Turn it on on the General tab with an address for this site."
 msgstr ""
 
 #. translators: %s: login page URL.
@@ -1211,7 +1212,7 @@ msgid "Custom login URL of this site"
 msgstr ""
 
 #: includes/class-transfer.php:344
-msgid "Used when the file turns \"Custom login URL\" on. Filled with the current address of this site. Empty: the setting stays off; to turn it on, type an address. Note it before importing."
+msgid "Used when the file turns \"Change the default login address\" on. Filled with the current address of this site. Empty: the setting stays off; to turn it on, type an address. Note it before importing."
 msgstr ""
 
 #: includes/class-transfer.php:345
@@ -2285,7 +2286,7 @@ msgid "Login attack from many addresses"
 msgstr ""
 
 #: includes/features/class-login-url.php:65
-msgid "Custom login URL"
+msgid "Change the default login address"
 msgstr ""
 
 #: includes/features/class-login-url.php:72
@@ -2450,47 +2451,47 @@ msgstr[1] ""
 msgid "%1$s, modified %2$s"
 msgstr ""
 
-#: includes/features/class-no-php-in-uploads.php:65
+#: includes/features/class-no-php-in-uploads.php:72
 msgid "Block PHP execution outside code folders"
 msgstr ""
 
-#: includes/features/class-no-php-in-uploads.php:74
+#: includes/features/class-no-php-in-uploads.php:81
 msgid "The server answers 404 when a PHP file is opened from the browser in folders that hold no code: uploads, cache, translations, update files."
 msgstr ""
 
-#: includes/features/class-no-php-in-uploads.php:74
+#: includes/features/class-no-php-in-uploads.php:81
 msgid "Also a file with a second extension (shell.php.jpg). If one of the site's plugins or forms has a hole in file uploads and someone puts a PHP file there, it cannot be run. WordPress and plugins keep reading these folders as before. The folders with code (plugins, themes, mu-plugins) are not touched."
 msgstr ""
 
-#: includes/features/class-no-php-in-uploads.php:83
+#: includes/features/class-no-php-in-uploads.php:90
 msgid "If a plugin on the site keeps its own PHP scripts in one of these folders and opens them from the browser, it stops working: untick its folder below. Such plugins are rare today. Autoptimize, which can serve its CSS and JS through PHP from its cache folder, keeps working. Images, PDFs, cached pages and translations keep working."
 msgstr ""
 
-#: includes/features/class-no-php-in-uploads.php:103
+#: includes/features/class-no-php-in-uploads.php:110
 msgid "Uploaded files"
 msgstr ""
 
-#: includes/features/class-no-php-in-uploads.php:107
+#: includes/features/class-no-php-in-uploads.php:114
 msgid "Cache of speed plugins"
 msgstr ""
 
-#: includes/features/class-no-php-in-uploads.php:111
+#: includes/features/class-no-php-in-uploads.php:118
 msgid "Settings of cache plugins"
 msgstr ""
 
-#: includes/features/class-no-php-in-uploads.php:115
+#: includes/features/class-no-php-in-uploads.php:122
 msgid "Updates"
 msgstr ""
 
-#: includes/features/class-no-php-in-uploads.php:119
+#: includes/features/class-no-php-in-uploads.php:126
 msgid "Translations and fonts"
 msgstr ""
 
-#: includes/features/class-no-php-in-uploads.php:129
+#: includes/features/class-no-php-in-uploads.php:136
 msgid "Folders"
 msgstr ""
 
-#: includes/features/class-no-php-in-uploads.php:130
+#: includes/features/class-no-php-in-uploads.php:138
 msgid "Folders inside wp-content that do not exist yet are covered too, for a cache plugin installed later."
 msgstr ""
 

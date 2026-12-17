@@ -648,6 +648,11 @@ function hagScrollToTop( element, done ) {
 		running = true;
 		button.setAttribute( 'aria-disabled', 'true' );
 		box.hidden = false;
+		// The findings of the last check are out of date while a new one runs: hidden until the page reloads.
+		var card = button.closest( '.hag-card' );
+		Array.prototype.forEach.call( card ? card.querySelectorAll( '.hag-warning' ) : [], function ( line ) {
+			line.hidden = true;
+		} );
 		bar.removeAttribute( 'value' );
 		text.textContent = data.filesCore;
 		step( true );

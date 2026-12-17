@@ -33,7 +33,7 @@ General tab
 
 * Turn off or limit XML-RPC. Off: /xmlrpc.php answers 403. Or keep it for Jetpack and the mobile apps and only turn off pingbacks, which bots use to flood other sites.
 * Turn off the file editor. Removes the theme and plugin file editors from wp-admin, without editing wp-config.php.
-* Custom login URL. The login page moves to your own address; /wp-login.php and /wp-admin/ show a 404 page to visitors who are not logged in.
+* Change the default login address. The login page moves to your own address; /wp-login.php and /wp-admin/ show a 404 page to visitors who are not logged in.
 * Hide user names. Closes /?author=1, the REST API user list, oEmbed author links and the users sitemap for visitors who are not logged in. Lists users whose login shows on the site, with a Fix button; author pages can redirect to the blog or answer 404.
 * Log in with the e-mail address only. The login form, XML-RPC and the REST API take the e-mail address, not the login, so a login that shows on the site or in a leak is of no use for guessing. The card lists administrators with a login bots try first (admin, administrator, the site name, the domain) and renames them with one button: WordPress itself cannot change a login.
 * Turn off Application Passwords. They stop working for everyone; existing passwords are kept and work again when you turn the setting off.
