@@ -1,6 +1,6 @@
 <?php
 /**
- * Setting: PHP files in the uploads folder do not run.
+ * Setting: PHP files do not run from the browser in folders that hold no code (uploads, cache, translations...).
  *
  * @package HelloAdmin\Guard
  */
@@ -14,10 +14,45 @@ use HelloAdmin\Guard\Probe;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The uploads folder is writable by PHP, so it is the usual place where a hacked plugin or form drops a backdoor.
- * Nothing there needs to run as PHP.
+ * These folders are writable by PHP, so they are the usual place where a hacked plugin or form drops a backdoor.
+ * WordPress and plugins only read them (include, file_get_contents); nothing there has to be opened from the
+ * browser as PHP. The folders with code (plugins, themes, mu-plugins) are not touched.
+ *
+ * The setting id stays no_php_in_uploads (the card started with uploads only), so the saved switch keeps working.
  */
 class No_Php_In_Uploads extends Htaccess_Feature {
+
+	/**
+	 * Extensions that run as PHP on common servers.
+	 */
+	const EXT = '\.(php[0-9]?|phtml|phar|pht|phps)(\.|$)';
+
+	/**
+	 * Folders inside wp-content per checkbox (uploads comes from wp_upload_dir(), it may live elsewhere).
+	 * Cache: WP Rocket, WP Super Cache, W3 Total Cache, WP Fastest Cache, Breeze, Autoptimize, WP-Optimize, Cache Enabler
+	 * (all in cache/), LiteSpeed Cache, Divi, Hummingbird. Config: the settings files of WP Rocket, W3 Total Cache
+	 * and Breeze, read by advanced-cache.php. Updates: core, plugin and theme updates unpack and back up here.
+	 */
+	const FOLDERS = array(
+		'cache'        => array( 'cache', 'litespeed', 'et-cache', 'wphb-cache' ),
+		'cache_config' => array( 'wp-rocket-config', 'w3tc-config', 'breeze-config' ),
+		'upgrade'      => array( 'upgrade', 'upgrade-temp-backup' ),
+		'languages'    => array( 'languages', 'fonts' ),
+	);
+
+	/**
+	 * Autoptimize with "Save aggregated script/css as static files" off serves its CSS and JS as PHP files from
+	 * cache/autoptimize/ (cache/autoptimize/<blog id>/ on multisite), named <prefix>[single_|snippet_]<md5>[.min].php,
+	 * prefix "autoptimize_" unless AUTOPTIMIZE_CACHEFILE_PREFIX says otherwise. Only these names are let through, so the
+	 * site does not lose its styles when someone switches that option later; any other name there answers 404.
+	 *
+	 * @return string Negative lookahead, placed right after "cache".
+	 */
+	private static function autoptimize() {
+		$prefix = defined( 'AUTOPTIMIZE_CACHEFILE_PREFIX' ) && is_string( AUTOPTIMIZE_CACHEFILE_PREFIX ) ? AUTOPTIMIZE_CACHEFILE_PREFIX : 'autoptimize_';
+		$prefix = str_replace( '\\-', '-', preg_quote( $prefix, '#' ) );
+		return '(?!/autoptimize/([0-9]+/)?' . $prefix . '((single|snippet)_)?[0-9a-f]{32}(\.min)?\.php$)';
+	}
 
 	/**
 	 * Setting key.
@@ -34,7 +69,7 @@ class No_Php_In_Uploads extends Htaccess_Feature {
 	 * @return string
 	 */
 	public function title() {
-		return __( 'No PHP in the uploads folder', 'helloadmin-guard' );
+		return __( 'Block PHP execution outside code folders', 'helloadmin-guard' );
 	}
 
 	/**
@@ -43,7 +78,7 @@ class No_Php_In_Uploads extends Htaccess_Feature {
 	 * @return string
 	 */
 	public function what() {
-		return __( 'The server answers 404 to any PHP file in the uploads folder, also one with a second extension (shell.php.jpg). If one of the site\'s plugins or forms has a hole in file uploads and someone puts a PHP file there, it cannot be opened from the browser.', 'helloadmin-guard' );
+		return __( 'The server answers 404 when a PHP file is opened from the browser in folders that hold no code: uploads, cache, translations, update files.', 'helloadmin-guard' ) . ' ' . __( 'Also a file with a second extension (shell.php.jpg). If one of the site\'s plugins or forms has a hole in file uploads and someone puts a PHP file there, it cannot be run. WordPress and plugins keep reading these folders as before. The folders with code (plugins, themes, mu-plugins) are not touched.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -52,7 +87,7 @@ class No_Php_In_Uploads extends Htaccess_Feature {
 	 * @return string
 	 */
 	public function may_break() {
-		return __( 'If a plugin on the site keeps its own PHP scripts in the uploads folder and opens them from the browser, it stops working. Such plugins are rare today. Images, PDFs and other uploads keep working.', 'helloadmin-guard' );
+		return __( 'If a plugin on the site keeps its own PHP scripts in one of these folders and opens them from the browser, it stops working: untick its folder below. Such plugins are rare today. Autoptimize, which can serve its CSS and JS through PHP from its cache folder, keeps working. Images, PDFs, cached pages and translations keep working.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -65,17 +100,94 @@ class No_Php_In_Uploads extends Htaccess_Feature {
 	}
 
 	/**
-	 * Is the gap closed now, by anyone?
+	 * One checkbox per group of folders, all ticked by default.
+	 *
+	 * @return array<string, array<string, mixed>>
+	 */
+	public function fields() {
+		$fields = array(
+			'uploads'      => array(
+				'label_strong' => __( 'Uploaded files', 'helloadmin-guard' ),
+				'label'        => untrailingslashit( self::rel_path( $this->uploads_url() ) ),
+			),
+			'cache'        => array(
+				'label_strong' => __( 'Cache of speed plugins', 'helloadmin-guard' ),
+				'label'        => implode( ', ', self::FOLDERS['cache'] ),
+			),
+			'cache_config' => array(
+				'label_strong' => __( 'Settings of cache plugins', 'helloadmin-guard' ),
+				'label'        => implode( ', ', self::FOLDERS['cache_config'] ),
+			),
+			'upgrade'      => array(
+				'label_strong' => __( 'Updates', 'helloadmin-guard' ),
+				'label'        => implode( ', ', self::FOLDERS['upgrade'] ),
+			),
+			'languages'    => array(
+				'label_strong' => __( 'Translations and fonts', 'helloadmin-guard' ),
+				'label'        => implode( ', ', self::FOLDERS['languages'] ),
+			),
+		);
+		foreach ( $fields as $name => $field ) {
+			$fields[ $name ] = $field + array(
+				'type'    => 'checkbox',
+				'default' => '1',
+			);
+		}
+		$fields['uploads']['group']      = __( 'Folders', 'helloadmin-guard' );
+		$fields['uploads']['show_when_on'] = true;
+		$fields['uploads']['group_hint']   = __( 'Folders inside wp-content that do not exist yet are covered too, for a cache plugin installed later.', 'helloadmin-guard' );
+		return $fields;
+	}
+
+	/**
+	 * A checkbox saves '1' or '0'.
+	 *
+	 * @param string $field Field name.
+	 * @param mixed  $value Raw value.
+	 * @return string
+	 */
+	public function sanitize_field( $field, $value ) {
+		unset( $field );
+		return '1' === $value || 1 === $value || true === $value ? '1' : '0';
+	}
+
+	/**
+	 * Is the gap closed now, by anyone? A test PHP file in each ticked group (its first folder that exists and is writable) must
+	 * not run. Null when not one test file could be made or the site did not answer.
 	 *
 	 * @return bool|null
 	 */
 	public function probe() {
-		$path = Probe::file( 'hag-check.php', '<?php echo "hag-check-ran";' );
-		if ( '' === $path ) {
-			return null;
+		$code  = '<?php echo "hag-check-ran";';
+		$paths = array();
+		if ( $this->ticked( 'uploads' ) ) {
+			$paths[] = Probe::file( 'hag-check.php', $code );
 		}
-		$answer = Probe::request( $path );
-		return null === $answer ? null : false === strpos( $answer['body'], 'hag-check-ran' );
+		foreach ( self::FOLDERS as $field => $folders ) {
+			if ( ! $this->ticked( $field ) ) {
+				continue;
+			}
+			// One test per group is enough: the same rule covers every folder of the group.
+			foreach ( $folders as $folder ) {
+				$path = Probe::file_in( trailingslashit( WP_CONTENT_DIR ) . $folder, content_url( $folder ), 'hag-check.php', $code );
+				if ( '' !== $path ) {
+					$paths[] = $path;
+					break;
+				}
+			}
+		}
+		$result = null;
+		foreach ( array_filter( $paths ) as $path ) {
+			$answer = Probe::request( $path );
+			if ( null === $answer ) {
+				continue;
+			}
+			if ( false !== strpos( $answer['body'], 'hag-check-ran' ) ) {
+				return false;
+			}
+			$result = true;
+		}
+		return $result;
 	}
 
 	/**
@@ -97,38 +209,84 @@ class No_Php_In_Uploads extends Htaccess_Feature {
 	}
 
 	/**
-	 * Apache rules.
+	 * Apache rules. No rules when no folder is ticked.
 	 *
 	 * @return string[]
 	 */
 	public function apache_rules() {
+		$folders = $this->folders( false );
+		if ( ! $folders ) {
+			return array();
+		}
 		return array(
 			'<IfModule mod_rewrite.c>',
 			'RewriteEngine On',
-			'RewriteRule ^' . $this->uploads() . '/.*\.(php[0-9]?|phtml|phar|pht|phps)(\.|$) - [NC,R=404,L]',
+			'RewriteRule ^(' . implode( '|', $folders ) . ')/.*' . self::EXT . ' - [NC,R=404,L]',
 			'</IfModule>',
 		);
 	}
 
 	/**
 	 * Nginx rules. Must stand above the PHP location, Nginx uses the first matching regex location.
+	 * The regex is quoted: Nginx reads "{" in an unquoted regex as the start of the block.
 	 *
 	 * @return string[]
 	 */
 	public function nginx_rules() {
+		$folders = $this->folders( true );
+		if ( ! $folders ) {
+			return array();
+		}
 		return array(
-			'location ~* ^/' . $this->uploads( true ) . '/.*\.(php[0-9]?|phtml|phar|pht|phps)(\.|$) { return 404; }',
+			'location ~* "^/(' . implode( '|', $folders ) . ')/.*' . self::EXT . '" { return 404; }',
 		);
 	}
 
 	/**
-	 * Uploads folder as a regex fragment.
+	 * Ticked folders as regex fragments.
 	 *
-	 * @param bool $full True for the path from the server root (Nginx), false for the path from the site root (.htaccess).
+	 * @param bool $full True for paths from the server root (Nginx), false for paths from the site root (.htaccess).
+	 * @return string[]
+	 */
+	private function folders( $full ) {
+		$list = array();
+		if ( $this->ticked( 'uploads' ) ) {
+			$list[] = $full ? self::abs( $this->uploads_url() ) : self::rel( $this->uploads_url() );
+		}
+		$inside = array();
+		foreach ( self::FOLDERS as $field => $folders ) {
+			if ( ! $this->ticked( $field ) ) {
+				continue;
+			}
+			foreach ( $folders as $folder ) {
+				$inside[] = 'cache' === $folder ? $folder . self::autoptimize() : $folder;
+			}
+		}
+		if ( $inside ) {
+			// One group for wp-content, so the line stays readable: wp-content/(cache|litespeed|...).
+			$content = $full ? self::abs( content_url() ) : self::rel( content_url() );
+			$list[]  = ( '' === $content ? '' : $content . '/' ) . '(' . implode( '|', $inside ) . ')';
+		}
+		return $list;
+	}
+
+	/**
+	 * Whether a folder checkbox is ticked. Read without fields(): the rules are also built before translations load.
+	 *
+	 * @param string $field Field name.
+	 * @return bool
+	 */
+	private function ticked( $field ) {
+		return '1' === $this->saved_value( $field, '1' );
+	}
+
+	/**
+	 * URL of the uploads folder.
+	 *
 	 * @return string
 	 */
-	private function uploads( $full = false ) {
+	private function uploads_url() {
 		$uploads = wp_upload_dir( null, false );
-		return $full ? self::abs( $uploads['baseurl'] ) : self::rel( $uploads['baseurl'] );
+		return (string) $uploads['baseurl'];
 	}
 }

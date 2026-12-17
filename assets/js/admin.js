@@ -516,6 +516,27 @@ function hagScrollToTop( element, done ) {
 	} );
 }() );
 
+/* Field groups that matter only while the main switch of the card is on (data-hag-when-on = name of the switch):
+   hidden while it is off, shown at once when it is turned on. A disabled switch (server rules to copy by hand) does
+   not hide anything: the choice still shapes the rules shown on the card. The values are saved either way. */
+( function () {
+	Array.prototype.forEach.call( document.querySelectorAll( '[data-hag-when-on]' ), function ( part ) {
+		var card = part.closest( '.hag-card' ) || document;
+		var name = part.getAttribute( 'data-hag-when-on' );
+		var box = Array.prototype.filter.call( card.querySelectorAll( 'input[type="checkbox"]' ), function ( input ) {
+			return input.name === name;
+		} )[ 0 ];
+		if ( ! box || box.disabled ) {
+			return;
+		}
+		var update = function () {
+			part.hidden = ! box.checked;
+		};
+		box.addEventListener( 'change', update );
+		update();
+	} );
+}() );
+
 /* A checkbox note with two texts (data-hag-on / data-hag-off): the note follows the box at once. */
 ( function () {
 	Array.prototype.forEach.call( document.querySelectorAll( '.hag-found[data-hag-on]' ), function ( note ) {

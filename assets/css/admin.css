@@ -21,6 +21,9 @@
 
 .hag-heading { display: flex; align-items: center; gap: 5px; }
 .hag-logo { align-self: center; }
+/* Our notices after a save: the plugin head in front, so they stand out among other plugins' notices. */
+.hag-notice p { display: flex; align-items: center; gap: 8px; }
+.hag-notice-icon { flex: none; }
 
 
 /* One column on laptops, two on wide screens; a single card keeps half the width, not the whole row. */
@@ -464,7 +467,8 @@
 .hag-head .hag-toggle { align-items: flex-start; }
 .hag-head .hag-title { margin-top: 2px; }
 /* A field group shown only for one option of a radio field (admin.js). */
-.hag [data-hag-when-name][hidden] { display: none; }
+.hag [data-hag-when-name][hidden],
+.hag [data-hag-when-on][hidden] { display: none; }
 
 /* Pause: switches dimmed while paused (the settings still save, they apply on Resume); the pause block. */
 .hag-is-paused .hag-switch {

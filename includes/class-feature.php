@@ -553,7 +553,8 @@ abstract class Feature {
 	 * Extra fields shown under the toggle, keyed by field name.
 	 * Each field: array( 'label' => string, 'type' => 'text', 'checkbox' or 'radio', 'default' => string, 'description' => string ).
 	 * The first checkbox of a group also has 'group' (its label) and may have 'group_hint': a text or a list of lines (a line can be array( bold label, text )), and 'show_when':
-	 * array( radio field => value ) to show the group only while that option is chosen. A checkbox may have
+	 * array( radio field => value ) to show the group only while that option is chosen, or 'show_when_on' => true to
+	 * show it only while the main switch of the card is on. A checkbox may have
 	 * 'description_checked': its note while ticked (the note switches at once on a click), and 'label_strong': a bold
 	 * name shown before the label, which then goes in brackets.
 	 * A checkbox saves '1' or '0'. Checkboxes that follow each other are shown as one group under 'group' of the first.

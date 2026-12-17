@@ -360,13 +360,19 @@ class Admin_Page {
 				),
 			);
 		}
-		// Plain text, not the bold of settings_errors(): the same look as other plugin notices.
+		// The plugin head and its name in bold go in front, the message itself in plain text, so our message stands
+		// out among the notices other plugins put on every admin page.
+		$icon = sprintf(
+			'<img class="hag-notice-icon" src="%s" width="20" height="20" alt="">',
+			esc_url( add_query_arg( 'ver', (string) filemtime( HELLOADMIN_GUARD_DIR . 'assets/img/icon.svg' ), HELLOADMIN_GUARD_URL . 'assets/img/icon.svg' ) )
+		);
 		foreach ( $notices as $notice ) {
 			wp_admin_notice(
-				esc_html( $notice['message'] ),
+				$icon . '<span><strong>' . esc_html__( 'HelloAdmin Guard', 'helloadmin-guard' ) . ':</strong> ' . esc_html( $notice['message'] ) . '</span>',
 				array(
-					'type'        => 'updated' === $notice['type'] ? 'success' : $notice['type'],
-					'dismissible' => true,
+					'type'               => 'updated' === $notice['type'] ? 'success' : $notice['type'],
+					'dismissible'        => true,
+					'additional_classes' => array( 'hag-notice' ),
 				)
 			);
 		}
@@ -740,6 +746,10 @@ class Admin_Page {
 						esc_attr( Settings::OPTION . '[fields][' . $id . '][' . (string) key( $args['show_when'] ) . ']' ),
 						esc_attr( (string) current( $args['show_when'] ) )
 					);
+				}
+				// 'show_when_on' => true: the group shows only while the main switch of the card is on (admin.js).
+				if ( ! empty( $args['show_when_on'] ) ) {
+					$when .= sprintf( ' data-hag-when-on="%s"', esc_attr( Settings::OPTION . '[enabled][' . $id . ']' ) );
 				}
 				printf(
 					'<dt class="hag-field-label" id="%1$s-label"%3$s>%2$s</dt><dd%3$s><fieldset class="hag-checks" aria-labelledby="%1$s-label">',

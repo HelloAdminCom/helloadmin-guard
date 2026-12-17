@@ -30,6 +30,13 @@ class Probe {
 	private static $dir = '';
 
 	/**
+	 * Temporary folders made by file_in() outside uploads, removed by cleanup().
+	 *
+	 * @var string[]
+	 */
+	private static $extra = array();
+
+	/**
 	 * Sends a request to a path of the site.
 	 *
 	 * @param string $path   Path from the site root, for example '/xmlrpc.php'.
@@ -137,6 +144,32 @@ class Probe {
 	}
 
 	/**
+	 * Creates a harmless test file in a temporary folder inside another folder of the site (cache, languages...)
+	 * and returns its full URL. The folder is removed by cleanup() at the end of the check.
+	 *
+	 * @param string $basedir Folder on disk; must exist and be writable.
+	 * @param string $baseurl URL of the same folder.
+	 * @param string $name    File name.
+	 * @param string $content File content.
+	 * @return string URL of the file, or '' if the folder is missing or not writable.
+	 */
+	public static function file_in( $basedir, $baseurl, $name, $content ) {
+		if ( ! is_dir( $basedir ) || ! wp_is_writable( $basedir ) ) {
+			return '';
+		}
+		self::remove_leftovers( $basedir );
+		$dir = trailingslashit( $basedir ) . 'helloadmin-guard-check-' . strtolower( wp_generate_password( 12, false ) );
+		if ( ! wp_mkdir_p( $dir ) ) {
+			return '';
+		}
+		self::$extra[] = $dir;
+		if ( ! self::fs()->put_contents( $dir . '/' . $name, $content, 0644 ) ) {
+			return '';
+		}
+		return self::url( trailingslashit( $baseurl ) . basename( $dir ) . '/' . rawurlencode( $name ) );
+	}
+
+	/**
 	 * Removes test folders left by an earlier check that died before cleanup() (a PHP fatal error or the time
 	 * limit stops the script without running "finally"). Only folders older than ten minutes: a check started
 	 * by another admin at the same moment keeps its folder.
@@ -169,6 +202,10 @@ class Probe {
 	 * @return void
 	 */
 	public static function cleanup() {
+		foreach ( self::$extra as $dir ) {
+			self::fs()->rmdir( $dir, true );
+		}
+		self::$extra = array();
 		if ( '' === self::$dir ) {
 			return;
 		}
