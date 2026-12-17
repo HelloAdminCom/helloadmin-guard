@@ -515,6 +515,9 @@
 
 /* File check: the result line and the progress bar of "Check now", visible without opening Details. */
 .hag-check-result p { margin: 8px 0; }
+/* File check tab: the state on the left, "Check now" on the right of the same line. */
+.hag-check-result .hag-check-inline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.hag-checksums-tab > .hag-check-result > .hag-check-progress { margin: 0 0 8px; }
 /* The same room above the button as between the button and the progress bar. */
 .hag-check-result .hag-check-actions { margin-top: 14px; }
 .hag-check-ok { padding: 6px 10px; border-left: 4px solid #00a32a; background: #edfaef; }
@@ -560,7 +563,10 @@
 .hag-file-extra { color: #d63638; font-weight: 600; }
 .hag-checksums-tab .column-file { word-break: break-all; }
 .hag-checksums-tab .tablenav select { max-width: 260px; }
-/* Filters, search and the reinstall button in one row with even gaps; the search a little apart from Filter. */
+/* Component lines: findings on the left, the reinstall button (or why there is none) on the right. */
+.hag-checksums-tab .hag-fix-why { color: #646970; }
+.hag-checksums-tab .hag-fix-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 14px 0 0; }
+/* Filters and search in one row with even gaps; the search a little apart from Filter. */
 .hag-checksums-tab .tablenav .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .hag-checksums-tab .tablenav .actions > * { margin: 0; }
 .hag-checksums-tab .tablenav #hag-checksums-search { margin-left: 12px; width: 220px; }

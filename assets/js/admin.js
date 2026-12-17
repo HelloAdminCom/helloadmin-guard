@@ -593,7 +593,7 @@ function hagScrollToTop( element, done ) {
 	if ( ! data || ! button || ! window.fetch || ! data.filesAction ) {
 		return;
 	}
-	var box = button.parentNode.querySelector( '.hag-check-progress' );
+	var box = button.closest( '.hag-check-result' ).querySelector( '.hag-check-progress' );
 	var bar = box.querySelector( 'progress' );
 	var text = box.querySelector( '.hag-check-progress-text' );
 	var running = false;
@@ -649,10 +649,12 @@ function hagScrollToTop( element, done ) {
 		button.setAttribute( 'aria-disabled', 'true' );
 		box.hidden = false;
 		// The findings of the last check are out of date while a new one runs: hidden until the page reloads.
-		var card = button.closest( '.hag-card' );
+		var card = button.closest( '.hag-card' ) || button.closest( '.hag-checksums-tab' );
 		Array.prototype.forEach.call( card ? card.querySelectorAll( '.hag-warning' ) : [], function ( line ) {
 			line.hidden = true;
 		} );
+		// The bar ends where the button ends: the same width, whatever the length of its translated text.
+		bar.style.width = button.offsetWidth + 'px';
 		bar.removeAttribute( 'value' );
 		text.textContent = data.filesCore;
 		step( true );

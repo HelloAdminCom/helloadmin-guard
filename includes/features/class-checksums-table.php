@@ -256,11 +256,6 @@ class Checksums_Table extends \WP_List_Table {
 			esc_attr__( 'File or folder name', 'helloadmin-guard' )
 		);
 		submit_button( __( 'Search files', 'helloadmin-guard' ), '', 'hag_search', false );
-		// One plugin (or WordPress) chosen: its fix as a button, easier to find than the link under each row.
-		$button = '' !== $current ? self::fix_link( $current, true ) : '';
-		if ( '' !== $button ) {
-			echo ' ' . $button; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts in fix_link().
-		}
 		echo '</div>';
 	}
 
@@ -292,7 +287,7 @@ class Checksums_Table extends \WP_List_Table {
 		$text  = esc_html__( 'Reinstall this version', 'helloadmin-guard' );
 		if ( 'core' === $key ) {
 			// Dashboard → Updates has "Reinstall version X" for WordPress itself.
-			$links[ $id ] = current_user_can( 'update_core' ) ? sprintf( '<a class="%s" href="%s">%s</a>', esc_attr( trim( $class ) ), esc_url( self_admin_url( 'update-core.php' ) ), $text ) : '';
+			$links[ $id ] = '' === Checksums::reinstall_blocker( 'core' ) ? sprintf( '<a class="%s" href="%s">%s</a>', esc_attr( trim( $class ) ), esc_url( self_admin_url( 'update-core.php' ) ), $text ) : '';
 			return $links[ $id ];
 		}
 		$url          = Checksums::reinstall_url( $key );
@@ -327,6 +322,65 @@ class Checksums_Table extends \WP_List_Table {
 	}
 
 	/**
+	 * Most component lines above the table; the rest are reached through the filter.
+	 */
+	const FIX_LINES = 5;
+
+	/**
+	 * One line per component with problems above the table, each with its "Reinstall this version" button, or the
+	 * reason when there is none: the findings and their fix next to each other, not among the filters. With a
+	 * component chosen in the filter only its line; otherwise WordPress core first, then the plugins with the most
+	 * problem files, at most FIX_LINES.
+	 *
+	 * @return void
+	 */
+	private static function render_fix_lines() {
+		$current = self::query( 'hag_group' );
+		$lines   = array();
+		foreach ( self::groups() as $key => $group ) {
+			if ( '' !== $current && $current !== $key ) {
+				continue;
+			}
+			$line = Checksums::summary_line( $group['label'], $group['res'] );
+			if ( '' === $line ) {
+				continue;
+			}
+			$count = 0;
+			foreach ( self::KINDS as $kind ) {
+				$count += isset( $group['res'][ $kind ] ) ? count( (array) $group['res'][ $kind ] ) : 0;
+			}
+			$lines[] = array(
+				'key'   => (string) $key,
+				'line'  => $line,
+				'order' => 'core' === $key ? PHP_INT_MAX : $count,
+			);
+		}
+		usort(
+			$lines,
+			static function ( $a, $b ) {
+				return $b['order'] <=> $a['order'];
+			}
+		);
+		foreach ( array_slice( $lines, 0, self::FIX_LINES ) as $item ) {
+			$fix = self::fix_link( $item['key'], true );
+			if ( '' === $fix ) {
+				/* translators: %s: reason, for example "file changes are turned off on this site". */
+				$fix = '<span class="hag-fix-why">' . esc_html( sprintf( __( 'No reinstall: %s.', 'helloadmin-guard' ), Checksums::reinstall_blocker( $item['key'] ) ) ) . '</span>';
+			}
+			printf(
+				'<p class="hag-warning hag-fix-line"><span>%s</span>%s</p>',
+				wp_kses( $item['line'], array( 'strong' => array() ) ),
+				$fix // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.
+			);
+		}
+		$more = count( $lines ) - self::FIX_LINES;
+		if ( $more > 0 ) {
+			/* translators: %d: number of components not listed. */
+			printf( '<p class="hag-warning hag-fix-line">%s</p>', esc_html( sprintf( _n( 'And %d more component: choose it in the filter below.', 'And %d more components: choose one in the filter below.', $more, 'helloadmin-guard' ), $more ) ) );
+		}
+	}
+
+	/**
 	 * The whole tab: the result line with "Check now", search, filters, table, note.
 	 *
 	 * @param Checksums $feature The File check feature.
@@ -337,6 +391,7 @@ class Checksums_Table extends \WP_List_Table {
 		$table->prepare_items();
 		echo '<div class="hag-checksums-tab">';
 		$feature->render_head( false );
+		self::render_fix_lines();
 		echo '<form method="get">';
 		printf( '<input type="hidden" name="page" value="%s"><input type="hidden" name="tab" value="checksums">', esc_attr( Admin_Page::SLUG ) );
 		$table->display();

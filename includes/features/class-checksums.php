@@ -282,19 +282,39 @@ class Checksums extends Feature {
 	 * @return bool
 	 */
 	private static function can_reinstall( $file ) {
-		if ( ! current_user_can( 'update_plugins' ) || ! wp_is_file_mod_allowed( 'reinstall_plugin' ) ) {
-			return false;
+		return '' === self::reinstall_blocker( $file );
+	}
+
+	/**
+	 * Why "Reinstall this version" is not offered for a component, in a few words, or '' when it is.
+	 *
+	 * @param string $key 'core' or a plugin file.
+	 * @return string
+	 */
+	public static function reinstall_blocker( $key ) {
+		if ( ! wp_is_file_mod_allowed( 'core' === $key ? 'reinstall_core' : 'reinstall_plugin' ) ) {
+			return __( 'file changes are turned off on this site (DISALLOW_FILE_MODS)', 'helloadmin-guard' );
 		}
-		if ( plugin_basename( HELLOADMIN_GUARD_FILE ) === $file || ! isset( self::wporg_plugins()[ $file ] ) ) {
-			return false;
+		if ( 'core' === $key ) {
+			return current_user_can( 'update_core' ) ? '' : __( 'your account cannot update WordPress', 'helloadmin-guard' );
 		}
-		$dir = WP_PLUGIN_DIR . '/' . dirname( $file );
+		if ( ! current_user_can( 'update_plugins' ) ) {
+			return __( 'your account cannot update plugins', 'helloadmin-guard' );
+		}
+		if ( plugin_basename( HELLOADMIN_GUARD_FILE ) === $key ) {
+			return __( 'this plugin cannot replace its own files while it is active', 'helloadmin-guard' );
+		}
+		if ( ! isset( self::wporg_plugins()[ $key ] ) ) {
+			return __( 'not a WordPress.org plugin', 'helloadmin-guard' );
+		}
+		$dir = WP_PLUGIN_DIR . '/' . dirname( $key );
 		foreach ( array( '.git', '.svn', '.hg' ) as $vcs ) {
 			if ( file_exists( $dir . '/' . $vcs ) ) {
-				return false;
+				/* translators: %s: folder name such as .git. */
+				return sprintf( __( 'the folder is under version control (%s), a developer copy', 'helloadmin-guard' ), $vcs );
 			}
 		}
-		return true;
+		return '';
 	}
 
 	/**
@@ -404,7 +424,14 @@ class Checksums extends Feature {
 			delete_option( self::RESULT_OPTION );
 			wp_clear_scheduled_hook( self::HOOK );
 		}
-		wp_send_json_success( $this->run( 'button', 2, false ) );
+		$progress = $this->run( 'button', 2, false );
+		// A safety net in case the page is closed or left halfway: WP-Cron goes on two minutes after the last step.
+		// While the page keeps stepping, every step pushes it further, so the two never run side by side.
+		wp_clear_scheduled_hook( self::HOOK );
+		if ( ! $progress['done'] ) {
+			wp_schedule_single_event( time() + 2 * MINUTE_IN_SECONDS, self::HOOK );
+		}
+		wp_send_json_success( $progress );
 	}
 
 	/**
@@ -863,6 +890,18 @@ class Checksums extends Feature {
 	}
 
 	/**
+	 * One short HTML line for one component: "Akismet 5.7.2: 1 file differs from WordPress.org." (File check tab).
+	 *
+	 * @param string               $label Component name with version.
+	 * @param array<string, mixed> $res   Its part of the check result.
+	 * @return string Escaped HTML, '' when nothing was found.
+	 */
+	public static function summary_line( $label, array $res ) {
+		$lines = self::group_lines( $label, $res, true, true );
+		return $lines ? (string) $lines[0] : '';
+	}
+
+	/**
 	 * Problems found by the last finished check, one line each (the summary above them is render_head()).
 	 *
 	 * @return string[]
@@ -887,7 +926,7 @@ class Checksums extends Feature {
 		$class  = 'none';
 		if ( is_array( $result ) && ! empty( $result['todo'] ) ) {
 			/* translators: 1: plugins left, 2: all plugins of the check. */
-			$text = sprintf( esc_html__( 'A check is running in the background: %1$d of %2$d plugins left.', 'helloadmin-guard' ), count( (array) $result['todo'] ), isset( $result['total'] ) ? (int) $result['total'] : 0 );
+			$text = sprintf( esc_html__( 'A check is running in the background: %1$d of %2$d plugins left. Reload the page in a few minutes.', 'helloadmin-guard' ), count( (array) $result['todo'] ), isset( $result['total'] ) ? (int) $result['total'] : 0 );
 		} elseif ( is_array( $result ) && ! empty( $result['checked'] ) ) {
 			$count = isset( $result['plugins'] ) ? count( (array) $result['plugins'] ) : 0;
 			$found = count( self::lines( $result ) );
@@ -916,22 +955,26 @@ class Checksums extends Feature {
 			$text = esc_html__( 'Not checked yet: the first check runs in the background a few minutes after the setting is turned on, or press Check now.', 'helloadmin-guard' );
 		}
 		// $text is escaped above; only the date and the number are in <strong>, plus the link to the tab.
-		printf(
-			'<div class="hag-check-result" id="hag-checksums-result"><p class="hag-check-%s">%s</p>',
-			esc_attr( $class ),
-			wp_kses(
-				$text,
-				array(
-					'strong' => array(),
-					'a'      => array( 'href' => array() ),
-				)
+		$text   = wp_kses(
+			$text,
+			array(
+				'strong' => array(),
+				'a'      => array( 'href' => array() ),
 			)
 		);
-		printf(
-			'<p class="hag-check-actions"><a class="button hag-checksums-run" href="%s">%s</a> <span class="hag-check-progress" hidden><progress max="1" value="0"></progress> <span class="hag-check-progress-text" aria-live="polite"></span></span></p></div>',
+		$button = sprintf(
+			'<a class="button hag-checksums-run" href="%s">%s</a>',
 			esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=' . self::ACTION ), self::ACTION ) ),
 			esc_html__( 'Check now', 'helloadmin-guard' )
 		);
+		$bar    = '<span class="hag-check-progress" hidden><progress max="1" value="0"></progress> <span class="hag-check-progress-text" aria-live="polite"></span></span>';
+		if ( $link ) {
+			// On the card the line is narrow: the button and the progress bar go under it.
+			printf( '<div class="hag-check-result" id="hag-checksums-result"><p class="hag-check-%s">%s</p><p class="hag-check-actions">%s %s</p></div>', esc_attr( $class ), $text, $button, $bar ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+			return;
+		}
+		// On the File check tab: the state on the left, "Check now" on the right of the same line, the progress bar under it.
+		printf( '<div class="hag-check-result" id="hag-checksums-result"><p class="hag-check-%s hag-check-inline"><span>%s</span>%s</p>%s</div>', esc_attr( $class ), $text, $button, $bar ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 	}
 
 	/**
