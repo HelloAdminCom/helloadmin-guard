@@ -517,6 +517,8 @@
 .hag-check-result p { margin: 8px 0; }
 /* File check tab: the state on the left, "Check now" on the right of the same line. */
 .hag-check-result .hag-check-inline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+/* The button stays on the right, also while the state text is hidden during a check. */
+.hag-check-result .hag-check-inline .hag-checksums-run { margin-left: auto; }
 .hag-checksums-tab > .hag-check-result > .hag-check-progress { margin: 0 0 8px; }
 /* The same room above the button as between the button and the progress bar. */
 .hag-check-result .hag-check-actions { margin-top: 14px; }
