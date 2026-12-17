@@ -454,12 +454,22 @@ class Checksums extends Feature {
 				'checked' => 0,
 				'why'     => $first ? 'first' : ( 'button' === $why ? 'button' : 'auto' ),
 				'stuck'   => self::stuck_since(),
-				'core'    => self::check_core( $version['version'], $version['locale'] ),
+				'core'    => array(),
 				'version' => $version['version'],
+				'locale'  => $version['locale'],
 				'plugins' => array(),
 				'todo'    => self::wporg_plugins(),
 			);
 			$result['total'] = count( $result['todo'] );
+			// Saved at once as "running", before the slow WordPress part: a page opened in these seconds shows the
+			// check going on (and goes on with it), not "not checked yet".
+			$result['core_pending'] = true;
+			update_option( self::RESULT_OPTION, $result, false );
+		}
+		if ( ! empty( $result['core_pending'] ) ) {
+			$result['core'] = self::check_core( $result['version'], isset( $result['locale'] ) ? (string) $result['locale'] : '' );
+			unset( $result['core_pending'] );
+			update_option( self::RESULT_OPTION, $result, false );
 		}
 		$batch = 0;
 		while ( $result['todo'] ) {

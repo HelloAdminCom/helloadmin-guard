@@ -205,6 +205,12 @@ class Checksums_Table extends \WP_List_Table {
 	 * @return void
 	 */
 	public function no_items() {
+		$result = get_option( Checksums::RESULT_OPTION );
+		if ( ! is_array( $result ) || empty( $result['checked'] ) ) {
+			// No finished check yet (or a new one is running): nothing to list, and nothing to promise either.
+			esc_html_e( 'The list appears here when a check finishes.', 'helloadmin-guard' );
+			return;
+		}
 		esc_html_e( 'No problem files: everything the last check read matches WordPress.org.', 'helloadmin-guard' );
 	}
 

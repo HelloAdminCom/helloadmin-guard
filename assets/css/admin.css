@@ -526,7 +526,10 @@
 .hag-check-progress { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
 .hag-check-progress[hidden],
 .hag-warning[hidden] { display: none; }
-.hag-check-progress progress { width: 160px; height: 12px; }
+.hag-check-progress progress { width: 160px; height: 12px; flex: none; }
+/* One line: long plugin names end with "…" instead of pushing the card down on every step. */
+.hag-check-progress { max-width: 100%; }
+.hag-check-progress-text { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hag-checksums-run[aria-disabled="true"] { pointer-events: none; opacity: .6; }
 /* Closed card of fixed height: the result line and the button take the place of the warnings and the description
    (the list of files is in Details); the compact view keeps only the result line. */
