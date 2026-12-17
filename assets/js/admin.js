@@ -597,7 +597,11 @@ function hagScrollToTop( element, done ) {
 	var bar = box.querySelector( 'progress' );
 	var text = box.querySelector( '.hag-check-progress-text' );
 	var running = false;
+	var live = null;
 	function fill( p ) {
+		if ( live && p.total ) {
+			live.textContent = data.filesRunning.replace( '%1$d', String( p.left ) ).replace( '%2$d', String( p.total ) );
+		}
 		if ( ! p.total ) {
 			bar.removeAttribute( 'value' );
 			text.textContent = data.filesCore;
@@ -640,11 +644,8 @@ function hagScrollToTop( element, done ) {
 			} )
 			.catch( fail );
 	}
-	button.addEventListener( 'click', function ( event ) {
-		event.preventDefault();
-		if ( running ) {
-			return;
-		}
+	// Shows the progress bar and hides what is out of date while a check runs.
+	function begin() {
 		running = true;
 		button.setAttribute( 'aria-disabled', 'true' );
 		box.hidden = false;
@@ -657,8 +658,36 @@ function hagScrollToTop( element, done ) {
 		bar.style.width = button.offsetWidth + 'px';
 		bar.removeAttribute( 'value' );
 		text.textContent = data.filesCore;
+	}
+	button.addEventListener( 'click', function ( event ) {
+		event.preventDefault();
+		if ( running ) {
+			return;
+		}
+		begin();
 		step( true );
 	} );
+	// A check left halfway (the page was closed, WP-Cron waits for a visitor): the page goes on with it from where
+	// it stopped. The static "running in the background" line gives way to the live progress bar.
+	var result = button.closest( '.hag-check-result' );
+	if ( result && '1' === result.getAttribute( 'data-hag-running' ) ) {
+		var state = result.querySelector( '.hag-check-state' );
+		if ( state ) {
+			if ( state.parentNode.querySelector( '.hag-checksums-run' ) ) {
+				state.hidden = true;
+			} else {
+				// On the card the line stays (the compact view shows only it) and counts down with the steps.
+				live = state;
+			}
+		}
+		begin();
+		fill( {
+			total: parseInt( result.getAttribute( 'data-hag-total' ), 10 ) || 0,
+			left: parseInt( result.getAttribute( 'data-hag-left' ), 10 ) || 0,
+			next: ''
+		} );
+		step( false );
+	}
 }() );
 
 /* Easy logins: "Rename" works without reloading the page; the result shows in the row. */

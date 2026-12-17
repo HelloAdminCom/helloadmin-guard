@@ -922,11 +922,14 @@ class Checksums extends Feature {
 		if ( ! $this->is_on() ) {
 			return;
 		}
-		$result = get_option( self::RESULT_OPTION );
-		$class  = 'none';
+		$result  = get_option( self::RESULT_OPTION );
+		$class   = 'none';
+		$running = '';
 		if ( is_array( $result ) && ! empty( $result['todo'] ) ) {
 			/* translators: 1: plugins left, 2: all plugins of the check. */
-			$text = sprintf( esc_html__( 'A check is running in the background: %1$d of %2$d plugins left. Reload the page in a few minutes.', 'helloadmin-guard' ), count( (array) $result['todo'] ), isset( $result['total'] ) ? (int) $result['total'] : 0 );
+			$text = sprintf( esc_html__( 'A check is running in the background: %1$d of %2$d plugins left.', 'helloadmin-guard' ), count( (array) $result['todo'] ), isset( $result['total'] ) ? (int) $result['total'] : 0 );
+			// The page goes on with the check by itself (admin.js): WP-Cron runs only when someone opens the site.
+			$running = sprintf( ' data-hag-running="1" data-hag-left="%d" data-hag-total="%d"', count( (array) $result['todo'] ), isset( $result['total'] ) ? (int) $result['total'] : 0 );
 		} elseif ( is_array( $result ) && ! empty( $result['checked'] ) ) {
 			$count = isset( $result['plugins'] ) ? count( (array) $result['plugins'] ) : 0;
 			$found = count( self::lines( $result ) );
@@ -970,11 +973,11 @@ class Checksums extends Feature {
 		$bar    = '<span class="hag-check-progress" hidden><progress max="1" value="0"></progress> <span class="hag-check-progress-text" aria-live="polite"></span></span>';
 		if ( $link ) {
 			// On the card the line is narrow: the button and the progress bar go under it.
-			printf( '<div class="hag-check-result" id="hag-checksums-result"><p class="hag-check-%s">%s</p><p class="hag-check-actions">%s %s</p></div>', esc_attr( $class ), $text, $button, $bar ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+			printf( '<div class="hag-check-result" id="hag-checksums-result"%s><p class="hag-check-%s"><span class="hag-check-state">%s</span></p><p class="hag-check-actions">%s %s</p></div>', $running, esc_attr( $class ), $text, $button, $bar ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 			return;
 		}
 		// On the File check tab: the state on the left, "Check now" on the right of the same line, the progress bar under it.
-		printf( '<div class="hag-check-result" id="hag-checksums-result"><p class="hag-check-%s hag-check-inline"><span>%s</span>%s</p>%s</div>', esc_attr( $class ), $text, $button, $bar ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+		printf( '<div class="hag-check-result" id="hag-checksums-result"%s><p class="hag-check-%s hag-check-inline"><span class="hag-check-state">%s</span>%s</p>%s</div>', $running, esc_attr( $class ), $text, $button, $bar ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 	}
 
 	/**
@@ -984,13 +987,15 @@ class Checksums extends Feature {
 	 */
 	public static function script_data() {
 		return array(
-			'filesAction' => self::ACTION,
-			'filesNonce'  => wp_create_nonce( self::ACTION ),
-			'filesCore'   => __( 'Checking the WordPress files…', 'helloadmin-guard' ),
+			'filesAction'  => self::ACTION,
+			'filesNonce'   => wp_create_nonce( self::ACTION ),
+			'filesCore'    => __( 'Checking the WordPress files…', 'helloadmin-guard' ),
 			/* translators: 1: plugins checked, 2: all plugins, 3: plugin name. */
-			'filesPlugin' => __( 'Plugins checked: %1$s of %2$s. Now: %3$s', 'helloadmin-guard' ),
-			'filesDone'   => __( 'Done. Loading the result…', 'helloadmin-guard' ),
-			'filesFailed' => __( 'The check stopped: the server did not answer. Reload the page and press Check now again.', 'helloadmin-guard' ),
+			'filesPlugin'  => __( 'Plugins checked: %1$s of %2$s. Now: %3$s', 'helloadmin-guard' ),
+			'filesDone'    => __( 'Done. Loading the result…', 'helloadmin-guard' ),
+			/* translators: 1: plugins left, 2: all plugins of the check. */
+			'filesRunning' => __( 'A check is running in the background: %1$d of %2$d plugins left.', 'helloadmin-guard' ),
+			'filesFailed'  => __( 'The check stopped: the server did not answer. Reload the page and press Check now again.', 'helloadmin-guard' ),
 		);
 	}
 

@@ -46,7 +46,7 @@ msgstr "https://helloadmin.com/"
 #. translators: 1: date and time, 2: who ("user admin"), 3: setting name in quotes, 4: tab name in quotes.
 #: includes/class-admin-page.php:73
 #: includes/class-feature.php:528
-#: includes/features/class-checksums.php:1018
+#: includes/features/class-checksums.php:1023
 #: includes/features/class-old-plugins.php:389
 #: includes/features/class-outgoing.php:617
 msgid "General"
@@ -1852,13 +1852,14 @@ msgstr[1] "и ещё %d"
 msgstr[2] "и ещё %d"
 
 #. translators: 1: plugins left, 2: all plugins of the check.
-#: includes/features/class-checksums.php:929
+#: includes/features/class-checksums.php:930
+#: includes/features/class-checksums.php:997
 #, php-format
-msgid "A check is running in the background: %1$d of %2$d plugins left. Reload the page in a few minutes."
-msgstr "Проверка идёт в фоне: осталось %1$d из %2$d плагинов. Обновите страницу через несколько минут."
+msgid "A check is running in the background: %1$d of %2$d plugins left."
+msgstr "Проверка идёт в фоне: осталось %1$d из %2$d плагинов."
 
 #. translators: 1: date and time, 2: WordPress version, 3: number of plugins.
-#: includes/features/class-checksums.php:936
+#: includes/features/class-checksums.php:939
 #, php-format
 msgid "All files match WordPress.org. The last check ran: %1$s, WordPress %2$s and %3$d plugin."
 msgid_plural "All files match WordPress.org. The last check ran: %1$s, WordPress %2$s and %3$d plugins."
@@ -1867,7 +1868,7 @@ msgstr[1] "Все файлы совпадают с WordPress.org. Последн
 msgstr[2] "Все файлы совпадают с WordPress.org. Последняя проверка выполнялась: %1$s, WordPress %2$s и %3$d плагинов."
 
 #. translators: 1: date and time, 2: number of files.
-#: includes/features/class-checksums.php:944
+#: includes/features/class-checksums.php:947
 #, php-format
 msgid "The last check ran: %1$s. Found %2$s file with problems."
 msgid_plural "The last check ran: %1$s. Found %2$s files with problems."
@@ -1876,7 +1877,7 @@ msgstr[1] "Последняя проверка выполнялась: %1$s. Н�
 msgstr[2] "Последняя проверка выполнялась: %1$s. Найдено %2$s файлов с проблемами."
 
 #. translators: 1: date and time, 2: number of problems.
-#: includes/features/class-checksums.php:948
+#: includes/features/class-checksums.php:951
 #, php-format
 msgid "The last check ran: %1$s. Found %2$s problem."
 msgid_plural "The last check ran: %1$s. Found %2$s problems."
@@ -1884,97 +1885,97 @@ msgstr[0] "Последняя проверка выполнялась: %1$s. Н�
 msgstr[1] "Последняя проверка выполнялась: %1$s. Найдено %2$s проблемы."
 msgstr[2] "Последняя проверка выполнялась: %1$s. Найдено %2$s проблем."
 
-#: includes/features/class-checksums.php:951
+#: includes/features/class-checksums.php:954
 msgid "Open the check log"
 msgstr "Открыть журнал проверки"
 
-#: includes/features/class-checksums.php:955
+#: includes/features/class-checksums.php:958
 msgid "Not checked yet: the first check runs in the background a few minutes after the setting is turned on, or press Check now."
 msgstr "Ещё не проверено: первая проверка запустится в фоне через несколько минут после включения настройки, или нажмите «Проверить сейчас»."
 
-#: includes/features/class-checksums.php:968
+#: includes/features/class-checksums.php:971
 msgid "Check now"
 msgstr "Проверить сейчас"
 
-#: includes/features/class-checksums.php:989
+#: includes/features/class-checksums.php:992
 msgid "Checking the WordPress files…"
 msgstr "Проверяем файлы WordPress…"
 
 #. translators: 1: plugins checked, 2: all plugins, 3: plugin name.
-#: includes/features/class-checksums.php:991
+#: includes/features/class-checksums.php:994
 #, php-format
 msgid "Plugins checked: %1$s of %2$s. Now: %3$s"
 msgstr "Проверено плагинов: %1$s из %2$s. Сейчас: %3$s"
 
-#: includes/features/class-checksums.php:992
+#: includes/features/class-checksums.php:995
 msgid "Done. Loading the result…"
 msgstr "Готово. Загружаем результат…"
 
-#: includes/features/class-checksums.php:993
+#: includes/features/class-checksums.php:998
 msgid "The check stopped: the server did not answer. Reload the page and press Check now again."
 msgstr "Проверка остановилась: сервер не ответил. Обновите страницу и нажмите «Проверить сейчас» ещё раз."
 
 #. translators: 1: site name and address, 2: tab and setting name, 3: date and time.
-#: includes/features/class-checksums.php:1018
+#: includes/features/class-checksums.php:1023
 #, php-format
 msgid "On the site %1$s, the setting \"**%2$s**\" in the HelloAdmin Guard plugin was turned on, and the first check finished (%3$s)."
 msgstr "На сайте %1$s в плагине HelloAdmin Guard была включена настройка «**%2$s**», и первая проверка завершилась (%3$s)."
 
 #. translators: 1: site name and address, 2: date and time.
-#: includes/features/class-checksums.php:1021
+#: includes/features/class-checksums.php:1026
 #, php-format
 msgid "On the site %1$s, the WordPress and plugin files were checked against WordPress.org (%2$s)."
 msgstr "На сайте %1$s файлы WordPress и плагинов сверены с WordPress.org (%2$s)."
 
-#: includes/features/class-checksums.php:1028
+#: includes/features/class-checksums.php:1033
 msgid "All checked files match WordPress.org."
 msgstr "Все проверенные файлы совпадают с WordPress.org."
 
-#: includes/features/class-checksums.php:1034
+#: includes/features/class-checksums.php:1039
 msgid "WordPress files:"
 msgstr "Файлы WordPress:"
 
 #. translators: %s: WordPress version.
-#: includes/features/class-checksums.php:1036
+#: includes/features/class-checksums.php:1041
 #, php-format
 msgid "most often an update stopped halfway. Put back a full copy of WordPress %1$s: Dashboard → Updates → \"Re-install version\", or wp core download --version=%1$s --force --skip-content. Your content and settings are not touched. If no update ran, someone changed the files: look at them before you replace them."
 msgstr "чаще всего обновление остановилось на полпути. Верните полную копию WordPress %1$s: «Консоль → Обновления» → «Переустановить версию» или wp core download --version=%1$s --force --skip-content. Содержимое и настройки не затрагиваются. Если обновления не было, файлы изменил кто-то другой: посмотрите их, прежде чем заменять."
 
-#: includes/features/class-checksums.php:1046
+#: includes/features/class-checksums.php:1051
 msgid "Plugin files:"
 msgstr "Файлы плагинов:"
 
-#: includes/features/class-checksums.php:1047
+#: includes/features/class-checksums.php:1052
 msgid "install the same version of the plugin again (wp plugin install <slug> --version=<version> --force), or update it. A plugin you edited yourself will show up here too."
 msgstr "установите ту же версию плагина ещё раз (wp plugin install <slug> --version=<version> --force) или обновите его. Плагин, который вы меняли сами, тоже появится здесь."
 
-#: includes/features/class-checksums.php:1057
+#: includes/features/class-checksums.php:1062
 msgid "Extra PHP files:"
 msgstr "Лишние PHP-файлы:"
 
-#: includes/features/class-checksums.php:1058
+#: includes/features/class-checksums.php:1063
 msgid "often left from an older version. A file you do not know, for example with a random name, can be a backdoor: look inside before you delete it."
 msgstr "часто остаются от более старой версии. Незнакомый файл, например со случайным именем, может быть бэкдором: посмотрите его содержимое, прежде чем удалять."
 
 #. translators: %s: address of the plugin settings page.
-#: includes/features/class-checksums.php:1063
+#: includes/features/class-checksums.php:1068
 #, php-format
 msgid "The result and the \"Check now\" button: %s"
 msgstr "Результат и кнопка «Проверить сейчас»: %s"
 
-#: includes/features/class-checksums.php:1066
+#: includes/features/class-checksums.php:1071
 msgid "File check is on: all files match"
 msgstr "Проверка файлов включена: все файлы совпадают"
 
-#: includes/features/class-checksums.php:1068
+#: includes/features/class-checksums.php:1073
 msgid "File check: the WordPress files could not be checked"
 msgstr "Проверка файлов: файлы WordPress не удалось проверить"
 
-#: includes/features/class-checksums.php:1070
+#: includes/features/class-checksums.php:1075
 msgid "An update stopped: the site is in maintenance mode"
 msgstr "Обновление остановилось: сайт в режиме обслуживания"
 
-#: includes/features/class-checksums.php:1072
+#: includes/features/class-checksums.php:1077
 msgid "Files differ from WordPress.org"
 msgstr "Файлы отличаются от WordPress.org"
 
