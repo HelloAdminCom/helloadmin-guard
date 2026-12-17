@@ -61,6 +61,11 @@ class Checksums extends Feature {
 	const ACTION = 'helloadmin_guard_checksums_now';
 
 	/**
+	 * The admin-post action of "Reinstall this version" (a plugin from WordPress.org, the same version).
+	 */
+	const REINSTALL = 'helloadmin_guard_reinstall';
+
+	/**
 	 * Seconds of work per run; the rest goes on in the next WP-Cron run.
 	 */
 	const BUDGET = 20;
@@ -187,6 +192,7 @@ class Checksums extends Feature {
 		add_action( 'upgrader_process_complete', array( __CLASS__, 'soon' ), 99, 0 );
 		add_action( 'automatic_updates_complete', array( __CLASS__, 'soon' ), 99, 0 );
 		add_action( 'admin_post_' . self::ACTION, array( $this, 'handle' ) );
+		add_action( 'admin_post_' . self::REINSTALL, array( __CLASS__, 'reinstall' ) );
 		add_action( 'wp_ajax_' . self::ACTION, array( $this, 'step' ) );
 		$this->watch( array( __CLASS__, 'tick' ), self::TICK_OPTION );
 	}
@@ -251,6 +257,82 @@ class Checksums extends Feature {
 		$this->run( 'button' );
 		$back = wp_get_referer();
 		wp_safe_redirect( $back && false !== strpos( $back, 'tab=checksums' ) ? $back : add_query_arg( array( 'page' => Admin_Page::SLUG ), admin_url( 'admin.php' ) ) . '#hag-checksums' );
+		exit;
+	}
+
+	/**
+	 * Address of "Reinstall this version" for a plugin, or '' when it cannot be done from here: not a WordPress.org
+	 * plugin, this plugin itself (its code would be replaced while it runs), a developer copy under version control
+	 * (the clean copy would wipe .git), file changes turned off (DISALLOW_FILE_MODS) or no right to update plugins.
+	 *
+	 * @param string $file Plugin file, for example akismet/akismet.php.
+	 * @return string
+	 */
+	public static function reinstall_url( $file ) {
+		if ( ! self::can_reinstall( $file ) ) {
+			return '';
+		}
+		return wp_nonce_url( add_query_arg( 'plugin', rawurlencode( $file ), admin_url( 'admin-post.php?action=' . self::REINSTALL ) ), self::REINSTALL . '|' . $file );
+	}
+
+	/**
+	 * Whether a plugin can be reinstalled from here (see reinstall_url()).
+	 *
+	 * @param string $file Plugin file.
+	 * @return bool
+	 */
+	private static function can_reinstall( $file ) {
+		if ( ! current_user_can( 'update_plugins' ) || ! wp_is_file_mod_allowed( 'reinstall_plugin' ) ) {
+			return false;
+		}
+		if ( plugin_basename( HELLOADMIN_GUARD_FILE ) === $file || ! isset( self::wporg_plugins()[ $file ] ) ) {
+			return false;
+		}
+		$dir = WP_PLUGIN_DIR . '/' . dirname( $file );
+		foreach ( array( '.git', '.svn', '.hg' ) as $vcs ) {
+			if ( file_exists( $dir . '/' . $vcs ) ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * "Reinstall this version": the plugin folder is replaced with a clean copy of the installed version from
+	 * WordPress.org. Settings and data in the database stay, the plugin stays active; extra files in its folder go.
+	 * The finished install starts a new check (upgrader_process_complete), the result line says how it went.
+	 *
+	 * @return void
+	 */
+	public static function reinstall() {
+		$file = isset( $_GET['plugin'] ) ? sanitize_text_field( wp_unslash( $_GET['plugin'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- checked on the next line, the nonce is per plugin.
+		check_admin_referer( self::REINSTALL . '|' . $file );
+		if ( ! self::can_reinstall( $file ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to do this.', 'helloadmin-guard' ), '', array( 'response' => 403 ) );
+		}
+		$plugin = self::wporg_plugins()[ $file ];
+		require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		$skin     = new \Automatic_Upgrader_Skin();
+		$upgrader = new \Plugin_Upgrader( $skin );
+		$package  = 'https://downloads.wordpress.org/plugin/' . rawurlencode( $plugin['slug'] ) . '.' . rawurlencode( $plugin['version'] ) . '.zip';
+		$done     = $upgrader->install(
+			$package,
+			array(
+				'overwrite_package'  => true,
+				'clear_update_cache' => true,
+			)
+		);
+		if ( true === $done ) {
+			/* translators: 1: plugin name, 2: version. */
+			add_settings_error( Settings::OPTION, 'helloadmin_guard_reinstall', sprintf( __( '%1$s %2$s was reinstalled from WordPress.org. A new file check has started: the result shows here in a few minutes.', 'helloadmin-guard' ), $plugin['name'], $plugin['version'] ), 'success' );
+		} else {
+			$why = is_wp_error( $done ) ? $done->get_error_message() : implode( ' ', array_map( 'wp_strip_all_tags', (array) $skin->get_upgrade_messages() ) );
+			/* translators: 1: plugin name, 2: version, 3: error from WordPress. */
+			add_settings_error( Settings::OPTION, 'helloadmin_guard_reinstall', sprintf( __( '%1$s %2$s could not be reinstalled: %3$s Try Plugins → Add Plugin → Upload Plugin with the zip of this version (its WordPress.org page: Advanced View → Previous Versions).', 'helloadmin-guard' ), $plugin['name'], $plugin['version'], $why ), 'error' );
+		}
+		set_transient( 'settings_errors', get_settings_errors(), 30 );
+		wp_safe_redirect( add_query_arg( 'settings-updated', '1', self::tab_url() ) );
 		exit;
 	}
 
@@ -692,7 +774,7 @@ class Checksums extends Feature {
 			$lines[] = sprintf( self::esc( $text, $html ), self::bold( $version, $html ) );
 		} else {
 			/* translators: %s: WordPress version. */
-			$lines = array_merge( $lines, self::group_lines( sprintf( __( 'WordPress %s', 'helloadmin-guard' ), $version ), $core, $html, $short ) );
+			$lines = array_merge( $lines, self::group_lines( sprintf( __( 'WordPress core %s', 'helloadmin-guard' ), $version ), $core, $html, $short ) );
 		}
 		foreach ( isset( $result['plugins'] ) ? (array) $result['plugins'] : array() as $res ) {
 			$lines = array_merge( $lines, self::group_lines( $res['name'] . ' ' . $res['version'], $res, $html, $short ) );

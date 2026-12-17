@@ -18,6 +18,8 @@
 .hag-cards .hag-card > * { align-self: stretch; }
 /* Space between the tab line and the content, so the line does not touch the rounded cards. */
 .hag .nav-tab-wrapper { margin-bottom: 20px; }
+/* The first tab starts at the left edge: no short piece of the bottom line before it. */
+.hag .nav-tab-wrapper .nav-tab:first-child { margin-left: 0; }
 
 .hag-heading { display: flex; align-items: center; gap: 5px; }
 .hag-logo { align-self: center; }
@@ -558,3 +560,7 @@
 .hag-file-extra { color: #d63638; font-weight: 600; }
 .hag-checksums-tab .column-file { word-break: break-all; }
 .hag-checksums-tab .tablenav select { max-width: 260px; }
+/* Filters, search and the reinstall button in one row with even gaps; the search a little apart from Filter. */
+.hag-checksums-tab .tablenav .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.hag-checksums-tab .tablenav .actions > * { margin: 0; }
+.hag-checksums-tab .tablenav #hag-checksums-search { margin-left: 12px; width: 220px; }

@@ -133,7 +133,7 @@ class No_Php_In_Uploads extends Htaccess_Feature {
 				'default' => '1',
 			);
 		}
-		$fields['uploads']['group']      = __( 'Folders', 'helloadmin-guard' );
+		$fields['uploads']['group']        = __( 'Folders', 'helloadmin-guard' );
 		$fields['uploads']['show_when_on'] = true;
 		$fields['uploads']['group_hint']   = __( 'Folders inside wp-content that do not exist yet are covered too, for a cache plugin installed later.', 'helloadmin-guard' );
 		return $fields;

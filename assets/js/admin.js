@@ -714,3 +714,14 @@ function hagScrollToTop( element, done ) {
 			} );
 	} );
 }() );
+
+/* Links that change files ask first (data-hag-confirm holds the question). */
+( function () {
+	Array.prototype.forEach.call( document.querySelectorAll( 'a.hag-confirm[data-hag-confirm]' ), function ( link ) {
+		link.addEventListener( 'click', function ( event ) {
+			if ( ! window.confirm( link.getAttribute( 'data-hag-confirm' ) ) ) {
+				event.preventDefault();
+			}
+		} );
+	} );
+}() );

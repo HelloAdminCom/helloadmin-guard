@@ -53,7 +53,7 @@ class Checksums_Table extends \WP_List_Table {
 	private static function kind_names() {
 		return array(
 			'modified' => __( 'Differs from WordPress.org', 'helloadmin-guard' ),
-			'missing'  => __( 'Missing', 'helloadmin-guard' ),
+			'missing'  => __( 'Missing on this site', 'helloadmin-guard' ),
 			'extra'    => __( 'Extra PHP file', 'helloadmin-guard' ),
 		);
 	}
@@ -73,7 +73,7 @@ class Checksums_Table extends \WP_List_Table {
 		if ( ! empty( $core['ok'] ) ) {
 			$groups['core'] = array(
 				/* translators: %s: WordPress version. */
-				'label' => sprintf( __( 'WordPress %s', 'helloadmin-guard' ), isset( $result['version'] ) ? (string) $result['version'] : '' ),
+				'label' => sprintf( __( 'WordPress core %s', 'helloadmin-guard' ), isset( $result['version'] ) ? (string) $result['version'] : '' ),
 				'dir'   => ABSPATH,
 				'res'   => $core,
 			);
@@ -96,7 +96,7 @@ class Checksums_Table extends \WP_List_Table {
 	public function get_columns() {
 		return array(
 			'file'  => __( 'File', 'helloadmin-guard' ),
-			'group' => __( 'Where', 'helloadmin-guard' ),
+			'group' => __( 'Component', 'helloadmin-guard' ),
 			'kind'  => __( 'Problem', 'helloadmin-guard' ),
 			'mtime' => __( 'Changed', 'helloadmin-guard' ) . '<strong>*</strong>',
 		);
@@ -165,6 +165,7 @@ class Checksums_Table extends \WP_List_Table {
 					$full   = $group['dir'] . $path;
 					$rows[] = array(
 						'file'  => $path,
+						'key'   => $key,
 						'group' => $group['label'],
 						'kind'  => $kind,
 						'mtime' => 'missing' !== $kind && is_file( $full ) ? (int) filemtime( $full ) : 0,
@@ -231,9 +232,9 @@ class Checksums_Table extends \WP_List_Table {
 		}
 		$current = self::query( 'hag_group' );
 		echo '<div class="alignleft actions">';
-		printf( '<label class="screen-reader-text" for="hag-group">%s</label>', esc_html__( 'Filter by WordPress or plugin', 'helloadmin-guard' ) );
+		printf( '<label class="screen-reader-text" for="hag-group">%s</label>', esc_html__( 'Filter by component', 'helloadmin-guard' ) );
 		echo '<select name="hag_group" id="hag-group">';
-		printf( '<option value="">%s</option>', esc_html__( 'WordPress and all plugins', 'helloadmin-guard' ) );
+		printf( '<option value="">%s</option>', esc_html__( 'WordPress core and all plugins', 'helloadmin-guard' ) );
 		foreach ( $groups as $key => $label ) {
 			printf( '<option value="%s"%s>%s</option>', esc_attr( $key ), selected( $current, $key, false ), esc_html( $label ) );
 		}
@@ -247,6 +248,19 @@ class Checksums_Table extends \WP_List_Table {
 		}
 		echo '</select>';
 		submit_button( __( 'Filter', 'helloadmin-guard' ), '', 'hag_filter', false );
+		// Search in the same row as the filters: WordPress's own search_box() floats on a row of its own above them.
+		printf(
+			'<label class="screen-reader-text" for="hag-checksums-search">%1$s</label><input type="search" id="hag-checksums-search" name="s" value="%2$s" placeholder="%3$s">',
+			esc_attr__( 'Search files', 'helloadmin-guard' ),
+			esc_attr( self::query( 's' ) ),
+			esc_attr__( 'File or folder name', 'helloadmin-guard' )
+		);
+		submit_button( __( 'Search files', 'helloadmin-guard' ), '', 'hag_search', false );
+		// One plugin (or WordPress) chosen: its fix as a button, easier to find than the link under each row.
+		$button = '' !== $current ? self::fix_link( $current, true ) : '';
+		if ( '' !== $button ) {
+			echo ' ' . $button; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts in fix_link().
+		}
 		echo '</div>';
 	}
 
@@ -261,6 +275,38 @@ class Checksums_Table extends \WP_List_Table {
 	}
 
 	/**
+	 * "Reinstall this version" for WordPress or a plugin, or '' when it cannot be done from here (see
+	 * Checksums::reinstall_url()). Worked out once per group and look.
+	 *
+	 * @param string $key    Group: 'core' or a plugin file.
+	 * @param bool   $button A button (above the table) instead of a link (under the name in a row).
+	 * @return string
+	 */
+	private static function fix_link( $key, $button = false ) {
+		static $links = array();
+		$id           = $key . ( $button ? '|button' : '' );
+		if ( isset( $links[ $id ] ) ) {
+			return $links[ $id ];
+		}
+		$class = $button ? 'button ' : '';
+		$text  = esc_html__( 'Reinstall this version', 'helloadmin-guard' );
+		if ( 'core' === $key ) {
+			// Dashboard → Updates has "Reinstall version X" for WordPress itself.
+			$links[ $id ] = current_user_can( 'update_core' ) ? sprintf( '<a class="%s" href="%s">%s</a>', esc_attr( trim( $class ) ), esc_url( self_admin_url( 'update-core.php' ) ), $text ) : '';
+			return $links[ $id ];
+		}
+		$url          = Checksums::reinstall_url( $key );
+		$links[ $id ] = '' === $url ? '' : sprintf(
+			'<a class="%shag-confirm" href="%s" data-hag-confirm="%s">%s</a>',
+			esc_attr( $class ),
+			esc_url( $url ),
+			esc_attr__( 'The plugin folder is replaced with a clean copy of this version from WordPress.org. Settings and data stay, the plugin stays active. Files that are not in this version are removed from its folder. Go on?', 'helloadmin-guard' ),
+			$text
+		);
+		return $links[ $id ];
+	}
+
+	/**
 	 * Other columns.
 	 *
 	 * @param array<string, mixed> $item        Row.
@@ -270,7 +316,7 @@ class Checksums_Table extends \WP_List_Table {
 	protected function column_default( $item, $column_name ) {
 		switch ( $column_name ) {
 			case 'group':
-				return esc_html( $item['group'] );
+				return esc_html( $item['group'] ) . $this->row_actions( array_filter( array( 'reinstall' => self::fix_link( (string) $item['key'] ) ) ) );
 			case 'kind':
 				$names = self::kind_names();
 				return sprintf( '<span class="hag-file-%s">%s</span>', esc_attr( $item['kind'] ), esc_html( $names[ $item['kind'] ] ) );
@@ -293,7 +339,6 @@ class Checksums_Table extends \WP_List_Table {
 		$feature->render_head( false );
 		echo '<form method="get">';
 		printf( '<input type="hidden" name="page" value="%s"><input type="hidden" name="tab" value="checksums">', esc_attr( Admin_Page::SLUG ) );
-		$table->search_box( __( 'Search files', 'helloadmin-guard' ), 'hag-checksums' );
 		$table->display();
 		echo '</form>';
 		printf(

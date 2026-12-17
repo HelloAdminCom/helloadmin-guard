@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T21:03:12+02:00\n"
+"POT-Creation-Date: 2026-12-17T21:36:49+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: helloadmin-guard\n"
@@ -47,7 +47,7 @@ msgstr ""
 #. translators: 1: date and time, 2: who ("user admin"), 3: setting name in quotes, 4: tab name in quotes.
 #: includes/class-admin-page.php:73
 #: includes/class-feature.php:528
-#: includes/features/class-checksums.php:893
+#: includes/features/class-checksums.php:975
 #: includes/features/class-old-plugins.php:389
 #: includes/features/class-outgoing.php:617
 msgid "General"
@@ -348,7 +348,8 @@ msgstr ""
 #: includes/class-transfer.php:215
 #: includes/class-user-names.php:93
 #: includes/class-user-names.php:367
-#: includes/features/class-checksums.php:247
+#: includes/features/class-checksums.php:253
+#: includes/features/class-checksums.php:311
 #: includes/features/class-outgoing.php:724
 #: includes/features/class-risky-logins.php:407
 #: includes/features/class-risky-logins.php:430
@@ -1715,7 +1716,7 @@ msgid "Differs from WordPress.org"
 msgstr ""
 
 #: includes/features/class-checksums-table.php:56
-msgid "Missing"
+msgid "Missing on this site"
 msgstr ""
 
 #: includes/features/class-checksums-table.php:57
@@ -1724,9 +1725,9 @@ msgstr ""
 
 #. translators: %s: WordPress version.
 #: includes/features/class-checksums-table.php:76
-#: includes/features/class-checksums.php:695
+#: includes/features/class-checksums.php:777
 #, php-format
-msgid "WordPress %s"
+msgid "WordPress core %s"
 msgstr ""
 
 #: includes/features/class-checksums-table.php:98
@@ -1734,7 +1735,7 @@ msgid "File"
 msgstr ""
 
 #: includes/features/class-checksums-table.php:99
-msgid "Where"
+msgid "Component"
 msgstr ""
 
 #: includes/features/class-checksums-table.php:100
@@ -1743,82 +1744,107 @@ msgstr ""
 
 #. translators: %s: column name.
 #: includes/features/class-checksums-table.php:101
-#: includes/features/class-checksums-table.php:305
+#: includes/features/class-checksums-table.php:350
 msgid "Changed"
 msgstr ""
 
-#: includes/features/class-checksums-table.php:207
+#: includes/features/class-checksums-table.php:208
 msgid "No problem files: everything the last check read matches WordPress.org."
 msgstr ""
 
-#: includes/features/class-checksums-table.php:234
-msgid "Filter by WordPress or plugin"
+#: includes/features/class-checksums-table.php:235
+msgid "Filter by component"
 msgstr ""
 
-#: includes/features/class-checksums-table.php:236
-msgid "WordPress and all plugins"
+#: includes/features/class-checksums-table.php:237
+msgid "WordPress core and all plugins"
 msgstr ""
 
-#: includes/features/class-checksums-table.php:242
+#: includes/features/class-checksums-table.php:243
 msgid "Filter by problem"
 msgstr ""
 
-#: includes/features/class-checksums-table.php:244
+#: includes/features/class-checksums-table.php:245
 msgid "All problems"
 msgstr ""
 
-#: includes/features/class-checksums-table.php:249
+#: includes/features/class-checksums-table.php:250
 #: includes/features/class-outgoing-table.php:191
 msgid "Filter"
 msgstr ""
 
-#: includes/features/class-checksums-table.php:296
+#: includes/features/class-checksums-table.php:254
+#: includes/features/class-checksums-table.php:258
 msgid "Search files"
 msgstr ""
 
-#. translators: %s: column name in bold.
+#: includes/features/class-checksums-table.php:256
+msgid "File or folder name"
+msgstr ""
+
+#: includes/features/class-checksums-table.php:292
+msgid "Reinstall this version"
+msgstr ""
+
 #: includes/features/class-checksums-table.php:303
+msgid "The plugin folder is replaced with a clean copy of this version from WordPress.org. Settings and data stay, the plugin stays active. Files that are not in this version are removed from its folder. Go on?"
+msgstr ""
+
+#. translators: %s: column name in bold.
+#: includes/features/class-checksums-table.php:348
 #, php-format
 msgid "%s the time the file was last changed on the server. If it matches the time of an update, the update most likely stopped halfway: put back a full copy of WordPress or the plugin. If nobody updated anything at that time, someone changed the file: look at it before you replace it."
 msgstr ""
 
 #. translators: %s: column name.
-#: includes/features/class-checksums-table.php:305
+#: includes/features/class-checksums-table.php:350
 #: includes/features/class-outgoing-table.php:265
 #, php-format
 msgid "%s:"
 msgstr ""
 
-#: includes/features/class-checksums.php:100
+#: includes/features/class-checksums.php:105
 msgid "Check WordPress and plugin files after updates"
 msgstr ""
 
-#: includes/features/class-checksums.php:107
+#: includes/features/class-checksums.php:112
 msgid "An update that stops halfway leaves old and new files mixed, and the site shows a white screen or errors; a file changed by an attacker looks the same from outside. After every update (from the admin area, the automatic updates at night, WP-CLI, or files copied by your host or a deploy) and once a day, this setting compares the WordPress files and the plugins from WordPress.org with the official checksums from WordPress.org. The result is on this card; the administration address (Settings → General) gets an e-mail when a file differs, is missing, or a PHP file that is not part of WordPress shows up in the site root, wp-admin or wp-includes. Plugins from other places are not checked: WordPress.org has no checksums for them."
 msgstr ""
 
-#: includes/features/class-checksums.php:114
+#: includes/features/class-checksums.php:119
 msgid "Nothing changes on the site: files are only read. The check reads every WordPress file once, so it runs in the background (WP-Cron), not while a visitor waits for a page."
 msgstr ""
 
-#: includes/features/class-checksums.php:121
+#: includes/features/class-checksums.php:126
 msgid "Turn this off and save. No files are changed."
 msgstr ""
 
+#. translators: 1: plugin name, 2: version.
+#: includes/features/class-checksums.php:328
+#, php-format
+msgid "%1$s %2$s was reinstalled from WordPress.org. A new file check has started: the result shows here in a few minutes."
+msgstr ""
+
+#. translators: 1: plugin name, 2: version, 3: error from WordPress.
+#: includes/features/class-checksums.php:332
+#, php-format
+msgid "%1$s %2$s could not be reinstalled: %3$s Try Plugins → Add Plugin → Upload Plugin with the zip of this version (its WordPress.org page: Advanced View → Previous Versions)."
+msgstr ""
+
 #. translators: %s: date and time.
-#: includes/features/class-checksums.php:684
+#: includes/features/class-checksums.php:766
 #, php-format
 msgid "An update stopped: the file .maintenance has been in the site root since %s, and visitors see \"Briefly unavailable for scheduled maintenance\". Delete the file, then check the files again."
 msgstr ""
 
 #. translators: %s: WordPress version.
-#: includes/features/class-checksums.php:691
+#: includes/features/class-checksums.php:773
 #, php-format
 msgid "WordPress.org gave no checksums for WordPress %s, so the WordPress files were not checked."
 msgstr ""
 
 #. translators: %s: number of files.
-#: includes/features/class-checksums.php:744
+#: includes/features/class-checksums.php:826
 #, php-format
 msgid "%s file differs from WordPress.org"
 msgid_plural "%s files differ from WordPress.org"
@@ -1826,7 +1852,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of files.
-#: includes/features/class-checksums.php:747
+#: includes/features/class-checksums.php:829
 #, php-format
 msgid "%s file is missing"
 msgid_plural "%s files are missing"
@@ -1834,7 +1860,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of files.
-#: includes/features/class-checksums.php:750
+#: includes/features/class-checksums.php:832
 #, php-format
 msgid "%s extra PHP file"
 msgid_plural "%s extra PHP files"
@@ -1842,31 +1868,31 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: WordPress or plugin name with version, 2: what was found, comma-separated.
-#: includes/features/class-checksums.php:757
+#: includes/features/class-checksums.php:839
 #, php-format
 msgid "%1$s: %2$s."
 msgstr ""
 
 #. translators: 1: WordPress or plugin name with version, 2: list of files.
-#: includes/features/class-checksums.php:761
+#: includes/features/class-checksums.php:843
 #, php-format
 msgid "%1$s: files that differ from WordPress.org: %2$s"
 msgstr ""
 
 #. translators: 1: WordPress or plugin name with version, 2: list of files.
-#: includes/features/class-checksums.php:763
+#: includes/features/class-checksums.php:845
 #, php-format
 msgid "%1$s: files missing: %2$s"
 msgstr ""
 
 #. translators: 1: WordPress or plugin name with version, 2: list of files.
-#: includes/features/class-checksums.php:765
+#: includes/features/class-checksums.php:847
 #, php-format
 msgid "%1$s: PHP files that are not part of it: %2$s"
 msgstr ""
 
 #. translators: %d: number of files not listed.
-#: includes/features/class-checksums.php:776
+#: includes/features/class-checksums.php:858
 #, php-format
 msgid "and %d more"
 msgid_plural "and %d more"
@@ -1874,13 +1900,13 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: plugins left, 2: all plugins of the check.
-#: includes/features/class-checksums.php:808
+#: includes/features/class-checksums.php:890
 #, php-format
 msgid "A check is running in the background: %1$d of %2$d plugins left."
 msgstr ""
 
 #. translators: 1: date and time, 2: WordPress version, 3: number of plugins.
-#: includes/features/class-checksums.php:815
+#: includes/features/class-checksums.php:897
 #, php-format
 msgid "All files match WordPress.org. The last check ran: %1$s, WordPress %2$s and %3$d plugin."
 msgid_plural "All files match WordPress.org. The last check ran: %1$s, WordPress %2$s and %3$d plugins."
@@ -1888,7 +1914,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: date and time, 2: number of files.
-#: includes/features/class-checksums.php:823
+#: includes/features/class-checksums.php:905
 #, php-format
 msgid "The last check ran: %1$s. Found %2$s file with problems."
 msgid_plural "The last check ran: %1$s. Found %2$s files with problems."
@@ -1896,104 +1922,104 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: date and time, 2: number of problems.
-#: includes/features/class-checksums.php:827
+#: includes/features/class-checksums.php:909
 #, php-format
 msgid "The last check ran: %1$s. Found %2$s problem."
 msgid_plural "The last check ran: %1$s. Found %2$s problems."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/features/class-checksums.php:830
+#: includes/features/class-checksums.php:912
 msgid "Open the check log"
 msgstr ""
 
-#: includes/features/class-checksums.php:834
+#: includes/features/class-checksums.php:916
 msgid "Not checked yet: the first check runs in the background a few minutes after the setting is turned on, or press Check now."
 msgstr ""
 
-#: includes/features/class-checksums.php:851
+#: includes/features/class-checksums.php:933
 msgid "Check now"
 msgstr ""
 
-#: includes/features/class-checksums.php:864
+#: includes/features/class-checksums.php:946
 msgid "Checking the WordPress files…"
 msgstr ""
 
 #. translators: 1: plugins checked, 2: all plugins, 3: plugin name.
-#: includes/features/class-checksums.php:866
+#: includes/features/class-checksums.php:948
 #, php-format
 msgid "Plugins checked: %1$s of %2$s. Now: %3$s"
 msgstr ""
 
-#: includes/features/class-checksums.php:867
+#: includes/features/class-checksums.php:949
 msgid "Done. Loading the result…"
 msgstr ""
 
-#: includes/features/class-checksums.php:868
+#: includes/features/class-checksums.php:950
 msgid "The check stopped: the server did not answer. Reload the page and press Check now again."
 msgstr ""
 
 #. translators: 1: site name and address, 2: tab and setting name, 3: date and time.
-#: includes/features/class-checksums.php:893
+#: includes/features/class-checksums.php:975
 #, php-format
 msgid "On the site %1$s, the setting \"**%2$s**\" in the HelloAdmin Guard plugin was turned on, and the first check finished (%3$s)."
 msgstr ""
 
 #. translators: 1: site name and address, 2: date and time.
-#: includes/features/class-checksums.php:896
+#: includes/features/class-checksums.php:978
 #, php-format
 msgid "On the site %1$s, the WordPress and plugin files were checked against WordPress.org (%2$s)."
 msgstr ""
 
-#: includes/features/class-checksums.php:903
+#: includes/features/class-checksums.php:985
 msgid "All checked files match WordPress.org."
 msgstr ""
 
-#: includes/features/class-checksums.php:909
+#: includes/features/class-checksums.php:991
 msgid "WordPress files:"
 msgstr ""
 
 #. translators: %s: WordPress version.
-#: includes/features/class-checksums.php:911
+#: includes/features/class-checksums.php:993
 #, php-format
 msgid "most often an update stopped halfway. Put back a full copy of WordPress %1$s: Dashboard → Updates → \"Re-install version\", or wp core download --version=%1$s --force --skip-content. Your content and settings are not touched. If no update ran, someone changed the files: look at them before you replace them."
 msgstr ""
 
-#: includes/features/class-checksums.php:921
+#: includes/features/class-checksums.php:1003
 msgid "Plugin files:"
 msgstr ""
 
-#: includes/features/class-checksums.php:922
+#: includes/features/class-checksums.php:1004
 msgid "install the same version of the plugin again (wp plugin install <slug> --version=<version> --force), or update it. A plugin you edited yourself will show up here too."
 msgstr ""
 
-#: includes/features/class-checksums.php:932
+#: includes/features/class-checksums.php:1014
 msgid "Extra PHP files:"
 msgstr ""
 
-#: includes/features/class-checksums.php:933
+#: includes/features/class-checksums.php:1015
 msgid "often left from an older version. A file you do not know, for example with a random name, can be a backdoor: look inside before you delete it."
 msgstr ""
 
 #. translators: %s: address of the plugin settings page.
-#: includes/features/class-checksums.php:938
+#: includes/features/class-checksums.php:1020
 #, php-format
 msgid "The result and the \"Check now\" button: %s"
 msgstr ""
 
-#: includes/features/class-checksums.php:941
+#: includes/features/class-checksums.php:1023
 msgid "File check is on: all files match"
 msgstr ""
 
-#: includes/features/class-checksums.php:943
+#: includes/features/class-checksums.php:1025
 msgid "File check: the WordPress files could not be checked"
 msgstr ""
 
-#: includes/features/class-checksums.php:945
+#: includes/features/class-checksums.php:1027
 msgid "An update stopped: the site is in maintenance mode"
 msgstr ""
 
-#: includes/features/class-checksums.php:947
+#: includes/features/class-checksums.php:1029
 msgid "Files differ from WordPress.org"
 msgstr ""
 
