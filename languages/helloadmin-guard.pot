@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T22:22:09+02:00\n"
+"POT-Creation-Date: 2026-12-17T22:24:32+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: helloadmin-guard\n"
@@ -1794,10 +1794,15 @@ msgstr ""
 msgid "The plugin folder is replaced with a clean copy of this version from WordPress.org. Settings and data stay, the plugin stays active. Files that are not in this version are removed from its folder. Go on?"
 msgstr ""
 
-#. translators: %s: reason, for example "file changes are turned off on this site".
+#. translators: 1: "No reinstall:" in bold, 2: reason, for example "file changes are turned off on this site".
 #: includes/features/class-checksums-table.php:374
 #, php-format
-msgid "No reinstall: %s."
+msgid "%1$s %2$s."
+msgstr ""
+
+#. translators: 1: "No reinstall:" in bold, 2: reason, for example "file changes are turned off on this site".
+#: includes/features/class-checksums-table.php:374
+msgid "No reinstall:"
 msgstr ""
 
 #. translators: %d: number of components not listed.

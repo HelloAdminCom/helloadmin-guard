@@ -3302,12 +3302,6 @@ msgstr "у вашей учётной записи нет права обновл
 msgid "not a WordPress.org plugin"
 msgstr "плагин не с WordPress.org"
 
-#. translators: %s: reason, for example "file changes are turned off on this site".
-#: includes/features/class-checksums-table.php:374
-#, php-format
-msgid "No reinstall: %s."
-msgstr "Переустановка недоступна: %s."
-
 #. translators: %s: folder name such as .git.
 #: includes/features/class-checksums.php:314
 #, php-format
@@ -3321,3 +3315,14 @@ msgstr "плагин не может заменить собственные ф�
 #: includes/features/class-checksums-table.php:211
 msgid "The list appears here when a check finishes."
 msgstr "Список появится здесь, когда проверка закончится."
+
+#. translators: 1: "No reinstall:" in bold, 2: reason, for example "file changes are turned off on this site".
+#: includes/features/class-checksums-table.php:374
+#, php-format
+msgid "%1$s %2$s."
+msgstr "%1$s %2$s."
+
+#. translators: 1: "No reinstall:" in bold, 2: reason, for example "file changes are turned off on this site".
+#: includes/features/class-checksums-table.php:374
+msgid "No reinstall:"
+msgstr "Переустановка недоступна:"

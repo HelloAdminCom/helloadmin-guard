@@ -370,8 +370,8 @@ class Checksums_Table extends \WP_List_Table {
 		foreach ( array_slice( $lines, 0, self::FIX_LINES ) as $item ) {
 			$fix = self::fix_link( $item['key'], true );
 			if ( '' === $fix ) {
-				/* translators: %s: reason, for example "file changes are turned off on this site". */
-				$fix = '<span class="hag-fix-why">' . esc_html( sprintf( __( 'No reinstall: %s.', 'helloadmin-guard' ), Checksums::reinstall_blocker( $item['key'] ) ) ) . '</span>';
+				/* translators: 1: "No reinstall:" in bold, 2: reason, for example "file changes are turned off on this site". */
+				$fix = '<span class="hag-fix-why">' . sprintf( esc_html__( '%1$s %2$s.', 'helloadmin-guard' ), '<strong>' . esc_html__( 'No reinstall:', 'helloadmin-guard' ) . '</strong>', esc_html( Checksums::reinstall_blocker( $item['key'] ) ) ) . '</span>';
 			}
 			printf(
 				'<p class="hag-warning hag-fix-line"><span>%s</span>%s</p>',
