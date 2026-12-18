@@ -161,6 +161,7 @@ final class Plugin {
 			new Features\Security_Headers(),
 			new Features\Block_Hidden_Files(),
 			new Features\Block_Backups(),
+			new Features\Forgotten_Copies(),
 			new Features\No_Php_In_Uploads(),
 			new Features\Block_Logs(),
 			new Features\Disable_Listing(),

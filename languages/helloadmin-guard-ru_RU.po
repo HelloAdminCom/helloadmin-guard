@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/helloadmin-guard\n"
-"POT-Creation-Date: 2026-12-18T15:01:57+02:00\n"
+"POT-Creation-Date: 2026-12-18T15:53:38+02:00\n"
 "PO-Revision-Date: 2026-11-19 10:00+0200\n"
 "Last-Translator: HelloAdmin\n"
 "Language-Team: \n"
@@ -47,14 +47,14 @@ msgstr "https://helloadmin.com/"
 
 #. translators: 1: site name and address, 2: tab and setting name, 3: date and time.
 #. translators: 1: date and time, 2: who ("user admin"), 3: setting name in quotes, 4: tab name in quotes.
-#: includes/class-admin-page.php:73 includes/class-feature.php:528
+#: includes/class-admin-page.php:73 includes/class-feature.php:537
 #: includes/features/class-checksums.php:1052
 #: includes/features/class-old-plugins.php:389
 #: includes/features/class-outgoing.php:617
 msgid "General"
 msgstr "Общие"
 
-#: includes/class-admin-page.php:74 includes/class-feature.php:528
+#: includes/class-admin-page.php:74 includes/class-feature.php:537
 msgid "Advanced"
 msgstr "Дополнительно"
 
@@ -603,7 +603,7 @@ msgid "Everyone was logged out"
 msgstr "Все сессии завершены"
 
 #: includes/class-emergency.php:172 includes/class-pause.php:416
-#: includes/class-plugin.php:375
+#: includes/class-plugin.php:376
 msgid "This e-mail was sent by the HelloAdmin Guard plugin."
 msgstr "Данное письмо отправлено плагином HelloAdmin Guard."
 
@@ -694,11 +694,11 @@ msgstr ""
 "Найдите, как именно взломали сайт, прежде чем восстанавливать резервную "
 "копию, иначе та же дыра снова впустит злоумышленников."
 
-#: includes/class-feature.php:235
+#: includes/class-feature.php:244
 msgid "Also send to"
 msgstr "Также отправлять на"
 
-#: includes/class-feature.php:238
+#: includes/class-feature.php:247
 msgid ""
 "One more e-mail address besides the administration e-mail in Settings → "
 "General. Leave empty to use only that one."
@@ -708,7 +708,7 @@ msgstr ""
 
 #. translators: %s: user name.
 #. translators: %s: login in bold.
-#: includes/class-feature.php:299 includes/features/class-admin-alert.php:752
+#: includes/class-feature.php:308 includes/features/class-admin-alert.php:752
 #: includes/features/class-admin-alert.php:903
 #: includes/features/class-outgoing.php:607
 #, php-format
@@ -716,13 +716,13 @@ msgid "user %s"
 msgstr "пользователь %s"
 
 #. translators: %s: user name.
-#: includes/class-feature.php:299 includes/features/class-admin-alert.php:754
+#: includes/class-feature.php:308 includes/features/class-admin-alert.php:754
 #: includes/features/class-admin-alert.php:905
 msgid "nobody logged in to WordPress (WP-CLI, a scheduled task or code)"
 msgstr "без авторизации в WordPress (WP-CLI, запланированная задача или код)"
 
 #. translators: %s: site name and address.
-#: includes/class-feature.php:304
+#: includes/class-feature.php:313
 #, php-format
 msgid ""
 "On the site %s, the HelloAdmin Guard plugin was deactivated. Its settings "
@@ -732,7 +732,7 @@ msgstr ""
 "уведомления по почте больше не работают."
 
 #. translators: %s: user name or a short explanation.
-#: includes/class-feature.php:307 includes/features/class-admin-alert.php:543
+#: includes/class-feature.php:316 includes/features/class-admin-alert.php:543
 #: includes/features/class-admin-alert.php:585
 #: includes/features/class-admin-alert.php:722
 #: includes/features/class-admin-alert.php:923
@@ -741,7 +741,7 @@ msgid "**Changed by:** %s"
 msgstr "**Кто изменил:** %s"
 
 #. translators: %s: IP address.
-#: includes/class-feature.php:310 includes/features/class-admin-alert.php:547
+#: includes/class-feature.php:319 includes/features/class-admin-alert.php:547
 #: includes/features/class-admin-alert.php:590
 #: includes/features/class-admin-alert.php:726
 #: includes/features/class-admin-alert.php:926
@@ -749,11 +749,11 @@ msgstr "**Кто изменил:** %s"
 msgid "**From IP address:** %s"
 msgstr "**С IP-адреса:** %s"
 
-#: includes/class-feature.php:313
+#: includes/class-feature.php:322
 msgid "If you or your team did it, nothing to do."
 msgstr "Если это сделали вы или ваша команда, ничего делать не нужно."
 
-#: includes/class-feature.php:314
+#: includes/class-feature.php:323
 msgid ""
 "**If not:** someone with an administrator account did it. Log in, check the "
 "list of administrators, change the passwords of all administrators and of "
@@ -763,16 +763,16 @@ msgstr ""
 "проверьте список администраторов, смените пароли всех администраторов и "
 "хостинга и снова включите плагин."
 
-#: includes/class-feature.php:316
+#: includes/class-feature.php:325
 msgid "Plugins"
 msgstr "Плагины"
 
-#: includes/class-feature.php:318
+#: includes/class-feature.php:327
 msgid "HelloAdmin Guard was deactivated"
 msgstr "HelloAdmin Guard деактивирован"
 
 #. translators: %s: tab and title of the setting, for example "General → E-mail me about new administrators".
-#: includes/class-feature.php:530
+#: includes/class-feature.php:539
 #, php-format
 msgid ""
 "This e-mail was sent by the HelloAdmin Guard plugin. To stop these e-mails, "
@@ -783,15 +783,15 @@ msgstr ""
 
 #: includes/class-htaccess-feature.php:63
 msgid ""
-"Turn this off and save: the plugin removes its lines from .htaccess. If the "
-"site does not open at all, delete everything between \"# BEGIN HelloAdmin "
-"Guard\" and \"# END HelloAdmin Guard\" in the .htaccess file over FTP or in "
-"the hosting file manager."
+"Turn this setting off and save the changes: the plugin puts everything back "
+"by itself. If the site suddenly stopped opening, go to the hosting (through "
+"the file manager or FTP), open the .htaccess file and delete the block of "
+"code between the lines # BEGIN HelloAdmin Guard and # END HelloAdmin Guard."
 msgstr ""
-"Выключите эту настройку и сохраните – плагин уберёт свои строки "
-"из .htaccess. Если сайт совсем не открывается, удалите всё между \"# BEGIN "
-"HelloAdmin Guard\" и \"# END HelloAdmin Guard\" в файле .htaccess через FTP "
-"или файловый менеджер хостинга."
+"Выключите эту настройку и сохраните изменения – плагин сам вернёт всё как "
+"было. Если сайт вдруг перестал открываться, зайдите на хостинг (через "
+"файловый менеджер или FTP), откройте файл .htaccess и удалите из него блок "
+"кода между строками # BEGIN HelloAdmin Guard и # END HelloAdmin Guard."
 
 #: includes/class-pause.php:246 includes/class-pause.php:310
 msgid ""
@@ -995,7 +995,7 @@ msgid "HelloAdmin Guard was paused"
 msgstr "HelloAdmin Guard поставлен на паузу"
 
 #. translators: %s: site name and address.
-#: includes/class-plugin.php:345
+#: includes/class-plugin.php:346
 #, php-format
 msgid ""
 "On the site %s, the WordPress salts in **wp-config.php** changed, or the "
@@ -1004,7 +1004,7 @@ msgstr ""
 "На сайте %s изменились соли WordPress в **wp-config.php** или базу данных "
 "перенесли на сайт с другими солями."
 
-#: includes/class-plugin.php:346
+#: includes/class-plugin.php:347
 msgid ""
 "The HelloAdmin Guard plugin signs the lists it watches with the salts, so it "
 "saved them again with the new salts. Changes made at the same moment as the "
@@ -1015,12 +1015,12 @@ msgstr ""
 "момент, что и новые соли, от них не отличить, поэтому вот всё, за чем сейчас "
 "следят уведомления."
 
-#: includes/class-plugin.php:363
+#: includes/class-plugin.php:364
 msgid "If you changed the salts or moved the database, nothing to do."
 msgstr ""
 "Если вы сменили соли или перенесли базу данных, ничего делать не нужно."
 
-#: includes/class-plugin.php:364
+#: includes/class-plugin.php:365
 msgid ""
 "**If not:** someone changed wp-config.php or the records of the plugin in "
 "the database. Check the lists above, change the passwords of all "
@@ -1029,18 +1029,18 @@ msgstr ""
 "**Если нет:** кто-то изменил wp-config.php или записи плагина в базе данных. "
 "Проверьте списки выше, смените пароли всех администраторов и хостинга."
 
-#: includes/class-plugin.php:369 includes/features/class-admin-alert.php:500
+#: includes/class-plugin.php:370 includes/features/class-admin-alert.php:500
 #: includes/features/class-admin-alert.php:791
 #: includes/features/class-admin-alert.php:935
 msgid "Users → Administrators"
 msgstr "Пользователи → Администраторы"
 
-#: includes/class-plugin.php:372
+#: includes/class-plugin.php:373
 #: includes/features/class-mu-plugins-watch.php:565
 msgid "Plugins → Must-Use"
 msgstr "Плагины → Must-Use"
 
-#: includes/class-plugin.php:375
+#: includes/class-plugin.php:376
 msgid "The WordPress salts changed"
 msgstr "Изменились соли WordPress"
 
@@ -2471,6 +2471,34 @@ msgstr ""
 "останутся открытыми. Плагины бэкапов продолжат работать: они читают свои "
 "папки из PHP, а не через браузер."
 
+#. translators: 1: file size, for example "12 MB", 2: date.
+#: includes/features/class-block-backups.php:94
+#, php-format
+msgid "%1$s · changed %2$s"
+msgstr "%1$s · изменён %2$s"
+
+#: includes/features/class-block-backups.php:100
+msgid "Found on the disk"
+msgstr "Найдено на диске"
+
+#: includes/features/class-block-backups.php:102
+msgid ""
+"These files are closed for the browser by this setting, but they stay on the "
+"disk with the whole site and its database inside. If you no longer need "
+"them, delete them over FTP or in the hosting file manager, or keep them "
+"outside the site folder."
+msgstr ""
+"Эта настройка закрывает эти файлы для браузера, но они остаются на диске, а "
+"внутри – весь сайт и его база данных. Если они больше не нужны, удалите их "
+"через FTP или файловый менеджер хостинга либо храните вне папки сайта."
+
+#: includes/features/class-block-backups.php:105
+msgid ""
+"No backups or database dumps were found in the site root and the content "
+"folder."
+msgstr ""
+"В корне сайта и в папке wp-content резервных копий и дампов базы не найдено."
+
 #: includes/features/class-block-core-internals.php:36
 msgid "Close internal WordPress folders"
 msgstr "Закрыть внутренние папки WordPress"
@@ -3311,6 +3339,96 @@ msgid ""
 msgstr ""
 "Не уверены? Выберите «Отключить», а потом проверьте, что Jetpack или ваши "
 "приложения работают. Если что-то сломается, переключитесь на второй вариант."
+
+#: includes/features/class-forgotten-copies.php:52
+msgid "Close forgotten copies of the site"
+msgstr "Закрыть забытые копии сайта"
+
+#: includes/features/class-forgotten-copies.php:61
+msgid ""
+"Finds old or test copies of the site in the root folders (for example /"
+"old/, /dev/, /backup/) and closes access to them from the internet "
+"completely (the server answers with a 404 error)."
+msgstr ""
+"Ищет старые или тестовые копии сайта в корневых папках (например, /old/, /"
+"dev/, /backup/) и полностью закрывает к ним доступ из интернета (сервер "
+"будет выдавать ошибку 404)."
+
+#: includes/features/class-forgotten-copies.php:61
+msgid ""
+"Copies forgotten after a move or a redesign are a common loophole for a "
+"break-in: nobody updates them, but they are on the same hosting and often "
+"use the same passwords. Breaking into such a copy can give attackers access "
+"to your main site. The plugin does not delete the files from the disk: just "
+"close access now, and delete the folders you do not need from the hosting "
+"later."
+msgstr ""
+"Забытые после переезда или редизайна копии – это одна из частых лазеек для "
+"взлома: их никто не обновляет, но они лежат на том же хостинге и часто "
+"используют те же пароли. Взлом такой копии может дать злоумышленникам доступ "
+"к вашему основному сайту. Плагин не удаляет сами файлы с диска – просто "
+"закройте доступ сейчас, а ненужные папки вы можете удалить с хостинга позже."
+
+#: includes/features/class-forgotten-copies.php:70
+msgid ""
+"The ticked folder stops opening in the browser for everyone, you included. "
+"Do not tick folders with working projects (for example, when a second full "
+"site or a demo version for a client is there). By default all boxes are "
+"unticked."
+msgstr ""
+"Выбранная папка перестанет открываться в браузере для всех, включая вас. Не "
+"отмечайте папки с рабочими проектами (например, если там находится второй "
+"полноценный сайт или демо-версия для клиента). По умолчанию все галочки "
+"сняты."
+
+#: includes/features/class-forgotten-copies.php:92
+#: includes/features/class-forgotten-copies.php:126
+msgid "Copies found"
+msgstr "Найденные копии"
+
+#: includes/features/class-forgotten-copies.php:94
+msgid "No copies of WordPress were found in the folders of the site root."
+msgstr "В папках корня сайта копий WordPress не найдено."
+
+#. translators: 1: WordPress version of the copy, 2: WordPress version of the site.
+#: includes/features/class-forgotten-copies.php:106
+#, php-format
+msgid "WordPress %1$s (the site has %2$s)"
+msgstr "WordPress %1$s (на сайте %2$s)"
+
+#. translators: %s: WordPress version of the copy.
+#: includes/features/class-forgotten-copies.php:108
+#, php-format
+msgid "WordPress %s"
+msgstr "WordPress %s"
+
+#. translators: %s: date.
+#: includes/features/class-forgotten-copies.php:112
+#, php-format
+msgid "changed %s"
+msgstr "изменена %s"
+
+#: includes/features/class-forgotten-copies.php:115
+msgid "opens from the internet"
+msgstr "открывается из интернета"
+
+#: includes/features/class-forgotten-copies.php:115
+msgid "does not open from the internet"
+msgstr "не открывается из интернета"
+
+#: includes/features/class-forgotten-copies.php:128
+msgid ""
+"Folders of the site root with their own installed copies of WordPress. Tick "
+"the forgotten copies and press \"Save Changes\" to block access to them "
+"(they start answering with a 404 error). Do not tick working folders."
+msgstr ""
+"Папки в корне сайта со своими установленными копиями WordPress. Отметьте "
+"галочкой забытые копии и нажмите «Сохранить изменения», чтобы заблокировать "
+"к ним доступ (они начнут отдавать ошибку 404). Рабочие папки не отмечайте."
+
+#: includes/features/class-forgotten-copies.php:178
+msgid "the site itself: there are no copies of WordPress in its folders"
+msgstr "сам сайт: в его папках нет копий WordPress"
 
 #: includes/features/class-hide-rest-index.php:44
 msgid "Hide the REST API index"

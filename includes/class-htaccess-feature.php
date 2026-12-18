@@ -60,7 +60,7 @@ abstract class Htaccess_Feature extends Feature {
 	 * @return string
 	 */
 	public function undo() {
-		return __( 'Turn this off and save: the plugin removes its lines from .htaccess. If the site does not open at all, delete everything between "# BEGIN HelloAdmin Guard" and "# END HelloAdmin Guard" in the .htaccess file over FTP or in the hosting file manager.', 'helloadmin-guard' );
+		return __( 'Turn this setting off and save the changes: the plugin puts everything back by itself. If the site suddenly stopped opening, go to the hosting (through the file manager or FTP), open the .htaccess file and delete the block of code between the lines # BEGIN HelloAdmin Guard and # END HelloAdmin Guard.', 'helloadmin-guard' );
 	}
 
 	/**

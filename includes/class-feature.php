@@ -47,6 +47,15 @@ abstract class Feature {
 	}
 
 	/**
+	 * All saved values of the extra fields, for settings whose fields depend on the site (one box per folder found).
+	 *
+	 * @return array<string, string>
+	 */
+	protected function saved_values() {
+		return $this->values;
+	}
+
+	/**
 	 * Value of an extra field, or its default when nothing is saved.
 	 *
 	 * @param string $field Field name from fields().

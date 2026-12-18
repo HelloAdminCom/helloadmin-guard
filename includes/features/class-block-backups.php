@@ -64,6 +64,118 @@ class Block_Backups extends Htaccess_Feature {
 	}
 
 	/**
+	 * File names the rules close: dumps and backup extensions anywhere, archives in the root and the content folder.
+	 */
+	const DUMPS = '/\\.(sql|sql\\.gz|sql\\.zip|sql\\.bz2|sql\\.xz|sqlite|sqlite3|db|dump|bak|old|orig|save|wpress|jpa)$|~$|^wp-config[^\\/]*\\.[^\\/]*$/i';
+
+	/**
+	 * Archives, counted in the site root and the content folder only (as the rules).
+	 */
+	const ARCHIVES = '/\\.(zip|tar|tar\\.gz|tgz|gz|tar\\.bz2|tbz2|bz2|tar\\.xz|xz|7z|rar)$/i';
+
+	/**
+	 * Backup folders of plugins inside the content folder (as the rules).
+	 */
+	const FOLDERS = array( 'updraft', 'ai1wm-backups', 'backups-dup-lite', 'backups-dup-pro', 'backup-db', 'wpvividbackups' );
+
+	/**
+	 * A text field: the backups and dumps that are on the disk right now, so the admin can delete them. The rules
+	 * close them for the browser, but the files stay and take space.
+	 *
+	 * @return array<string, array<string, mixed>>
+	 */
+	public function fields() {
+		$rows = array();
+		foreach ( self::found() as $item ) {
+			$rows[] = array(
+				'strong'     => '',
+				'label'      => $item['path'],
+				/* translators: 1: file size, for example "12 MB", 2: date. */
+				'note'       => sprintf( __( '%1$s · changed %2$s', 'helloadmin-guard' ), size_format( $item['size'], 1 ), wp_date( (string) get_option( 'date_format' ), $item['time'] ) ),
+				'note_class' => 'hag-log-note',
+			);
+		}
+		return array(
+			'found' => array(
+				'label'      => __( 'Found on the disk', 'helloadmin-guard' ),
+				'type'       => 'info',
+				'group_hint' => $rows ? array( __( 'These files are closed for the browser by this setting, but they stay on the disk with the whole site and its database inside. If you no longer need them, delete them over FTP or in the hosting file manager, or keep them outside the site folder.', 'helloadmin-guard' ) ) : array(),
+				'rows'       => $rows,
+				'rows_more'  => 5,
+				'empty'      => __( 'No backups or database dumps were found in the site root and the content folder.', 'helloadmin-guard' ),
+			),
+		);
+	}
+
+	/**
+	 * Backups and dumps on the disk: files in the site root and the content folder whose names the rules close,
+	 * and the backup folders of plugins (one line per folder with its size). Biggest first, at most 50.
+	 *
+	 * @return array<int, array{path: string, size: int, time: int}>
+	 */
+	private static function found() {
+		static $found = null;
+		if ( null !== $found ) {
+			return $found;
+		}
+		$found = array();
+		if ( ! function_exists( 'get_home_path' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+		}
+		$root    = trailingslashit( wp_normalize_path( (string) get_home_path() ) );
+		$content = trailingslashit( wp_normalize_path( WP_CONTENT_DIR ) );
+		foreach ( array_unique( array( $root, $content ) ) as $dir ) {
+			$names = is_dir( $dir ) && is_readable( $dir ) ? scandir( $dir ) : false;
+			foreach ( false === $names ? array() : $names as $name ) {
+				$name = (string) $name;
+				$file = $dir . $name;
+				// wp-config-local.php and the like run as PHP (nothing to download) and are often real settings files.
+				if ( '.php' === strtolower( substr( $name, -4 ) ) || ! is_file( $file ) || ! ( preg_match( self::DUMPS, $name ) || preg_match( self::ARCHIVES, $name ) ) ) {
+					continue;
+				}
+				$found[] = array(
+					'path' => '/' . ltrim( substr( $file, strlen( $root ) ), '/' ),
+					'size' => (int) filesize( $file ),
+					'time' => (int) filemtime( $file ),
+				);
+			}
+		}
+		foreach ( self::FOLDERS as $folder ) {
+			$dir = $content . $folder;
+			if ( ! is_dir( $dir ) ) {
+				continue;
+			}
+			$size  = 0;
+			$time  = 0;
+			$count = 0;
+			$names = scandir( $dir );
+			foreach ( false === $names ? array() : $names as $name ) {
+				$file = $dir . '/' . $name;
+				if ( is_file( $file ) && ! in_array( (string) $name, array( 'index.php', 'index.html', '.htaccess', 'web.config' ), true ) ) {
+					$size += (int) filesize( $file );
+					$time  = max( $time, (int) filemtime( $file ) );
+					++$count;
+				}
+			}
+			if ( $count ) {
+				$found[] = array(
+					'path' => '/' . ltrim( substr( $dir, strlen( $root ) ), '/' ) . '/',
+					'size' => $size,
+					'time' => $time,
+				);
+			}
+		}
+		usort(
+			$found,
+			static function ( $a, $b ) {
+				return $b['size'] <=> $a['size'];
+			}
+		);
+		$found = array_slice( $found, 0, 50 );
+		return $found;
+	}
+
+	/**
 	 * Is the gap closed now, by anyone?
 	 *
 	 * @return bool|null

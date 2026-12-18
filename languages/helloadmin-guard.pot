@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-18T15:01:57+02:00\n"
+"POT-Creation-Date: 2026-12-18T15:53:38+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: helloadmin-guard\n"
@@ -46,7 +46,7 @@ msgstr ""
 #. translators: 1: site name and address, 2: tab and setting name, 3: date and time.
 #. translators: 1: date and time, 2: who ("user admin"), 3: setting name in quotes, 4: tab name in quotes.
 #: includes/class-admin-page.php:73
-#: includes/class-feature.php:528
+#: includes/class-feature.php:537
 #: includes/features/class-checksums.php:1052
 #: includes/features/class-old-plugins.php:389
 #: includes/features/class-outgoing.php:617
@@ -54,7 +54,7 @@ msgid "General"
 msgstr ""
 
 #: includes/class-admin-page.php:74
-#: includes/class-feature.php:528
+#: includes/class-feature.php:537
 msgid "Advanced"
 msgstr ""
 
@@ -510,7 +510,7 @@ msgstr ""
 
 #: includes/class-emergency.php:172
 #: includes/class-pause.php:416
-#: includes/class-plugin.php:375
+#: includes/class-plugin.php:376
 msgid "This e-mail was sent by the HelloAdmin Guard plugin."
 msgstr ""
 
@@ -558,17 +558,17 @@ msgstr ""
 msgid "Find how they got in before you restore a backup, or the same hole lets them in again."
 msgstr ""
 
-#: includes/class-feature.php:235
+#: includes/class-feature.php:244
 msgid "Also send to"
 msgstr ""
 
-#: includes/class-feature.php:238
+#: includes/class-feature.php:247
 msgid "One more e-mail address besides the administration e-mail in Settings → General. Leave empty to use only that one."
 msgstr ""
 
 #. translators: %s: user name.
 #. translators: %s: login in bold.
-#: includes/class-feature.php:299
+#: includes/class-feature.php:308
 #: includes/features/class-admin-alert.php:752
 #: includes/features/class-admin-alert.php:903
 #: includes/features/class-outgoing.php:607
@@ -577,20 +577,20 @@ msgid "user %s"
 msgstr ""
 
 #. translators: %s: user name.
-#: includes/class-feature.php:299
+#: includes/class-feature.php:308
 #: includes/features/class-admin-alert.php:754
 #: includes/features/class-admin-alert.php:905
 msgid "nobody logged in to WordPress (WP-CLI, a scheduled task or code)"
 msgstr ""
 
 #. translators: %s: site name and address.
-#: includes/class-feature.php:304
+#: includes/class-feature.php:313
 #, php-format
 msgid "On the site %s, the HelloAdmin Guard plugin was deactivated. Its settings and e-mail alerts no longer work."
 msgstr ""
 
 #. translators: %s: user name or a short explanation.
-#: includes/class-feature.php:307
+#: includes/class-feature.php:316
 #: includes/features/class-admin-alert.php:543
 #: includes/features/class-admin-alert.php:585
 #: includes/features/class-admin-alert.php:722
@@ -600,7 +600,7 @@ msgid "**Changed by:** %s"
 msgstr ""
 
 #. translators: %s: IP address.
-#: includes/class-feature.php:310
+#: includes/class-feature.php:319
 #: includes/features/class-admin-alert.php:547
 #: includes/features/class-admin-alert.php:590
 #: includes/features/class-admin-alert.php:726
@@ -609,30 +609,30 @@ msgstr ""
 msgid "**From IP address:** %s"
 msgstr ""
 
-#: includes/class-feature.php:313
+#: includes/class-feature.php:322
 msgid "If you or your team did it, nothing to do."
 msgstr ""
 
-#: includes/class-feature.php:314
+#: includes/class-feature.php:323
 msgid "**If not:** someone with an administrator account did it. Log in, check the list of administrators, change the passwords of all administrators and of the hosting, and turn the plugin back on."
 msgstr ""
 
-#: includes/class-feature.php:316
+#: includes/class-feature.php:325
 msgid "Plugins"
 msgstr ""
 
-#: includes/class-feature.php:318
+#: includes/class-feature.php:327
 msgid "HelloAdmin Guard was deactivated"
 msgstr ""
 
 #. translators: %s: tab and title of the setting, for example "General → E-mail me about new administrators".
-#: includes/class-feature.php:530
+#: includes/class-feature.php:539
 #, php-format
 msgid "This e-mail was sent by the HelloAdmin Guard plugin. To stop these e-mails, turn off \"**%s**\" in the settings of the HelloAdmin Guard plugin."
 msgstr ""
 
 #: includes/class-htaccess-feature.php:63
-msgid "Turn this off and save: the plugin removes its lines from .htaccess. If the site does not open at all, delete everything between \"# BEGIN HelloAdmin Guard\" and \"# END HelloAdmin Guard\" in the .htaccess file over FTP or in the hosting file manager."
+msgid "Turn this setting off and save the changes: the plugin puts everything back by itself. If the site suddenly stopped opening, go to the hosting (through the file manager or FTP), open the .htaccess file and delete the block of code between the lines # BEGIN HelloAdmin Guard and # END HelloAdmin Guard."
 msgstr ""
 
 #: includes/class-pause.php:246
@@ -747,36 +747,36 @@ msgid "HelloAdmin Guard was paused"
 msgstr ""
 
 #. translators: %s: site name and address.
-#: includes/class-plugin.php:345
+#: includes/class-plugin.php:346
 #, php-format
 msgid "On the site %s, the WordPress salts in **wp-config.php** changed, or the database was moved to a site with other salts."
 msgstr ""
 
-#: includes/class-plugin.php:346
+#: includes/class-plugin.php:347
 msgid "The HelloAdmin Guard plugin signs the lists it watches with the salts, so it saved them again with the new salts. Changes made at the same moment as the new salts cannot be told apart, so here is everything the alerts watch now."
 msgstr ""
 
-#: includes/class-plugin.php:363
+#: includes/class-plugin.php:364
 msgid "If you changed the salts or moved the database, nothing to do."
 msgstr ""
 
-#: includes/class-plugin.php:364
+#: includes/class-plugin.php:365
 msgid "**If not:** someone changed wp-config.php or the records of the plugin in the database. Check the lists above, change the passwords of all administrators and of the hosting."
 msgstr ""
 
-#: includes/class-plugin.php:369
+#: includes/class-plugin.php:370
 #: includes/features/class-admin-alert.php:500
 #: includes/features/class-admin-alert.php:791
 #: includes/features/class-admin-alert.php:935
 msgid "Users → Administrators"
 msgstr ""
 
-#: includes/class-plugin.php:372
+#: includes/class-plugin.php:373
 #: includes/features/class-mu-plugins-watch.php:565
 msgid "Plugins → Must-Use"
 msgstr ""
 
-#: includes/class-plugin.php:375
+#: includes/class-plugin.php:376
 msgid "The WordPress salts changed"
 msgstr ""
 
@@ -1654,6 +1654,24 @@ msgstr ""
 msgid "If you share links to archives in the site root or the content folder, or to .sql and .bak files, they stop downloading. Archives in the uploads folder stay open. Backup plugins keep working: they read their folders from PHP, not through the browser."
 msgstr ""
 
+#. translators: 1: file size, for example "12 MB", 2: date.
+#: includes/features/class-block-backups.php:94
+#, php-format
+msgid "%1$s · changed %2$s"
+msgstr ""
+
+#: includes/features/class-block-backups.php:100
+msgid "Found on the disk"
+msgstr ""
+
+#: includes/features/class-block-backups.php:102
+msgid "These files are closed for the browser by this setting, but they stay on the disk with the whole site and its database inside. If you no longer need them, delete them over FTP or in the hosting file manager, or keep them outside the site folder."
+msgstr ""
+
+#: includes/features/class-block-backups.php:105
+msgid "No backups or database dumps were found in the site root and the content folder."
+msgstr ""
+
 #: includes/features/class-block-core-internals.php:36
 msgid "Close internal WordPress folders"
 msgstr ""
@@ -2172,6 +2190,65 @@ msgstr ""
 
 #: includes/features/class-disable-xmlrpc.php:115
 msgid "Not sure? Choose Turn off, then check that Jetpack or your apps still work. If something breaks, switch to the second option."
+msgstr ""
+
+#: includes/features/class-forgotten-copies.php:52
+msgid "Close forgotten copies of the site"
+msgstr ""
+
+#: includes/features/class-forgotten-copies.php:61
+msgid "Finds old or test copies of the site in the root folders (for example /old/, /dev/, /backup/) and closes access to them from the internet completely (the server answers with a 404 error)."
+msgstr ""
+
+#: includes/features/class-forgotten-copies.php:61
+msgid "Copies forgotten after a move or a redesign are a common loophole for a break-in: nobody updates them, but they are on the same hosting and often use the same passwords. Breaking into such a copy can give attackers access to your main site. The plugin does not delete the files from the disk: just close access now, and delete the folders you do not need from the hosting later."
+msgstr ""
+
+#: includes/features/class-forgotten-copies.php:70
+msgid "The ticked folder stops opening in the browser for everyone, you included. Do not tick folders with working projects (for example, when a second full site or a demo version for a client is there). By default all boxes are unticked."
+msgstr ""
+
+#: includes/features/class-forgotten-copies.php:92
+#: includes/features/class-forgotten-copies.php:126
+msgid "Copies found"
+msgstr ""
+
+#: includes/features/class-forgotten-copies.php:94
+msgid "No copies of WordPress were found in the folders of the site root."
+msgstr ""
+
+#. translators: 1: WordPress version of the copy, 2: WordPress version of the site.
+#: includes/features/class-forgotten-copies.php:106
+#, php-format
+msgid "WordPress %1$s (the site has %2$s)"
+msgstr ""
+
+#. translators: %s: WordPress version of the copy.
+#: includes/features/class-forgotten-copies.php:108
+#, php-format
+msgid "WordPress %s"
+msgstr ""
+
+#. translators: %s: date.
+#: includes/features/class-forgotten-copies.php:112
+#, php-format
+msgid "changed %s"
+msgstr ""
+
+#: includes/features/class-forgotten-copies.php:115
+msgid "opens from the internet"
+msgstr ""
+
+#: includes/features/class-forgotten-copies.php:115
+msgid "does not open from the internet"
+msgstr ""
+
+#: includes/features/class-forgotten-copies.php:128
+msgid "Folders of the site root with their own installed copies of WordPress. Tick the forgotten copies and press \"Save Changes\" to block access to them (they start answering with a 404 error). Do not tick working folders."
+msgstr ""
+
+#: includes/features/class-forgotten-copies.php:178
+msgid "the site itself: there are no copies of WordPress in its folders"
 msgstr ""
 
 #: includes/features/class-hide-rest-index.php:44
