@@ -731,6 +731,10 @@ class Admin_Page {
 	 * after the row, 'more' => true for another row of the name above: it goes into the same list item).
 	 * 'empty' => line shown when there are no rows. 'rows_more' => N: only the first N list items show; a "Full list"
 	 * link under the list opens the rest. The link is printed only when something is hidden.
+	 * A row may also have 'note_class' (CSS class of the note, red 'hag-closes' by default), 'action' => array(
+	 * 'route' => route, 'target' => name of a text field): a "Keep open" button that adds the route to that field
+	 * (admin.js), and 'done' => short text shown instead of the button. 'links' => list of array( 'url', 'text',
+	 * 'confirm' ): links on the line under the list, asking 'confirm' first.
 	 *
 	 * @param array<string, mixed> $args     Field arguments.
 	 * @param string               $field_id HTML id of the field.
@@ -761,11 +765,25 @@ class Admin_Page {
 				$label = '<strong>' . esc_html( (string) $row['strong'] ) . '</strong> (' . $label . ')';
 			}
 			$more = ! empty( $row['more'] ) && $items;
+			$tail = '';
+			if ( ! empty( $row['action']['route'] ) && ! empty( $row['action']['target'] ) ) {
+				$tail = sprintf(
+					' <button type="button" class="button-link hag-keep-open" data-hag-route="%1$s" data-hag-target="%2$s" data-hag-added="%3$s">%4$s</button>',
+					esc_attr( (string) $row['action']['route'] ),
+					esc_attr( (string) $row['action']['target'] ),
+					/* translators: %s: a route, for example /fluentform/v1/submit. */
+					esc_attr( sprintf( __( '%s is added to "Open for visitors": save the changes', 'helloadmin-guard' ), (string) $row['action']['route'] ) ),
+					esc_html__( 'Keep open', 'helloadmin-guard' )
+				);
+			} elseif ( ! empty( $row['done'] ) ) {
+				$tail = ' <span class="hag-log-done">' . esc_html( (string) $row['done'] ) . '</span>';
+			}
 			$line = sprintf(
-				'<p class="%s"><span class="hag-info-name">%s</span>%s</p>',
+				'<p class="%s"><span class="hag-info-name">%s%s</span>%s</p>',
 				$more ? 'hag-check-field hag-check-more' : 'hag-check-field',
 				$label,
-				! empty( $row['note'] ) ? ' <span class="hag-closes">' . esc_html( (string) $row['note'] ) . '</span>' : ''
+				$tail,
+				! empty( $row['note'] ) ? ' <span class="' . esc_attr( ! empty( $row['note_class'] ) ? (string) $row['note_class'] : 'hag-closes' ) . '">' . esc_html( (string) $row['note'] ) . '</span>' : ''
 			);
 			if ( $more ) {
 				$items[ count( $items ) - 1 ] .= $line;
@@ -794,7 +812,23 @@ class Admin_Page {
 				echo '<li>' . $item . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
 			}
 			echo '</ol></div>';
-			$this->print_full_list_link( $field_id . '-more' );
+		}
+		// The line under the list: "Full list" (only when something is hidden) and the links of the field.
+		$controls = array();
+		if ( $parts[1] ) {
+			$controls[] = $this->full_list_button( $field_id . '-more' );
+		}
+		foreach ( ! empty( $args['links'] ) ? (array) $args['links'] : array() as $link ) {
+			$link       = (array) $link;
+			$controls[] = sprintf(
+				'<a class="hag-confirm" href="%s" data-hag-confirm="%s">%s</a>',
+				esc_url( isset( $link['url'] ) ? (string) $link['url'] : '' ),
+				esc_attr( isset( $link['confirm'] ) ? (string) $link['confirm'] : '' ),
+				esc_html( isset( $link['text'] ) ? (string) $link['text'] : '' )
+			);
+		}
+		if ( $controls ) {
+			echo '<p class="hag-info-toggle">' . implode( '<span class="hag-info-sep" aria-hidden="true"> · </span>', $controls ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
 		}
 		echo '</div></dd>';
 	}
@@ -911,8 +945,18 @@ class Admin_Page {
 	 * @return void
 	 */
 	private function print_full_list_link( $target ) {
-		printf(
-			'<p class="hag-info-toggle hide-if-no-js"><button type="button" class="button-link hag-help-toggle" aria-expanded="false" aria-controls="%1$s" data-hag-show="%2$s" data-hag-hide="%3$s">%2$s</button></p>',
+		echo '<p class="hag-info-toggle hide-if-no-js">' . $this->full_list_button( $target ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in full_list_button().
+	}
+
+	/**
+	 * The "Full list" button itself (hidden without JavaScript, then the whole list shows).
+	 *
+	 * @param string $target HTML id of the folded part.
+	 * @return string
+	 */
+	private function full_list_button( $target ) {
+		return sprintf(
+			'<button type="button" class="button-link hag-help-toggle hide-if-no-js" aria-expanded="false" aria-controls="%1$s" data-hag-show="%2$s" data-hag-hide="%3$s">%2$s</button>',
 			esc_attr( $target ),
 			esc_attr__( 'Full list', 'helloadmin-guard' ),
 			esc_attr__( 'Collapse the list', 'helloadmin-guard' )

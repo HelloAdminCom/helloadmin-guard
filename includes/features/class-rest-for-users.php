@@ -111,6 +111,21 @@ class Rest_For_Users extends Feature {
 	);
 
 	/**
+	 * Option with the log of requests the second mode refused (not autoloaded).
+	 */
+	const LOG = 'helloadmin_guard_rest_blocked';
+
+	/**
+	 * The admin-post action that clears the log.
+	 */
+	const LOG_CLEAR = 'helloadmin_guard_rest_log_clear';
+
+	/**
+	 * How many addresses the log keeps; the ones seen longest ago go first.
+	 */
+	const LOG_MAX = 50;
+
+	/**
 	 * Routes kept open, parsed on the first request.
 	 *
 	 * @var string[]|null
@@ -264,6 +279,7 @@ class Rest_For_Users extends Feature {
 			$fields[ self::field_name( $namespace ) ] = $field;
 		}
 		$fields['closes']    = self::closes_field();
+		$fields['blocked']   = $this->blocked_field();
 		$fields['keep_open'] = array(
 			'label'            => __( 'Open for visitors', 'helloadmin-guard' ),
 			'type'             => 'text',
@@ -338,6 +354,104 @@ class Rest_For_Users extends Feature {
 
 
 
+
+	/**
+	 * Text field for the second mode: the requests it refused, newest first, each with a button that adds its
+	 * route to "Open for visitors" (the admin saves the card to apply it).
+	 *
+	 * @return array<string, mixed>
+	 */
+	private function blocked_field() {
+		$log   = self::read_log();
+		$items = $log['items'];
+		uasort(
+			$items,
+			static function ( $a, $b ) {
+				return $b['last'] <=> $a['last'];
+			}
+		);
+		$names = array();
+		foreach ( self::namespaces() as $namespace => $found ) {
+			$names[ strtolower( (string) $namespace ) ] = self::short_name( $found['owner'] );
+		}
+		$open  = self::routes( $this->saved_value( 'keep_open', '' ) );
+		$input = Settings::OPTION . '[fields][' . $this->id() . '][keep_open]';
+		$rows  = array();
+		foreach ( $items as $item ) {
+			$route = self::route_to_open( $item['path'] );
+			$name  = isset( $names[ strtolower( $item['ns'] ) ] ) ? $names[ strtolower( $item['ns'] ) ] : '';
+			/* translators: 1: date, 2: time. */
+			$when   = sprintf( __( '%1$s at %2$s', 'helloadmin-guard' ), wp_date( (string) get_option( 'date_format' ), $item['last'] ), wp_date( (string) get_option( 'time_format' ), $item['last'] ) );
+			$is_on  = $this->keeps_open( $item['ns'] ) || self::is_listed( strtolower( $item['path'] ), $open );
+			$rows[] = array(
+				'strong'     => '' !== $name ? $name : $item['ns'],
+				'label'      => $item['method'] . ' ' . $item['path'],
+				/* translators: 1: date and time, 2: number of attempts, 3: number of visitors, 4: number of requests from the pages of this site. */
+				'note'       => sprintf( __( 'last time %1$s · attempts: %2$d · visitors: %3$d · from the pages of the site: %4$d', 'helloadmin-guard' ), $when, $item['hits'], $item['visitors'], $item['own'] ),
+				'note_class' => 'hag-log-note',
+				'action'     => $is_on ? array() : array(
+					'route'  => $route,
+					'target' => $input,
+				),
+				'done'       => $is_on ? __( 'already open', 'helloadmin-guard' ) : '',
+			);
+		}
+		$links = array();
+		if ( $rows ) {
+			$links[] = array(
+				'url'     => wp_nonce_url( admin_url( 'admin-post.php?action=' . self::LOG_CLEAR ), self::LOG_CLEAR ),
+				'text'    => __( 'Clear the log', 'helloadmin-guard' ),
+				'confirm' => __( 'The log of blocked requests is deleted. The settings do not change. Go on?', 'helloadmin-guard' ),
+			);
+		}
+		return array(
+			'label'      => __( 'Blocked requests', 'helloadmin-guard' ),
+			'type'       => 'info',
+			'show_when'  => array( 'mode' => self::MODE_ALL ),
+			'group_hint' => array(
+				__( 'Requests of visitors who are not logged in to closed plugin routes, newest first. If the list has something the site needs (a form, a filter, a chat), press "Keep open" and save the changes.', 'helloadmin-guard' ),
+				__( '"From the pages of the site" counts requests that carried the key a page of this site gives to its scripts: such requests came from a visitor\'s browser on your site, not from a scanner calling the address directly. Visitors are counted without storing IP addresses.', 'helloadmin-guard' ),
+			),
+			'rows'       => $rows,
+			'rows_more'  => 5,
+			'links'      => $links,
+			'empty'      => __( 'Nothing has been blocked yet.', 'helloadmin-guard' ),
+		);
+	}
+
+	/**
+	 * The part of an address to open: up to the first part that is only digits (an ID), so /wc/store/v1/products/123
+	 * opens /wc/store/v1/products and every product.
+	 *
+	 * @param string $path Address of the request.
+	 * @return string
+	 */
+	private static function route_to_open( $path ) {
+		$keep = array();
+		foreach ( explode( '/', trim( strtolower( $path ), '/' ) ) as $part ) {
+			if ( '' === $part || ctype_digit( $part ) ) {
+				break;
+			}
+			$keep[] = $part;
+		}
+		return '/' . implode( '/', $keep );
+	}
+
+	/**
+	 * Whether a lowercase address is covered by one of the routes (the address itself or one under it).
+	 *
+	 * @param string   $path   Lowercase address.
+	 * @param string[] $routes Routes.
+	 * @return bool
+	 */
+	private static function is_listed( $path, array $routes ) {
+		foreach ( $routes as $route ) {
+			if ( $path === $route || 0 === strpos( $path, $route . '/' ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
 
 	/**
 	 * "In total: 5 plugins, 320 routes." for a list of namespaces: plugins counted by name (a namespace with no
@@ -757,7 +871,177 @@ class Rest_For_Users extends Feature {
 		if ( $this->keeps_open( $namespace ) || self::is_public_route( $server, $request ) ) {
 			return $result;
 		}
+		self::remember( $request, $namespace );
 		return self::not_logged_in();
+	}
+
+	/**
+	 * Notes a request the second mode refused, so the card can show what visitors or services asked for.
+	 * Kept: method, address without the query (200 characters at most), plugin namespace, first and last time,
+	 * attempts, visitors, requests that came from the site's own pages. Not kept: IP addresses, user agent, query
+	 * and body: they may hold personal data. Visitors are counted by a keyed hash of the IP whose key changes every
+	 * day, so a stored hash cannot be turned back into an address and is useless the next day.
+	 * At most one write per address a minute (a new visitor writes at once) and 20 writes a minute in all,
+	 * so a bot that floods the site does not turn into database load; counts then stay below the real number.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @param string           $rest_ns Namespace of the route.
+	 * @return void
+	 */
+	private static function remember( $request, $rest_ns ) {
+		$now = time();
+		$log = self::read_log();
+		$day = gmdate( 'Ymd', $now );
+		if ( $log['day'] !== $day ) {
+			$log['day']  = $day;
+			$log['salt'] = wp_generate_password( 32, true, true );
+			foreach ( $log['items'] as $key => $item ) {
+				$log['items'][ $key ]['seen'] = array();
+			}
+		}
+		$path   = substr( '/' . ltrim( (string) $request->get_route(), '/' ), 0, 200 );
+		$method = strtoupper( (string) $request->get_method() );
+		$key    = $method . ' ' . strtolower( $path );
+		$ip     = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+		$hash   = '' !== $ip ? substr( hash_hmac( 'sha256', $ip, $log['salt'] ), 0, 12 ) : '';
+		$item   = isset( $log['items'][ $key ] ) ? $log['items'][ $key ] : null;
+		$fresh  = '' !== $hash && ( null === $item || ! self::has_hash( $item['seen'], $hash ) );
+		if ( null !== $item && ! $fresh && $now - $item['written'] < MINUTE_IN_SECONDS ) {
+			return;
+		}
+		if ( $now - $log['window'] >= MINUTE_IN_SECONDS ) {
+			$log['window'] = $now;
+			$log['writes'] = 0;
+		}
+		if ( $log['writes'] >= 20 ) {
+			return;
+		}
+		++$log['writes'];
+		if ( null === $item ) {
+			$item = array(
+				'method'   => $method,
+				'path'     => $path,
+				'ns'       => $rest_ns,
+				'first'    => $now,
+				'hits'     => 0,
+				'visitors' => 0,
+				'own'      => 0,
+				'seen'     => array(),
+			);
+		}
+		++$item['hits'];
+		$item['last']    = $now;
+		$item['written'] = $now;
+		if ( self::from_own_page( $request ) ) {
+			++$item['own'];
+		}
+		if ( $fresh ) {
+			++$item['visitors'];
+			$item['seen'][] = $hash;
+			$item['seen']   = array_slice( $item['seen'], -100 );
+		}
+		$log['items'][ $key ] = $item;
+		if ( count( $log['items'] ) > self::LOG_MAX ) {
+			uasort(
+				$log['items'],
+				static function ( $a, $b ) {
+					return $b['last'] <=> $a['last'];
+				}
+			);
+			$log['items'] = array_slice( $log['items'], 0, self::LOG_MAX, true );
+		}
+		update_option( self::LOG, $log, false );
+	}
+
+	/**
+	 * Whether a hash is in the list (hash_equals: no timing hint, though these hashes are no secret).
+	 *
+	 * @param string[] $seen Hashes.
+	 * @param string   $hash Hash.
+	 * @return bool
+	 */
+	private static function has_hash( array $seen, $hash ) {
+		foreach ( $seen as $one ) {
+			if ( hash_equals( $one, $hash ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Whether the request carries the REST key a page of this site gives to its scripts (X-WP-Nonce or _wpnonce).
+	 * A scanner that calls the address straight has none; the key is signed with the site's secret keys.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return bool
+	 */
+	private static function from_own_page( $request ) {
+		$nonce = $request->get_header( 'x_wp_nonce' );
+		if ( ! is_string( $nonce ) || '' === $nonce ) {
+			$nonce = $request->get_param( '_wpnonce' );
+		}
+		return is_string( $nonce ) && '' !== $nonce && false !== wp_verify_nonce( $nonce, 'wp_rest' );
+	}
+
+	/**
+	 * The stored log in a known shape.
+	 *
+	 * @return array{day: string, salt: string, window: int, writes: int, items: array<string, array{method: string, path: string, ns: string, first: int, last: int, written: int, hits: int, visitors: int, own: int, seen: string[]}>}
+	 */
+	private static function read_log() {
+		$log   = get_option( self::LOG, array() );
+		$log   = is_array( $log ) ? $log : array();
+		$items = array();
+		foreach ( isset( $log['items'] ) && is_array( $log['items'] ) ? $log['items'] : array() as $key => $item ) {
+			if ( ! is_array( $item ) || ! isset( $item['method'], $item['path'] ) ) {
+				continue;
+			}
+			$items[ (string) $key ] = array(
+				'method'   => (string) $item['method'],
+				'path'     => (string) $item['path'],
+				'ns'       => isset( $item['ns'] ) ? (string) $item['ns'] : '',
+				'first'    => isset( $item['first'] ) ? (int) $item['first'] : 0,
+				'last'     => isset( $item['last'] ) ? (int) $item['last'] : 0,
+				'written'  => isset( $item['written'] ) ? (int) $item['written'] : 0,
+				'hits'     => isset( $item['hits'] ) ? (int) $item['hits'] : 0,
+				'visitors' => isset( $item['visitors'] ) ? (int) $item['visitors'] : 0,
+				'own'      => isset( $item['own'] ) ? (int) $item['own'] : 0,
+				'seen'     => isset( $item['seen'] ) && is_array( $item['seen'] ) ? array_map( 'strval', $item['seen'] ) : array(),
+			);
+		}
+		return array(
+			'day'    => isset( $log['day'] ) ? (string) $log['day'] : '',
+			'salt'   => isset( $log['salt'] ) ? (string) $log['salt'] : '',
+			'window' => isset( $log['window'] ) ? (int) $log['window'] : 0,
+			'writes' => isset( $log['writes'] ) ? (int) $log['writes'] : 0,
+			'items'  => $items,
+		);
+	}
+
+	/**
+	 * Hooks "Clear the log" also while the setting is off.
+	 *
+	 * @return void
+	 */
+	public static function register() {
+		add_action( 'admin_post_' . self::LOG_CLEAR, array( __CLASS__, 'clear_log' ) );
+	}
+
+	/**
+	 * Clears the log and goes back to the page the link was on.
+	 *
+	 * @return void
+	 */
+	public static function clear_log() {
+		if ( ! ( is_multisite() ? is_super_admin() : current_user_can( 'manage_options' ) ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to do this.', 'helloadmin-guard' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( self::LOG_CLEAR );
+		delete_option( self::LOG );
+		$back = wp_get_referer();
+		wp_safe_redirect( $back ? $back : admin_url( 'admin.php?page=' . \HelloAdmin\Guard\Admin_Page::SLUG ) );
+		exit;
 	}
 
 	/**

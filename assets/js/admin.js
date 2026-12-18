@@ -757,3 +757,32 @@ function hagScrollToTop( element, done ) {
 		} );
 	} );
 }() );
+
+/* "Keep open" in the log of blocked requests: adds the route to the "Open for visitors" field; the admin saves. */
+( function () {
+	document.addEventListener( 'click', function ( event ) {
+		var button = event.target.closest( '.hag-keep-open' );
+		if ( ! button ) {
+			return;
+		}
+		var field = document.querySelector( 'input[name="' + button.getAttribute( 'data-hag-target' ) + '"]' );
+		var route = button.getAttribute( 'data-hag-route' );
+		if ( ! field || ! route ) {
+			return;
+		}
+		var list = field.value.split( /[\s,]+/ ).filter( function ( item ) {
+			return item !== '';
+		} );
+		if ( list.indexOf( route ) === -1 ) {
+			list.push( route );
+			field.value = list.join( ', ' );
+			field.dispatchEvent( new Event( 'input', { bubbles: true } ) );
+			field.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+		}
+		var note = document.createElement( 'span' );
+		note.className = 'hag-log-done';
+		note.setAttribute( 'role', 'status' );
+		note.textContent = button.getAttribute( 'data-hag-added' );
+		button.replaceWith( note );
+	} );
+}() );

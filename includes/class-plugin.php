@@ -128,6 +128,7 @@ final class Plugin {
 			Features\Risky_Logins::register();
 			Easy_Login_Screens::register();
 			Features\Outgoing::register();
+			Features\Rest_For_Users::register();
 			Pause::register();
 			Transfer::register();
 		}
