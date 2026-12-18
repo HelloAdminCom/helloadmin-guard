@@ -150,6 +150,7 @@ final class Plugin {
 			new Features\Admin_Alert(),
 			new Features\Mu_Plugins_Watch(),
 			new Features\Old_Plugins(),
+			new Features\File_Permissions(),
 			new Features\Checksums(),
 			new Features\Outgoing(),
 			new Features\User_Enumeration(),

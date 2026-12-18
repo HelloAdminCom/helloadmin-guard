@@ -21,6 +21,12 @@ defined( 'ABSPATH' ) || exit;
  * field cleans them. The import runs through the same checks as a save on the settings page: server rules are
  * written and checked, what cannot be applied stays off.
  *
+ * The import goes in two steps. "Check the file" reads it and shows what it changes on this site, nothing is saved:
+ * which settings it turns off (in red: the protection gets weaker), which it turns on, which keep their switch but
+ * get other values inside, and what happens to the login address. "Import" then applies exactly what was checked
+ * (kept for 15 minutes per user); "Cancel" drops it. A file can weaken the protection by design, so the admin sees
+ * it before it happens.
+ *
  * Format 1:
  * { "plugin": "helloadmin-guard", "format": 1, "version": "0.10.0", "exported": "2026-12-11T10:00:00+00:00",
  *   "site": "https://example.com", "settings": { "enabled": {...}, "fields": {...}, "skip": {...}, "prefs": {...} } }
@@ -41,6 +47,11 @@ class Transfer {
 	 * Transient prefix for the result messages (one per user, shown once).
 	 */
 	const RESULT = 'helloadmin_guard_transfer_result_';
+
+	/**
+	 * Transient prefix for a checked file waiting for "Import" (one per user, 15 minutes).
+	 */
+	const PENDING = 'helloadmin_guard_transfer_pending_';
 
 	/**
 	 * Largest file accepted, in bytes. A real export is a few kilobytes.
@@ -188,6 +199,73 @@ class Transfer {
 	}
 
 	/**
+	 * What the prepared settings change on this site: titles of the settings turned off, turned on, and kept on with
+	 * other values inside; plus what happens to the login address.
+	 *
+	 * @param array<string, mixed>   $incoming  Prepared settings (prepare()['settings']).
+	 * @param array<string, Feature> $features  Registered features.
+	 * @param bool                   $login_off The file turns the login address on but it stays off (prepare()).
+	 * @return array{off: string[], on: string[], changed: string[], login: string}
+	 */
+	public static function changes( array $incoming, array $features, $login_off ) {
+		$current = get_option( Settings::OPTION, array() );
+		$current = is_array( $current ) ? $current : array();
+		$out     = array(
+			'off'     => array(),
+			'on'      => array(),
+			'changed' => array(),
+			'login'   => '',
+		);
+		foreach ( $features as $id => $feature ) {
+			$was = ! empty( $current['enabled'][ $id ] );
+			$now = ! empty( $incoming['enabled'][ $id ] );
+			if ( $was && ! $now ) {
+				$out['off'][] = $feature->title();
+			} elseif ( ! $was && $now ) {
+				$out['on'][] = $feature->title();
+			} elseif ( $was && $now && self::fields_differ( $feature, isset( $current['fields'][ $id ] ) && is_array( $current['fields'][ $id ] ) ? $current['fields'][ $id ] : array(), isset( $incoming['fields'][ $id ] ) && is_array( $incoming['fields'][ $id ] ) ? $incoming['fields'][ $id ] : array() ) ) {
+				$out['changed'][] = $feature->title();
+			}
+		}
+		$old_slug = self::current_slug();
+		$new_slug = isset( $incoming['fields']['login_url']['slug'] ) ? (string) $incoming['fields']['login_url']['slug'] : '';
+		if ( $login_off ) {
+			$out['login'] = __( 'The file turns "Change the default login address" on, but the login address field is empty, so it stays off.', 'helloadmin-guard' );
+		} elseif ( ! empty( $incoming['enabled']['login_url'] ) && $new_slug !== $old_slug ) {
+			/* translators: %s: login page URL. */
+			$out['login'] = sprintf( __( 'The login page moves to %s.', 'helloadmin-guard' ), home_url( '/' . $new_slug . '/' ) );
+		} elseif ( ! empty( $incoming['enabled']['login_url'] ) ) {
+			/* translators: %s: login page URL. */
+			$out['login'] = sprintf( __( 'The login page stays at %s.', 'helloadmin-guard' ), home_url( '/' . $new_slug . '/' ) );
+		}
+		return $out;
+	}
+
+	/**
+	 * Whether the values inside a setting differ: every field of the card, a field never saved counts as its default.
+	 * Text-only fields and the login address (shown on its own) are left out.
+	 *
+	 * @param Feature              $feature Feature.
+	 * @param array<string, mixed> $old     Saved fields of this site.
+	 * @param array<string, mixed> $incoming     Fields from the file.
+	 * @return bool
+	 */
+	private static function fields_differ( Feature $feature, array $old, array $incoming ) {
+		foreach ( $feature->fields() as $name => $field ) {
+			if ( ( isset( $field['type'] ) && 'info' === $field['type'] ) || ( 'login_url' === $feature->id() && 'slug' === $name ) ) {
+				continue;
+			}
+			$default = isset( $field['default'] ) ? (string) $field['default'] : '';
+			$before  = isset( $old[ $name ] ) && is_scalar( $old[ $name ] ) ? (string) $old[ $name ] : $default;
+			$after   = isset( $incoming[ $name ] ) && is_scalar( $incoming[ $name ] ) ? (string) $incoming[ $name ] : $default;
+			if ( $before !== $after ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * Hooks the form handlers (admin area).
 	 *
 	 * @return void
@@ -223,29 +301,33 @@ class Transfer {
 			echo self::export_json( ! empty( $_POST['hag_with_login'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON file download.
 			exit;
 		}
-		$back     = add_query_arg(
+		$back = add_query_arg(
 			array(
 				'page' => Admin_Page::SLUG,
 				'tab'  => 'advanced',
 			),
 			admin_url( 'admin.php' )
 		) . '#hag-transfer';
-		$messages = self::import_upload();
+		if ( 'apply' === $do ) {
+			$messages = self::apply_pending();
+		} elseif ( 'cancel' === $do ) {
+			delete_transient( self::PENDING . get_current_user_id() );
+			$messages = array( array( 'info', __( 'Import cancelled: nothing changed.', 'helloadmin-guard' ) ) );
+		} else {
+			$messages = self::check_upload();
+		}
 		set_transient( self::RESULT . get_current_user_id(), $messages, 5 * MINUTE_IN_SECONDS );
 		wp_safe_redirect( $back );
 		exit;
 	}
 
 	/**
-	 * Imports the uploaded file.
+	 * Step 1: reads the uploaded file and keeps the prepared settings for "Import". Nothing is saved.
 	 *
-	 * @return array<int, array{0: string, 1: string}> Messages: type, text.
+	 * @return array<int, array{0: string, 1: string}> Messages: type, text (empty when the check is shown).
 	 */
-	private static function import_upload() {
+	private static function check_upload() {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- checked in handle().
-		if ( empty( $_POST['hag_confirm'] ) ) {
-			return array( array( 'error', __( 'Nothing was imported: tick the box to confirm first.', 'helloadmin-guard' ) ) );
-		}
 		$file = isset( $_FILES['hag_file'] ) && is_array( $_FILES['hag_file'] ) ? $_FILES['hag_file'] : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- the file is read as text and parsed as JSON below.
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 		$tmp = isset( $file['tmp_name'] ) && is_string( $file['tmp_name'] ) ? $file['tmp_name'] : '';
@@ -263,10 +345,42 @@ class Transfer {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- checked in handle().
 		$slug      = isset( $_POST['hag_slug'] ) ? sanitize_text_field( wp_unslash( $_POST['hag_slug'] ) ) : '';
 		$from_file = ! empty( $_POST['hag_login_from_file'] );
+		$name      = isset( $file['name'] ) && is_string( $file['name'] ) ? sanitize_file_name( $file['name'] ) : '';
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
-		$prepared = self::prepare( $settings, Plugin::instance()->features(), $slug, $from_file );
+		$features = Plugin::instance()->features();
+		$prepared = self::prepare( $settings, $features, $slug, $from_file );
 		if ( is_wp_error( $prepared ) ) {
 			return array( array( 'error', __( 'Nothing was imported:', 'helloadmin-guard' ) . ' ' . $prepared->get_error_message() ) );
+		}
+		set_transient(
+			self::PENDING . get_current_user_id(),
+			$prepared + array(
+				'file'    => $name,
+				'changes' => self::changes( $prepared['settings'], $features, $prepared['login_off'] ),
+			),
+			15 * MINUTE_IN_SECONDS
+		);
+		return array();
+	}
+
+	/**
+	 * Step 2: applies the checked file.
+	 *
+	 * @return array<int, array{0: string, 1: string}> Messages: type, text.
+	 */
+	private static function apply_pending() {
+		$key      = self::PENDING . get_current_user_id();
+		$prepared = get_transient( $key );
+		delete_transient( $key );
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in handle().
+		if ( empty( $_POST['hag_confirm'] ) ) {
+			if ( is_array( $prepared ) ) {
+				set_transient( $key, $prepared, 15 * MINUTE_IN_SECONDS ); // Keep the check: only the box was missing.
+			}
+			return array( array( 'error', __( 'Nothing was imported: tick the box to confirm first.', 'helloadmin-guard' ) ) );
+		}
+		if ( ! is_array( $prepared ) || ! isset( $prepared['settings'] ) || ! is_array( $prepared['settings'] ) ) {
+			return array( array( 'error', __( 'Nothing was imported: the checked file is no longer kept (15 minutes). Check the file again.', 'helloadmin-guard' ) ) );
 		}
 		// Through the registered sanitize callback (Admin_Page::sanitize, full option): server rules written and checked
 		// like a save of the settings page; its messages are collected below.
@@ -277,13 +391,57 @@ class Transfer {
 			$messages[] = array( 'updated' === $error['type'] ? 'success' : (string) $error['type'], (string) $error['message'] );
 		}
 		array_unshift( $messages, array( 'success', __( 'Settings imported.', 'helloadmin-guard' ) ) );
-		if ( $prepared['login_off'] ) {
+		if ( ! empty( $prepared['login_off'] ) ) {
 			$messages[] = array( 'warning', __( 'The file has "Change the default login address" on, but the login address field was empty, so it stays off. Turn it on on the General tab with an address for this site.', 'helloadmin-guard' ) );
-		} elseif ( ! empty( $prepared['settings']['enabled']['login_url'] ) ) {
+		} elseif ( ! empty( $prepared['settings']['enabled']['login_url'] ) && isset( $prepared['slug'] ) ) {
 			/* translators: %s: login page URL. */
-			$messages[] = array( 'info', sprintf( __( 'Login page of this site: %s. Bookmark it.', 'helloadmin-guard' ), home_url( '/' . $prepared['slug'] . '/' ) ) );
+			$messages[] = array( 'info', sprintf( __( 'Login page of this site: %s. Bookmark it.', 'helloadmin-guard' ), home_url( '/' . (string) $prepared['slug'] . '/' ) ) );
 		}
 		return $messages;
+	}
+
+	/**
+	 * The result of "Check the file": what changes, and the Import / Cancel buttons.
+	 *
+	 * @param array<string, mixed> $pending Kept check.
+	 * @param string               $form    Opening of a form (printf pattern, see render_block()).
+	 * @return void
+	 */
+	private static function render_check( array $pending, $form ) {
+		$changes = isset( $pending['changes'] ) && is_array( $pending['changes'] ) ? $pending['changes'] : array();
+		echo '<div class="hag-import-check">';
+		/* translators: %s: file name. */
+		echo '<h3>' . esc_html( sprintf( __( 'What the file %s changes on this site', 'helloadmin-guard' ), isset( $pending['file'] ) ? (string) $pending['file'] : '' ) ) . '</h3>';
+		$groups = array(
+			'off'     => array( __( 'Turns off (the protection gets weaker):', 'helloadmin-guard' ), 'hag-import-off' ),
+			'on'      => array( __( 'Turns on:', 'helloadmin-guard' ), 'hag-import-on' ),
+			'changed' => array( __( 'Stays on with other values inside:', 'helloadmin-guard' ), '' ),
+		);
+		$any    = false;
+		foreach ( $groups as $key => $group ) {
+			$titles = isset( $changes[ $key ] ) ? (array) $changes[ $key ] : array();
+			if ( ! $titles ) {
+				continue;
+			}
+			$any = true;
+			printf( '<p class="%s"><strong>%s</strong></p><ul class="hag-import-list">', esc_attr( $group[1] ), esc_html( $group[0] ) );
+			foreach ( $titles as $title ) {
+				echo '<li>' . esc_html( (string) $title ) . '</li>';
+			}
+			echo '</ul>';
+		}
+		if ( ! $any ) {
+			echo '<p>' . esc_html__( 'The settings in the file are the same as on this site.', 'helloadmin-guard' ) . '</p>';
+		}
+		if ( ! empty( $changes['login'] ) ) {
+			echo '<p><strong>' . esc_html__( 'Login address:', 'helloadmin-guard' ) . '</strong> ' . esc_html( (string) $changes['login'] ) . '</p>';
+		}
+		printf( $form, '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts in render_block().
+		echo '<input type="hidden" name="hag_do" value="apply">';
+		echo '<p><label><input type="checkbox" name="hag_confirm" value="1" required> ' . esc_html__( 'I understand that the settings of this site are replaced by the ones in the file.', 'helloadmin-guard' ) . '</label></p>';
+		echo '<p class="hag-import-buttons"><button type="submit" class="button button-primary">' . esc_html__( 'Import settings', 'helloadmin-guard' ) . '</button> ';
+		echo '<button type="submit" class="button" name="hag_do" value="cancel" formnovalidate>' . esc_html__( 'Cancel', 'helloadmin-guard' ) . '</button></p>';
+		echo '</form></div>';
 	}
 
 	/**
@@ -329,13 +487,18 @@ class Transfer {
 		/* translators: keep the ** around the button name: it is shown in bold. */
 		echo '<p>' . self::bold( __( 'The **"Import settings"** function applies the settings saved in a .json file on another site with HelloAdmin Guard active.', 'helloadmin-guard' ) ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- bold() escapes.
 		echo '<p><strong>' . esc_html__( 'Note:', 'helloadmin-guard' ) . '</strong> ' . esc_html__( 'on import the server rules are checked on that server, so whatever cannot work on the site stays off.', 'helloadmin-guard' ) . '</p>';
+		echo '<p>' . esc_html__( 'The import goes in two steps: first the plugin shows what the file turns off, turns on and changes on this site, and only then you import it.', 'helloadmin-guard' ) . '</p>';
+		$pending = get_transient( self::PENDING . get_current_user_id() );
+		if ( is_array( $pending ) ) {
+			self::render_check( $pending, $form );
+		}
 		printf( $form, '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
 		echo '<input type="hidden" name="hag_do" value="export">';
 		echo '<p><label><input type="checkbox" name="hag_with_login" value="1"> ' . esc_html__( 'Add the custom login URL to the export file. This option speeds up setting up a site: the settings move in two clicks, for example from a local copy to the live website.', 'helloadmin-guard' ) . ' <strong>' . esc_html__( 'Careful:', 'helloadmin-guard' ) . '</strong> ' . esc_html__( 'keeping the custom login URL in a file is not safe: whoever gets the file learns where the login page of the site is.', 'helloadmin-guard' ) . '</label></p>';
 		echo '<p><button type="submit" class="button">' . esc_html__( 'Export settings', 'helloadmin-guard' ) . '</button></p>';
 		echo '</form>';
 		printf( $form, ' enctype="multipart/form-data"' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
-		echo '<input type="hidden" name="hag_do" value="import">';
+		echo '<input type="hidden" name="hag_do" value="check">';
 		echo '<p><input type="file" name="hag_file" accept=".json,application/json" required></p>';
 		printf(
 			'<p><label for="hag-import-slug">%1$s</label><br><input type="text" id="hag-import-slug" name="hag_slug" class="hag-input" value="%2$s" placeholder="%4$s" autocomplete="off" spellcheck="false"><br><span class="description">%3$s</span></p>',
@@ -345,8 +508,7 @@ class Transfer {
 			esc_attr__( 'No custom login URL set', 'helloadmin-guard' )
 		);
 		echo '<p><label><input type="checkbox" name="hag_login_from_file" value="1"> ' . esc_html__( 'Take the custom login URL from the file instead, if the file has one', 'helloadmin-guard' ) . '</label></p>';
-		echo '<p><label><input type="checkbox" name="hag_confirm" value="1" required> ' . esc_html__( 'I understand that the settings of this site are replaced by the ones in the file.', 'helloadmin-guard' ) . '</label></p>';
-		echo '<p><button type="submit" class="button">' . esc_html__( 'Import settings', 'helloadmin-guard' ) . '</button></p>';
+		echo '<p><button type="submit" class="button">' . esc_html__( 'Check the file', 'helloadmin-guard' ) . '</button></p>';
 		echo '</form>';
 		echo '</div>';
 	}

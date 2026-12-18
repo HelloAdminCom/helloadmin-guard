@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-18T15:53:38+02:00\n"
+"POT-Creation-Date: 2026-12-18T16:27:05+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: helloadmin-guard\n"
@@ -48,6 +48,7 @@ msgstr ""
 #: includes/class-admin-page.php:73
 #: includes/class-feature.php:537
 #: includes/features/class-checksums.php:1052
+#: includes/features/class-file-permissions.php:352
 #: includes/features/class-old-plugins.php:389
 #: includes/features/class-outgoing.php:617
 msgid "General"
@@ -363,7 +364,7 @@ msgstr ""
 #: includes/class-disable-users.php:177
 #: includes/class-emergency.php:59
 #: includes/class-pause.php:353
-#: includes/class-transfer.php:215
+#: includes/class-transfer.php:293
 #: includes/class-user-names.php:93
 #: includes/class-user-names.php:367
 #: includes/features/class-checksums.php:253
@@ -510,7 +511,7 @@ msgstr ""
 
 #: includes/class-emergency.php:172
 #: includes/class-pause.php:416
-#: includes/class-plugin.php:376
+#: includes/class-plugin.php:377
 msgid "This e-mail was sent by the HelloAdmin Guard plugin."
 msgstr ""
 
@@ -747,36 +748,36 @@ msgid "HelloAdmin Guard was paused"
 msgstr ""
 
 #. translators: %s: site name and address.
-#: includes/class-plugin.php:346
+#: includes/class-plugin.php:347
 #, php-format
 msgid "On the site %s, the WordPress salts in **wp-config.php** changed, or the database was moved to a site with other salts."
 msgstr ""
 
-#: includes/class-plugin.php:347
+#: includes/class-plugin.php:348
 msgid "The HelloAdmin Guard plugin signs the lists it watches with the salts, so it saved them again with the new salts. Changes made at the same moment as the new salts cannot be told apart, so here is everything the alerts watch now."
 msgstr ""
 
-#: includes/class-plugin.php:364
+#: includes/class-plugin.php:365
 msgid "If you changed the salts or moved the database, nothing to do."
 msgstr ""
 
-#: includes/class-plugin.php:365
+#: includes/class-plugin.php:366
 msgid "**If not:** someone changed wp-config.php or the records of the plugin in the database. Check the lists above, change the passwords of all administrators and of the hosting."
 msgstr ""
 
-#: includes/class-plugin.php:370
+#: includes/class-plugin.php:371
 #: includes/features/class-admin-alert.php:500
 #: includes/features/class-admin-alert.php:791
 #: includes/features/class-admin-alert.php:935
 msgid "Users → Administrators"
 msgstr ""
 
-#: includes/class-plugin.php:373
+#: includes/class-plugin.php:374
 #: includes/features/class-mu-plugins-watch.php:565
 msgid "Plugins → Must-Use"
 msgstr ""
 
-#: includes/class-plugin.php:376
+#: includes/class-plugin.php:377
 msgid "The WordPress salts changed"
 msgstr ""
 
@@ -1148,107 +1149,169 @@ msgstr ""
 msgid "DMARC is in watch mode (p=none): it reports fake mail but does not stop it. Once the reports look clean, move to p=quarantine."
 msgstr ""
 
-#: includes/class-transfer.php:108
-#: includes/class-transfer.php:256
+#: includes/class-transfer.php:119
+#: includes/class-transfer.php:338
 msgid "The file is too big for a settings export of this plugin."
 msgstr ""
 
-#: includes/class-transfer.php:112
+#: includes/class-transfer.php:123
 msgid "This is not a settings export of HelloAdmin Guard."
 msgstr ""
 
-#: includes/class-transfer.php:115
+#: includes/class-transfer.php:126
 msgid "The file was made by a newer version of HelloAdmin Guard. Update the plugin on this site first."
 msgstr ""
 
-#: includes/class-transfer.php:247
-msgid "Nothing was imported: tick the box to confirm first."
+#: includes/class-transfer.php:233
+msgid "The file turns \"Change the default login address\" on, but the login address field is empty, so it stays off."
 msgstr ""
 
-#: includes/class-transfer.php:253
+#. translators: %s: login page URL.
+#: includes/class-transfer.php:236
+#, php-format
+msgid "The login page moves to %s."
+msgstr ""
+
+#. translators: %s: login page URL.
+#: includes/class-transfer.php:239
+#, php-format
+msgid "The login page stays at %s."
+msgstr ""
+
+#: includes/class-transfer.php:315
+msgid "Import cancelled: nothing changed."
+msgstr ""
+
+#: includes/class-transfer.php:335
 msgid "Nothing was imported: choose the exported .json file first."
 msgstr ""
 
-#: includes/class-transfer.php:269
+#: includes/class-transfer.php:353
 msgid "Nothing was imported:"
 msgstr ""
 
-#: includes/class-transfer.php:279
+#: includes/class-transfer.php:380
+msgid "Nothing was imported: tick the box to confirm first."
+msgstr ""
+
+#: includes/class-transfer.php:383
+msgid "Nothing was imported: the checked file is no longer kept (15 minutes). Check the file again."
+msgstr ""
+
+#: includes/class-transfer.php:393
 msgid "Settings imported."
 msgstr ""
 
-#: includes/class-transfer.php:281
+#: includes/class-transfer.php:395
 msgid "The file has \"Change the default login address\" on, but the login address field was empty, so it stays off. Turn it on on the General tab with an address for this site."
 msgstr ""
 
 #. translators: %s: login page URL.
-#: includes/class-transfer.php:284
+#: includes/class-transfer.php:398
 #, php-format
 msgid "Login page of this site: %s. Bookmark it."
 msgstr ""
 
-#: includes/class-transfer.php:326
+#. translators: %s: file name.
+#: includes/class-transfer.php:414
+#, php-format
+msgid "What the file %s changes on this site"
+msgstr ""
+
+#: includes/class-transfer.php:416
+msgid "Turns off (the protection gets weaker):"
+msgstr ""
+
+#: includes/class-transfer.php:417
+msgid "Turns on:"
+msgstr ""
+
+#: includes/class-transfer.php:418
+msgid "Stays on with other values inside:"
+msgstr ""
+
+#: includes/class-transfer.php:434
+msgid "The settings in the file are the same as on this site."
+msgstr ""
+
+#: includes/class-transfer.php:437
+msgid "Login address:"
+msgstr ""
+
+#: includes/class-transfer.php:441
+msgid "I understand that the settings of this site are replaced by the ones in the file."
+msgstr ""
+
+#: includes/class-transfer.php:442
+msgid "Import settings"
+msgstr ""
+
+#: includes/class-transfer.php:443
+msgid "Cancel"
+msgstr ""
+
+#: includes/class-transfer.php:484
 msgid "Copy the settings to another site"
 msgstr ""
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:328
+#: includes/class-transfer.php:486
 msgid "The **\"Export settings\"** function saves the current settings of the plugin to a .json file."
 msgstr ""
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:330
+#: includes/class-transfer.php:488
 msgid "The **\"Import settings\"** function applies the settings saved in a .json file on another site with HelloAdmin Guard active."
 msgstr ""
 
-#: includes/class-transfer.php:331
+#: includes/class-transfer.php:489
 #: includes/features/class-rest-for-users.php:295
 #: includes/features/class-rest-for-users.php:310
 msgid "Note:"
 msgstr ""
 
-#: includes/class-transfer.php:331
+#: includes/class-transfer.php:489
 msgid "on import the server rules are checked on that server, so whatever cannot work on the site stays off."
 msgstr ""
 
-#: includes/class-transfer.php:334
+#: includes/class-transfer.php:490
+msgid "The import goes in two steps: first the plugin shows what the file turns off, turns on and changes on this site, and only then you import it."
+msgstr ""
+
+#: includes/class-transfer.php:497
 msgid "Add the custom login URL to the export file. This option speeds up setting up a site: the settings move in two clicks, for example from a local copy to the live website."
 msgstr ""
 
-#: includes/class-transfer.php:334
+#: includes/class-transfer.php:497
 msgid "Careful:"
 msgstr ""
 
-#: includes/class-transfer.php:334
+#: includes/class-transfer.php:497
 msgid "keeping the custom login URL in a file is not safe: whoever gets the file learns where the login page of the site is."
 msgstr ""
 
-#: includes/class-transfer.php:335
+#: includes/class-transfer.php:498
 msgid "Export settings"
 msgstr ""
 
-#: includes/class-transfer.php:342
+#: includes/class-transfer.php:505
 msgid "Custom login URL of this site"
 msgstr ""
 
-#: includes/class-transfer.php:344
+#: includes/class-transfer.php:507
 msgid "Used when the file turns \"Change the default login address\" on. Filled with the current address of this site. Empty: the setting stays off; to turn it on, type an address. Note it before importing."
 msgstr ""
 
-#: includes/class-transfer.php:345
+#: includes/class-transfer.php:508
 msgid "No custom login URL set"
 msgstr ""
 
-#: includes/class-transfer.php:347
+#: includes/class-transfer.php:510
 msgid "Take the custom login URL from the file instead, if the file has one"
 msgstr ""
 
-#: includes/class-transfer.php:348
-msgid "I understand that the settings of this site are replaced by the ones in the file."
-msgstr ""
-
-#: includes/class-transfer.php:349
-msgid "Import settings"
+#: includes/class-transfer.php:511
+msgid "Check the file"
 msgstr ""
 
 #: includes/class-user-names.php:75
@@ -1876,6 +1939,7 @@ msgid "Nothing changes on the site: files are only read. The check reads every W
 msgstr ""
 
 #: includes/features/class-checksums.php:126
+#: includes/features/class-file-permissions.php:72
 msgid "Turn this off and save. No files are changed."
 msgstr ""
 
@@ -2191,6 +2255,86 @@ msgstr ""
 #: includes/features/class-disable-xmlrpc.php:115
 msgid "Not sure? Choose Turn off, then check that Jetpack or your apps still work. If something breaks, switch to the second option."
 msgstr ""
+
+#: includes/features/class-file-permissions.php:51
+msgid "E-mail me about unsafe file permissions"
+msgstr ""
+
+#: includes/features/class-file-permissions.php:58
+msgid "Checks the permissions of wp-config.php, .htaccess, index.php, the site root and the wp-content, uploads, plugins and themes folders. Unsafe ones are listed on this card with the value to set: files and folders anyone on the server may change, and wp-config.php with the database password that anyone on the server may read. On shared hosting \"anyone\" means the other accounts of the same server too. When you turn this on, the administration address (Settings → General) gets one e-mail with the problems found right now, and later an e-mail each time a new one shows up."
+msgstr ""
+
+#: includes/features/class-file-permissions.php:65
+msgid "Nothing stops working: the plugin changes no permissions, it only shows them. Change them yourself over FTP or in the hosting file manager; if the site stops opening after a change, set the old value back and ask the hosting which value it needs."
+msgstr ""
+
+#: includes/features/class-file-permissions.php:137
+msgid "This server runs Windows: file permissions work differently there and are not checked."
+msgstr ""
+
+#. translators: %s: permissions, for example 777.
+#: includes/features/class-file-permissions.php:332
+#, php-format
+msgid "permissions %s: anyone on the server may change it."
+msgstr ""
+
+#. translators: %s: permissions, for example 644.
+#: includes/features/class-file-permissions.php:334
+#, php-format
+msgid "permissions %s: anyone on the server may read the database password in it."
+msgstr ""
+
+#. translators: 1: permissions to set, for example 600; 2: command; 3: permissions to set again (file manager).
+#: includes/features/class-file-permissions.php:336
+#, php-format
+msgid "Set %1$s: over SSH %2$s, or in the hosting file manager: the file or folder → Permissions → %3$s."
+msgstr ""
+
+#. translators: 1: site name and address, 2: tab and setting name, 3: date and time.
+#: includes/features/class-file-permissions.php:352
+#: includes/features/class-old-plugins.php:389
+#, php-format
+msgid "On the site %1$s, the setting \"**%2$s**\" in the HelloAdmin Guard plugin was turned on (%3$s)."
+msgstr ""
+
+#. translators: 1: site name and address, 2: date and time.
+#: includes/features/class-file-permissions.php:355
+#, php-format
+msgid "On the site %1$s, the file permissions changed (%2$s)."
+msgstr ""
+
+#: includes/features/class-file-permissions.php:358
+msgid "Unsafe permissions:"
+msgstr ""
+
+#: includes/features/class-file-permissions.php:364
+msgid "No unsafe file permissions were found on this site right now."
+msgstr ""
+
+#: includes/features/class-file-permissions.php:368
+msgid "Later e-mails will name only problems that show up after this one."
+msgstr ""
+
+#: includes/features/class-file-permissions.php:372
+#: includes/features/class-old-plugins.php:409
+msgid "Important!"
+msgstr ""
+
+#: includes/features/class-file-permissions.php:373
+msgid "The plugin changes no permissions. Change them over FTP or in the hosting file manager; if the site stops opening after a change, set the old value back and ask the hosting which value it needs."
+msgstr ""
+
+#: includes/features/class-file-permissions.php:377
+msgid "File permissions check is on: nothing found"
+msgstr ""
+
+#. translators: %d: number of problems.
+#: includes/features/class-file-permissions.php:380
+#, php-format
+msgid "%d unsafe file permission"
+msgid_plural "%d unsafe file permissions"
+msgstr[0] ""
+msgstr[1] ""
 
 #: includes/features/class-forgotten-copies.php:52
 msgid "Close forgotten copies of the site"
@@ -2714,12 +2858,6 @@ msgstr ""
 msgid "missing from the WordPress.org Plugin Directory (no longer supported there, or installed from outside the directory)"
 msgstr ""
 
-#. translators: 1: site name and address, 2: tab and setting name, 3: date and time.
-#: includes/features/class-old-plugins.php:389
-#, php-format
-msgid "On the site %1$s, the setting \"**%2$s**\" in the HelloAdmin Guard plugin was turned on (%3$s)."
-msgstr ""
-
 #. translators: 1: site name and address, 2: date and time.
 #: includes/features/class-old-plugins.php:392
 #, php-format
@@ -2736,10 +2874,6 @@ msgstr ""
 
 #: includes/features/class-old-plugins.php:405
 msgid "Later e-mails will name only plugins that show up on the site after this one."
-msgstr ""
-
-#: includes/features/class-old-plugins.php:409
-msgid "Important!"
 msgstr ""
 
 #: includes/features/class-old-plugins.php:410

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/helloadmin-guard\n"
-"POT-Creation-Date: 2026-12-18T15:53:38+02:00\n"
+"POT-Creation-Date: 2026-12-18T16:27:05+02:00\n"
 "PO-Revision-Date: 2026-11-19 10:00+0200\n"
 "Last-Translator: HelloAdmin\n"
 "Language-Team: \n"
@@ -49,6 +49,7 @@ msgstr "https://helloadmin.com/"
 #. translators: 1: date and time, 2: who ("user admin"), 3: setting name in quotes, 4: tab name in quotes.
 #: includes/class-admin-page.php:73 includes/class-feature.php:537
 #: includes/features/class-checksums.php:1052
+#: includes/features/class-file-permissions.php:352
 #: includes/features/class-old-plugins.php:389
 #: includes/features/class-outgoing.php:617
 msgid "General"
@@ -413,7 +414,7 @@ msgid "Turn off login"
 msgstr "Отключить вход"
 
 #: includes/class-disable-users.php:177 includes/class-emergency.php:59
-#: includes/class-pause.php:353 includes/class-transfer.php:215
+#: includes/class-pause.php:353 includes/class-transfer.php:293
 #: includes/class-user-names.php:93 includes/class-user-names.php:367
 #: includes/features/class-checksums.php:253
 #: includes/features/class-checksums.php:331
@@ -603,7 +604,7 @@ msgid "Everyone was logged out"
 msgstr "Все сессии завершены"
 
 #: includes/class-emergency.php:172 includes/class-pause.php:416
-#: includes/class-plugin.php:376
+#: includes/class-plugin.php:377
 msgid "This e-mail was sent by the HelloAdmin Guard plugin."
 msgstr "Данное письмо отправлено плагином HelloAdmin Guard."
 
@@ -995,7 +996,7 @@ msgid "HelloAdmin Guard was paused"
 msgstr "HelloAdmin Guard поставлен на паузу"
 
 #. translators: %s: site name and address.
-#: includes/class-plugin.php:346
+#: includes/class-plugin.php:347
 #, php-format
 msgid ""
 "On the site %s, the WordPress salts in **wp-config.php** changed, or the "
@@ -1004,7 +1005,7 @@ msgstr ""
 "На сайте %s изменились соли WordPress в **wp-config.php** или базу данных "
 "перенесли на сайт с другими солями."
 
-#: includes/class-plugin.php:347
+#: includes/class-plugin.php:348
 msgid ""
 "The HelloAdmin Guard plugin signs the lists it watches with the salts, so it "
 "saved them again with the new salts. Changes made at the same moment as the "
@@ -1015,12 +1016,12 @@ msgstr ""
 "момент, что и новые соли, от них не отличить, поэтому вот всё, за чем сейчас "
 "следят уведомления."
 
-#: includes/class-plugin.php:364
+#: includes/class-plugin.php:365
 msgid "If you changed the salts or moved the database, nothing to do."
 msgstr ""
 "Если вы сменили соли или перенесли базу данных, ничего делать не нужно."
 
-#: includes/class-plugin.php:365
+#: includes/class-plugin.php:366
 msgid ""
 "**If not:** someone changed wp-config.php or the records of the plugin in "
 "the database. Check the lists above, change the passwords of all "
@@ -1029,18 +1030,18 @@ msgstr ""
 "**Если нет:** кто-то изменил wp-config.php или записи плагина в базе данных. "
 "Проверьте списки выше, смените пароли всех администраторов и хостинга."
 
-#: includes/class-plugin.php:370 includes/features/class-admin-alert.php:500
+#: includes/class-plugin.php:371 includes/features/class-admin-alert.php:500
 #: includes/features/class-admin-alert.php:791
 #: includes/features/class-admin-alert.php:935
 msgid "Users → Administrators"
 msgstr "Пользователи → Администраторы"
 
-#: includes/class-plugin.php:373
+#: includes/class-plugin.php:374
 #: includes/features/class-mu-plugins-watch.php:565
 msgid "Plugins → Must-Use"
 msgstr "Плагины → Must-Use"
 
-#: includes/class-plugin.php:376
+#: includes/class-plugin.php:377
 msgid "The WordPress salts changed"
 msgstr "Изменились соли WordPress"
 
@@ -1699,15 +1700,15 @@ msgstr ""
 "останавливает их. Когда отчёты будут выглядеть чистыми, переходите на "
 "p=quarantine."
 
-#: includes/class-transfer.php:108 includes/class-transfer.php:256
+#: includes/class-transfer.php:119 includes/class-transfer.php:338
 msgid "The file is too big for a settings export of this plugin."
 msgstr "Файл слишком большой для экспорта настроек этого плагина."
 
-#: includes/class-transfer.php:112
+#: includes/class-transfer.php:123
 msgid "This is not a settings export of HelloAdmin Guard."
 msgstr "Это не экспорт настроек HelloAdmin Guard."
 
-#: includes/class-transfer.php:115
+#: includes/class-transfer.php:126
 msgid ""
 "The file was made by a newer version of HelloAdmin Guard. Update the plugin "
 "on this site first."
@@ -1715,23 +1716,55 @@ msgstr ""
 "Файл создан более новой версией HelloAdmin Guard. Сначала обновите плагин на "
 "этом сайте."
 
-#: includes/class-transfer.php:247
-msgid "Nothing was imported: tick the box to confirm first."
-msgstr "Ничего не импортировано: сначала поставьте галочку для подтверждения."
+#: includes/class-transfer.php:233
+msgid ""
+"The file turns \"Change the default login address\" on, but the login "
+"address field is empty, so it stays off."
+msgstr ""
+"Файл включает «Изменить стандартный адрес входа в админку», но поле адреса "
+"входа пустое, поэтому настройка останется выключенной."
 
-#: includes/class-transfer.php:253
+#. translators: %s: login page URL.
+#: includes/class-transfer.php:236
+#, php-format
+msgid "The login page moves to %s."
+msgstr "Страница входа переедет на %s."
+
+#. translators: %s: login page URL.
+#: includes/class-transfer.php:239
+#, php-format
+msgid "The login page stays at %s."
+msgstr "Страница входа останется на %s."
+
+#: includes/class-transfer.php:315
+msgid "Import cancelled: nothing changed."
+msgstr "Импорт отменён: ничего не изменилось."
+
+#: includes/class-transfer.php:335
 msgid "Nothing was imported: choose the exported .json file first."
 msgstr "Ничего не импортировано: сначала выберите файл .json с экспортом."
 
-#: includes/class-transfer.php:269
+#: includes/class-transfer.php:353
 msgid "Nothing was imported:"
 msgstr "Ничего не импортировано:"
 
-#: includes/class-transfer.php:279
+#: includes/class-transfer.php:380
+msgid "Nothing was imported: tick the box to confirm first."
+msgstr "Ничего не импортировано: сначала поставьте галочку для подтверждения."
+
+#: includes/class-transfer.php:383
+msgid ""
+"Nothing was imported: the checked file is no longer kept (15 minutes). Check "
+"the file again."
+msgstr ""
+"Ничего не импортировано: проверенный файл хранится только 15 минут. "
+"Проверьте файл ещё раз."
+
+#: includes/class-transfer.php:393
 msgid "Settings imported."
 msgstr "Настройки импортированы."
 
-#: includes/class-transfer.php:281
+#: includes/class-transfer.php:395
 msgid ""
 "The file has \"Change the default login address\" on, but the login address "
 "field was empty, so it stays off. Turn it on on the General tab with an "
@@ -1742,17 +1775,57 @@ msgstr ""
 "Включите её на вкладке «Общие» с адресом для этого сайта."
 
 #. translators: %s: login page URL.
-#: includes/class-transfer.php:284
+#: includes/class-transfer.php:398
 #, php-format
 msgid "Login page of this site: %s. Bookmark it."
 msgstr "Страница входа этого сайта: %s. Добавьте её в закладки."
 
-#: includes/class-transfer.php:326
+#. translators: %s: file name.
+#: includes/class-transfer.php:414
+#, php-format
+msgid "What the file %s changes on this site"
+msgstr "Что файл %s изменит на этом сайте"
+
+#: includes/class-transfer.php:416
+msgid "Turns off (the protection gets weaker):"
+msgstr "Выключит (защита станет слабее):"
+
+#: includes/class-transfer.php:417
+msgid "Turns on:"
+msgstr "Включит:"
+
+#: includes/class-transfer.php:418
+msgid "Stays on with other values inside:"
+msgstr "Останется включённым, но с другими значениями внутри:"
+
+#: includes/class-transfer.php:434
+msgid "The settings in the file are the same as on this site."
+msgstr "Настройки в файле такие же, как на этом сайте."
+
+#: includes/class-transfer.php:437
+msgid "Login address:"
+msgstr "Адрес входа:"
+
+#: includes/class-transfer.php:441
+msgid ""
+"I understand that the settings of this site are replaced by the ones in the "
+"file."
+msgstr "Я понимаю, что настройки этого сайта заменятся настройками из файла."
+
+#: includes/class-transfer.php:442
+msgid "Import settings"
+msgstr "Импортировать настройки"
+
+#: includes/class-transfer.php:443
+msgid "Cancel"
+msgstr "Отмена"
+
+#: includes/class-transfer.php:484
 msgid "Copy the settings to another site"
 msgstr "Перенести настройки на другой сайт"
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:328
+#: includes/class-transfer.php:486
 msgid ""
 "The **\"Export settings\"** function saves the current settings of the "
 "plugin to a .json file."
@@ -1761,7 +1834,7 @@ msgstr ""
 "плагина в файл .json."
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:330
+#: includes/class-transfer.php:488
 msgid ""
 "The **\"Import settings\"** function applies the settings saved in a .json "
 "file on another site with HelloAdmin Guard active."
@@ -1769,13 +1842,13 @@ msgstr ""
 "Функция **«Импортировать настройки»** позволяет развернуть настройки, "
 "сохранённые в файле .json, на другом сайте с активным HelloAdmin Guard."
 
-#: includes/class-transfer.php:331
+#: includes/class-transfer.php:489
 #: includes/features/class-rest-for-users.php:295
 #: includes/features/class-rest-for-users.php:310
 msgid "Note:"
 msgstr "Внимание:"
 
-#: includes/class-transfer.php:331
+#: includes/class-transfer.php:489
 msgid ""
 "on import the server rules are checked on that server, so whatever cannot "
 "work on the site stays off."
@@ -1783,7 +1856,15 @@ msgstr ""
 "при импорте настроек выполняется проверка серверных правил окружения, таким "
 "образом всё, что на сайте работать не может, остаётся выключенным."
 
-#: includes/class-transfer.php:334
+#: includes/class-transfer.php:490
+msgid ""
+"The import goes in two steps: first the plugin shows what the file turns "
+"off, turns on and changes on this site, and only then you import it."
+msgstr ""
+"Импорт идёт в два шага: сначала плагин показывает, что файл выключит, "
+"включит и изменит на этом сайте, и только потом вы его импортируете."
+
+#: includes/class-transfer.php:497
 msgid ""
 "Add the custom login URL to the export file. This option speeds up setting "
 "up a site: the settings move in two clicks, for example from a local copy to "
@@ -1793,11 +1874,11 @@ msgstr ""
 "развёртывание сайта, поскольку настройки переносятся в два клика, например с "
 "локальной копии на рабочий веб-сайт."
 
-#: includes/class-transfer.php:334
+#: includes/class-transfer.php:497
 msgid "Careful:"
 msgstr "Внимание:"
 
-#: includes/class-transfer.php:334
+#: includes/class-transfer.php:497
 msgid ""
 "keeping the custom login URL in a file is not safe: whoever gets the file "
 "learns where the login page of the site is."
@@ -1805,15 +1886,15 @@ msgstr ""
 "хранить свой адрес входа в файле небезопасно – тот, к кому попадёт файл, "
 "узнает, где находится страница входа сайта."
 
-#: includes/class-transfer.php:335
+#: includes/class-transfer.php:498
 msgid "Export settings"
 msgstr "Экспортировать настройки"
 
-#: includes/class-transfer.php:342
+#: includes/class-transfer.php:505
 msgid "Custom login URL of this site"
 msgstr "Свой адрес входа этого сайта"
 
-#: includes/class-transfer.php:344
+#: includes/class-transfer.php:507
 msgid ""
 "Used when the file turns \"Change the default login address\" on. Filled "
 "with the current address of this site. Empty: the setting stays off; to turn "
@@ -1824,23 +1905,17 @@ msgstr ""
 "настройка остаётся выключенной; чтобы включить её, впишите адрес. Запишите "
 "его до импорта."
 
-#: includes/class-transfer.php:345
+#: includes/class-transfer.php:508
 msgid "No custom login URL set"
 msgstr "Свой адрес входа не задан"
 
-#: includes/class-transfer.php:347
+#: includes/class-transfer.php:510
 msgid "Take the custom login URL from the file instead, if the file has one"
 msgstr "Взять свой адрес входа из файла, если он там есть"
 
-#: includes/class-transfer.php:348
-msgid ""
-"I understand that the settings of this site are replaced by the ones in the "
-"file."
-msgstr "Я понимаю, что настройки этого сайта заменятся настройками из файла."
-
-#: includes/class-transfer.php:349
-msgid "Import settings"
-msgstr "Импортировать настройки"
+#: includes/class-transfer.php:511
+msgid "Check the file"
+msgstr "Проверить файл"
 
 #: includes/class-user-names.php:75
 msgid "Fixing…"
@@ -2872,6 +2947,7 @@ msgstr ""
 "посетитель ждёт страницу."
 
 #: includes/features/class-checksums.php:126
+#: includes/features/class-file-permissions.php:72
 msgid "Turn this off and save. No files are changed."
 msgstr "Выключите эту настройку и сохраните. Файлы не меняются."
 
@@ -3339,6 +3415,134 @@ msgid ""
 msgstr ""
 "Не уверены? Выберите «Отключить», а потом проверьте, что Jetpack или ваши "
 "приложения работают. Если что-то сломается, переключитесь на второй вариант."
+
+#: includes/features/class-file-permissions.php:51
+msgid "E-mail me about unsafe file permissions"
+msgstr "Сообщать на почту о небезопасных правах на файлы"
+
+#: includes/features/class-file-permissions.php:58
+msgid ""
+"Checks the permissions of wp-config.php, .htaccess, index.php, the site root "
+"and the wp-content, uploads, plugins and themes folders. Unsafe ones are "
+"listed on this card with the value to set: files and folders anyone on the "
+"server may change, and wp-config.php with the database password that anyone "
+"on the server may read. On shared hosting \"anyone\" means the other "
+"accounts of the same server too. When you turn this on, the administration "
+"address (Settings → General) gets one e-mail with the problems found right "
+"now, and later an e-mail each time a new one shows up."
+msgstr ""
+"Проверяет права на wp-config.php, .htaccess, index.php, корень сайта и папки "
+"wp-content, uploads, plugins и themes. Небезопасные показаны на этой "
+"карточке вместе со значением, которое нужно установить: файлы и папки, "
+"которые может изменить кто угодно на сервере, и wp-config.php с паролем от "
+"базы данных, который может прочитать кто угодно на сервере. На общем "
+"хостинге «кто угодно» – это и другие аккаунты того же сервера. Когда вы "
+"включите эту настройку, на адрес администратора («Настройки → Общие») придёт "
+"одно письмо с проблемами, найденными сейчас, а дальше – письмо каждый раз, "
+"когда появится новая."
+
+#: includes/features/class-file-permissions.php:65
+msgid ""
+"Nothing stops working: the plugin changes no permissions, it only shows "
+"them. Change them yourself over FTP or in the hosting file manager; if the "
+"site stops opening after a change, set the old value back and ask the "
+"hosting which value it needs."
+msgstr ""
+"Ничего не перестаёт работать: плагин не меняет права, а только показывает "
+"их. Меняйте их сами через FTP или в файловом менеджере хостинга; если после "
+"изменения сайт перестал открываться, верните старое значение и спросите у "
+"хостинга, какое значение нужно."
+
+#: includes/features/class-file-permissions.php:137
+msgid ""
+"This server runs Windows: file permissions work differently there and are "
+"not checked."
+msgstr ""
+"Этот сервер работает на Windows: права на файлы там устроены иначе и не "
+"проверяются."
+
+#. translators: %s: permissions, for example 777.
+#: includes/features/class-file-permissions.php:332
+#, php-format
+msgid "permissions %s: anyone on the server may change it."
+msgstr "права %s: изменить может кто угодно на сервере."
+
+#. translators: %s: permissions, for example 644.
+#: includes/features/class-file-permissions.php:334
+#, php-format
+msgid ""
+"permissions %s: anyone on the server may read the database password in it."
+msgstr ""
+"права %s: пароль от базы данных в нём может прочитать кто угодно на сервере."
+
+#. translators: 1: permissions to set, for example 600; 2: command; 3: permissions to set again (file manager).
+#: includes/features/class-file-permissions.php:336
+#, php-format
+msgid ""
+"Set %1$s: over SSH %2$s, or in the hosting file manager: the file or folder "
+"→ Permissions → %3$s."
+msgstr ""
+"Установите %1$s: через SSH командой %2$s или в файловом менеджере хостинга: "
+"файл или папка → «Права» (Permissions) → %3$s."
+
+#. translators: 1: site name and address, 2: tab and setting name, 3: date and time.
+#: includes/features/class-file-permissions.php:352
+#: includes/features/class-old-plugins.php:389
+#, php-format
+msgid ""
+"On the site %1$s, the setting \"**%2$s**\" in the HelloAdmin Guard plugin "
+"was turned on (%3$s)."
+msgstr ""
+"На сайте %1$s в плагине HelloAdmin Guard была включена настройка «**%2$s**» "
+"(%3$s)."
+
+#. translators: 1: site name and address, 2: date and time.
+#: includes/features/class-file-permissions.php:355
+#, php-format
+msgid "On the site %1$s, the file permissions changed (%2$s)."
+msgstr "На сайте %1$s изменились права на файлы (%2$s)."
+
+#: includes/features/class-file-permissions.php:358
+msgid "Unsafe permissions:"
+msgstr "Небезопасные права:"
+
+#: includes/features/class-file-permissions.php:364
+msgid "No unsafe file permissions were found on this site right now."
+msgstr "Сейчас небезопасных прав на файлы на этом сайте не найдено."
+
+#: includes/features/class-file-permissions.php:368
+msgid "Later e-mails will name only problems that show up after this one."
+msgstr ""
+"Следующие письма будут называть только проблемы, которые появятся после "
+"этого письма."
+
+#: includes/features/class-file-permissions.php:372
+#: includes/features/class-old-plugins.php:409
+msgid "Important!"
+msgstr "Важно!"
+
+#: includes/features/class-file-permissions.php:373
+msgid ""
+"The plugin changes no permissions. Change them over FTP or in the hosting "
+"file manager; if the site stops opening after a change, set the old value "
+"back and ask the hosting which value it needs."
+msgstr ""
+"Плагин не меняет права. Меняйте их через FTP или в файловом менеджере "
+"хостинга; если после изменения сайт перестал открываться, верните старое "
+"значение и спросите у хостинга, какое значение нужно."
+
+#: includes/features/class-file-permissions.php:377
+msgid "File permissions check is on: nothing found"
+msgstr "Проверка прав на файлы включена: ничего не найдено"
+
+#. translators: %d: number of problems.
+#: includes/features/class-file-permissions.php:380
+#, php-format
+msgid "%d unsafe file permission"
+msgid_plural "%d unsafe file permissions"
+msgstr[0] "%d небезопасное право на файл"
+msgstr[1] "%d небезопасных права на файлы"
+msgstr[2] "%d небезопасных прав на файлы"
 
 #: includes/features/class-forgotten-copies.php:52
 msgid "Close forgotten copies of the site"
@@ -4347,16 +4551,6 @@ msgstr ""
 "данный плагин отсутствует в официальном каталоге плагинов WordPress.org "
 "(больше не поддерживается или был установлен в обход официального каталога)"
 
-#. translators: 1: site name and address, 2: tab and setting name, 3: date and time.
-#: includes/features/class-old-plugins.php:389
-#, php-format
-msgid ""
-"On the site %1$s, the setting \"**%2$s**\" in the HelloAdmin Guard plugin "
-"was turned on (%3$s)."
-msgstr ""
-"На сайте %1$s в плагине HelloAdmin Guard была включена настройка «**%2$s**» "
-"(%3$s)."
-
 #. translators: 1: site name and address, 2: date and time.
 #: includes/features/class-old-plugins.php:392
 #, php-format
@@ -4380,10 +4574,6 @@ msgid ""
 msgstr ""
 "Все последующие письма будут называть только плагины, которые появятся на "
 "сайте после этого письма."
-
-#: includes/features/class-old-plugins.php:409
-msgid "Important!"
-msgstr "Важно!"
 
 #: includes/features/class-old-plugins.php:410
 msgid ""

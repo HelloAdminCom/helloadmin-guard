@@ -587,3 +587,12 @@
 .hag-checksums-tab .tablenav .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .hag-checksums-tab .tablenav .actions > * { margin: 0; }
 .hag-checksums-tab .tablenav #hag-checksums-search { margin-left: 12px; width: 220px; }
+
+/* Import, step 1: what the file changes on this site. */
+.hag-import-check { margin: 12px 0 16px; padding: 12px 16px; border-left: 4px solid #2271b1; background: #f6f7f7; }
+.hag-import-check h3 { margin: 0 0 8px; font-size: 14px; }
+.hag-import-check p { margin: 8px 0 4px; }
+.hag-import-list { margin: 0 0 8px 20px; list-style: disc; }
+.hag-import-list li { margin: 0 0 2px; }
+.hag-import-off strong { color: #b32d2e; }
+.hag-import-on strong { color: #007017; }

@@ -474,6 +474,9 @@ class Cli {
 	 * [--yes]
 	 * : Do not ask for confirmation.
 	 *
+	 * [--dry-run]
+	 * : Only show what the file changes on this site; nothing is saved.
+	 *
 	 * [--server=<server>]
 	 * : Web server of this site, see enable.
 	 * ---
@@ -485,6 +488,7 @@ class Cli {
 	 *
 	 * ## EXAMPLES
 	 *
+	 *     wp helloadmin-guard import guard.json --dry-run
 	 *     wp helloadmin-guard import guard.json --yes
 	 *
 	 * @param string[]              $args       File.
@@ -500,13 +504,35 @@ class Cli {
 		if ( is_wp_error( $settings ) ) {
 			\WP_CLI::error( $settings->get_error_message() . ' Nothing changed.' );
 		}
-		\WP_CLI::confirm( 'Replace the HelloAdmin Guard settings of this site with the ones in ' . $file . '?', $assoc_args );
-		self::take_server( $assoc_args );
 		$slug     = ! empty( $assoc_args['skip-login'] ) ? '' : ( isset( $assoc_args['slug'] ) ? (string) $assoc_args['slug'] : Transfer::suggested_slug() );
 		$prepared = Transfer::prepare( $settings, $this->features, $slug, ! empty( $assoc_args['login-from-file'] ) );
 		if ( is_wp_error( $prepared ) ) {
 			\WP_CLI::error( $prepared->get_error_message() . ' Nothing changed.' );
 		}
+		// What the file changes, before anything is saved.
+		$changes = Transfer::changes( $prepared['settings'], $this->features, $prepared['login_off'] );
+		$labels  = array(
+			'off'     => 'Turns OFF (protection gets weaker)',
+			'on'      => 'Turns on',
+			'changed' => 'Stays on, other values inside',
+		);
+		foreach ( $labels as $key => $label ) {
+			if ( $changes[ $key ] ) {
+				\WP_CLI::log( $label . ': ' . implode( ', ', $changes[ $key ] ) );
+			}
+		}
+		if ( ! $changes['off'] && ! $changes['on'] && ! $changes['changed'] ) {
+			\WP_CLI::log( 'The settings in the file are the same as on this site.' );
+		}
+		if ( '' !== $changes['login'] ) {
+			\WP_CLI::log( 'Login address: ' . $changes['login'] );
+		}
+		if ( ! empty( $assoc_args['dry-run'] ) ) {
+			\WP_CLI::success( 'Dry run: nothing changed.' );
+			return;
+		}
+		\WP_CLI::confirm( 'Replace the HelloAdmin Guard settings of this site with the ones in ' . $file . '?', $assoc_args );
+		self::take_server( $assoc_args );
 		$result = ( new Settings_Apply( $this->features ) )->apply( $prepared['settings'], array( 'source' => 'cli' ) );
 		self::print_messages( $result );
 		update_option( Settings::OPTION, $result['settings'] );
