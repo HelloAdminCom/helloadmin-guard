@@ -126,6 +126,9 @@ class Settings {
 				$clean['skip'][ $id ] = true;
 			}
 			foreach ( $feature->fields() as $name => $field ) {
+				if ( isset( $field['type'] ) && 'info' === $field['type'] ) {
+					continue; // Text only, nothing to save.
+				}
 				$value = isset( $input['fields'][ $id ][ $name ] ) ? $input['fields'][ $id ][ $name ] : $field['default'];
 
 				$clean['fields'][ $id ][ $name ] = $feature->sanitize_field( $name, $value );

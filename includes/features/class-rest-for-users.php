@@ -252,14 +252,18 @@ class Rest_For_Users extends Feature {
 				$field['group']      = __( 'Keep open in the second mode', 'helloadmin-guard' );
 				$field['show_when']  = array( 'mode' => self::MODE_ALL );
 				$field['group_hint'] = array(
-					__( 'Plugins on this site that have REST API routes visitors or outside services may need. All other plugin routes close in the second mode; to open one of them, add it to the "Open for visitors" field below. To make the plugins found easier to manage, they are split into two kinds.', 'helloadmin-guard' ),
+					__( 'Plugins have been found on this site whose REST API routes (the addresses through which the site exchanges data with the browser and outside services) may be needed by visitors who are not logged in or by outside services. The other plugin routes close in the second mode – they are listed below, under "Will close in the second mode". If one of them is still needed for the site to work, add the address of its route from the brackets to the "Open for visitors" field.', 'helloadmin-guard' ),
+					__( 'To make it easier for you to set up access, the plugins found are split into two groups:', 'helloadmin-guard' ),
 					array( __( 'Ticked:', 'helloadmin-guard' ), __( 'visitors who are not logged in, or outside services, use these namespaces, so they stay open whole.', 'helloadmin-guard' ) ),
 					array( __( 'Unticked:', 'helloadmin-guard' ), __( 'by default the plugin made only some routes public. Only those routes stay open; if you need the rest, tick to open the whole namespace.', 'helloadmin-guard' ) ),
+					self::total_line( self::candidates() ),
 				);
+				$field['rows_more']  = 5;
 				$first               = false;
 			}
 			$fields[ self::field_name( $namespace ) ] = $field;
 		}
+		$fields['closes']    = self::closes_field();
 		$fields['keep_open'] = array(
 			'label'            => __( 'Open for visitors', 'helloadmin-guard' ),
 			'type'             => 'text',
@@ -323,8 +327,8 @@ class Rest_For_Users extends Feature {
 	 * (only the public ones), "open routes: 72 of 72" once it is ticked. Counts paths: a path with a public GET and a
 	 * closed POST counts as open (the POST still answers 401 in the second mode). The namespace root does not count.
 	 *
-	 * @param array{owner: string, public: int, total: int} $found  Entry from candidates().
-	 * @param bool                                          $ticked Count for the ticked box.
+	 * @param array{owner: string, public: int, total: int, offer: bool} $found  Entry from candidates().
+	 * @param bool                                                       $ticked Count for the ticked box.
 	 * @return string
 	 */
 	private static function open_count( array $found, $ticked ) {
@@ -334,6 +338,79 @@ class Rest_For_Users extends Feature {
 
 
 
+
+	/**
+	 * "In total: 5 plugins, 320 routes." for a list of namespaces: plugins counted by name (a namespace with no
+	 * known owner counts on its own), routes summed.
+	 *
+	 * @param array<string, array{owner: string, public: int, total: int, offer: bool}> $namespaces Namespaces.
+	 * @return array{0: string, 1: string} Bold label and text.
+	 */
+	private static function total_line( array $namespaces ) {
+		$names  = array();
+		$routes = 0;
+		foreach ( $namespaces as $namespace => $found ) {
+			$name    = self::short_name( $found['owner'] );
+			$names[] = '' !== $name ? $name : $namespace;
+			$routes += $found['total'];
+		}
+		$plugins = count( array_unique( $names ) );
+		return array(
+			__( 'In total:', 'helloadmin-guard' ),
+			sprintf(
+				/* translators: 1: number of plugins with the word, for example "5 plugins"; 2: number of routes with the word, for example "320 routes". */
+				__( '%1$s, %2$s.', 'helloadmin-guard' ),
+				/* translators: %d: number of plugins. */
+				sprintf( _n( '%d plugin', '%d plugins', $plugins, 'helloadmin-guard' ), $plugins ),
+				/* translators: %d: number of REST API routes. */
+				sprintf( _n( '%d route', '%d routes', $routes, 'helloadmin-guard' ), $routes )
+			),
+		);
+	}
+
+	/**
+	 * Text field under the boxes, for the second mode only: plugins whose routes all close for visitors, so the admin
+	 * sees them before saving, not after something stops working. Built from the same cached list as the boxes.
+	 *
+	 * @return array<string, mixed>
+	 */
+	private static function closes_field() {
+		$rows  = array();
+		$owner = null;
+		foreach ( self::closing() as $namespace => $found ) {
+			$name   = self::short_name( $found['owner'] );
+			$more   = '' !== $name && $owner === $name;
+			$owner  = $name;
+			$rows[] = array(
+				'strong' => $more ? '' : $name,
+				'label'  => $namespace,
+				/* translators: 1: number of routes closed for visitors, 2: number of all routes of the plugin namespace. */
+				'note'   => sprintf( __( 'closed routes: %1$d of %2$d', 'helloadmin-guard' ), $found['total'], $found['total'] ),
+				'more'   => $more,
+			);
+		}
+		$hint = array();
+		if ( $rows ) {
+			$hint = array(
+				__( 'Below are the plugins whose REST API routes all close for visitors who are not logged in. For logged-in users everything works as before, including the admin pages of these plugins.', 'helloadmin-guard' ),
+				sprintf(
+					/* translators: %s: address of a REST API namespace from the list below, for example /yoast/v1. */
+					__( 'If one of them is still needed by visitors who are not logged in (for example, for a form, a filter or a chat) or by an outside service, add the address of its route from the brackets to the "Open for visitors" field below, with a slash at the start: for example, %s.', 'helloadmin-guard' ),
+					'/' . $rows[0]['label']
+				),
+				self::total_line( self::closing() ),
+			);
+		}
+		return array(
+			'label'      => __( 'Will close in the second mode', 'helloadmin-guard' ),
+			'type'       => 'info',
+			'show_when'  => array( 'mode' => self::MODE_ALL ),
+			'group_hint' => $hint,
+			'rows'       => $rows,
+			'rows_more'  => 5,
+			'empty'      => __( 'No other plugin routes on this site: nothing else closes in the second mode.', 'helloadmin-guard' ),
+		);
+	}
 
 	/**
 	 * Option field of a namespace: open_ + letters and numbers, the rest as underscores.
@@ -349,11 +426,40 @@ class Rest_For_Users extends Feature {
 
 	/**
 	 * Plugin namespaces on this site that are offered to keep open: namespace => name of the plugin and how many
-	 * of its routes are open. Builds the REST server only when the cached list is out of date.
+	 * of its routes are open.
 	 *
-	 * @return array<string, array{owner: string, public: int, total: int}>
+	 * @return array<string, array{owner: string, public: int, total: int, offer: bool}>
 	 */
 	private static function candidates() {
+		return array_filter(
+			self::namespaces(),
+			static function ( $found ) {
+				return $found['offer'];
+			}
+		);
+	}
+
+	/**
+	 * Plugin namespaces whose routes all close in the second mode: not offered to keep open, at least one route.
+	 *
+	 * @return array<string, array{owner: string, public: int, total: int, offer: bool}>
+	 */
+	private static function closing() {
+		return array_filter(
+			self::namespaces(),
+			static function ( $found ) {
+				return ! $found['offer'] && $found['total'] > 0;
+			}
+		);
+	}
+
+	/**
+	 * Every plugin namespace on this site with its owner and route counts; 'offer' marks the ones offered to keep
+	 * open. Builds the REST server only when the cached list is out of date.
+	 *
+	 * @return array<string, array{owner: string, public: int, total: int, offer: bool}>
+	 */
+	private static function namespaces() {
 		static $found = null;
 		if ( null !== $found ) {
 			return $found;
@@ -361,23 +467,23 @@ class Rest_For_Users extends Feature {
 		// Loading every route is not free: kept for an hour, rebuilt when the plugins, the theme (child or parent) or
 		// the admin's language change: plugin names come in the admin's language (the same rule as the warnings of
 		// "Hide the REST API index").
-		$key    = 'helloadmin_guard_rest_open_' . md5( (string) wp_json_encode( array( get_option( 'active_plugins' ), get_site_option( 'active_sitewide_plugins' ), get_stylesheet(), get_template(), array_keys( (array) get_mu_plugins() ), HELLOADMIN_GUARD_VERSION, get_user_locale() ) ) );
+		$key    = 'helloadmin_guard_rest_list_' . md5( (string) wp_json_encode( array( get_option( 'active_plugins' ), get_site_option( 'active_sitewide_plugins' ), get_stylesheet(), get_template(), array_keys( (array) get_mu_plugins() ), HELLOADMIN_GUARD_VERSION, get_user_locale() ) ) );
 		$cached = get_transient( $key );
 		if ( is_array( $cached ) ) {
 			$found = $cached;
 			return $found;
 		}
-		$found = self::find_candidates();
+		$found = self::find_namespaces();
 		set_transient( $key, $found, HOUR_IN_SECONDS );
 		return $found;
 	}
 
 	/**
-	 * Builds the list for candidates().
+	 * Builds the list for namespaces().
 	 *
-	 * @return array<string, array{owner: string, public: int, total: int}>
+	 * @return array<string, array{owner: string, public: int, total: int, offer: bool}>
 	 */
-	private static function find_candidates() {
+	private static function find_namespaces() {
 		$found = array();
 		if ( ! function_exists( 'rest_get_server' ) ) {
 			return $found;
@@ -390,10 +496,10 @@ class Rest_For_Users extends Feature {
 			if ( in_array( $namespace, self::CORE, true ) || 'batch/v1' === $namespace ) {
 				continue;
 			}
-			$count = self::count_routes( $server, $namespace );
-			if ( isset( self::KNOWN[ strtolower( $namespace ) ] ) || $count['public'] > 0 ) {
-				$found[ $namespace ] = array( 'owner' => self::owner( $server, $namespace ) ) + $count;
-			}
+			$count               = self::count_routes( $server, $namespace );
+			$found[ $namespace ] = array( 'owner' => self::owner( $server, $namespace ) ) + $count + array(
+				'offer' => isset( self::KNOWN[ strtolower( $namespace ) ] ) || $count['public'] > 0,
+			);
 		}
 		$active = (array) get_option( 'active_plugins', array() );
 		if ( is_multisite() ) {
@@ -415,6 +521,7 @@ class Rest_For_Users extends Feature {
 					'owner'  => self::plugin_name( $active_folders[0] ),
 					'public' => 0,
 					'total'  => 0,
+					'offer'  => true,
 				);
 			}
 		}

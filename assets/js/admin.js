@@ -350,7 +350,7 @@ function hagScrollToTop( element, done ) {
 					more.classList.remove( 'is-open' );
 				}
 				help.setAttribute( 'aria-expanded', 'false' );
-				help.textContent = data.showText;
+				help.textContent = help.getAttribute( 'data-hag-show' ) || data.showText;
 			} );
 		}
 	}
@@ -581,7 +581,8 @@ function hagScrollToTop( element, done ) {
 		var open = ! more.classList.contains( 'is-open' );
 		more.classList.toggle( 'is-open', open );
 		button.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
-		button.textContent = open ? ( data.hideText || button.textContent ) : ( data.showText || button.textContent );
+		// A button may carry its own two texts (data-hag-show / data-hag-hide), for example "Full list".
+		button.textContent = open ? ( button.getAttribute( 'data-hag-hide' ) || data.hideText || button.textContent ) : ( button.getAttribute( 'data-hag-show' ) || data.showText || button.textContent );
 	} );
 }() );
 

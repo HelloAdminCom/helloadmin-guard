@@ -586,6 +586,11 @@ class Admin_Page {
 					esc_attr( (string) current( $args['show_when'] ) )
 				);
 			}
+			if ( isset( $args['type'] ) && 'info' === $args['type'] ) {
+				$in_group = false;
+				$this->render_info( $args, $field_id, $when );
+				continue;
+			}
 			if ( isset( $args['type'] ) && 'checkbox' === $args['type'] ) {
 				if ( ! empty( $args['group'] ) ) {
 					$in_group = true;
@@ -721,6 +726,80 @@ class Admin_Page {
 	}
 
 	/**
+	 * A field that only shows text: the label on the left, hint lines and a numbered list on the right.
+	 * 'rows' => list of array( 'strong' => name in bold, 'label' => text in brackets after it, 'note' => short note
+	 * after the row, 'more' => true for another row of the name above: it goes into the same list item).
+	 * 'empty' => line shown when there are no rows. 'rows_more' => N: only the first N list items show; a "Full list"
+	 * link under the list opens the rest. The link is printed only when something is hidden.
+	 *
+	 * @param array<string, mixed> $args     Field arguments.
+	 * @param string               $field_id HTML id of the field.
+	 * @param string               $when     Escaped show_when attributes, or ''.
+	 * @return void
+	 */
+	private function render_info( array $args, $field_id, $when ) {
+		printf(
+			'<dt class="hag-field-label" id="%1$s-label"%3$s>%2$s</dt><dd%3$s><div class="hag-info" role="group" aria-labelledby="%1$s-label">',
+			esc_attr( $field_id ),
+			esc_html( (string) $args['label'] ),
+			$when // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped by the caller.
+		);
+		foreach ( ! empty( $args['group_hint'] ) ? (array) $args['group_hint'] : array() as $line ) {
+			if ( is_array( $line ) && 2 === count( $line ) ) {
+				printf( '<p class="description"><strong>%s</strong> %s</p>', esc_html( (string) reset( $line ) ), esc_html( (string) end( $line ) ) );
+			} else {
+				printf( '<p class="description">%s</p>', esc_html( is_scalar( $line ) ? (string) $line : '' ) );
+			}
+		}
+		// One list item per name: the rows marked 'more' join the item above. Each row has the markup of a checkbox
+		// row without the box (name line, the note on the line under it), so both lists look the same.
+		$items = array();
+		foreach ( ! empty( $args['rows'] ) ? (array) $args['rows'] : array() as $row ) {
+			$row   = (array) $row;
+			$label = esc_html( isset( $row['label'] ) ? (string) $row['label'] : '' );
+			if ( ! empty( $row['strong'] ) ) {
+				$label = '<strong>' . esc_html( (string) $row['strong'] ) . '</strong> (' . $label . ')';
+			}
+			$more = ! empty( $row['more'] ) && $items;
+			$line = sprintf(
+				'<p class="%s"><span class="hag-info-name">%s</span>%s</p>',
+				$more ? 'hag-check-field hag-check-more' : 'hag-check-field',
+				$label,
+				! empty( $row['note'] ) ? ' <span class="hag-closes">' . esc_html( (string) $row['note'] ) . '</span>' : ''
+			);
+			if ( $more ) {
+				$items[ count( $items ) - 1 ] .= $line;
+			} else {
+				$items[] = $line;
+			}
+		}
+		if ( ! $items ) {
+			if ( ! empty( $args['empty'] ) ) {
+				printf( '<p class="description">%s</p>', esc_html( (string) $args['empty'] ) );
+			}
+			echo '</div></dd>';
+			return;
+		}
+		$shown = isset( $args['rows_more'] ) ? max( 1, (int) $args['rows_more'] ) : count( $items );
+		$parts = array( array_slice( $items, 0, $shown ), array_slice( $items, $shown ) );
+		echo '<ol class="hag-info-list">';
+		foreach ( $parts[0] as $item ) {
+			echo '<li>' . $item . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
+		}
+		echo '</ol>';
+		if ( $parts[1] ) {
+			// Without JavaScript the rest shows and the link is hidden.
+			printf( '<div class="hag-help-more" id="%s"><ol class="hag-info-list" start="%d">', esc_attr( $field_id . '-more' ), (int) $shown + 1 );
+			foreach ( $parts[1] as $item ) {
+				echo '<li>' . $item . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
+			}
+			echo '</ol></div>';
+			$this->print_full_list_link( $field_id . '-more' );
+		}
+		echo '</div></dd>';
+	}
+
+	/**
 	 * A row of checkboxes that starts at $first and goes on while the fields are checkboxes without their own group:
 	 * the 'group' text on the left, the boxes on the right. A hidden "0" goes before each box, so an unticked box is
 	 * saved as unticked and not replaced by its default.
@@ -734,9 +813,16 @@ class Admin_Page {
 		$id      = $feature->id();
 		$fields  = $feature->fields();
 		$started = false;
+		// 'rows_more' => N on the first field: only the first N names show (rows marked 'more' belong to the name
+		// above), a "Full list" link under the group opens the rest. Printed only when something is hidden.
+		$fold_at = 0;
+		$names   = 0;
+		$folded  = false;
+		$more_id = $html . '-' . str_replace( '_', '-', $first ) . '-more';
 		foreach ( $fields as $field => $args ) {
 			if ( $field === $first ) {
 				$started = true;
+				$fold_at = isset( $args['rows_more'] ) ? max( 1, (int) $args['rows_more'] ) : 0;
 				// 'show_when' => array( radio field => value ): the group shows only while that option is chosen (admin.js).
 				// Without JavaScript it stays visible.
 				$when = '';
@@ -771,6 +857,13 @@ class Admin_Page {
 			} elseif ( ! isset( $args['type'] ) || 'checkbox' !== $args['type'] || ! empty( $args['group'] ) ) {
 				break;
 			}
+			if ( empty( $args['more'] ) ) {
+				++$names;
+				if ( $fold_at && $names === $fold_at + 1 ) {
+					$folded = true;
+					printf( '<div class="hag-help-more" id="%s">', esc_attr( $more_id ) );
+				}
+			}
 			$name     = Settings::OPTION . '[fields][' . $id . '][' . $field . ']';
 			$field_id = $html . '-' . str_replace( '_', '-', $field );
 			$has_hint = ! empty( $args['description'] );
@@ -803,7 +896,27 @@ class Admin_Page {
 			}
 			echo '</p>';
 		}
+		if ( $folded ) {
+			// Without JavaScript the rest shows and the link is hidden.
+			echo '</div>';
+			$this->print_full_list_link( $more_id );
+		}
 		echo '</fieldset></dd>';
+	}
+
+	/**
+	 * The "Full list" / "Collapse the list" link under a folded list (admin.js swaps the texts).
+	 *
+	 * @param string $target HTML id of the folded part.
+	 * @return void
+	 */
+	private function print_full_list_link( $target ) {
+		printf(
+			'<p class="hag-info-toggle hide-if-no-js"><button type="button" class="button-link hag-help-toggle" aria-expanded="false" aria-controls="%1$s" data-hag-show="%2$s" data-hag-hide="%3$s">%2$s</button></p>',
+			esc_attr( $target ),
+			esc_attr__( 'Full list', 'helloadmin-guard' ),
+			esc_attr__( 'Collapse the list', 'helloadmin-guard' )
+		);
 	}
 
 	/**

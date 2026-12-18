@@ -112,6 +112,14 @@
 .hag-checks .description { margin: 0 0 6px; }
 .hag-check-field { margin: 0 0 4px; }
 .hag-found { font-size: 12px; color: #007017; }
+.hag-closes { font-size: 12px; color: #b32d2e; } /* Routes that close: red next to the green "open routes". */
+/* Text-only field (a numbered list under hint lines): the "Full list" link sits on its own line under the list. */
+.hag-info .description { margin: 0 0 6px; }
+.hag-info-list { margin: 6px 0 0 22px; padding: 0; list-style: decimal; }
+.hag-info-list li { margin: 0; padding: 0; }
+.hag-info-list li::marker { font-weight: 600; }
+.hag .hag-info-list .hag-check-field { display: flex; flex-direction: column; } /* Note under the name, as in the box rows. */
+.hag-info-toggle { margin: 0; }
 
 @media (max-width: 600px) {
 	.hag-explain { grid-template-columns: minmax(0, 1fr); gap: 2px 0; }
