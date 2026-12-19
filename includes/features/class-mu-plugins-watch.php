@@ -176,7 +176,7 @@ class Mu_Plugins_Watch extends Feature {
 	}
 
 	/**
-	 * Keeps only a valid e-mail address.
+	 * Keeps only valid e-mail addresses (up to Feature::MAX_EMAILS).
 	 *
 	 * @param string $field Field name.
 	 * @param mixed  $value Raw value.

@@ -94,7 +94,7 @@ class Disable_App_Passwords extends Feature {
 	 * @return int
 	 */
 	public function priority() {
-		return 50;
+		return 51;
 	}
 
 	/**

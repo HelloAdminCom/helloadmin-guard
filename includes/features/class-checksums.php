@@ -157,7 +157,7 @@ class Checksums extends Feature {
 	 * @return int
 	 */
 	public function priority() {
-		return 48;
+		return 49;
 	}
 
 	/**
@@ -170,7 +170,7 @@ class Checksums extends Feature {
 	}
 
 	/**
-	 * Keeps only a valid e-mail address.
+	 * Keeps only valid e-mail addresses (up to Feature::MAX_EMAILS).
 	 *
 	 * @param string $field Field name.
 	 * @param mixed  $value Raw value.

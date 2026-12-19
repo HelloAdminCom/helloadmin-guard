@@ -247,7 +247,8 @@ class Admin_Page {
 			}
 		}
 
-		$clean  = Settings::sanitize( $input, $on_tab );
+		$clean = Settings::sanitize( $input, $on_tab );
+		$this->report_emails( $input, $on_tab );
 		$stored = get_option( Settings::OPTION, array() );
 		$stored = is_array( $stored ) ? $stored : array();
 
@@ -263,6 +264,43 @@ class Admin_Page {
 			$clean['prefs'] = isset( $stored['prefs'] ) && is_array( $stored['prefs'] ) ? $stored['prefs'] : array();
 		}
 		return $this->apply_htaccess( $clean );
+	}
+
+	/**
+	 * Says which "Also send to" addresses of the form were not saved, so a field does not lose them in silence.
+	 *
+	 * @param array<string, mixed>   $input    Raw form data.
+	 * @param array<string, Feature> $features Settings of the saved tab.
+	 * @return void
+	 */
+	private function report_emails( array $input, array $features ) {
+		if ( ! function_exists( 'add_settings_error' ) ) {
+			return;
+		}
+		foreach ( $features as $id => $feature ) {
+			if ( ! isset( $feature->fields()['email'], $input['fields'][ $id ]['email'] ) ) {
+				continue;
+			}
+			$split = Feature::split_emails( $input['fields'][ $id ]['email'] );
+			if ( $split['bad'] ) {
+				add_settings_error(
+					Settings::OPTION,
+					'helloadmin_guard_email_' . $id,
+					/* translators: 1: setting title, 2: what was entered and refused, comma-separated. */
+					sprintf( __( 'Settings saved, but in "%1$s" these are not e-mail addresses and were not saved: %2$s. Separate the addresses with commas.', 'helloadmin-guard' ), $feature->title(), implode( ', ', $split['bad'] ) ),
+					'warning'
+				);
+			}
+			if ( $split['over'] ) {
+				add_settings_error(
+					Settings::OPTION,
+					'helloadmin_guard_email_over_' . $id,
+					/* translators: 1: setting title, 2: the most addresses, 3: addresses not saved, comma-separated. */
+					sprintf( __( 'Settings saved, but "%1$s" keeps up to %2$d addresses. Not saved: %3$s.', 'helloadmin-guard' ), $feature->title(), Feature::MAX_EMAILS, implode( ', ', $split['over'] ) ),
+					'warning'
+				);
+			}
+		}
 	}
 
 	/**

@@ -18,6 +18,11 @@ defined( 'ABSPATH' ) || exit;
 abstract class Feature {
 
 	/**
+	 * Most addresses in an "Also send to" field.
+	 */
+	const MAX_EMAILS = 5;
+
+	/**
 	 * Values of the extra fields: saved ones, or the ones being saved while the server rules are written.
 	 *
 	 * @var array<string, string>
@@ -244,7 +249,7 @@ abstract class Feature {
 				'label'       => __( 'Also send to', 'helloadmin-guard' ),
 				'type'        => 'text',
 				'default'     => '',
-				'description' => __( 'One more e-mail address besides the administration e-mail in Settings → General. Leave empty to use only that one.', 'helloadmin-guard' ),
+				'description' => __( 'More e-mail addresses besides the administration e-mail in Settings → General, separated by commas, up to 5. Leave empty to use only that one.', 'helloadmin-guard' ),
 			),
 		);
 	}
@@ -529,7 +534,7 @@ abstract class Feature {
 	 */
 	protected function send_alert_mail( $subject, array $lines, array $extra = array() ) {
 		$to = array( (string) get_option( 'admin_email' ) );
-		foreach ( array_merge( array( (string) $this->value( 'email' ) ), $extra ) as $address ) {
+		foreach ( array_merge( self::email_list( $this->value( 'email' ) ), $extra ) as $address ) {
 			if ( $address && is_email( $address ) && ! in_array( $address, $to, true ) ) {
 				$to[] = $address;
 			}
@@ -602,20 +607,71 @@ abstract class Feature {
 	}
 
 	/**
-	 * An e-mail address for the alerts, or empty. A value with spaces or control characters inside (a line break
-	 * that would smuggle a "Bcc:" header) is refused whole: sanitize_email() would only cut those characters out
-	 * and glue the rest into another, valid-looking address.
+	 * The e-mail addresses for the alerts ("Also send to"), as saved: "a@example.com, b@example.com", or empty.
 	 *
 	 * @param mixed $value Raw value.
 	 * @return string
 	 */
 	public static function clean_email( $value ) {
+		return implode( ', ', self::split_emails( $value )['good'] );
+	}
+
+	/**
+	 * Addresses of an "Also send to" value, for sending.
+	 *
+	 * @param mixed $value Saved value.
+	 * @return string[]
+	 */
+	public static function email_list( $value ) {
+		return self::split_emails( $value )['good'];
+	}
+
+	/**
+	 * Splits an "Also send to" value at commas (or semicolons): up to MAX_EMAILS valid addresses without repeats,
+	 * plus what was refused. A value with a control character anywhere (a line break that would smuggle a "Bcc:"
+	 * header) is refused whole. An address with a space inside is refused, not glued together: sanitize_email()
+	 * would only cut such characters out and make another, valid-looking address.
+	 *
+	 * @param mixed $value Raw value.
+	 * @return array{good: string[], bad: string[], over: string[]} bad: not an e-mail address; over: valid, but past
+	 *         the limit.
+	 */
+	public static function split_emails( $value ) {
 		$value = trim( is_scalar( $value ) ? (string) $value : '' );
-		if ( '' === $value || preg_match( '/[\s\x00-\x1F\x7F]/', $value ) ) {
-			return '';
+		$out   = array(
+			'good' => array(),
+			'bad'  => array(),
+			'over' => array(),
+		);
+		if ( '' === $value ) {
+			return $out;
 		}
-		$email = sanitize_email( $value );
-		return $email === $value && is_email( $email ) ? $email : '';
+		if ( preg_match( '/[\x00-\x1F\x7F]/', $value ) ) {
+			$out['bad'][] = trim( (string) preg_replace( '/[\x00-\x1F\x7F]+/', ' ', $value ) );
+			return $out;
+		}
+		$seen = array();
+		foreach ( (array) preg_split( '/[,;]/', $value ) as $part ) {
+			$part = trim( (string) $part );
+			if ( '' === $part ) {
+				continue;
+			}
+			$email = sanitize_email( $part );
+			if ( preg_match( '/\s/', $part ) || $email !== $part || ! is_email( $email ) ) {
+				$out['bad'][] = $part;
+				continue;
+			}
+			if ( isset( $seen[ strtolower( $email ) ] ) ) {
+				continue;
+			}
+			$seen[ strtolower( $email ) ] = true;
+			if ( count( $out['good'] ) >= self::MAX_EMAILS ) {
+				$out['over'][] = $email;
+				continue;
+			}
+			$out['good'][] = $email;
+		}
+		return $out;
 	}
 
 	/**

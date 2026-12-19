@@ -700,12 +700,8 @@ msgid "Also send to"
 msgstr "Также отправлять на"
 
 #: includes/class-feature.php:247
-msgid ""
-"One more e-mail address besides the administration e-mail in Settings → "
-"General. Leave empty to use only that one."
-msgstr ""
-"Ещё один адрес почты, кроме почты администратора в Настройки → Общие. "
-"Оставьте пустым, чтобы отправлять только туда."
+msgid "More e-mail addresses besides the administration e-mail in Settings → General, separated by commas, up to 5. Leave empty to use only that one."
+msgstr "Ещё адреса почты, кроме почты администратора в «Настройки → Общие», через запятую, до 5. Оставьте пустым, чтобы отправлять только туда."
 
 #. translators: %s: user name.
 #. translators: %s: login in bold.
@@ -4092,27 +4088,8 @@ msgstr ""
 "перестают находить форму входа."
 
 #: includes/features/class-login-url.php:79
-msgid ""
-"Bookmarks and saved passwords for the old login page stop working. If a "
-"plugin or app logs in through /wp-login.php directly, or another plugin also "
-"changes the login URL, it stops working. Visitors who are not logged in "
-"never get the new address: \"Log in\" links in the theme or widgets lead "
-"them to a 404 page. Only when anyone can register on the site does the "
-"registration link show it. If a page cache keeps pages of logged-in users "
-"(for example Cloudflare \"Cache Everything\" with an Edge TTL that ignores "
-"the headers of the site and no exception for the login cookie), the \"Log "
-"out\" link in the cached toolbar shows the new address to everyone."
-msgstr ""
-"Закладки и сохранённые пароли для старой страницы входа перестанут работать. "
-"Если какой-то плагин или приложение входит напрямую через /wp-login.php или "
-"другой плагин тоже меняет адрес входа, они перестанут работать. Посетители, "
-"которые не авторизовались, никогда не получают новый адрес: ссылки «Войти» в "
-"теме или виджетах ведут их на страницу 404. Только когда на сайте может "
-"зарегистрироваться любой, его покажет ссылка на регистрацию. Если кэш "
-"страниц хранит страницы авторизованных пользователей (например, Cloudflare "
-"«Cache Everything» с Edge TTL, который игнорирует заголовки сайта, и без "
-"исключения для cookie входа), ссылка «Выйти» в закэшированной панели покажет "
-"новый адрес всем."
+msgid "Bookmarks and saved passwords for the old login page stop working. If a plugin or app logs in through /wp-login.php directly, or another plugin also changes the login URL, it stops working. Visitors who are not logged in never get the new address: \"Log in\" links in the theme or widgets lead them to a 404 page. If \"Anyone can register\" is ticked in Settings → General, the registration link leads to the new login address, so any visitor can see it. If a page cache keeps pages of logged-in users (for example Cloudflare \"Cache Everything\" with an Edge TTL that ignores the headers of the site and no exception for the login cookie), the \"Log out\" link in the cached toolbar shows the new address to everyone."
+msgstr "Закладки и сохранённые пароли для старой страницы входа перестанут работать. Если какой-то плагин или приложение входит напрямую через /wp-login.php или другой плагин тоже меняет адрес входа, они перестанут работать. Посетители, которые не авторизовались, никогда не получают новый адрес: ссылки «Войти» в теме или виджетах ведут их на страницу 404. Если в «Настройки → Общие» отмечено «Любой может зарегистрироваться», ссылка на регистрацию ведёт на новый адрес входа, и его увидит любой посетитель. Если кэш страниц хранит страницы авторизованных пользователей (например, Cloudflare «Cache Everything» с Edge TTL, который игнорирует заголовки сайта, и без исключения для cookie входа), ссылка «Выйти» в закэшированной панели покажет новый адрес всем."
 
 #: includes/features/class-login-url.php:86
 msgid ""
@@ -5646,12 +5623,12 @@ msgstr "Страницы авторов для посетителей"
 
 #: includes/features/class-user-enumeration.php:115
 msgid "Keep them (recommended if the blog has several authors)"
-msgstr "Оставить (рекомендуем, если у блога несколько авторов)"
+msgstr "Оставить (рекомендуется, если у блога несколько авторов)"
 
 #: includes/features/class-user-enumeration.php:116
 msgid "Redirect to the blog page (recommended if the blog has one author)"
 msgstr ""
-"Перенаправлять на страницу блога (рекомендуем, если у блога один автор)"
+"Перенаправлять на страницу блога (рекомендуется, если у блога один автор)"
 
 #: includes/features/class-user-enumeration.php:117
 msgid "Answer \"not found\""
@@ -5743,3 +5720,15 @@ msgstr "<strong>Ошибка:</strong> неверное имя пользова�
 #: includes/features/class-user-enumeration.php:512
 msgid "Sorry, you are not allowed to list users."
 msgstr "Извините, вам не разрешено просматривать список пользователей."
+
+#. translators: 1: setting title, 2: what was entered and refused, comma-separated.
+#: includes/class-admin-page.php
+#, php-format
+msgid "Settings saved, but in \"%1$s\" these are not e-mail addresses and were not saved: %2$s. Separate the addresses with commas."
+msgstr "Настройки сохранены, но в «%1$s» это не адреса почты, и они не сохранены: %2$s. Разделяйте адреса запятыми."
+
+#. translators: 1: setting title, 2: the most addresses, 3: addresses not saved, comma-separated.
+#: includes/class-admin-page.php
+#, php-format
+msgid "Settings saved, but \"%1$s\" keeps up to %2$d addresses. Not saved: %3$s."
+msgstr "Настройки сохранены, но «%1$s» хранит до %2$d адресов. Не сохранены: %3$s."

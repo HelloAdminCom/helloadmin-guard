@@ -119,7 +119,7 @@ class Outgoing extends Feature {
 	 * @return int
 	 */
 	public function priority() {
-		return 49;
+		return 50;
 	}
 
 	/**

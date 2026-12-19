@@ -406,10 +406,7 @@ final class Plugin {
 		$extra = array();
 		foreach ( $this->features as $id => $feature ) {
 			if ( $feature->is_alert() && $this->settings->is_enabled( $id ) ) {
-				$address = (string) $feature->value( 'email' );
-				if ( '' !== $address && is_email( $address ) ) {
-					$extra[] = $address;
-				}
+				$extra = array_merge( $extra, Feature::email_list( $feature->value( 'email' ) ) );
 			}
 		}
 		return array_values( array_unique( $extra ) );
