@@ -568,7 +568,8 @@ abstract class Feature {
 	 * name shown before the label, which then goes in brackets.
 	 * A checkbox saves '1' or '0'. Checkboxes that follow each other are shown as one group under 'group' of the first.
 	 * A radio field also has 'options' => array( value => label ) and saves the chosen value.
-	 * A text or radio field may have 'show_when' too: it shows only while that option of the other radio is chosen.
+	 * A text or radio field may have 'show_when' too: it shows only while that option of the other radio is chosen,
+	 * or, for a checkbox field, while that box is ticked (value '1').
 	 *
 	 * @return array<string, array<string, mixed>>
 	 */

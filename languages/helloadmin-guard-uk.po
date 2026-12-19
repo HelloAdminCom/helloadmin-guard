@@ -3961,18 +3961,12 @@ msgstr ""
 "увійти з нового пристрою без скидання пароля."
 
 #: includes/features/class-limit-login.php:183
-msgid "Strict mode: failed logins from all addresses"
-msgstr "Суворий режим: невдалі входи з усіх адрес"
+msgid "Threshold"
+msgstr "Поріг"
 
 #: includes/features/class-limit-login.php:186
-msgid ""
-"How many failed logins from all addresses together start the strict mode: 20 "
-"to 1000. They are counted over the lockout time set above, and new devices "
-"are then kept out for that same time."
-msgstr ""
-"Скільки невдалих входів з усіх адрес разом вмикає суворий режим: від 20 до "
-"1000. Вони рахуються за час блокування, заданий вище, і на цей самий час "
-"нові пристрої не пускаються."
+msgid "Failed logins from all addresses: set how many failed logins from all addresses together, 20 to 1000. They are counted over the lockout time set above, and new devices are then kept out for that same time."
+msgstr "Кількість невдалих входів з усіх адрес: у полі можна задати кількість невдалих входів з усіх адрес разом, від 20 до 1000. Вони рахуються за час блокування, заданий вище, і на цей самий час нові пристрої не пускаються."
 
 #. translators: %s: IP address.
 #: includes/features/class-limit-login.php:290
@@ -5357,14 +5351,8 @@ msgstr ""
 "для підбору вже не годиться."
 
 #: includes/features/class-risky-logins.php:69
-msgid ""
-"People who log in with their login have to use their e-mail address instead; "
-"tell them first. Shop and membership login forms that call WordPress accept "
-"the e-mail address too. Application passwords and WP-CLI are not affected."
-msgstr ""
-"Ті, хто входить за логіном, мають вводити адресу пошти; попередьте їх "
-"заздалегідь. Форми входу магазинів і клубів, які викликають WordPress, теж "
-"приймають адресу пошти. Паролів застосунків і WP-CLI це не стосується."
+msgid "Users who log in with their username will have to enter their e-mail address instead. Shop and membership login forms that call WordPress accept the e-mail address too. Application passwords and WP-CLI are not affected."
+msgstr "Користувачам, які входять на сайт за іменем користувача, доведеться вводити адресу електронної пошти. Форми входу магазинів і клубів, які викликають WordPress, теж приймають адресу пошти. Паролів застосунків і WP-CLI це не стосується."
 
 #: includes/features/class-risky-logins.php:76
 msgid ""
@@ -5416,7 +5404,7 @@ msgid ""
 "address instead of the username (login)."
 msgstr ""
 "Увімкнути це налаштування. У такому разі у формі входу на сайт замість імені "
-"користувача (логіна) слід використовувати адресу пошти."
+"користувача (логіна) слід використовувати адресу електронної пошти."
 
 #: includes/features/class-risky-logins.php:336
 msgid ""

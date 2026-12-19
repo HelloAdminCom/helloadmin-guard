@@ -180,10 +180,11 @@ class Limit_Login extends Feature {
 				'description' => __( 'Not for sites where customers or members log in: during an attack they could not log in from a new device without a password reset.', 'helloadmin-guard' ),
 			),
 			'strict_attempts' => array(
-				'label'       => __( 'Strict mode: failed logins from all addresses', 'helloadmin-guard' ),
+				'label'       => __( 'Threshold', 'helloadmin-guard' ),
 				'type'        => 'text',
 				'default'     => '50',
-				'description' => __( 'How many failed logins from all addresses together start the strict mode: 20 to 1000. They are counted over the lockout time set above, and new devices are then kept out for that same time.', 'helloadmin-guard' ),
+				'show_when'   => array( 'strict' => '1' ),
+				'description' => __( 'Failed logins from all addresses: set how many failed logins from all addresses together, 20 to 1000. They are counted over the lockout time set above, and new devices are then kept out for that same time.', 'helloadmin-guard' ),
 			),
 		);
 	}

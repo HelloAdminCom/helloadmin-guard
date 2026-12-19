@@ -57,16 +57,17 @@ class Risky_Logins extends Feature {
 	public function what() {
 		$text = __( 'Bots that guess passwords start with the logins "admin" and "administrator", the site name and the domain.', 'helloadmin-guard' );
 		if ( self::found() ) {
-			$text .= ' ' . __( 'The table above lists administrators whose usernames (logins) are best renamed.', 'helloadmin-guard' );
+			// What the setting does is in the list of the two ways above the table (ways_html()).
+			return $text . ' ' . __( 'The table above lists administrators whose usernames (logins) are best renamed.', 'helloadmin-guard' );
 		}
-		return $text . ' ' . __( 'With this setting on, the login form, XML-RPC and the REST API accept the e-mail address and no longer the login, so a login that shows on the site or in a leak is of no use for guessing.', 'helloadmin-guard' );
+		return $text . ' ' . self::email_only_text();
 	}
 
 	/**
 	 * {@inheritDoc}
 	 */
 	public function may_break() {
-		return __( 'People who log in with their login have to use their e-mail address instead; tell them first. Shop and membership login forms that call WordPress accept the e-mail address too. Application passwords and WP-CLI are not affected.', 'helloadmin-guard' );
+		return __( 'Users who log in with their username will have to enter their e-mail address instead. Shop and membership login forms that call WordPress accept the e-mail address too. Application passwords and WP-CLI are not affected.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -324,6 +325,15 @@ class Risky_Logins extends Feature {
 	}
 
 	/**
+	 * What the setting does: in the card description, or in the first of the two ways when the table is shown.
+	 *
+	 * @return string
+	 */
+	private static function email_only_text() {
+		return __( 'With this setting on, the login form, XML-RPC and the REST API accept the e-mail address and no longer the login, so a login that shows on the site or in a leak is of no use for guessing.', 'helloadmin-guard' );
+	}
+
+	/**
 	 * The two ways out above the card table: the switch, or renaming.
 	 *
 	 * @return string HTML.
@@ -332,7 +342,7 @@ class Risky_Logins extends Feature {
 		return sprintf(
 			'<p>%1$s</p><ol><li>%2$s</li><li>%3$s</li></ol>',
 			esc_html__( 'Logins that are used everywhere can be dealt with in two ways:', 'helloadmin-guard' ),
-			esc_html__( 'Turn this setting on. Then the login form of the site takes the e-mail address instead of the username (login).', 'helloadmin-guard' ),
+			esc_html__( 'Turn this setting on. Then the login form of the site takes the e-mail address instead of the username (login).', 'helloadmin-guard' ) . ' ' . esc_html( self::email_only_text() ),
 			esc_html__( 'Rename the user. If you rename the user you are logged in as, you stay logged in in this browser and are logged out in the others.', 'helloadmin-guard' )
 		);
 	}
