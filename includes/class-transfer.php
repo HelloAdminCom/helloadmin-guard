@@ -387,10 +387,17 @@ class Transfer {
 		update_option( Settings::OPTION, $prepared['settings'] );
 		Status::forget();
 		$messages = array();
+		$failed   = false;
 		foreach ( get_settings_errors( Settings::OPTION ) as $error ) {
 			$messages[] = array( 'updated' === $error['type'] ? 'success' : (string) $error['type'], (string) $error['message'] );
+			$failed     = $failed || 'error' === $error['type'];
 		}
-		array_unshift( $messages, array( 'success', __( 'Settings imported.', 'helloadmin-guard' ) ) );
+		array_unshift(
+			$messages,
+			$failed
+				? array( 'warning', __( 'Settings imported, but not all of them could be applied: see the error below.', 'helloadmin-guard' ) )
+				: array( 'success', __( 'Settings imported.', 'helloadmin-guard' ) )
+		);
 		if ( ! empty( $prepared['login_off'] ) ) {
 			$messages[] = array( 'warning', __( 'The file has "Change the default login address" on, but the login address field was empty, so it stays off. Turn it on on the General tab with an address for this site.', 'helloadmin-guard' ) );
 		} elseif ( ! empty( $prepared['settings']['enabled']['login_url'] ) && isset( $prepared['slug'] ) ) {

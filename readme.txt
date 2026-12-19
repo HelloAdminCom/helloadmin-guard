@@ -120,7 +120,7 @@ Two known conflicts: SiteGuard WP Plugin moves the login page itself by default 
 
 = Is there a command line? =
 
-Yes: wp helloadmin-guard status, check, enable, disable, sync, emergency (log out everyone), unlock <ip> (end a login lockout, --all for every address and the strict mode lock), pause and resume, export and import (--with-login, --slug, --login-from-file, --skip-login). The custom login URL needs its address: wp helloadmin-guard enable login_url --slug=your-address. WP-CLI cannot see which web server runs the site, so the plugin remembers it from your admin visits; on a site whose admin area was never opened, add --server=apache or --server=nginx.
+Yes: wp helloadmin-guard status, check, enable, disable, sync, emergency (log out everyone), unlock <ip> (end a login lockout, --all for every address and the strict mode lock), pause and resume, export and import (--with-login, --slug, --login-from-file, --skip-login, --dry-run). The custom login URL needs its address: wp helloadmin-guard enable login_url --slug=your-address. WP-CLI cannot see which web server runs the site, so the plugin remembers it from your admin visits; on a site whose admin area was never opened, add --server=apache or --server=nginx. On a site with an object cache (Redis, Memcached), unlock --all cannot see the lockouts of single addresses: end them one by one with unlock <ip>.
 
 = Does it work on multisite? =
 

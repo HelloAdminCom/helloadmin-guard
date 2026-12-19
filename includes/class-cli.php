@@ -537,12 +537,21 @@ class Cli {
 		self::print_messages( $result );
 		update_option( Settings::OPTION, $result['settings'] );
 		Status::forget();
-		\WP_CLI::success( 'Settings imported. On: ' . implode( ', ', array_keys( array_filter( (array) $result['settings']['enabled'] ) ) ) . '.' );
+		$failed = false;
+		foreach ( (array) $result['messages'] as $message ) {
+			$failed = $failed || 'error' === $message['type'];
+		}
 		if ( $prepared['login_off'] ) {
 			\WP_CLI::warning( 'The file has login_url on, but it stays off here (--skip-login or an empty --slug): wp helloadmin-guard enable login_url --slug=<address>.' );
 		} elseif ( ! empty( $result['settings']['enabled']['login_url'] ) ) {
 			\WP_CLI::log( 'Log in at ' . home_url( '/' . $prepared['slug'] . '/' ) . ' from now on.' );
 		}
+		$on = 'On: ' . implode( ', ', array_keys( array_filter( (array) $result['settings']['enabled'] ) ) ) . '.';
+		if ( $failed ) {
+			// Saved either way (Settings_Apply rolled back what it could not apply); exit code 1 for scripts.
+			\WP_CLI::error( 'Settings imported, but the server rules were not written (see the error above): the settings that need them stay off. ' . $on );
+		}
+		\WP_CLI::success( 'Settings imported. ' . $on );
 	}
 
 	/**
