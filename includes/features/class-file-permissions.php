@@ -13,8 +13,9 @@ use HelloAdmin\Guard\Settings;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Looks at the permissions of the files and folders that matter (wp-config.php, .htaccess, index.php, the site
- * root, wp-content, uploads, plugins, themes) and finds two things:
+ * Looks at the permissions of the files and folders that matter (wp-config.php, .htaccess, the PHP files in the
+ * site root, the site root, wp-admin, wp-includes, wp-content, uploads, plugins, mu-plugins, themes, and the folder
+ * of every plugin and theme, one level only) and finds two things:
  *
  * - "write": anyone on the server may change it (the last digit is 2, 3, 6 or 7, like 777 or 666). On shared
  *   hosting that means other accounts of the same server, and a hacked neighbour site can write into yours;
@@ -38,6 +39,16 @@ class File_Permissions extends Feature {
 	const CHECKED_OPTION = 'helloadmin_guard_file_permissions_checked';
 
 	/**
+	 * Most paths taken from one folder (root PHP files, plugin folders, theme folders): keeps the hourly check small.
+	 */
+	const MAX_LISTED = 300;
+
+	/**
+	 * From this many problems on, one line above the list says the permissions look wrong across the whole site.
+	 */
+	const MANY = 5;
+
+	/**
 	 * {@inheritDoc}
 	 */
 	public function id() {
@@ -48,14 +59,14 @@ class File_Permissions extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function title() {
-		return __( 'E-mail me about unsafe file permissions', 'helloadmin-guard' );
+		return __( 'E-mail me about unsafe file and folder permissions', 'helloadmin-guard' );
 	}
 
 	/**
 	 * {@inheritDoc}
 	 */
 	public function what() {
-		return __( 'Checks the permissions of wp-config.php, .htaccess, index.php, the site root and the wp-content, uploads, plugins and themes folders. Unsafe ones are listed on this card with the value to set: files and folders anyone on the server may change, and wp-config.php with the database password that anyone on the server may read. On shared hosting "anyone" means the other accounts of the same server too. When you turn this on, the administration address (Settings → General) gets one e-mail with the problems found right now, and later an e-mail each time a new one shows up.', 'helloadmin-guard' );
+		return __( 'Checks the permissions of wp-config.php, .htaccess, the PHP files in the site root, the site root and the wp-admin, wp-includes, wp-content, uploads, plugins, mu-plugins and themes folders, and the folder of every plugin and theme (one level, not every file inside). Unsafe ones are listed on this card with the value to set: files and folders anyone on the server may change, and wp-config.php with the database password that anyone on the server may read. On shared hosting "anyone" means the other accounts of the same server too. When you turn this on, the administration address (Settings → General) gets one e-mail with the problems found right now, and later an e-mail each time a new one shows up.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -136,8 +147,9 @@ class File_Permissions extends Feature {
 		if ( self::on_windows() ) {
 			return array( __( 'This server runs Windows: file permissions work differently there and are not checked.', 'helloadmin-guard' ) );
 		}
-		$lines = array();
-		foreach ( self::found() as $item ) {
+		$found = self::found();
+		$lines = count( $found ) >= self::MANY ? array( esc_html( self::many_text() ) ) : array();
+		foreach ( $found as $item ) {
 			$lines[] = self::describe( $item );
 		}
 		return $lines;
@@ -220,15 +232,27 @@ class File_Permissions extends Feature {
 		// WordPress reads wp-config.php from its own folder or the one above it.
 		$config = is_file( $abspath . 'wp-config.php' ) ? $abspath . 'wp-config.php' : dirname( $abspath ) . '/wp-config.php';
 		$paths  = array(
-			$config             => 'config',
-			$root . '.htaccess' => 'file',
-			$root . 'index.php' => 'file',
-			$root               => 'dir',
-			$content            => 'dir',
+			$config                   => 'config',
+			$root . '.htaccess'       => 'file',
+			$root . 'index.php'       => 'file',
+			$root                     => 'dir',
+			$content                  => 'dir',
 			trailingslashit( wp_normalize_path( (string) $uploads['basedir'] ) ) => 'dir',
 			trailingslashit( wp_normalize_path( WP_PLUGIN_DIR ) ) => 'dir',
 			trailingslashit( wp_normalize_path( get_theme_root() ) ) => 'dir',
+			trailingslashit( wp_normalize_path( WPMU_PLUGIN_DIR ) ) => 'dir',
+			$abspath . 'wp-admin/'    => 'dir',
+			$abspath . 'wp-includes/' => 'dir',
 		);
+		// The PHP files in the site root (and in the WordPress folder when it lives in a subfolder), and the folder of
+		// every plugin and theme, one level only: a folder uploaded by FTP with 777 shows up, the check stays small.
+		$more   = array_merge(
+			self::list_paths( $root . '*.php', 'file' ),
+			$abspath !== $root ? self::list_paths( $abspath . '*.php', 'file' ) : array(),
+			self::list_paths( trailingslashit( wp_normalize_path( WP_PLUGIN_DIR ) ) . '*', 'dir' ),
+			self::list_paths( trailingslashit( wp_normalize_path( get_theme_root() ) ) . '*', 'dir' )
+		);
+		$paths += $more;
 		foreach ( $paths as $path => $type ) {
 			$path  = (string) $path;
 			$perms = file_exists( $path ) ? fileperms( $path ) : false;
@@ -254,6 +278,27 @@ class File_Permissions extends Feature {
 			}
 		}
 		return $found;
+	}
+
+	/**
+	 * Files or folders matching a pattern, at most MAX_LISTED of them, as path => type (folders with a trailing slash).
+	 *
+	 * @param string $pattern glob() pattern.
+	 * @param string $type    'file' or 'dir'.
+	 * @return array<string, string>
+	 */
+	private static function list_paths( $pattern, $type ) {
+		$list = glob( $pattern, 'dir' === $type ? GLOB_ONLYDIR : 0 );
+		$out  = array();
+		foreach ( is_array( $list ) ? array_slice( $list, 0, self::MAX_LISTED ) : array() as $path ) {
+			$path = wp_normalize_path( (string) $path );
+			if ( 'dir' === $type ) {
+				$out[ trailingslashit( $path ) ] = 'dir';
+			} elseif ( is_file( $path ) ) {
+				$out[ $path ] = 'file';
+			}
+		}
+		return $out;
 	}
 
 	/**
@@ -320,6 +365,15 @@ class File_Permissions extends Feature {
 	}
 
 	/**
+	 * The line above a long list: one request to the hosting instead of a command per path.
+	 *
+	 * @return string Plain text.
+	 */
+	private static function many_text() {
+		return __( 'Permissions look wrong across the whole site: ask the hosting to set 755 for folders and 644 for files, except wp-config.php.', 'helloadmin-guard' );
+	}
+
+	/**
 	 * One finding as a line: what is wrong and what to set.
 	 *
 	 * @param array{path: string, kind: string, mode: string, set: string} $item Finding.
@@ -355,6 +409,10 @@ class File_Permissions extends Feature {
 			$lines = array( sprintf( __( 'On the site %1$s, the file permissions changed (%2$s).', 'helloadmin-guard' ), $site, $when ), '' );
 		}
 		if ( $items ) {
+			if ( count( $items ) >= self::MANY ) {
+				$lines[] = self::many_text();
+				$lines[] = '';
+			}
 			$lines[] = __( 'Unsafe permissions:', 'helloadmin-guard' );
 			$n       = 0;
 			foreach ( $items as $item ) {
