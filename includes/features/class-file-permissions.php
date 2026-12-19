@@ -302,6 +302,22 @@ class File_Permissions extends Feature {
 	}
 
 	/**
+	 * Whether PHP runs as the owner of the site root: only then the commands with 755 and 644 are safe to give.
+	 *
+	 * @return bool
+	 */
+	private static function root_owned() {
+		static $owned = null;
+		if ( null === $owned ) {
+			if ( ! function_exists( 'get_home_path' ) ) {
+				require_once ABSPATH . 'wp-admin/includes/file.php';
+			}
+			$owned = self::php_owns( (string) get_home_path() );
+		}
+		return $owned;
+	}
+
+	/**
 	 * Value to set for wp-config.php: 600 when PHP runs as its owner, 640 otherwise (the web server reads it through
 	 * the group).
 	 *
@@ -377,7 +393,7 @@ class File_Permissions extends Feature {
 		$root    = trailingslashit( wp_normalize_path( (string) get_home_path() ) );
 		$abspath = trailingslashit( wp_normalize_path( ABSPATH ) );
 		$config  = is_file( $abspath . 'wp-config.php' ) ? $abspath . 'wp-config.php' : dirname( $abspath ) . '/wp-config.php';
-		if ( ! self::php_owns( $root ) ) {
+		if ( ! self::root_owned() ) {
 			// PHP runs as another user than the owner of the files (or that cannot be told): 755 and 644 would keep it
 			// from writing uploads and updates, so the values are the hosting's call.
 			return array( __( 'Permissions look wrong across the whole site. PHP on this server runs as another user than the owner of the files, so the right values depend on the hosting: ask the hosting support to fix them.', 'helloadmin-guard' ) );
@@ -423,6 +439,10 @@ class File_Permissions extends Feature {
 			? sprintf( __( 'permissions %s: anyone on the server may change it.', 'helloadmin-guard' ), $item['mode'] )
 			/* translators: %s: permissions, for example 644. */
 			: sprintf( __( 'permissions %s: anyone on the server may read the database password in it.', 'helloadmin-guard' ), $item['mode'] );
+		if ( ! self::root_owned() ) {
+			// PHP runs as another user than the owner of the files: a stricter value could stop uploads and updates.
+			return $path . ' – ' . esc_html( $why ) . ' ' . esc_html__( 'Ask the hosting support which value it needs: PHP on this server runs as another user than the owner of the files.', 'helloadmin-guard' );
+		}
 		/* translators: 1: permissions to set, for example 600; 2: command; 3: permissions to set again (file manager). */
 		$fix = sprintf( __( 'Set %1$s: over SSH %2$s, or in the hosting file manager: the file or folder → Permissions → %3$s.', 'helloadmin-guard' ), $item['set'], 'chmod ' . $item['set'] . ' ' . ltrim( $item['path'], '/' ), $item['set'] );
 		return $path . ' – ' . esc_html( $why ) . ' ' . esc_html( $fix );

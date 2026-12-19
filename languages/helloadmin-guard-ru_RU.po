@@ -5736,3 +5736,7 @@ msgstr[2] "И ещё %d предупреждений – откройте «По
 #: includes/features/class-file-permissions.php
 msgid "Permissions look wrong across the whole site. PHP on this server runs as another user than the owner of the files, so the right values depend on the hosting: ask the hosting support to fix them."
 msgstr "Похоже, права неверны по всему сайту. PHP на этом сервере работает не от владельца файлов, поэтому нужные права зависят от настроек хостинга: обратитесь для решения проблемы в службу поддержки хостинга."
+
+#: includes/features/class-file-permissions.php
+msgid "Ask the hosting support which value it needs: PHP on this server runs as another user than the owner of the files."
+msgstr "Спросите в службе поддержки хостинга, какое значение нужно: PHP на этом сервере работает не от владельца файлов."
