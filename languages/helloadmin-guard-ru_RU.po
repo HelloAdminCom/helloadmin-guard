@@ -5717,5 +5717,22 @@ msgid "Settings saved, but \"%1$s\" keeps up to %2$d addresses. Not saved: %3$s.
 msgstr "Настройки сохранены, но «%1$s» хранит до %2$d адресов. Не сохранены: %3$s."
 
 #: includes/features/class-file-permissions.php
-msgid "Permissions look wrong across the whole site: ask the hosting to set 755 for folders and 644 for files, except wp-config.php."
-msgstr "Похоже, права неверны по всему сайту: попросите хостинг выставить 755 для папок и 644 для файлов, кроме wp-config.php."
+msgid "Permissions look wrong across the whole site. To fix them all at once, run these commands over SSH in the site root:"
+msgstr "Похоже, права неверны по всему сайту. Чтобы исправить всё сразу, выполните через SSH в корне сайта команды:"
+
+#: includes/features/class-file-permissions.php
+msgid "If your hosting plan has no SSH, ask the hosting support to fix it."
+msgstr "Если в вашем тарифном плане нет SSH, обратитесь для решения проблемы в службу поддержки хостинга."
+
+#. translators: %d: number of warnings not shown on the closed card.
+#: includes/class-admin-page.php
+#, php-format
+msgid "And %d more warning: open Details."
+msgid_plural "And %d more warnings: open Details."
+msgstr[0] "И ещё %d предупреждение – откройте «Подробнее»."
+msgstr[1] "И ещё %d предупреждения – откройте «Подробнее»."
+msgstr[2] "И ещё %d предупреждений – откройте «Подробнее»."
+
+#: includes/features/class-file-permissions.php
+msgid "Permissions look wrong across the whole site. PHP on this server runs as another user than the owner of the files, so the right values depend on the hosting: ask the hosting support to fix them."
+msgstr "Похоже, права неверны по всему сайту. PHP на этом сервере работает не от владельца файлов, поэтому нужные права зависят от настроек хостинга: обратитесь для решения проблемы в службу поддержки хостинга."

@@ -18,6 +18,11 @@ class Admin_Page {
 	const GROUP = 'helloadmin_guard';
 
 	/**
+	 * Warnings shown on a closed card; "Details" opens the rest.
+	 */
+	const WARNINGS_SHOWN = 5;
+
+	/**
 	 * Stored settings.
 	 *
 	 * @var Settings
@@ -571,9 +576,27 @@ class Admin_Page {
 			printf( '<p class="hag-note">%s</p>', esc_html( $note ) );
 		}
 		$feature->render_head();
-		foreach ( $feature->warnings() as $warning ) {
-			// Warnings may put names in bold; any other markup is removed.
-			printf( '<p class="hag-warning">%s</p>', wp_kses( $warning, array( 'strong' => array() ) ) );
+		$warnings = $feature->warnings();
+		foreach ( array_values( $warnings ) as $n => $warning ) {
+			// Warnings may put names in bold, commands in code and break lines; any other markup is removed. A closed
+			// card shows the first WARNINGS_SHOWN, "Details" opens the rest.
+			printf(
+				'<p class="hag-warning%s">%s</p>',
+				$n >= self::WARNINGS_SHOWN ? ' hag-warning-rest' : '',
+				wp_kses(
+					$warning,
+					array(
+						'strong' => array(),
+						'code'   => array(),
+						'br'     => array(),
+					)
+				)
+			);
+		}
+		if ( count( $warnings ) > self::WARNINGS_SHOWN ) {
+			$rest = count( $warnings ) - self::WARNINGS_SHOWN;
+			/* translators: %d: number of warnings not shown on the closed card. */
+			printf( '<p class="hag-warning-count">%s</p>', esc_html( sprintf( _n( 'And %d more warning: open Details.', 'And %d more warnings: open Details.', $rest, 'helloadmin-guard' ), $rest ) ) );
 		}
 		// The short view shows the first sentence of the description; the full one stays in the texts below.
 		printf( '<p class="hag-lead">%s</p>', esc_html( self::lead( $feature->what() ) ) );

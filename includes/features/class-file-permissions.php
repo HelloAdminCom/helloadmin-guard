@@ -148,7 +148,7 @@ class File_Permissions extends Feature {
 			return array( __( 'This server runs Windows: file permissions work differently there and are not checked.', 'helloadmin-guard' ) );
 		}
 		$found = self::found();
-		$lines = count( $found ) >= self::MANY ? array( esc_html( self::many_text() ) ) : array();
+		$lines = count( $found ) >= self::MANY ? array( self::many_html() ) : array();
 		foreach ( $found as $item ) {
 			$lines[] = self::describe( $item );
 		}
@@ -365,12 +365,49 @@ class File_Permissions extends Feature {
 	}
 
 	/**
-	 * The line above a long list: one request to the hosting instead of a command per path.
+	 * The text above a long list: the whole site fixed in one go instead of a command per path. Lines: the lead, the
+	 * three commands, the way without SSH; or one line asking the hosting when PHP does not run as the owner.
 	 *
-	 * @return string Plain text.
+	 * @return string[] Plain text.
 	 */
-	private static function many_text() {
-		return __( 'Permissions look wrong across the whole site: ask the hosting to set 755 for folders and 644 for files, except wp-config.php.', 'helloadmin-guard' );
+	private static function many_lines() {
+		if ( ! function_exists( 'get_home_path' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+		}
+		$root    = trailingslashit( wp_normalize_path( (string) get_home_path() ) );
+		$abspath = trailingslashit( wp_normalize_path( ABSPATH ) );
+		$config  = is_file( $abspath . 'wp-config.php' ) ? $abspath . 'wp-config.php' : dirname( $abspath ) . '/wp-config.php';
+		if ( ! self::php_owns( $root ) ) {
+			// PHP runs as another user than the owner of the files (or that cannot be told): 755 and 644 would keep it
+			// from writing uploads and updates, so the values are the hosting's call.
+			return array( __( 'Permissions look wrong across the whole site. PHP on this server runs as another user than the owner of the files, so the right values depend on the hosting: ask the hosting support to fix them.', 'helloadmin-guard' ) );
+		}
+		return array(
+			__( 'Permissions look wrong across the whole site. To fix them all at once, run these commands over SSH in the site root:', 'helloadmin-guard' ),
+			'find . -type d -exec chmod 755 {} +',
+			'find . -type f -exec chmod 644 {} +',
+			// find gives wp-config.php 644 too: the third command closes it again.
+			'chmod ' . self::config_mode( $config ) . ' ' . ltrim( self::show_path( $config, $root ), '/' ),
+			__( 'If your hosting plan has no SSH, ask the hosting support to fix it.', 'helloadmin-guard' ),
+		);
+	}
+
+	/**
+	 * The text above a long list for the card: one block, the commands as code on lines of their own.
+	 *
+	 * @return string HTML.
+	 */
+	private static function many_html() {
+		$lines = self::many_lines();
+		if ( 1 === count( $lines ) ) {
+			return esc_html( $lines[0] );
+		}
+		$out  = esc_html( array_shift( $lines ) );
+		$last = esc_html( (string) array_pop( $lines ) );
+		foreach ( $lines as $command ) {
+			$out .= '<br><code>' . esc_html( $command ) . '</code>';
+		}
+		return $out . '<br>' . $last;
 	}
 
 	/**
@@ -410,7 +447,7 @@ class File_Permissions extends Feature {
 		}
 		if ( $items ) {
 			if ( count( $items ) >= self::MANY ) {
-				$lines[] = self::many_text();
+				$lines   = array_merge( $lines, self::many_lines() );
 				$lines[] = '';
 			}
 			$lines[] = __( 'Unsafe permissions:', 'helloadmin-guard' );

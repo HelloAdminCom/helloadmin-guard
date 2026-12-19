@@ -540,6 +540,11 @@
 .hag-check-progress { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
 .hag-check-progress[hidden],
 .hag-warning[hidden] { display: none; }
+.hag-warning code { font-size: 12px; }
+/* Long lists: a closed card shows the first warnings and a count; "Details" opens the rest. */
+.hag-warning-count { display: none; margin: 6px 0 0; font-size: 12px; color: #50575e; }
+.hag-view-brief .hag-card:not(.hag-open) .hag-warning-rest { display: none; }
+.hag-view-brief .hag-card:not(.hag-open) .hag-warning-count { display: block; }
 .hag-check-progress progress { width: 160px; height: 12px; flex: none; }
 /* One line: long plugin names end with "…" instead of pushing the card down on every step. */
 .hag-check-progress { max-width: 100%; }
