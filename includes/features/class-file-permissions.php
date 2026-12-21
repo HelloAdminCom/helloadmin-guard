@@ -197,13 +197,15 @@ class File_Permissions extends Feature {
 		if ( $now === $known && ! $bad ) {
 			return;
 		}
-		if ( ! self::claim_list( self::LIST_OPTION, $now ) || $bad ) {
-			// A parallel request stored it first, or the list was changed outside the plugin: start from what is there.
-			return;
+		// No list at all (the card came with an update and was never switched on by hand): start quietly from what is
+		// there. A list that is there but changed outside the plugin must not silence the alert: every finding is new.
+		$first = null === get_option( self::LIST_OPTION, null );
+		if ( ! self::claim_list( self::LIST_OPTION, $now ) || $first ) {
+			return; // Or a parallel request stored it first and sends the e-mail.
 		}
 		$new = array();
 		foreach ( $found as $key => $item ) {
-			if ( ! isset( $known[ $key ] ) ) {
+			if ( $bad || ! isset( $known[ $key ] ) ) {
 				$new[ $key ] = $item;
 			}
 		}
@@ -335,11 +337,33 @@ class File_Permissions extends Feature {
 	 * @return bool
 	 */
 	private static function php_owns( $path ) {
-		if ( ! function_exists( 'posix_geteuid' ) ) {
-			return false;
-		}
+		$uid   = self::php_uid();
 		$owner = fileowner( $path );
-		return false !== $owner && posix_geteuid() === $owner;
+		return null !== $uid && false !== $owner && $uid === $owner;
+	}
+
+	/**
+	 * User PHP runs as: from posix, or, where that extension is off, the owner of a file PHP creates for a moment.
+	 *
+	 * @return int|null Null when it cannot be told.
+	 */
+	private static function php_uid() {
+		static $uid = false;
+		if ( false !== $uid ) {
+			return $uid;
+		}
+		$uid = null;
+		if ( function_exists( 'posix_geteuid' ) ) {
+			$uid = (int) posix_geteuid();
+			return $uid;
+		}
+		$tmp = tempnam( get_temp_dir(), 'hag' );
+		if ( false !== $tmp ) {
+			$owner = fileowner( $tmp );
+			$uid   = false === $owner ? null : (int) $owner;
+			wp_delete_file( $tmp );
+		}
+		return $uid;
 	}
 
 	/**
@@ -354,7 +378,29 @@ class File_Permissions extends Feature {
 		if ( 0 === strpos( trailingslashit( $path ), $root ) ) {
 			return '/' . ltrim( substr( $path, strlen( $root ) ), '/' );
 		}
-		return '../' . basename( $path );
+		// One level up (wp-config.php moved above the root) reads as ../name; anything else by its full path.
+		return trailingslashit( wp_normalize_path( dirname( $path ) ) ) === trailingslashit( wp_normalize_path( dirname( $root ) ) ) ? '../' . basename( $path ) : $path;
+	}
+
+	/**
+	 * Path for a chmod command run in the site root: the root itself as ".", a path in the root without the leading
+	 * slash, ../name and full paths outside the root as they are.
+	 *
+	 * @param string $shown Path from show_path().
+	 * @return string
+	 */
+	private static function command_path( $shown ) {
+		if ( '/' === $shown ) {
+			return '.';
+		}
+		if ( 0 === strpos( $shown, '../' ) ) {
+			return $shown;
+		}
+		if ( ! function_exists( 'get_home_path' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+		}
+		$relative = ltrim( $shown, '/' );
+		return file_exists( trailingslashit( wp_normalize_path( (string) get_home_path() ) ) . $relative ) ? $relative : $shown;
 	}
 
 	/**
@@ -403,7 +449,7 @@ class File_Permissions extends Feature {
 			'find . -type d -exec chmod 755 {} +',
 			'find . -type f -exec chmod 644 {} +',
 			// find gives wp-config.php 644 too: the third command closes it again.
-			'chmod ' . self::config_mode( $config ) . ' ' . ltrim( self::show_path( $config, $root ), '/' ),
+			'chmod ' . self::config_mode( $config ) . ' ' . self::command_path( self::show_path( $config, $root ) ),
 			__( 'If your hosting plan has no SSH, ask the hosting support to fix it.', 'helloadmin-guard' ),
 		);
 	}
@@ -444,7 +490,7 @@ class File_Permissions extends Feature {
 			return $path . ' – ' . esc_html( $why ) . ' ' . esc_html__( 'Ask the hosting support which value it needs: PHP on this server runs as another user than the owner of the files.', 'helloadmin-guard' );
 		}
 		/* translators: 1: permissions to set, for example 600; 2: command; 3: permissions to set again (file manager). */
-		$fix = sprintf( __( 'Set %1$s: over SSH %2$s, or in the hosting file manager: the file or folder → Permissions → %3$s.', 'helloadmin-guard' ), $item['set'], 'chmod ' . $item['set'] . ' ' . ltrim( $item['path'], '/' ), $item['set'] );
+		$fix = sprintf( __( 'Set %1$s: over SSH %2$s, or in the hosting file manager: the file or folder → Permissions → %3$s.', 'helloadmin-guard' ), $item['set'], 'chmod ' . $item['set'] . ' ' . self::command_path( $item['path'] ), $item['set'] );
 		return $path . ' – ' . esc_html( $why ) . ' ' . esc_html( $fix );
 	}
 

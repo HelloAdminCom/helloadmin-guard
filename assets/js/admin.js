@@ -641,6 +641,13 @@ function hagScrollToTop( element, done ) {
 					return;
 				}
 				fill( result.data );
+				// Another run (a second tab or WP-Cron) holds the check: ask again in a moment instead of at once.
+				if ( result.data.busy ) {
+					window.setTimeout( function () {
+						step( false );
+					}, 3000 );
+					return;
+				}
 				step( false );
 			} )
 			.catch( fail );

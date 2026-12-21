@@ -74,7 +74,8 @@ class Block_Backups extends Htaccess_Feature {
 	const ARCHIVES = '/\\.(zip|tar|tar\\.gz|tgz|gz|tar\\.bz2|tbz2|bz2|tar\\.xz|xz|7z|rar)$/i';
 
 	/**
-	 * Backup folders of plugins inside the content folder (as the rules).
+	 * Backup folders of plugins inside the content folder with a fixed name (the rules also close backupwordpress*,
+	 * backwpup-* and uploads/backwpup*: found() looks for those by pattern).
 	 */
 	const FOLDERS = array( 'updraft', 'ai1wm-backups', 'backups-dup-lite', 'backups-dup-pro', 'backup-db', 'wpvividbackups' );
 
@@ -140,8 +141,16 @@ class Block_Backups extends Htaccess_Feature {
 				);
 			}
 		}
+		$dirs = array();
 		foreach ( self::FOLDERS as $folder ) {
-			$dir = $content . $folder;
+			$dirs[] = $content . $folder;
+		}
+		// The folders the rules close by a name pattern: backupwordpress-<key>, backwpup-<key>, uploads/backwpup-<key>.
+		foreach ( array( 'backupwordpress*', 'backwpup-*', 'uploads/backwpup*' ) as $pattern ) {
+			$more = glob( $content . $pattern, GLOB_ONLYDIR );
+			$dirs = array_merge( $dirs, false === $more ? array() : array_map( 'wp_normalize_path', $more ) );
+		}
+		foreach ( $dirs as $dir ) {
 			if ( ! is_dir( $dir ) ) {
 				continue;
 			}

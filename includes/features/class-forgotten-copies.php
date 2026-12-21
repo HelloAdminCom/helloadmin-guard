@@ -157,13 +157,31 @@ class Forgotten_Copies extends Htaccess_Feature {
 		$result = null;
 		$home   = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
 		$home   = trailingslashit( '' === $home ? '/' : $home );
+		$root   = self::root();
 		foreach ( array_keys( $copies ) as $name ) {
-			$answer = Probe::request( $home . rawurlencode( $name ) . '/wp-login.php' );
-			if ( null === $answer ) {
-				continue;
+			// The login page, and a plain file of WordPress: a copy with its login moved (or wp-includes PHP closed)
+			// answers 404 on wp-login.php but still serves its files. Open when either answers.
+			$paths = array( 'wp-login.php' );
+			foreach ( array( 'wp-includes/css/buttons.min.css', 'wp-includes/js/wp-embed.min.js', 'wp-includes/js/jquery/jquery.min.js' ) as $file ) {
+				if ( is_file( $root . $name . '/' . $file ) ) {
+					$paths[] = $file;
+					break;
+				}
 			}
-			$reach[ $name ] = ! in_array( $answer['code'], array( 401, 403, 404, 410 ), true );
-			$result         = ( null === $result ? true : $result ) && ! $reach[ $name ];
+			foreach ( $paths as $path ) {
+				$answer = Probe::request( $home . rawurlencode( $name ) . '/' . $path );
+				if ( null === $answer ) {
+					continue;
+				}
+				$open           = ! in_array( $answer['code'], array( 401, 403, 404, 410 ), true );
+				$reach[ $name ] = ! empty( $reach[ $name ] ) || $open;
+				if ( $open ) {
+					break;
+				}
+			}
+			if ( isset( $reach[ $name ] ) ) {
+				$result = ( null === $result ? true : $result ) && ! $reach[ $name ];
+			}
 		}
 		set_transient( self::REACH, $reach, DAY_IN_SECONDS );
 		return $result;

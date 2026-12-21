@@ -126,6 +126,13 @@ class Rest_For_Users extends Feature {
 	const LOG_MAX = 50;
 
 	/**
+	 * Whether the last is_public_route() call found a route for the address (see refuse()).
+	 *
+	 * @var bool
+	 */
+	private static $route_matched = false;
+
+	/**
 	 * Routes kept open, parsed on the first request.
 	 *
 	 * @var string[]|null
@@ -871,7 +878,11 @@ class Rest_For_Users extends Feature {
 		if ( $this->keeps_open( $namespace ) || self::is_public_route( $server, $request ) ) {
 			return $result;
 		}
-		self::remember( $request, $namespace );
+		// Addresses with no route behind them (a scanner guessing paths under a plugin namespace) are refused the same
+		// way, so the answer does not tell which routes exist, but they stay out of the log: it is for real routes.
+		if ( self::$route_matched ) {
+			self::remember( $request, $namespace );
+		}
 		return self::not_logged_in();
 	}
 
@@ -1078,8 +1089,9 @@ class Rest_For_Users extends Feature {
 		// The routes WordPress itself would look through: those of every namespace the path starts with, or all
 		// routes when none does (the namespace check is case-sensitive, the route match is not: /My-Plugin/v1/x
 		// still reaches the my-plugin/v1 routes there).
-		$routes = array();
-		$found  = false;
+		$routes              = array();
+		$found               = false;
+		self::$route_matched = false;
 		foreach ( $server->get_namespaces() as $rest_ns ) {
 			if ( 0 === strpos( trailingslashit( ltrim( $path, '/' ) ), (string) $rest_ns ) ) {
 				$routes = array_merge( $routes, $server->get_routes( (string) $rest_ns ) );
@@ -1094,6 +1106,7 @@ class Rest_For_Users extends Feature {
 			if ( ! preg_match( '@^' . $pattern . '$@i', $path ) ) {
 				continue;
 			}
+			self::$route_matched = true;
 			foreach ( (array) $handlers as $handler ) {
 				if ( ! is_array( $handler ) ) {
 					continue;

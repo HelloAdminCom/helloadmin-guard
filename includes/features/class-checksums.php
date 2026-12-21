@@ -66,6 +66,11 @@ class Checksums extends Feature {
 	const REINSTALL = 'helloadmin_guard_reinstall';
 
 	/**
+	 * Option that marks a check run in progress (see run()).
+	 */
+	const RUN_LOCK = 'helloadmin_guard_checksums_lock';
+
+	/**
 	 * Seconds of work per run; the rest goes on in the next WP-Cron run.
 	 */
 	const BUDGET = 20;
@@ -192,9 +197,18 @@ class Checksums extends Feature {
 		add_action( 'upgrader_process_complete', array( __CLASS__, 'soon' ), 99, 0 );
 		add_action( 'automatic_updates_complete', array( __CLASS__, 'soon' ), 99, 0 );
 		add_action( 'admin_post_' . self::ACTION, array( $this, 'handle' ) );
-		add_action( 'admin_post_' . self::REINSTALL, array( __CLASS__, 'reinstall' ) );
 		add_action( 'wp_ajax_' . self::ACTION, array( $this, 'step' ) );
 		$this->watch( array( __CLASS__, 'tick' ), self::TICK_OPTION );
+	}
+
+	/**
+	 * Hooks "Reinstall this version" also while the plugin is paused or the check is off: the File check tab keeps
+	 * the buttons of the last result.
+	 *
+	 * @return void
+	 */
+	public static function register() {
+		add_action( 'admin_post_' . self::REINSTALL, array( __CLASS__, 'reinstall' ) );
 	}
 
 	/**
@@ -363,6 +377,19 @@ class Checksums extends Feature {
 		remove_action( 'upgrader_process_complete', 'wp_clean_plugins_cache', 9 );
 		$done = is_array( $done ) ? true : $done;
 		if ( true === $done ) {
+			// The row of this plugin shows the reinstalled files at once, not the old findings until the next check.
+			$result = get_option( self::RESULT_OPTION );
+			if ( is_array( $result ) && isset( $result['plugins'][ $file ] ) ) {
+				$res = self::check_plugin( $file, $plugin['slug'], $plugin['version'] );
+				if ( null === $res ) {
+					unset( $result['plugins'][ $file ] );
+				} else {
+					$res['name']                = $plugin['name'];
+					$res['version']             = $plugin['version'];
+					$result['plugins'][ $file ] = $res;
+				}
+				update_option( self::RESULT_OPTION, $result, false );
+			}
 			/* translators: 1: plugin name, 2: version. */
 			add_settings_error( Settings::OPTION, 'helloadmin_guard_reinstall', sprintf( __( '%1$s %2$s was reinstalled from WordPress.org. A new file check has started: the result shows here in a few minutes.', 'helloadmin-guard' ), $plugin['name'], $plugin['version'] ), 'success' );
 		} else {
@@ -459,12 +486,42 @@ class Checksums extends Feature {
 	 * @param string $why      button, or empty for WP-Cron.
 	 * @param int    $budget   Seconds of work in this run.
 	 * @param bool   $go_on Plan the rest in WP-Cron (the JavaScript button asks for the next step itself).
-	 * @return array{done: bool, total: int, left: int, next: string}
+	 * @return array{done: bool, total: int, left: int, next: string, busy?: bool}
 	 */
 	public function run( $why = '', $budget = self::BUDGET, $go_on = true ) {
-		$start  = microtime( true );
+		$start = microtime( true );
+		// One run at a time: the page's steps, a second open tab and WP-Cron would otherwise check the same plugins
+		// side by side and overwrite each other's results. A lock older than the run budget is a run that died.
+		if ( ! add_option( self::RUN_LOCK, time(), '', false ) ) {
+			if ( time() - (int) get_option( self::RUN_LOCK, 0 ) < $budget + 30 ) {
+				$busy             = get_option( self::RESULT_OPTION );
+				$progress         = self::progress( is_array( $busy ) ? $busy : array(), 1 );
+				$progress['done'] = false;
+				$progress['busy'] = true;
+				return $progress;
+			}
+			update_option( self::RUN_LOCK, time(), false );
+		}
+		try {
+			return $this->run_locked( $why, $budget, $go_on, $start );
+		} finally {
+			delete_option( self::RUN_LOCK );
+		}
+	}
+
+	/**
+	 * The run itself, under the lock (see run()).
+	 *
+	 * @param string $why    button, or empty for WP-Cron.
+	 * @param int    $budget Seconds of work in this run.
+	 * @param bool   $go_on  Plan the rest in WP-Cron.
+	 * @param float  $start  Start time of the run.
+	 * @return array{done: bool, total: int, left: int, next: string}
+	 */
+	private function run_locked( $why, $budget, $go_on, $start ) {
 		$result = get_option( self::RESULT_OPTION );
-		if ( ! is_array( $result ) || empty( $result['todo'] ) ) {
+		// A check that has not finished the WordPress part yet is still running, also with no plugins to check.
+		if ( ! is_array( $result ) || ( empty( $result['todo'] ) && empty( $result['core_pending'] ) ) ) {
 			$first   = 'first' === get_option( self::VERSIONS_OPTION );
 			$version = self::core_version();
 			update_option( self::VERSIONS_OPTION, self::versions(), false );

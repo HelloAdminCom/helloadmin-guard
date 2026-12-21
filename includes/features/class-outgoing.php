@@ -165,6 +165,22 @@ class Outgoing extends Feature {
 		if ( isset( $saved['strict_tls'] ) && '1' === (string) $saved['strict_tls'] ) {
 			add_filter( 'http_request_args', array( __CLASS__, 'verify_certificate' ), PHP_INT_MAX, 2 );
 			add_filter( 'pre_http_request', array( __CLASS__, 'upgrade_http' ), PHP_INT_MAX - 1, 3 );
+			// Redirects are followed inside the Requests library, without pre_http_request: an https:// answer that
+			// redirects to http:// would go out unencrypted.
+			add_action( 'requests-requests.before_redirect', array( __CLASS__, 'upgrade_redirect' ), 10, 1 );
+		}
+	}
+
+	/**
+	 * Sends a redirect to an http:// address of an outside server as https:// (strict mode).
+	 *
+	 * @param string $location Address the answer redirects to, changed in place.
+	 * @return void
+	 */
+	public static function upgrade_redirect( &$location ) {
+		$location = (string) $location;
+		if ( 0 === stripos( $location, 'http://' ) && ! self::is_local( (string) wp_parse_url( $location, PHP_URL_HOST ) ) ) {
+			$location = 'https://' . substr( $location, 7 );
 		}
 	}
 

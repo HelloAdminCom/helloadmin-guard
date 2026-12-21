@@ -127,11 +127,13 @@ class Easy_Login_Screens {
 	 */
 	private static function profile_user() {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( ! $screen || ! in_array( $screen->base, array( 'user-edit', 'profile' ), true ) ) {
+		// In the network admin the same screens are user-edit-network and profile-network.
+		$base = $screen ? preg_replace( '/-network$/', '', (string) $screen->base ) : '';
+		if ( ! in_array( $base, array( 'user-edit', 'profile' ), true ) ) {
 			return null;
 		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only, the screen's own argument.
-		$id   = 'profile' === $screen->base ? get_current_user_id() : ( isset( $_GET['user_id'] ) ? absint( $_GET['user_id'] ) : 0 );
+		$id   = 'profile' === $base ? get_current_user_id() : ( isset( $_GET['user_id'] ) ? absint( $_GET['user_id'] ) : 0 );
 		$user = $id ? get_userdata( $id ) : false;
 		return $user && current_user_can( 'edit_user', $user->ID ) ? $user : null;
 	}

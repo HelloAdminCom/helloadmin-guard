@@ -156,7 +156,7 @@ class Limit_Login extends Feature {
 	/**
 	 * Attempts and lockout length.
 	 *
-	 * @return array<string, array<string, string>>
+	 * @return array<string, array<string, mixed>>
 	 */
 	public function fields() {
 		return array(
