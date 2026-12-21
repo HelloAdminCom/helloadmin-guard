@@ -1,0 +1,565 @@
+<?php
+/**
+ * Setting: e-mail before the SSL certificate of the site expires.
+ *
+ * @package HelloAdmin\Guard
+ */
+
+namespace HelloAdmin\Guard\Features;
+
+use HelloAdmin\Guard\Feature;
+use HelloAdmin\Guard\Mail;
+use HelloAdmin\Guard\Settings;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Connects to the site's own address over HTTPS, the way a visitor's browser does, and reads the certificate it
+ * gets: the addresses it covers, who issued it and when it ends. No outside service: the site asks itself, so behind
+ * Cloudflare or another proxy it sees the certificate visitors see.
+ *
+ * Automatic renewal (Let's Encrypt, cPanel AutoSSL) fails quietly more often than it seems: a domain left in the
+ * excluded list of the hosting panel, a DNS change, a failed domain check. Then the site shows a browser warning
+ * on the day the certificate ends, and so does the mail server when it shares the certificate.
+ *
+ * E-mails: 14, 7, 3 and 1 day before the end, and when the certificate has ended, does not cover the site address
+ * or is not trusted. Each one once per certificate. A failed connection (a server that cannot reach itself, a
+ * local copy) is shown on the card only: it says nothing about what visitors see.
+ */
+class Ssl_Expiry extends Feature {
+
+	/**
+	 * Option with the last result (see read()).
+	 */
+	const RESULT_OPTION = 'helloadmin_guard_ssl_result';
+
+	/**
+	 * Option with the time of the last run of watch().
+	 */
+	const CHECKED_OPTION = 'helloadmin_guard_ssl_checked';
+
+	/**
+	 * Option with the e-mails already sent: "<end time>|<state or days>" => time.
+	 */
+	const SENT_OPTION = 'helloadmin_guard_ssl_sent';
+
+	/**
+	 * Days before the end that get an e-mail.
+	 */
+	const DAYS = array( 14, 7, 3, 1 );
+
+	/**
+	 * Hours between two connections (a login runs the check at once, but not more often than this).
+	 */
+	const EVERY = 12;
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function id() {
+		return 'ssl_expiry';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function title() {
+		return __( 'E-mail me before the SSL certificate expires', 'helloadmin-guard' );
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function what() {
+		return __( 'Twice a day the site connects to its own address over HTTPS, the way a visitor\'s browser does, and reads the certificate: the addresses it covers, who issued it and when it ends. The administration address (Settings → General) gets an e-mail 14, 7, 3 and 1 day before the end, and at once when the certificate has ended, does not cover the site address or is not trusted by browsers. Automatic renewal (Let\'s Encrypt, AutoSSL in cPanel) fails quietly more often than it seems: a domain left in the excluded list of the hosting panel, a DNS change, a failed domain check. No outside service is used: the site asks itself.', 'helloadmin-guard' );
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function may_break() {
+		return __( 'Nothing stops working: the plugin only reads the certificate, it does not renew or change it. Renew it in the hosting panel (SSL/TLS Status → Run AutoSSL in cPanel) or ask the hosting.', 'helloadmin-guard' );
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function undo() {
+		return __( 'Turn this off and save.', 'helloadmin-guard' );
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function group() {
+		return 'headers';
+	}
+
+	/**
+	 * Sends e-mails, nothing to check from outside.
+	 *
+	 * @return bool
+	 */
+	public function is_alert() {
+		return true;
+	}
+
+	/**
+	 * Risk while off: an ended certificate stops the site for every visitor.
+	 *
+	 * @return string
+	 */
+	public function risk() {
+		return 'medium';
+	}
+
+	/**
+	 * Place on the tab: right before the other alerts.
+	 *
+	 * @return int
+	 */
+	public function priority() {
+		return 44;
+	}
+
+	/**
+	 * The certificate found last time, and an extra address for the e-mails.
+	 *
+	 * @return array<string, array<string, mixed>>
+	 */
+	public function fields() {
+		$result = self::stored();
+		$rows   = array();
+		if ( $result && ! empty( $result['end'] ) ) {
+			$rows[] = array(
+				'strong'     => '',
+				'label'      => implode( ', ', array_slice( (array) $result['names'], 0, 5 ) ),
+				/* translators: 1: date, 2: number of days, 3: issuer, for example "Let's Encrypt R11". */
+				'note'       => sprintf( __( 'valid until %1$s (%2$s) · issued by %3$s', 'helloadmin-guard' ), wp_date( (string) get_option( 'date_format' ), (int) $result['end'] ), self::days_text( (int) $result['end'] ), '' !== $result['issuer'] ? $result['issuer'] : '?' ),
+				'note_class' => 'hag-log-note',
+			);
+		}
+		return array(
+			'certificate' => array(
+				'label' => __( 'Certificate', 'helloadmin-guard' ),
+				'type'  => 'info',
+				'rows'  => $rows,
+				'empty' => __( 'Not checked yet: the first check runs when you save this setting turned on.', 'helloadmin-guard' ),
+			),
+		) + self::email_field();
+	}
+
+	/**
+	 * The info row is built here, only the e-mail field is saved.
+	 *
+	 * @param string $field Field name.
+	 * @param mixed  $value Raw value.
+	 * @return string
+	 */
+	public function sanitize_field( $field, $value ) {
+		unset( $field );
+		return Feature::clean_email( $value );
+	}
+
+	/**
+	 * What is wrong with the certificate now, as lines on the card.
+	 *
+	 * @return string[]
+	 */
+	public function warnings() {
+		$result = self::stored();
+		if ( ! $result ) {
+			return array();
+		}
+		$line = self::problem_text( $result );
+		return '' === $line ? array() : array( esc_html( $line ) );
+	}
+
+	/**
+	 * Adds the regular check (after a login, on admin pages, while the site gets visits; one connection in EVERY hours).
+	 *
+	 * @param Settings $settings Plugin settings.
+	 * @return void
+	 */
+	public function enable( Settings $settings ) {
+		$this->watch( array( $this, 'check' ), self::CHECKED_OPTION );
+	}
+
+	/**
+	 * One e-mail with the certificate found right now.
+	 *
+	 * @return void
+	 */
+	public function switched_on() {
+		delete_option( self::SENT_OPTION );
+		$result = self::read();
+		update_option( self::RESULT_OPTION, $result, false );
+		$this->send( $result, true );
+		self::mark_sent( $result );
+	}
+
+	/**
+	 * Reads the certificate when the last reading is old enough and e-mails what has not been e-mailed yet.
+	 *
+	 * @return void
+	 */
+	public function check() {
+		$last = self::stored();
+		if ( $last && time() - (int) $last['checked'] < self::EVERY * HOUR_IN_SECONDS ) {
+			return;
+		}
+		$result = self::read();
+		update_option( self::RESULT_OPTION, $result, false );
+		$key  = self::alert_key( $result );
+		$sent = (array) get_option( self::SENT_OPTION, array() );
+		if ( '' === $key || isset( $sent[ $key ] ) ) {
+			return;
+		}
+		$this->send( $result, false );
+		self::mark_sent( $result );
+	}
+
+	/**
+	 * The last result, or null.
+	 *
+	 * @return array{checked: int, state: string, end: int, names: string[], issuer: string, error: string}|null
+	 */
+	public static function stored() {
+		$result = get_option( self::RESULT_OPTION );
+		return is_array( $result ) && isset( $result['state'], $result['checked'] ) ? $result + array(
+			'end'    => 0,
+			'names'  => array(),
+			'issuer' => '',
+			'error'  => '',
+		) : null;
+	}
+
+	/**
+	 * Connects to the site address over HTTPS and reads the certificate.
+	 * State: ok, expired, name (does not cover the host), untrusted, http (the site address is not https), unknown
+	 * (no connection or no openssl in PHP: nothing is e-mailed).
+	 *
+	 * @return array{checked: int, state: string, end: int, names: string[], issuer: string, error: string}
+	 */
+	public static function read() {
+		$out  = array(
+			'checked' => time(),
+			'state'   => 'unknown',
+			'end'     => 0,
+			'names'   => array(),
+			'issuer'  => '',
+			'error'   => '',
+		);
+		$url  = home_url( '/' );
+		$host = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
+		if ( 'https' !== wp_parse_url( $url, PHP_URL_SCHEME ) ) {
+			$out['state'] = 'http';
+			return $out;
+		}
+		if ( ! function_exists( 'openssl_x509_parse' ) || ! function_exists( 'stream_socket_client' ) || '' === $host ) {
+			$out['error'] = 'openssl';
+			return $out;
+		}
+		$port = (int) wp_parse_url( $url, PHP_URL_PORT );
+		$port = $port ? $port : 443;
+		// First as a browser: the chain and the name checked. When that fails, once more without the checks, only to
+		// read the certificate and tell why.
+		$error   = '';
+		$ignored = '';
+		$cert    = self::peer_cert( $host, $port, true, $error );
+		$trusted = null !== $cert;
+		if ( ! $trusted ) {
+			$cert = self::peer_cert( $host, $port, false, $ignored );
+		}
+		if ( null === $cert ) {
+			$out['error'] = $error;
+			return $out;
+		}
+		$info = openssl_x509_parse( $cert );
+		if ( ! is_array( $info ) ) {
+			return $out;
+		}
+		$out['end']    = isset( $info['validTo_time_t'] ) ? (int) $info['validTo_time_t'] : 0;
+		$out['names']  = self::names( $info );
+		$out['issuer'] = self::issuer( $info );
+		if ( $out['end'] && $out['end'] <= time() ) {
+			$out['state'] = 'expired';
+		} elseif ( ! self::covers( $out['names'], $host ) ) {
+			$out['state'] = 'name';
+		} elseif ( ! $trusted ) {
+			$out['state'] = 'untrusted';
+			$out['error'] = $error;
+		} else {
+			$out['state'] = 'ok';
+		}
+		return $out;
+	}
+
+	/**
+	 * The certificate the server gives for this host, or null.
+	 *
+	 * @param string $host   Host name (also sent as SNI).
+	 * @param int    $port   Port.
+	 * @param bool   $verify Check the chain and the name, as a browser.
+	 * @param string $error  Error text, filled when the connection fails.
+	 * @return resource|\OpenSSLCertificate|null
+	 */
+	private static function peer_cert( $host, $port, $verify, &$error ) {
+		$error   = '';
+		$context = stream_context_create(
+			array(
+				'ssl' => array(
+					'capture_peer_cert' => true,
+					'verify_peer'       => $verify,
+					'verify_peer_name'  => $verify,
+					'allow_self_signed' => ! $verify,
+					'SNI_enabled'       => true,
+					'peer_name'         => $host,
+					'cafile'            => ABSPATH . 'wp-includes/certificates/ca-bundle.crt',
+				),
+			)
+		);
+		$errno   = 0;
+		$errstr  = '';
+		set_error_handler( // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_set_error_handler -- keeps the TLS warning text for the card, restored right below.
+			static function ( $no, $text ) use ( &$error ) {
+				unset( $no );
+				// The first warning says why (certificate verify failed); the last one only "Unable to connect".
+				$error = '' === $error ? (string) $text : $error;
+				return true;
+			}
+		);
+		$socket = stream_socket_client( 'ssl://' . $host . ':' . $port, $errno, $errstr, 10, STREAM_CLIENT_CONNECT, $context );
+		restore_error_handler();
+		if ( false === $socket ) {
+			$error = null !== $errstr && '' !== $errstr ? $errstr : $error;
+			return null;
+		}
+		$params = stream_context_get_params( $socket );
+		fclose( $socket ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- a network socket, not a file.
+		return isset( $params['options']['ssl']['peer_certificate'] ) ? $params['options']['ssl']['peer_certificate'] : null;
+	}
+
+	/**
+	 * Addresses the certificate covers: the DNS names of subjectAltName, or the common name when there are none.
+	 *
+	 * @param array<string, mixed> $info Parsed certificate.
+	 * @return string[]
+	 */
+	private static function names( array $info ) {
+		$names = array();
+		$alt   = isset( $info['extensions']['subjectAltName'] ) ? (string) $info['extensions']['subjectAltName'] : '';
+		foreach ( explode( ',', $alt ) as $part ) {
+			$part = trim( $part );
+			if ( 0 === stripos( $part, 'DNS:' ) ) {
+				$names[] = strtolower( substr( $part, 4 ) );
+			}
+		}
+		if ( ! $names && isset( $info['subject']['CN'] ) ) {
+			$names[] = strtolower( (string) $info['subject']['CN'] );
+		}
+		return array_values( array_unique( $names ) );
+	}
+
+	/**
+	 * Issuer as people know it: organisation and name, for example "Let's Encrypt R11".
+	 *
+	 * @param array<string, mixed> $info Parsed certificate.
+	 * @return string
+	 */
+	private static function issuer( array $info ) {
+		$org = isset( $info['issuer']['O'] ) ? (string) $info['issuer']['O'] : '';
+		$cn  = isset( $info['issuer']['CN'] ) ? (string) $info['issuer']['CN'] : '';
+		return trim( $org . ( '' !== $cn && $cn !== $org ? ' ' . $cn : '' ) );
+	}
+
+	/**
+	 * Whether one of the names covers the host (a wildcard covers one level: *.example.com covers www.example.com).
+	 *
+	 * @param string[] $names Names of the certificate.
+	 * @param string   $host  Host of the site.
+	 * @return bool
+	 */
+	private static function covers( array $names, $host ) {
+		foreach ( $names as $name ) {
+			if ( $name === $host ) {
+				return true;
+			}
+			if ( 0 === strpos( $name, '*.' ) ) {
+				$dot = strpos( $host, '.' );
+				if ( false !== $dot && substr( $host, $dot ) === substr( $name, 1 ) ) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * What the e-mail is about, or empty when nothing needs one. One key per certificate (its end time) and step.
+	 *
+	 * @param array<string, mixed> $result Result of read().
+	 * @return string
+	 */
+	private static function alert_key( array $result ) {
+		$end = (int) $result['end'];
+		if ( in_array( $result['state'], array( 'expired', 'name', 'untrusted' ), true ) ) {
+			return $end . '|' . $result['state'];
+		}
+		if ( 'ok' !== $result['state'] ) {
+			return '';
+		}
+		$days = self::days_left( $end );
+		$step = 0;
+		foreach ( self::DAYS as $limit ) {
+			if ( $days <= $limit ) {
+				$step = $limit;
+			}
+		}
+		return $step ? $end . '|' . $step : '';
+	}
+
+	/**
+	 * Remembers the e-mail of this result (and the steps before it, so a check that comes late sends one e-mail).
+	 *
+	 * @param array<string, mixed> $result Result of read().
+	 * @return void
+	 */
+	private static function mark_sent( array $result ) {
+		$key = self::alert_key( $result );
+		if ( '' === $key ) {
+			return;
+		}
+		$sent = (array) get_option( self::SENT_OPTION, array() );
+		$end  = (int) $result['end'];
+		foreach ( $sent as $old => $time ) {
+			if ( 0 !== strpos( (string) $old, $end . '|' ) ) {
+				unset( $sent[ $old ] ); // A new certificate: the old one's e-mails are history.
+			}
+		}
+		$days = self::days_left( $end );
+		foreach ( self::DAYS as $limit ) {
+			if ( $days <= $limit ) {
+				$sent[ $end . '|' . $limit ] = time();
+			}
+		}
+		$sent[ $key ] = time();
+		update_option( self::SENT_OPTION, $sent, false );
+	}
+
+	/**
+	 * Whole days left until the end (0 on the last day).
+	 *
+	 * @param int $end End time.
+	 * @return int
+	 */
+	private static function days_left( $end ) {
+		return (int) floor( ( $end - time() ) / DAY_IN_SECONDS );
+	}
+
+	/**
+	 * "12 days left", "ends today" or "ended".
+	 *
+	 * @param int $end End time.
+	 * @return string
+	 */
+	private static function days_text( $end ) {
+		if ( $end <= time() ) {
+			return __( 'ended', 'helloadmin-guard' );
+		}
+		$days = self::days_left( $end );
+		if ( 0 === $days ) {
+			return __( 'ends today', 'helloadmin-guard' );
+		}
+		/* translators: %d: number of days. */
+		return sprintf( _n( '%d day left', '%d days left', $days, 'helloadmin-guard' ), $days );
+	}
+
+	/**
+	 * One sentence about what is wrong, or empty.
+	 *
+	 * @param array<string, mixed> $result Result of read().
+	 * @return string
+	 */
+	private static function problem_text( array $result ) {
+		$host = (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST );
+		switch ( $result['state'] ) {
+			case 'expired':
+				/* translators: %s: date. */
+				return sprintf( __( 'The certificate ended on %s: browsers show visitors a warning instead of the site. Renew it in the hosting panel or ask the hosting.', 'helloadmin-guard' ), wp_date( (string) get_option( 'date_format' ), (int) $result['end'] ) );
+			case 'name':
+				/* translators: 1: host of the site, 2: names in the certificate. */
+				return sprintf( __( 'The certificate does not cover %1$s (it is for %2$s): browsers show visitors a warning. Ask the hosting to issue one for this address.', 'helloadmin-guard' ), $host, implode( ', ', array_slice( (array) $result['names'], 0, 5 ) ) );
+			case 'untrusted':
+				return __( 'Browsers do not trust this certificate (self-signed, or the chain of the issuer is missing on the server). On a local copy this is normal; on the live site ask the hosting.', 'helloadmin-guard' );
+			case 'http':
+				return __( 'The site address (Settings → General) starts with http://, so there is no certificate to check.', 'helloadmin-guard' );
+			case 'unknown':
+				if ( 'openssl' === $result['error'] ) {
+					return __( 'PHP on this server has no OpenSSL extension, so the certificate cannot be read.', 'helloadmin-guard' );
+				}
+				/* translators: %s: error text from PHP. */
+				return sprintf( __( 'The site could not connect to its own address over HTTPS (%s). Some servers do not let a site reach itself; this says nothing about what visitors see.', 'helloadmin-guard' ), '' !== $result['error'] ? wp_strip_all_tags( (string) $result['error'] ) : '?' );
+		}
+		$days = self::days_left( (int) $result['end'] );
+		if ( $days <= self::DAYS[0] ) {
+			/* translators: 1: date, 2: "5 days left". */
+			return sprintf( __( 'The certificate ends on %1$s (%2$s) and has not been renewed yet. Automatic renewal usually happens about 30 days before the end: check the SSL page of the hosting panel.', 'helloadmin-guard' ), wp_date( (string) get_option( 'date_format' ), (int) $result['end'] ), self::days_text( (int) $result['end'] ) );
+		}
+		return '';
+	}
+
+	/**
+	 * Sends the e-mail about this result.
+	 *
+	 * @param array<string, mixed> $result Result of read().
+	 * @param bool                 $first  Sent because the setting was just turned on.
+	 * @return void
+	 */
+	private function send( array $result, $first ) {
+		$site    = Mail::site();
+		$when    = Mail::time();
+		$problem = self::problem_text( $result );
+		if ( $first ) {
+			/* translators: 1: site name and address, 2: tab and setting name, 3: date and time. */
+			$lines = array( sprintf( __( 'On the site %1$s, the setting "**%2$s**" in the HelloAdmin Guard plugin was turned on (%3$s).', 'helloadmin-guard' ), $site, __( 'General', 'helloadmin-guard' ) . ' → ' . $this->title(), $when ), '' );
+		} else {
+			/* translators: 1: site name and address, 2: date and time. */
+			$lines = array( sprintf( __( 'The SSL certificate of the site %1$s needs attention (%2$s).', 'helloadmin-guard' ), $site, $when ), '' );
+		}
+		if ( ! empty( $result['end'] ) ) {
+			/* translators: %s: addresses. */
+			$lines[] = sprintf( __( 'Certificate for: %s', 'helloadmin-guard' ), implode( ', ', array_slice( (array) $result['names'], 0, 5 ) ) );
+			/* translators: %s: issuer. */
+			$lines[] = sprintf( __( 'Issued by: %s', 'helloadmin-guard' ), '' !== $result['issuer'] ? $result['issuer'] : '?' );
+			/* translators: 1: date, 2: "5 days left". */
+			$lines[] = sprintf( __( 'Valid until: %1$s (%2$s)', 'helloadmin-guard' ), wp_date( (string) get_option( 'date_format' ), (int) $result['end'] ), self::days_text( (int) $result['end'] ) );
+			$lines[] = '';
+		}
+		$lines[] = '' !== $problem ? $problem : __( 'Everything is fine now.', 'helloadmin-guard' );
+		if ( $first ) {
+			$lines[] = '';
+			$lines[] = __( 'You will get an e-mail 14, 7, 3 and 1 day before the end if the certificate is not renewed by then, and at once if it stops matching the site.', 'helloadmin-guard' );
+		}
+		switch ( $result['state'] ) {
+			case 'expired':
+				$subject = __( 'The SSL certificate has ended', 'helloadmin-guard' );
+				break;
+			case 'name':
+				$subject = __( 'The SSL certificate does not match the site address', 'helloadmin-guard' );
+				break;
+			case 'untrusted':
+				$subject = __( 'Browsers do not trust the SSL certificate', 'helloadmin-guard' );
+				break;
+			case 'ok':
+				$subject = '' === $problem
+					? __( 'SSL certificate check is on: all fine', 'helloadmin-guard' )
+					/* translators: %s: "5 days left". */
+					: sprintf( __( 'SSL certificate: %s', 'helloadmin-guard' ), self::days_text( (int) $result['end'] ) );
+				break;
+			default:
+				$subject = __( 'SSL certificate check is on: the certificate could not be read', 'helloadmin-guard' );
+		}
+		$this->send_alert_mail( $subject, $lines );
+	}
+}

@@ -55,6 +55,7 @@ msgstr "https://helloadmin.com/"
 #: includes/features/class-file-permissions.php:508
 #: includes/features/class-old-plugins.php:389
 #: includes/features/class-outgoing.php:646
+#: includes/features/class-ssl-expiry.php:525
 msgid "General"
 msgstr "Общие"
 
@@ -640,7 +641,7 @@ msgid "Everyone was logged out"
 msgstr "Все сессии завершены"
 
 #: includes/class-emergency.php:172 includes/class-pause.php:416
-#: includes/class-plugin.php:378
+#: includes/class-plugin.php:379
 msgid "This e-mail was sent by the HelloAdmin Guard plugin."
 msgstr "Данное письмо отправлено плагином HelloAdmin Guard."
 
@@ -1033,7 +1034,7 @@ msgid "HelloAdmin Guard was paused"
 msgstr "HelloAdmin Guard поставлен на паузу"
 
 #. translators: %s: site name and address.
-#: includes/class-plugin.php:348
+#: includes/class-plugin.php:349
 #, php-format
 msgid ""
 "On the site %s, the WordPress salts in **wp-config.php** changed, or the "
@@ -1042,7 +1043,7 @@ msgstr ""
 "На сайте %s изменились соли WordPress в **wp-config.php** или базу данных "
 "перенесли на сайт с другими солями."
 
-#: includes/class-plugin.php:349
+#: includes/class-plugin.php:350
 msgid ""
 "The HelloAdmin Guard plugin signs the lists it watches with the salts, so it "
 "saved them again with the new salts. Changes made at the same moment as the "
@@ -1053,12 +1054,12 @@ msgstr ""
 "момент, что и новые соли, от них не отличить, поэтому вот всё, за чем сейчас "
 "следят уведомления."
 
-#: includes/class-plugin.php:366
+#: includes/class-plugin.php:367
 msgid "If you changed the salts or moved the database, nothing to do."
 msgstr ""
 "Если вы сменили соли или перенесли базу данных, ничего делать не нужно."
 
-#: includes/class-plugin.php:367
+#: includes/class-plugin.php:368
 msgid ""
 "**If not:** someone changed wp-config.php or the records of the plugin in "
 "the database. Check the lists above, change the passwords of all "
@@ -1067,18 +1068,18 @@ msgstr ""
 "**Если нет:** кто-то изменил wp-config.php или записи плагина в базе данных. "
 "Проверьте списки выше, смените пароли всех администраторов и хостинга."
 
-#: includes/class-plugin.php:372 includes/features/class-admin-alert.php:500
+#: includes/class-plugin.php:373 includes/features/class-admin-alert.php:500
 #: includes/features/class-admin-alert.php:791
 #: includes/features/class-admin-alert.php:935
 msgid "Users → Administrators"
 msgstr "Пользователи → Администраторы"
 
-#: includes/class-plugin.php:375
+#: includes/class-plugin.php:376
 #: includes/features/class-mu-plugins-watch.php:565
 msgid "Plugins → Must-Use"
 msgstr "Плагины → Must-Use"
 
-#: includes/class-plugin.php:378
+#: includes/class-plugin.php:379
 msgid "The WordPress salts changed"
 msgstr "Изменились соли WordPress"
 
@@ -3573,6 +3574,7 @@ msgstr ""
 #. time.
 #: includes/features/class-file-permissions.php:508
 #: includes/features/class-old-plugins.php:389
+#: includes/features/class-ssl-expiry.php:525
 #, php-format
 msgid ""
 "On the site %1$s, the setting \"**%2$s**\" in the HelloAdmin Guard plugin "
@@ -5720,6 +5722,212 @@ msgid ""
 msgstr ""
 "%s может понадобиться функция, которую вы оставили без отметки ниже. "
 "Отметьте её, если эта часть сайта перестанет работать."
+
+#: includes/features/class-ssl-expiry.php:67
+msgid "E-mail me before the SSL certificate expires"
+msgstr "Сообщать на почту перед окончанием SSL-сертификата"
+
+#: includes/features/class-ssl-expiry.php:74
+msgid ""
+"Twice a day the site connects to its own address over HTTPS, the way a "
+"visitor's browser does, and reads the certificate: the addresses it covers, "
+"who issued it and when it ends. The administration address (Settings → "
+"General) gets an e-mail 14, 7, 3 and 1 day before the end, and at once when "
+"the certificate has ended, does not cover the site address or is not trusted "
+"by browsers. Automatic renewal (Let's Encrypt, AutoSSL in cPanel) fails "
+"quietly more often than it seems: a domain left in the excluded list of the "
+"hosting panel, a DNS change, a failed domain check. No outside service is "
+"used: the site asks itself."
+msgstr ""
+"Дважды в сутки сайт подключается к своему адресу по HTTPS, как браузер "
+"посетителя, и читает сертификат: какие адреса он охватывает, кто его выдал и "
+"когда он заканчивается. На адрес администратора («Настройки → Общие») "
+"приходит письмо за 14, 7, 3 и 1 день до конца, а также сразу, если "
+"сертификат закончился, не охватывает адрес сайта или браузеры ему не "
+"доверяют. Автоматическое продление (Let's Encrypt, AutoSSL в cPanel) "
+"ломается незаметно чаще, чем кажется: домен в списке исключений панели "
+"хостинга, смена DNS, неудачная проверка домена. Сторонние сервисы не "
+"используются: сайт спрашивает сам себя."
+
+#: includes/features/class-ssl-expiry.php:81
+msgid ""
+"Nothing stops working: the plugin only reads the certificate, it does not "
+"renew or change it. Renew it in the hosting panel (SSL/TLS Status → Run "
+"AutoSSL in cPanel) or ask the hosting."
+msgstr ""
+"Ничего не перестаёт работать: плагин только читает сертификат, не продлевает "
+"и не меняет его. Продлите его в панели хостинга (SSL/TLS Status → Run "
+"AutoSSL в cPanel) или обратитесь к хостингу."
+
+#: includes/features/class-ssl-expiry.php:88
+msgid "Turn this off and save."
+msgstr "Выключите эту настройку и сохраните."
+
+#. translators: 1: date, 2: number of days, 3: issuer, for example "Let's
+#. Encrypt R11".
+#: includes/features/class-ssl-expiry.php:138
+#, php-format
+msgid "valid until %1$s (%2$s) · issued by %3$s"
+msgstr "действует до %1$s (%2$s) · выдал %3$s"
+
+#: includes/features/class-ssl-expiry.php:144
+msgid "Certificate"
+msgstr "Сертификат"
+
+#: includes/features/class-ssl-expiry.php:147
+msgid ""
+"Not checked yet: the first check runs when you save this setting turned on."
+msgstr ""
+"Ещё не проверено: первая проверка запустится, когда вы сохраните эту "
+"настройку включённой."
+
+#: includes/features/class-ssl-expiry.php:468
+msgid "ended"
+msgstr "закончился"
+
+#: includes/features/class-ssl-expiry.php:472
+msgid "ends today"
+msgstr "заканчивается сегодня"
+
+#. translators: %d: number of days.
+#: includes/features/class-ssl-expiry.php:475
+#, php-format
+msgid "%d day left"
+msgid_plural "%d days left"
+msgstr[0] "остался %d день"
+msgstr[1] "осталось %d дня"
+msgstr[2] "осталось %d дней"
+
+#. translators: %s: date.
+#: includes/features/class-ssl-expiry.php:489
+#, php-format
+msgid ""
+"The certificate ended on %s: browsers show visitors a warning instead of the "
+"site. Renew it in the hosting panel or ask the hosting."
+msgstr ""
+"Сертификат закончился %s: браузеры показывают посетителям предупреждение "
+"вместо сайта. Продлите его в панели хостинга или обратитесь к хостингу."
+
+#. translators: 1: host of the site, 2: names in the certificate.
+#: includes/features/class-ssl-expiry.php:492
+#, php-format
+msgid ""
+"The certificate does not cover %1$s (it is for %2$s): browsers show visitors "
+"a warning. Ask the hosting to issue one for this address."
+msgstr ""
+"Сертификат не охватывает %1$s (он для %2$s): браузеры показывают посетителям "
+"предупреждение. Попросите хостинг выпустить сертификат для этого адреса."
+
+#: includes/features/class-ssl-expiry.php:494
+msgid ""
+"Browsers do not trust this certificate (self-signed, or the chain of the "
+"issuer is missing on the server). On a local copy this is normal; on the "
+"live site ask the hosting."
+msgstr ""
+"Браузеры не доверяют этому сертификату (самоподписанный или на сервере нет "
+"цепочки издателя). На локальной копии это нормально; на рабочем сайте "
+"обратитесь к хостингу."
+
+#: includes/features/class-ssl-expiry.php:496
+msgid ""
+"The site address (Settings → General) starts with http://, so there is no "
+"certificate to check."
+msgstr ""
+"Адрес сайта («Настройки → Общие») начинается с http://, так что проверять "
+"нечего."
+
+#: includes/features/class-ssl-expiry.php:499
+msgid ""
+"PHP on this server has no OpenSSL extension, so the certificate cannot be "
+"read."
+msgstr ""
+"В PHP на этом сервере нет расширения OpenSSL, поэтому сертификат не "
+"прочитать."
+
+#. translators: %s: error text from PHP.
+#: includes/features/class-ssl-expiry.php:502
+#, php-format
+msgid ""
+"The site could not connect to its own address over HTTPS (%s). Some servers "
+"do not let a site reach itself; this says nothing about what visitors see."
+msgstr ""
+"Сайт не смог подключиться к своему адресу по HTTPS (%s). Некоторые серверы "
+"не дают сайту обращаться к себе; о том, что видят посетители, это ничего не "
+"говорит."
+
+#. translators: 1: date, 2: "5 days left".
+#: includes/features/class-ssl-expiry.php:507
+#, php-format
+msgid ""
+"The certificate ends on %1$s (%2$s) and has not been renewed yet. Automatic "
+"renewal usually happens about 30 days before the end: check the SSL page of "
+"the hosting panel."
+msgstr ""
+"Сертификат заканчивается %1$s (%2$s) и до сих пор не продлён. Автоматическое "
+"продление обычно происходит примерно за 30 дней до конца: проверьте страницу "
+"SSL в панели хостинга."
+
+#. translators: 1: site name and address, 2: date and time.
+#: includes/features/class-ssl-expiry.php:528
+#, php-format
+msgid "The SSL certificate of the site %1$s needs attention (%2$s)."
+msgstr "SSL-сертификат сайта %1$s требует внимания (%2$s)."
+
+#. translators: %s: addresses.
+#: includes/features/class-ssl-expiry.php:532
+#, php-format
+msgid "Certificate for: %s"
+msgstr "Сертификат для: %s"
+
+#. translators: %s: issuer.
+#: includes/features/class-ssl-expiry.php:534
+#, php-format
+msgid "Issued by: %s"
+msgstr "Выдал: %s"
+
+#. translators: 1: date, 2: "5 days left".
+#: includes/features/class-ssl-expiry.php:536
+#, php-format
+msgid "Valid until: %1$s (%2$s)"
+msgstr "Действует до: %1$s (%2$s)"
+
+#: includes/features/class-ssl-expiry.php:539
+msgid "Everything is fine now."
+msgstr "Сейчас всё в порядке."
+
+#: includes/features/class-ssl-expiry.php:542
+msgid ""
+"You will get an e-mail 14, 7, 3 and 1 day before the end if the certificate "
+"is not renewed by then, and at once if it stops matching the site."
+msgstr ""
+"Вы получите письмо за 14, 7, 3 и 1 день до конца, если сертификат к тому "
+"времени не будет продлён, и сразу, если он перестанет подходить сайту."
+
+#: includes/features/class-ssl-expiry.php:546
+msgid "The SSL certificate has ended"
+msgstr "SSL-сертификат закончился"
+
+#: includes/features/class-ssl-expiry.php:549
+msgid "The SSL certificate does not match the site address"
+msgstr "SSL-сертификат не подходит к адресу сайта"
+
+#: includes/features/class-ssl-expiry.php:552
+msgid "Browsers do not trust the SSL certificate"
+msgstr "Браузеры не доверяют SSL-сертификату"
+
+#: includes/features/class-ssl-expiry.php:556
+msgid "SSL certificate check is on: all fine"
+msgstr "Проверка SSL-сертификата включена: всё в порядке"
+
+#. translators: %s: "5 days left".
+#: includes/features/class-ssl-expiry.php:558
+#, php-format
+msgid "SSL certificate: %s"
+msgstr "SSL-сертификат: %s"
+
+#: includes/features/class-ssl-expiry.php:561
+msgid "SSL certificate check is on: the certificate could not be read"
+msgstr "Проверка SSL-сертификата включена: сертификат не удалось прочитать"
 
 #: includes/features/class-user-enumeration.php:72
 msgid "Hide user names"

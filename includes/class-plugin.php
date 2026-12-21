@@ -152,6 +152,7 @@ final class Plugin {
 			new Features\Mu_Plugins_Watch(),
 			new Features\Old_Plugins(),
 			new Features\File_Permissions(),
+			new Features\Ssl_Expiry(),
 			new Features\Checksums(),
 			new Features\Outgoing(),
 			new Features\User_Enumeration(),
