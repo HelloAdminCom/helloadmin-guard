@@ -71,5 +71,6 @@ register_deactivation_hook(
 		Plugin::instance()->deactivated();
 		Features\Admin_Alert::unschedule();
 		Features\Mu_Plugins_Watch::unschedule();
+		Features\Ssl_Expiry::unschedule();
 	}
 );

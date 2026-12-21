@@ -51,7 +51,7 @@ msgstr ""
 #: includes/features/class-file-permissions.php:508
 #: includes/features/class-old-plugins.php:389
 #: includes/features/class-outgoing.php:646
-#: includes/features/class-ssl-expiry.php:525
+#: includes/features/class-ssl-expiry.php:623
 msgid "General"
 msgstr ""
 
@@ -2067,7 +2067,9 @@ msgid "%1$s: PHP files that are not part of it: %2$s"
 msgstr ""
 
 #. translators: %d: number of files not listed.
+#. translators: %d: number of other items.
 #: includes/features/class-checksums.php:971
+#: includes/features/class-ssl-expiry.php:443
 #, php-format
 msgid "and %d more"
 msgid_plural "and %d more"
@@ -2334,7 +2336,7 @@ msgstr ""
 #. translators: 1: site name and address, 2: tab and setting name, 3: date and time.
 #: includes/features/class-file-permissions.php:508
 #: includes/features/class-old-plugins.php:389
-#: includes/features/class-ssl-expiry.php:525
+#: includes/features/class-ssl-expiry.php:623
 #, php-format
 msgid "On the site %1$s, the setting \"**%2$s**\" in the HelloAdmin Guard plugin was turned on (%3$s)."
 msgstr ""
@@ -3583,46 +3585,50 @@ msgstr[1] ""
 msgid "%s may need a feature you left unticked below. Tick it if that part of the site stops working."
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:67
+#: includes/features/class-ssl-expiry.php:79
 msgid "E-mail me before the SSL certificate expires"
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:74
+#: includes/features/class-ssl-expiry.php:86
 msgid "Twice a day the site connects to its own address over HTTPS, the way a visitor's browser does, and reads the certificate: the addresses it covers, who issued it and when it ends. The administration address (Settings → General) gets an e-mail 14, 7, 3 and 1 day before the end, and at once when the certificate has ended, does not cover the site address or is not trusted by browsers. Automatic renewal (Let's Encrypt, AutoSSL in cPanel) fails quietly more often than it seems: a domain left in the excluded list of the hosting panel, a DNS change, a failed domain check. No outside service is used: the site asks itself."
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:81
+#: includes/features/class-ssl-expiry.php:93
 msgid "Nothing stops working: the plugin only reads the certificate, it does not renew or change it. Renew it in the hosting panel (SSL/TLS Status → Run AutoSSL in cPanel) or ask the hosting."
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:88
+#: includes/features/class-ssl-expiry.php:100
 msgid "Turn this off and save."
 msgstr ""
 
 #. translators: 1: date, 2: number of days, 3: issuer, for example "Let's Encrypt R11".
-#: includes/features/class-ssl-expiry.php:138
+#: includes/features/class-ssl-expiry.php:150
 #, php-format
 msgid "valid until %1$s (%2$s) · issued by %3$s"
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:144
+#: includes/features/class-ssl-expiry.php:156
 msgid "Certificate"
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:147
+#: includes/features/class-ssl-expiry.php:160
+msgid "No certificate was read: see the line at the top of this card."
+msgstr ""
+
+#: includes/features/class-ssl-expiry.php:161
 msgid "Not checked yet: the first check runs when you save this setting turned on."
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:468
+#: includes/features/class-ssl-expiry.php:566
 msgid "ended"
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:472
+#: includes/features/class-ssl-expiry.php:570
 msgid "ends today"
 msgstr ""
 
 #. translators: %d: number of days.
-#: includes/features/class-ssl-expiry.php:475
+#: includes/features/class-ssl-expiry.php:573
 #, php-format
 msgid "%d day left"
 msgid_plural "%d days left"
@@ -3630,96 +3636,96 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: date.
-#: includes/features/class-ssl-expiry.php:489
+#: includes/features/class-ssl-expiry.php:587
 #, php-format
 msgid "The certificate ended on %s: browsers show visitors a warning instead of the site. Renew it in the hosting panel or ask the hosting."
 msgstr ""
 
 #. translators: 1: host of the site, 2: names in the certificate.
-#: includes/features/class-ssl-expiry.php:492
+#: includes/features/class-ssl-expiry.php:590
 #, php-format
 msgid "The certificate does not cover %1$s (it is for %2$s): browsers show visitors a warning. Ask the hosting to issue one for this address."
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:494
+#: includes/features/class-ssl-expiry.php:592
 msgid "Browsers do not trust this certificate (self-signed, or the chain of the issuer is missing on the server). On a local copy this is normal; on the live site ask the hosting."
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:496
+#: includes/features/class-ssl-expiry.php:594
 msgid "The site address (Settings → General) starts with http://, so there is no certificate to check."
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:499
+#: includes/features/class-ssl-expiry.php:597
 msgid "PHP on this server has no OpenSSL extension, so the certificate cannot be read."
 msgstr ""
 
 #. translators: %s: error text from PHP.
-#: includes/features/class-ssl-expiry.php:502
+#: includes/features/class-ssl-expiry.php:600
 #, php-format
 msgid "The site could not connect to its own address over HTTPS (%s). Some servers do not let a site reach itself; this says nothing about what visitors see."
 msgstr ""
 
 #. translators: 1: date, 2: "5 days left".
-#: includes/features/class-ssl-expiry.php:507
+#: includes/features/class-ssl-expiry.php:605
 #, php-format
 msgid "The certificate ends on %1$s (%2$s) and has not been renewed yet. Automatic renewal usually happens about 30 days before the end: check the SSL page of the hosting panel."
 msgstr ""
 
 #. translators: 1: site name and address, 2: date and time.
-#: includes/features/class-ssl-expiry.php:528
+#: includes/features/class-ssl-expiry.php:626
 #, php-format
 msgid "The SSL certificate of the site %1$s needs attention (%2$s)."
 msgstr ""
 
 #. translators: %s: addresses.
-#: includes/features/class-ssl-expiry.php:532
+#: includes/features/class-ssl-expiry.php:630
 #, php-format
 msgid "Certificate for: %s"
 msgstr ""
 
 #. translators: %s: issuer.
-#: includes/features/class-ssl-expiry.php:534
+#: includes/features/class-ssl-expiry.php:632
 #, php-format
 msgid "Issued by: %s"
 msgstr ""
 
 #. translators: 1: date, 2: "5 days left".
-#: includes/features/class-ssl-expiry.php:536
+#: includes/features/class-ssl-expiry.php:634
 #, php-format
 msgid "Valid until: %1$s (%2$s)"
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:539
+#: includes/features/class-ssl-expiry.php:637
 msgid "Everything is fine now."
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:542
+#: includes/features/class-ssl-expiry.php:640
 msgid "You will get an e-mail 14, 7, 3 and 1 day before the end if the certificate is not renewed by then, and at once if it stops matching the site."
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:546
+#: includes/features/class-ssl-expiry.php:644
 msgid "The SSL certificate has ended"
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:549
+#: includes/features/class-ssl-expiry.php:647
 msgid "The SSL certificate does not match the site address"
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:552
+#: includes/features/class-ssl-expiry.php:650
 msgid "Browsers do not trust the SSL certificate"
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:556
+#: includes/features/class-ssl-expiry.php:654
 msgid "SSL certificate check is on: all fine"
 msgstr ""
 
 #. translators: %s: "5 days left".
-#: includes/features/class-ssl-expiry.php:558
+#: includes/features/class-ssl-expiry.php:656
 #, php-format
 msgid "SSL certificate: %s"
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:561
+#: includes/features/class-ssl-expiry.php:659
 msgid "SSL certificate check is on: the certificate could not be read"
 msgstr ""
 

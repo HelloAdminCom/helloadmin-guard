@@ -34,9 +34,15 @@ class Ssl_Expiry extends Feature {
 	const RESULT_OPTION = 'helloadmin_guard_ssl_result';
 
 	/**
-	 * Option with the time of the last run of watch().
+	 * WP-Cron event of the check: it runs in a background request, so a slow or blocked connection never holds a
+	 * visitor's page.
 	 */
-	const CHECKED_OPTION = 'helloadmin_guard_ssl_checked';
+	const CRON_HOOK = 'helloadmin_guard_check_ssl';
+
+	/**
+	 * Option that marks a check in progress (two requests at the same moment connect and e-mail once).
+	 */
+	const LOCK_OPTION = 'helloadmin_guard_ssl_lock';
 
 	/**
 	 * Option with the e-mails already sent: "<end time>|<state or days>" => time.
@@ -49,9 +55,15 @@ class Ssl_Expiry extends Feature {
 	const DAYS = array( 14, 7, 3, 1 );
 
 	/**
-	 * Hours between two connections (a login runs the check at once, but not more often than this).
+	 * Hours after which a reading is old: WP-Cron runs the check twice a day; an admin page catches up when WP-Cron
+	 * has not run for twice that long.
 	 */
-	const EVERY = 12;
+	const EVERY = 11;
+
+	/**
+	 * Seconds to wait for the connection.
+	 */
+	const TIMEOUT = 5;
 
 	/**
 	 * {@inheritDoc}
@@ -133,7 +145,7 @@ class Ssl_Expiry extends Feature {
 		if ( $result && ! empty( $result['end'] ) ) {
 			$rows[] = array(
 				'strong'     => '',
-				'label'      => implode( ', ', array_slice( (array) $result['names'], 0, 5 ) ),
+				'label'      => self::names_text( (array) $result['names'] ),
 				/* translators: 1: date, 2: number of days, 3: issuer, for example "Let's Encrypt R11". */
 				'note'       => sprintf( __( 'valid until %1$s (%2$s) · issued by %3$s', 'helloadmin-guard' ), wp_date( (string) get_option( 'date_format' ), (int) $result['end'] ), self::days_text( (int) $result['end'] ), '' !== $result['issuer'] ? $result['issuer'] : '?' ),
 				'note_class' => 'hag-log-note',
@@ -144,7 +156,9 @@ class Ssl_Expiry extends Feature {
 				'label' => __( 'Certificate', 'helloadmin-guard' ),
 				'type'  => 'info',
 				'rows'  => $rows,
-				'empty' => __( 'Not checked yet: the first check runs when you save this setting turned on.', 'helloadmin-guard' ),
+				'empty' => $result
+					? __( 'No certificate was read: see the line at the top of this card.', 'helloadmin-guard' )
+					: __( 'Not checked yet: the first check runs when you save this setting turned on.', 'helloadmin-guard' ),
 			),
 		) + self::email_field();
 	}
@@ -176,13 +190,34 @@ class Ssl_Expiry extends Feature {
 	}
 
 	/**
-	 * Adds the regular check (after a login, on admin pages, while the site gets visits; one connection in EVERY hours).
+	 * Adds the check: twice a day in WP-Cron, and on an admin page when WP-Cron has not run for a day.
 	 *
 	 * @param Settings $settings Plugin settings.
 	 * @return void
 	 */
 	public function enable( Settings $settings ) {
-		$this->watch( array( $this, 'check' ), self::CHECKED_OPTION );
+		add_action( self::CRON_HOOK, array( $this, 'check' ) );
+		if ( ! wp_next_scheduled( self::CRON_HOOK ) ) {
+			wp_schedule_event( time() + HOUR_IN_SECONDS, 'twicedaily', self::CRON_HOOK );
+		}
+		add_action(
+			'admin_init',
+			function () {
+				$last = self::stored();
+				if ( $last && time() - (int) $last['checked'] > 2 * self::EVERY * HOUR_IN_SECONDS ) {
+					add_action( 'shutdown', array( $this, 'check' ) );
+				}
+			}
+		);
+	}
+
+	/**
+	 * Removes the cron event (plugin deactivated).
+	 *
+	 * @return void
+	 */
+	public static function unschedule() {
+		wp_clear_scheduled_hook( self::CRON_HOOK );
 	}
 
 	/**
@@ -193,7 +228,7 @@ class Ssl_Expiry extends Feature {
 	public function switched_on() {
 		delete_option( self::SENT_OPTION );
 		$result = self::read();
-		update_option( self::RESULT_OPTION, $result, false );
+		update_option( self::RESULT_OPTION, $result, true );
 		$this->send( $result, true );
 		self::mark_sent( $result );
 	}
@@ -208,29 +243,44 @@ class Ssl_Expiry extends Feature {
 		if ( $last && time() - (int) $last['checked'] < self::EVERY * HOUR_IN_SECONDS ) {
 			return;
 		}
-		$result = self::read();
-		update_option( self::RESULT_OPTION, $result, false );
-		$key  = self::alert_key( $result );
-		$sent = (array) get_option( self::SENT_OPTION, array() );
-		if ( '' === $key || isset( $sent[ $key ] ) ) {
-			return;
+		// One check at a time: two requests at the same moment would both connect and send the same e-mail.
+		if ( ! add_option( self::LOCK_OPTION, time(), '', false ) ) {
+			if ( time() - (int) get_option( self::LOCK_OPTION, 0 ) < 2 * MINUTE_IN_SECONDS ) {
+				return;
+			}
+			update_option( self::LOCK_OPTION, time(), false );
 		}
-		$this->send( $result, false );
-		self::mark_sent( $result );
+		try {
+			$result = self::read();
+			update_option( self::RESULT_OPTION, $result, true );
+			$key  = self::alert_key( $result );
+			$sent = (array) get_option( self::SENT_OPTION, array() );
+			if ( '' !== $key && ! isset( $sent[ $key ] ) ) {
+				$this->send( $result, false );
+				self::mark_sent( $result );
+			}
+		} finally {
+			delete_option( self::LOCK_OPTION );
+		}
 	}
 
 	/**
 	 * The last result, or null.
 	 *
-	 * @return array{checked: int, state: string, end: int, names: string[], issuer: string, error: string}|null
+	 * @return array{checked: int, state: string, end: int, names: string[], issuer: string, error: string, fp: string}|null
 	 */
 	public static function stored() {
+		// A reading left from when the setting was on would show an old certificate and an old warning.
+		if ( ! \HelloAdmin\Guard\Plugin::instance()->settings()->is_enabled( 'ssl_expiry' ) ) {
+			return null;
+		}
 		$result = get_option( self::RESULT_OPTION );
 		return is_array( $result ) && isset( $result['state'], $result['checked'] ) ? $result + array(
 			'end'    => 0,
 			'names'  => array(),
 			'issuer' => '',
 			'error'  => '',
+			'fp'     => '',
 		) : null;
 	}
 
@@ -239,7 +289,7 @@ class Ssl_Expiry extends Feature {
 	 * State: ok, expired, name (does not cover the host), untrusted, http (the site address is not https), unknown
 	 * (no connection or no openssl in PHP: nothing is e-mailed).
 	 *
-	 * @return array{checked: int, state: string, end: int, names: string[], issuer: string, error: string}
+	 * @return array{checked: int, state: string, end: int, names: string[], issuer: string, error: string, fp: string}
 	 */
 	public static function read() {
 		$out  = array(
@@ -249,9 +299,15 @@ class Ssl_Expiry extends Feature {
 			'names'   => array(),
 			'issuer'  => '',
 			'error'   => '',
+			'fp'      => '',
 		);
 		$url  = home_url( '/' );
 		$host = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
+		// A domain in letters other than Latin is sent and named in the certificate in its xn-- form.
+		if ( preg_match( '/[^\x20-\x7e]/', $host ) && function_exists( 'idn_to_ascii' ) ) {
+			$ascii = idn_to_ascii( $host, 0, INTL_IDNA_VARIANT_UTS46 );
+			$host  = false === $ascii ? $host : strtolower( $ascii );
+		}
 		if ( 'https' !== wp_parse_url( $url, PHP_URL_SCHEME ) ) {
 			$out['state'] = 'http';
 			return $out;
@@ -262,14 +318,15 @@ class Ssl_Expiry extends Feature {
 		}
 		$port = (int) wp_parse_url( $url, PHP_URL_PORT );
 		$port = $port ? $port : 443;
-		// First as a browser: the chain and the name checked. When that fails, once more without the checks, only to
-		// read the certificate and tell why.
+		// First as a browser: the chain and the name checked. When the server answered but the certificate failed,
+		// once more without the checks, only to read it and tell why. No second try when the server did not answer.
 		$error   = '';
 		$ignored = '';
-		$cert    = self::peer_cert( $host, $port, true, $error );
+		$code    = 0;
+		$cert    = self::peer_cert( $host, $port, true, $error, $code );
 		$trusted = null !== $cert;
-		if ( ! $trusted ) {
-			$cert = self::peer_cert( $host, $port, false, $ignored );
+		if ( ! $trusted && 0 === $code ) {
+			$cert = self::peer_cert( $host, $port, false, $ignored, $code );
 		}
 		if ( null === $cert ) {
 			$out['error'] = $error;
@@ -282,6 +339,7 @@ class Ssl_Expiry extends Feature {
 		$out['end']    = isset( $info['validTo_time_t'] ) ? (int) $info['validTo_time_t'] : 0;
 		$out['names']  = self::names( $info );
 		$out['issuer'] = self::issuer( $info );
+		$out['fp']     = function_exists( 'openssl_x509_fingerprint' ) ? (string) openssl_x509_fingerprint( $cert, 'sha256' ) : '';
 		if ( $out['end'] && $out['end'] <= time() ) {
 			$out['state'] = 'expired';
 		} elseif ( ! self::covers( $out['names'], $host ) ) {
@@ -302,9 +360,10 @@ class Ssl_Expiry extends Feature {
 	 * @param int    $port   Port.
 	 * @param bool   $verify Check the chain and the name, as a browser.
 	 * @param string $error  Error text, filled when the connection fails.
+	 * @param int    $code   Error number of the connection: 0 when the server answered and only TLS failed.
 	 * @return resource|\OpenSSLCertificate|null
 	 */
-	private static function peer_cert( $host, $port, $verify, &$error ) {
+	private static function peer_cert( $host, $port, $verify, &$error, &$code ) {
 		$error   = '';
 		$context = stream_context_create(
 			array(
@@ -329,8 +388,9 @@ class Ssl_Expiry extends Feature {
 				return true;
 			}
 		);
-		$socket = stream_socket_client( 'ssl://' . $host . ':' . $port, $errno, $errstr, 10, STREAM_CLIENT_CONNECT, $context );
+		$socket = stream_socket_client( 'ssl://' . $host . ':' . $port, $errno, $errstr, self::TIMEOUT, STREAM_CLIENT_CONNECT, $context );
 		restore_error_handler();
+		$code = (int) $errno;
 		if ( false === $socket ) {
 			$error = null !== $errstr && '' !== $errstr ? $errstr : $error;
 			return null;
@@ -359,6 +419,30 @@ class Ssl_Expiry extends Feature {
 			$names[] = strtolower( (string) $info['subject']['CN'] );
 		}
 		return array_values( array_unique( $names ) );
+	}
+
+	/**
+	 * Names for the card and the e-mail: the site address first (a hosting certificate may list dozens of other
+	 * sites), five at most and how many more.
+	 *
+	 * @param string[] $names Names of the certificate.
+	 * @return string
+	 */
+	private static function names_text( array $names ) {
+		$host  = strtolower( (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST ) );
+		$first = array();
+		foreach ( array( $host, 'www.' . $host, '*.' . substr( $host, (int) strpos( $host, '.' ) + 1 ) ) as $own ) {
+			if ( in_array( $own, $names, true ) ) {
+				$first[] = $own;
+			}
+		}
+		$names = array_values( array_unique( array_merge( $first, $names ) ) );
+		$text  = implode( ', ', array_slice( $names, 0, 5 ) );
+		if ( count( $names ) > 5 ) {
+			/* translators: %d: number of other items. */
+			$text .= ' ' . sprintf( _n( 'and %d more', 'and %d more', count( $names ) - 5, 'helloadmin-guard' ), count( $names ) - 5 );
+		}
+		return $text;
 	}
 
 	/**
@@ -402,21 +486,32 @@ class Ssl_Expiry extends Feature {
 	 * @return string
 	 */
 	private static function alert_key( array $result ) {
-		$end = (int) $result['end'];
+		$id = self::cert_id( $result );
 		if ( in_array( $result['state'], array( 'expired', 'name', 'untrusted' ), true ) ) {
-			return $end . '|' . $result['state'];
+			return $id . '|' . $result['state'];
 		}
 		if ( 'ok' !== $result['state'] ) {
 			return '';
 		}
-		$days = self::days_left( $end );
+		$days = self::days_left( (int) $result['end'] );
 		$step = 0;
 		foreach ( self::DAYS as $limit ) {
 			if ( $days <= $limit ) {
 				$step = $limit;
 			}
 		}
-		return $step ? $end . '|' . $step : '';
+		return $step ? $id . '|' . $step : '';
+	}
+
+	/**
+	 * What tells one certificate from another: its fingerprint (a reissued certificate may keep the end date), or
+	 * the end time when PHP cannot make a fingerprint.
+	 *
+	 * @param array<string, mixed> $result Result of read().
+	 * @return string
+	 */
+	private static function cert_id( array $result ) {
+		return ! empty( $result['fp'] ) ? (string) $result['fp'] : (string) (int) $result['end'];
 	}
 
 	/**
@@ -431,16 +526,19 @@ class Ssl_Expiry extends Feature {
 			return;
 		}
 		$sent = (array) get_option( self::SENT_OPTION, array() );
-		$end  = (int) $result['end'];
+		$id   = self::cert_id( $result );
 		foreach ( $sent as $old => $time ) {
-			if ( 0 !== strpos( (string) $old, $end . '|' ) ) {
+			if ( 0 !== strpos( (string) $old, $id . '|' ) ) {
 				unset( $sent[ $old ] ); // A new certificate: the old one's e-mails are history.
 			}
 		}
-		$days = self::days_left( $end );
-		foreach ( self::DAYS as $limit ) {
-			if ( $days <= $limit ) {
-				$sent[ $end . '|' . $limit ] = time();
+		// The day steps only for an e-mail that told the days left: one about the name or the chain did not.
+		if ( 'ok' === $result['state'] ) {
+			$days = self::days_left( (int) $result['end'] );
+			foreach ( self::DAYS as $limit ) {
+				if ( $days <= $limit ) {
+					$sent[ $id . '|' . $limit ] = time();
+				}
 			}
 		}
 		$sent[ $key ] = time();
@@ -489,7 +587,7 @@ class Ssl_Expiry extends Feature {
 				return sprintf( __( 'The certificate ended on %s: browsers show visitors a warning instead of the site. Renew it in the hosting panel or ask the hosting.', 'helloadmin-guard' ), wp_date( (string) get_option( 'date_format' ), (int) $result['end'] ) );
 			case 'name':
 				/* translators: 1: host of the site, 2: names in the certificate. */
-				return sprintf( __( 'The certificate does not cover %1$s (it is for %2$s): browsers show visitors a warning. Ask the hosting to issue one for this address.', 'helloadmin-guard' ), $host, implode( ', ', array_slice( (array) $result['names'], 0, 5 ) ) );
+				return sprintf( __( 'The certificate does not cover %1$s (it is for %2$s): browsers show visitors a warning. Ask the hosting to issue one for this address.', 'helloadmin-guard' ), $host, self::names_text( (array) $result['names'] ) );
 			case 'untrusted':
 				return __( 'Browsers do not trust this certificate (self-signed, or the chain of the issuer is missing on the server). On a local copy this is normal; on the live site ask the hosting.', 'helloadmin-guard' );
 			case 'http':
@@ -529,7 +627,7 @@ class Ssl_Expiry extends Feature {
 		}
 		if ( ! empty( $result['end'] ) ) {
 			/* translators: %s: addresses. */
-			$lines[] = sprintf( __( 'Certificate for: %s', 'helloadmin-guard' ), implode( ', ', array_slice( (array) $result['names'], 0, 5 ) ) );
+			$lines[] = sprintf( __( 'Certificate for: %s', 'helloadmin-guard' ), self::names_text( (array) $result['names'] ) );
 			/* translators: %s: issuer. */
 			$lines[] = sprintf( __( 'Issued by: %s', 'helloadmin-guard' ), '' !== $result['issuer'] ? $result['issuer'] : '?' );
 			/* translators: 1: date, 2: "5 days left". */
