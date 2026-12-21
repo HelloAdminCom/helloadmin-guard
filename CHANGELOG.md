@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.12.0] - 2026-12-21
+
+### Added
+- Close forgotten copies of the site (Advanced tab): finds another WordPress one level below the site root (wp-includes/version.php with wp-config.php or wp-load.php), shows its version, last change and whether /<folder>/wp-login.php opens from the internet; ticked copies answer 404 (RedirectMatch, so the copy's own .htaccess cannot cancel it).
+- Block backups and database dumps: a "Found on the disk" list of the files and backup plugin folders the rules close, with sizes, biggest first.
+- Block PHP execution outside code folders (was "No PHP in the uploads folder"): uploads, cache folders (cache, litespeed, et-cache, wphb-cache), cache plugin settings, upgrade, languages and fonts, one box per group, shown while the switch is on; Autoptimize PHP cache files let through by their exact names; one probe file per ticked group.
+- REST API only for logged-in users, second mode: a "Will close" list of plugins whose routes all close, before saving; both lists fold after 5 plugins with a total line; a log of blocked requests (method, path, attempts, visitor count from a daily-keyed hash, no IPs or user agents) with "Keep open" per route and "Clear the log".
+- File check: "Reinstall this version" for WordPress.org plugins (same version, confirm first; not for this plugin, version-controlled folders or DISALLOW_FILE_MODS), run like a core update with the old folder kept in upgrade-temp-backup; WordPress core via Dashboard → Updates.
+
+### Changed
+- Login card renamed to "Change the default login address".
+- Save notices start with the plugin icon.
+- Shared undo text of the server rules rewritten for all cards.
+- File check tab: Component column, search in the filter row, progress bar under Check now, a running check saved at once.
+
+### Fixed
+- A "Check now" left halfway on the page stayed stuck: every step now schedules a WP-Cron fallback two minutes ahead, and the check goes on when its card or tab is opened.
+
 ## [0.11.0] - 2026-12-16
 
 ### Added (review 15–16.12)

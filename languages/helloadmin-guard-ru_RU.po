@@ -5740,3 +5740,7 @@ msgstr "Похоже, права неверны по всему сайту. PHP 
 #: includes/features/class-file-permissions.php
 msgid "Ask the hosting support which value it needs: PHP on this server runs as another user than the owner of the files."
 msgstr "Спросите в службе поддержки хостинга, какое значение нужно: PHP на этом сервере работает не от владельца файлов."
+
+#: includes/class-transfer.php:398
+msgid "Settings imported, but not all of them could be applied: see the error below."
+msgstr "Настройки импортированы, но не все удалось применить: смотрите ошибку ниже."

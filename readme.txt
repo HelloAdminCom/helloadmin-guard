@@ -4,7 +4,7 @@ Tags: hardening, security-headers, xml-rpc, hide-login, user-enumeration
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.11.0
+Stable tag: 0.12.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,12 +41,12 @@ General tab
 * Limit login attempts. Too many failed logins from one IP address lock it out for a while. A strict mode also stops attacks from many addresses: new devices wait, known browsers get in.
 * Hide the WordPress version. Removes it from the generator tag, feeds and core file links, and removes the X-Powered-By header.
 * Hide the REST API index. /wp-json/ no longer lists installed plugins to visitors, and the card warns about random-looking REST routes.
-* REST API only for logged-in users. Posts, pages, media and the other core routes answer only logged-in users; plugin routes stay open. A second mode closes plugin routes too, except the ones visitors and outside services need. "Open for visitors" keeps a route you need open, "Close for visitors" closes a route in either mode, also one a plugin made public: for the days between a hole found in a plugin route and its fixed version.
+* REST API only for logged-in users. Posts, pages, media and the other core routes answer only logged-in users; plugin routes stay open. A second mode closes plugin routes too, except the ones visitors and outside services need. "Open for visitors" keeps a route you need open, "Close for visitors" closes a route in either mode, also one a plugin made public: for the days between a hole found in a plugin route and its fixed version. Before you save the second mode, the card lists the plugins whose routes will all close; once it is on, a log shows the blocked requests (no IP addresses kept) with a "Keep open" button per route.
 * E-mail me about new administrators. A message when an account becomes an administrator, also when it was written straight into the database or hidden from the Users screen; also when an administrator's e-mail or password changes, the site e-mail changes, or anyone can register with a dangerous role.
 * E-mail me about changed must-use plugins and site files. A message about new and changed files in wp-content/mu-plugins and its subfolders, drop-ins like db.php, wp-config.php, index.php, .user.ini and php.ini, where malware likes to hide.
 * E-mail me about abandoned and closed plugins. Lists plugins that were not tested with the last 3 major WordPress releases and plugins WordPress.org no longer answers for (closed there, or installed from somewhere else), e-mails you the current list when you turn it on, and then each time a new one shows up. It reads the answer WordPress already gets when it checks for updates, so it makes no requests of its own.
 
-* Check WordPress and plugin files after updates. Compares the WordPress files and the plugins from WordPress.org with the official checksums: changed and missing files, PHP files that are not part of the package, an update stuck halfway. Runs after every update (also automatic ones and WP-CLI), when versions change without an update (deploy, SFTP, host panel), once a day, and by "Check now"; a File check tab lists every file found. Each finding is e-mailed once.
+* Check WordPress and plugin files after updates. Compares the WordPress files and the plugins from WordPress.org with the official checksums: changed and missing files, PHP files that are not part of the package, an update stuck halfway. Runs after every update (also automatic ones and WP-CLI), when versions change without an update (deploy, SFTP, host panel), once a day, and by "Check now"; a File check tab lists every file found. Each finding is e-mailed once. "Reinstall this version" puts back a clean copy of a WordPress.org plugin of the same version.
 * Show which outside servers the site contacts. Notes every request your site makes through WordPress to an outside server: which plugin or theme made it, from where (admin pages, background tasks, site pages), how often, how long it took and whether the connection was HTTPS with the certificate checked. Only the server name is kept, never the address path or data. Nothing is blocked; a switch can require verified HTTPS for every outside server. An Outgoing requests tab holds the full list.
 
 The administrator and must-use alerts do not depend on WP-Cron: they check after every login, on admin pages and at least once an hour while the site gets visits. The plugin alert follows WordPress's own update check.
@@ -61,8 +61,9 @@ The cards can show the full description, a short one with Details, or only the s
 Advanced tab: server rules (Apache and LiteSpeed write them into .htaccess, Nginx shows them to copy)
 
 * Block hidden files: .git, .env, .htpasswd and everything else that starts with a dot.
-* Block backups and database dumps: .sql, .wpress, .bak, wp-config copies, archives in the site root, Duplicator installer leftovers, backup plugin folders.
-* No PHP in the uploads folder.
+* Block backups and database dumps: .sql, .wpress, .bak, wp-config copies, archives in the site root, Duplicator installer leftovers, backup plugin folders. The card lists the backups and dumps it found on the disk, biggest first.
+* Block PHP execution outside code folders: uploads, cache folders, cache plugin settings, upgrade, languages and fonts, each with its own box. Files with a second extension (shell.php.jpg) are closed too; the PHP cache files of Autoptimize are let through by their exact names.
+* Close forgotten copies of the site: finds another WordPress in a folder of the site root (old/, dev/, staging/, backup/) with its version, date and whether it opens from the internet, and makes the copies you tick answer 404.
 * Block logs and diagnostic pages: debug.log, error_log, WooCommerce logs, phpinfo.php and other test pages.
 * Turn off folder listings.
 * Redirect http:// to https://, for every file, before WordPress starts. Safe behind Cloudflare; SSL certificate checks stay on http.
@@ -190,6 +191,15 @@ I wrote this plugin to close security holes and fix the weak spots in WordPress 
 4. The welcome message on the first visit to the settings page.
 
 == Changelog ==
+
+= 0.12.0 =
+* Close forgotten copies of the site: another WordPress in a folder of the site root (old/, dev/, staging/) is listed with its version, date and whether it opens from the internet; ticked copies answer 404.
+* Block backups and database dumps: the card lists the backups and dumps found on the disk, biggest first.
+* PHP execution is blocked in every folder without code, not only uploads: cache folders, cache plugin settings, upgrade, languages and fonts, each with its own box.
+* REST API only for logged-in users, second mode: before you save, the card lists the plugins whose routes will all close; a log of blocked requests (no IP addresses kept) with a "Keep open" button per route.
+* File check: "Reinstall this version" puts back a clean copy of a WordPress.org plugin of the same version, the old folder comes back if the new copy fails; a check left halfway goes on by itself.
+* The login card is now called "Change the default login address"; save notices start with the plugin icon; clearer undo text for the server rules.
+* Ukrainian and Russian translations of the new texts.
 
 = 0.11.0 =
 * Check WordPress and plugin files after updates: official checksums from WordPress.org, changed and missing files, extra PHP files, an update stuck halfway; after every update, once a day and by "Check now", with a File check tab and one e-mail per finding.
