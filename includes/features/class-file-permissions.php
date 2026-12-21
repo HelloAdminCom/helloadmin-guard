@@ -197,12 +197,11 @@ class File_Permissions extends Feature {
 		if ( $now === $known && ! $bad ) {
 			return;
 		}
-		// No list at all (the card came with an update and was never switched on by hand): start quietly from what is
-		// there. A list that is there but changed outside the plugin must not silence the alert: every finding is new.
-		$first = null === get_option( self::LIST_OPTION, null );
-		if ( ! self::claim_list( self::LIST_OPTION, $now ) || $first ) {
-			return; // Or a parallel request stored it first and sends the e-mail.
+		if ( ! self::claim_list( self::LIST_OPTION, $now ) ) {
+			return; // A parallel request stored it first and sends the e-mail.
 		}
+		// The list is saved when the card is switched on, so a list changed or deleted outside the plugin must not
+		// silence the alert: then every finding counts as new.
 		$new = array();
 		foreach ( $found as $key => $item ) {
 			if ( $bad || ! isset( $known[ $key ] ) ) {

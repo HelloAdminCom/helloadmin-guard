@@ -381,26 +381,33 @@ class Rest_For_Users extends Feature {
 		foreach ( self::namespaces() as $namespace => $found ) {
 			$names[ strtolower( (string) $namespace ) ] = self::short_name( $found['owner'] );
 		}
-		$open  = self::routes( $this->saved_value( 'keep_open', '' ) );
-		$input = Settings::OPTION . '[fields][' . $this->id() . '][keep_open]';
-		$rows  = array();
+		$open   = self::routes( $this->saved_value( 'keep_open', '' ) );
+		$closed = self::routes( $this->saved_value( 'close', '' ) );
+		$input  = Settings::OPTION . '[fields][' . $this->id() . '][keep_open]';
+		$rows   = array();
 		foreach ( $items as $item ) {
 			$route = self::route_to_open( $item['path'] );
 			$name  = isset( $names[ strtolower( $item['ns'] ) ] ) ? $names[ strtolower( $item['ns'] ) ] : '';
 			/* translators: 1: date, 2: time. */
-			$when   = sprintf( __( '%1$s at %2$s', 'helloadmin-guard' ), wp_date( (string) get_option( 'date_format' ), $item['last'] ), wp_date( (string) get_option( 'time_format' ), $item['last'] ) );
-			$is_on  = $this->keeps_open( $item['ns'] ) || self::is_listed( strtolower( $item['path'] ), $open );
+			$when = sprintf( __( '%1$s at %2$s', 'helloadmin-guard' ), wp_date( (string) get_option( 'date_format' ), $item['last'] ), wp_date( (string) get_option( 'time_format' ), $item['last'] ) );
+			// "Close for visitors" wins over everything: such a row was logged before the route was closed by hand.
+			$is_shut = self::is_listed( strtolower( $item['path'] ), $closed );
+			$is_on   = ! $is_shut && ( $this->keeps_open( $item['ns'] ) || self::is_listed( strtolower( $item['path'] ), $open ) );
+			$done    = $is_on ? __( 'already open', 'helloadmin-guard' ) : '';
+			if ( $is_shut ) {
+				$done = __( 'closed by hand', 'helloadmin-guard' );
+			}
 			$rows[] = array(
 				'strong'     => '' !== $name ? $name : $item['ns'],
 				'label'      => $item['method'] . ' ' . $item['path'],
 				/* translators: 1: date and time, 2: number of attempts, 3: number of visitors, 4: number of requests from the pages of this site. */
 				'note'       => sprintf( __( 'last time %1$s · attempts: %2$d · visitors: %3$d · from the pages of the site: %4$d', 'helloadmin-guard' ), $when, $item['hits'], $item['visitors'], $item['own'] ),
 				'note_class' => 'hag-log-note',
-				'action'     => $is_on ? array() : array(
+				'action'     => $is_on || $is_shut ? array() : array(
 					'route'  => $route,
 					'target' => $input,
 				),
-				'done'       => $is_on ? __( 'already open', 'helloadmin-guard' ) : '',
+				'done'       => $done,
 			);
 		}
 		$links = array();
@@ -1106,7 +1113,6 @@ class Rest_For_Users extends Feature {
 			if ( ! preg_match( '@^' . $pattern . '$@i', $path ) ) {
 				continue;
 			}
-			self::$route_matched = true;
 			foreach ( (array) $handlers as $handler ) {
 				if ( ! is_array( $handler ) ) {
 					continue;
@@ -1114,6 +1120,7 @@ class Rest_For_Users extends Feature {
 				$public = ! isset( $handler['permission_callback'] ) || '__return_true' === $handler['permission_callback'];
 				// OPTIONS (a browser's CORS check) is answered by WordPress for the whole route: open if one handler is.
 				if ( 'OPTIONS' === $method ) {
+					self::$route_matched = true;
 					if ( $public ) {
 						return true;
 					}
@@ -1122,6 +1129,9 @@ class Rest_For_Users extends Feature {
 				// Like WordPress: HEAD falls back to GET when the handler has no HEAD; the first handler for the method decides.
 				$checked = 'HEAD' === $method && empty( $handler['methods']['HEAD'] ) ? 'GET' : $method;
 				if ( ! empty( $handler['methods'][ $checked ] ) ) {
+					// Only a route that takes this method counts as real for the log (a GET to a POST-only route
+					// is answered "no route" by WordPress).
+					self::$route_matched = true;
 					return $public;
 				}
 			}

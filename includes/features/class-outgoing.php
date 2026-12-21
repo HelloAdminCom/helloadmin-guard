@@ -167,20 +167,31 @@ class Outgoing extends Feature {
 			add_filter( 'pre_http_request', array( __CLASS__, 'upgrade_http' ), PHP_INT_MAX - 1, 3 );
 			// Redirects are followed inside the Requests library, without pre_http_request: an https:// answer that
 			// redirects to http:// would go out unencrypted.
-			add_action( 'requests-requests.before_redirect', array( __CLASS__, 'upgrade_redirect' ), 10, 1 );
+			add_action( 'requests-requests.before_redirect', array( __CLASS__, 'upgrade_redirect' ), 10, 4 );
 		}
 	}
 
 	/**
-	 * Sends a redirect to an http:// address of an outside server as https:// (strict mode).
+	 * A redirect to an outside server (strict mode): http:// is sent as https://, and the certificate is checked
+	 * also when the first address was a local one that went without the check.
 	 *
-	 * @param string $location Address the answer redirects to, changed in place.
+	 * @param string               $location Address the answer redirects to, changed in place.
+	 * @param array<mixed>         $headers  Request headers (unused).
+	 * @param mixed                $data     Request body (unused).
+	 * @param array<string, mixed> $options  Requests options, changed in place.
 	 * @return void
 	 */
-	public static function upgrade_redirect( &$location ) {
+	public static function upgrade_redirect( &$location, &$headers = array(), &$data = null, &$options = array() ) {
+		unset( $headers, $data );
 		$location = (string) $location;
-		if ( 0 === stripos( $location, 'http://' ) && ! self::is_local( (string) wp_parse_url( $location, PHP_URL_HOST ) ) ) {
+		if ( self::is_local( (string) wp_parse_url( $location, PHP_URL_HOST ) ) ) {
+			return;
+		}
+		if ( 0 === stripos( $location, 'http://' ) ) {
 			$location = 'https://' . substr( $location, 7 );
+		}
+		if ( is_array( $options ) && empty( $options['verify'] ) ) {
+			$options['verify'] = ABSPATH . 'wp-includes/certificates/ca-bundle.crt';
 		}
 	}
 

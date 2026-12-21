@@ -47,10 +47,10 @@ msgstr ""
 #. translators: 1: date and time, 2: who ("user admin"), 3: setting name in quotes, 4: tab name in quotes.
 #: includes/class-admin-page.php:78
 #: includes/class-feature.php:542
-#: includes/features/class-checksums.php:1052
-#: includes/features/class-file-permissions.php:463
+#: includes/features/class-checksums.php:1109
+#: includes/features/class-file-permissions.php:508
 #: includes/features/class-old-plugins.php:389
-#: includes/features/class-outgoing.php:617
+#: includes/features/class-outgoing.php:646
 msgid "General"
 msgstr ""
 
@@ -387,10 +387,10 @@ msgstr ""
 #: includes/class-transfer.php:293
 #: includes/class-user-names.php:93
 #: includes/class-user-names.php:367
-#: includes/features/class-checksums.php:253
-#: includes/features/class-checksums.php:331
-#: includes/features/class-outgoing.php:724
-#: includes/features/class-rest-for-users.php:1038
+#: includes/features/class-checksums.php:267
+#: includes/features/class-checksums.php:345
+#: includes/features/class-outgoing.php:753
+#: includes/features/class-rest-for-users.php:1056
 #: includes/features/class-risky-logins.php:417
 #: includes/features/class-risky-logins.php:440
 msgid "Sorry, you are not allowed to do this."
@@ -441,54 +441,54 @@ msgid "Easy login – a login bots use to break into accounts. Open the profile 
 msgstr ""
 
 #. translators: 1: login, 2: why it is easy to guess.
-#: includes/class-easy-login-screens.php:158
+#: includes/class-easy-login-screens.php:160
 #, php-format
 msgid "The username \"%1$s\" is easy to guess – %2$s."
 msgstr ""
 
-#: includes/class-easy-login-screens.php:161
+#: includes/class-easy-login-screens.php:163
 msgid "Renaming it is recommended."
 msgstr ""
 
-#: includes/class-easy-login-screens.php:173
+#: includes/class-easy-login-screens.php:175
 #: includes/features/class-risky-logins.php:298
 msgid "New username"
 msgstr ""
 
-#: includes/class-easy-login-screens.php:177
+#: includes/class-easy-login-screens.php:179
 #: includes/features/class-risky-logins.php:321
 msgid "Rename"
 msgstr ""
 
 #. translators: %s: login.
-#: includes/class-easy-login-screens.php:199
+#: includes/class-easy-login-screens.php:201
 #, php-format
 msgid "The name shown on the site is the login \"%s\"."
 msgstr ""
 
-#: includes/class-easy-login-screens.php:200
+#: includes/class-easy-login-screens.php:202
 msgid "It is visible under posts and in comments, so anyone can read half of the login pair. Choose another name in \"Display name publicly as\" below and save the profile."
 msgstr ""
 
-#: includes/class-easy-login-screens.php:201
+#: includes/class-easy-login-screens.php:203
 msgid "Go to the field"
 msgstr ""
 
-#: includes/class-easy-login-screens.php:225
+#: includes/class-easy-login-screens.php:227
 #: includes/features/class-risky-logins.php:459
 msgid "Renaming…"
 msgstr ""
 
-#: includes/class-easy-login-screens.php:226
+#: includes/class-easy-login-screens.php:228
 #: includes/features/class-risky-logins.php:460
 msgid "Nothing was changed: the server did not answer. Reload the page and try again."
 msgstr ""
 
-#: includes/class-easy-login-screens.php:268
+#: includes/class-easy-login-screens.php:270
 msgid "Easy login – one of the first logins bots use to break into accounts. Better choose another one; you can still use it."
 msgstr ""
 
-#: includes/class-easy-login-screens.php:269
+#: includes/class-easy-login-screens.php:271
 msgid "Easy login – the site name or the domain. Better choose another one; you can still use it."
 msgstr ""
 
@@ -531,7 +531,7 @@ msgstr ""
 
 #: includes/class-emergency.php:172
 #: includes/class-pause.php:416
-#: includes/class-plugin.php:377
+#: includes/class-plugin.php:378
 msgid "This e-mail was sent by the HelloAdmin Guard plugin."
 msgstr ""
 
@@ -592,7 +592,7 @@ msgstr ""
 #: includes/class-feature.php:313
 #: includes/features/class-admin-alert.php:752
 #: includes/features/class-admin-alert.php:903
-#: includes/features/class-outgoing.php:607
+#: includes/features/class-outgoing.php:636
 #, php-format
 msgid "user %s"
 msgstr ""
@@ -768,36 +768,36 @@ msgid "HelloAdmin Guard was paused"
 msgstr ""
 
 #. translators: %s: site name and address.
-#: includes/class-plugin.php:347
+#: includes/class-plugin.php:348
 #, php-format
 msgid "On the site %s, the WordPress salts in **wp-config.php** changed, or the database was moved to a site with other salts."
 msgstr ""
 
-#: includes/class-plugin.php:348
+#: includes/class-plugin.php:349
 msgid "The HelloAdmin Guard plugin signs the lists it watches with the salts, so it saved them again with the new salts. Changes made at the same moment as the new salts cannot be told apart, so here is everything the alerts watch now."
 msgstr ""
 
-#: includes/class-plugin.php:365
+#: includes/class-plugin.php:366
 msgid "If you changed the salts or moved the database, nothing to do."
 msgstr ""
 
-#: includes/class-plugin.php:366
+#: includes/class-plugin.php:367
 msgid "**If not:** someone changed wp-config.php or the records of the plugin in the database. Check the lists above, change the passwords of all administrators and of the hosting."
 msgstr ""
 
-#: includes/class-plugin.php:371
+#: includes/class-plugin.php:372
 #: includes/features/class-admin-alert.php:500
 #: includes/features/class-admin-alert.php:791
 #: includes/features/class-admin-alert.php:935
 msgid "Users → Administrators"
 msgstr ""
 
-#: includes/class-plugin.php:374
+#: includes/class-plugin.php:375
 #: includes/features/class-mu-plugins-watch.php:565
 msgid "Plugins → Must-Use"
 msgstr ""
 
-#: includes/class-plugin.php:377
+#: includes/class-plugin.php:378
 msgid "The WordPress salts changed"
 msgstr ""
 
@@ -1289,8 +1289,8 @@ msgid "The **\"Import settings\"** function applies the settings saved in a .jso
 msgstr ""
 
 #: includes/class-transfer.php:496
-#: includes/features/class-rest-for-users.php:295
-#: includes/features/class-rest-for-users.php:310
+#: includes/features/class-rest-for-users.php:302
+#: includes/features/class-rest-for-users.php:317
 msgid "Note:"
 msgstr ""
 
@@ -1742,20 +1742,20 @@ msgid "If you share links to archives in the site root or the content folder, or
 msgstr ""
 
 #. translators: 1: file size, for example "12 MB", 2: date.
-#: includes/features/class-block-backups.php:94
+#: includes/features/class-block-backups.php:95
 #, php-format
 msgid "%1$s · changed %2$s"
 msgstr ""
 
-#: includes/features/class-block-backups.php:100
+#: includes/features/class-block-backups.php:101
 msgid "Found on the disk"
 msgstr ""
 
-#: includes/features/class-block-backups.php:102
+#: includes/features/class-block-backups.php:103
 msgid "These files are closed for the browser by this setting, but they stay on the disk with the whole site and its database inside. If you no longer need them, delete them over FTP or in the hosting file manager, or keep them outside the site folder."
 msgstr ""
 
-#: includes/features/class-block-backups.php:105
+#: includes/features/class-block-backups.php:106
 msgid "No backups or database dumps were found in the site root and the content folder."
 msgstr ""
 
@@ -1849,7 +1849,7 @@ msgstr ""
 
 #. translators: %s: WordPress version.
 #: includes/features/class-checksums-table.php:76
-#: includes/features/class-checksums.php:833
+#: includes/features/class-checksums.php:890
 #, php-format
 msgid "WordPress core %s"
 msgstr ""
@@ -1950,75 +1950,75 @@ msgstr ""
 msgid "%s:"
 msgstr ""
 
-#: includes/features/class-checksums.php:105
+#: includes/features/class-checksums.php:110
 msgid "Check WordPress and plugin files after updates"
 msgstr ""
 
-#: includes/features/class-checksums.php:112
+#: includes/features/class-checksums.php:117
 msgid "An update that stops halfway leaves old and new files mixed, and the site shows a white screen or errors; a file changed by an attacker looks the same from outside. After every update (from the admin area, the automatic updates at night, WP-CLI, or files copied by your host or a deploy) and once a day, this setting compares the WordPress files and the plugins from WordPress.org with the official checksums from WordPress.org. The result is on this card; the administration address (Settings → General) gets an e-mail when a file differs, is missing, or a PHP file that is not part of WordPress shows up in the site root, wp-admin or wp-includes. Plugins from other places are not checked: WordPress.org has no checksums for them."
 msgstr ""
 
-#: includes/features/class-checksums.php:119
+#: includes/features/class-checksums.php:124
 msgid "Nothing changes on the site: files are only read. The check reads every WordPress file once, so it runs in the background (WP-Cron), not while a visitor waits for a page."
 msgstr ""
 
-#: includes/features/class-checksums.php:126
+#: includes/features/class-checksums.php:131
 #: includes/features/class-file-permissions.php:83
 msgid "Turn this off and save. No files are changed."
 msgstr ""
 
-#: includes/features/class-checksums.php:296
+#: includes/features/class-checksums.php:310
 msgid "file changes are turned off on this site (DISALLOW_FILE_MODS)"
 msgstr ""
 
-#: includes/features/class-checksums.php:299
+#: includes/features/class-checksums.php:313
 msgid "your account cannot update WordPress"
 msgstr ""
 
-#: includes/features/class-checksums.php:302
+#: includes/features/class-checksums.php:316
 msgid "your account cannot update plugins"
 msgstr ""
 
-#: includes/features/class-checksums.php:305
+#: includes/features/class-checksums.php:319
 msgid "this plugin cannot replace its own files while it is active"
 msgstr ""
 
-#: includes/features/class-checksums.php:308
+#: includes/features/class-checksums.php:322
 msgid "not a WordPress.org plugin"
 msgstr ""
 
 #. translators: %s: folder name such as .git.
-#: includes/features/class-checksums.php:314
+#: includes/features/class-checksums.php:328
 #, php-format
 msgid "the folder is under version control (%s), a developer copy"
 msgstr ""
 
 #. translators: 1: plugin name, 2: version.
-#: includes/features/class-checksums.php:367
+#: includes/features/class-checksums.php:394
 #, php-format
-msgid "%1$s %2$s was reinstalled from WordPress.org. A new file check has started: the result shows here in a few minutes."
+msgid "%1$s %2$s was reinstalled from WordPress.org and its files were checked again. A check of the whole site runs in the background in a few minutes."
 msgstr ""
 
 #. translators: 1: plugin name, 2: version, 3: error from WordPress.
-#: includes/features/class-checksums.php:371
+#: includes/features/class-checksums.php:398
 #, php-format
 msgid "%1$s %2$s could not be reinstalled: %3$s Try Plugins → Add Plugin → Upload Plugin with the zip of this version (its WordPress.org page: Advanced View → Previous Versions)."
 msgstr ""
 
 #. translators: %s: date and time.
-#: includes/features/class-checksums.php:822
+#: includes/features/class-checksums.php:879
 #, php-format
 msgid "An update stopped: the file .maintenance has been in the site root since %s, and visitors see \"Briefly unavailable for scheduled maintenance\". Delete the file, then check the files again."
 msgstr ""
 
 #. translators: %s: WordPress version.
-#: includes/features/class-checksums.php:829
+#: includes/features/class-checksums.php:886
 #, php-format
 msgid "WordPress.org gave no checksums for WordPress %s, so the WordPress files were not checked."
 msgstr ""
 
 #. translators: %s: number of files.
-#: includes/features/class-checksums.php:882
+#: includes/features/class-checksums.php:939
 #, php-format
 msgid "%s file differs from WordPress.org"
 msgid_plural "%s files differ from WordPress.org"
@@ -2026,7 +2026,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of files.
-#: includes/features/class-checksums.php:885
+#: includes/features/class-checksums.php:942
 #, php-format
 msgid "%s file is missing"
 msgid_plural "%s files are missing"
@@ -2034,7 +2034,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of files.
-#: includes/features/class-checksums.php:888
+#: includes/features/class-checksums.php:945
 #, php-format
 msgid "%s extra PHP file"
 msgid_plural "%s extra PHP files"
@@ -2042,31 +2042,31 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: WordPress or plugin name with version, 2: what was found, comma-separated.
-#: includes/features/class-checksums.php:895
+#: includes/features/class-checksums.php:952
 #, php-format
 msgid "%1$s: %2$s."
 msgstr ""
 
 #. translators: 1: WordPress or plugin name with version, 2: list of files.
-#: includes/features/class-checksums.php:899
+#: includes/features/class-checksums.php:956
 #, php-format
 msgid "%1$s: files that differ from WordPress.org: %2$s"
 msgstr ""
 
 #. translators: 1: WordPress or plugin name with version, 2: list of files.
-#: includes/features/class-checksums.php:901
+#: includes/features/class-checksums.php:958
 #, php-format
 msgid "%1$s: files missing: %2$s"
 msgstr ""
 
 #. translators: 1: WordPress or plugin name with version, 2: list of files.
-#: includes/features/class-checksums.php:903
+#: includes/features/class-checksums.php:960
 #, php-format
 msgid "%1$s: PHP files that are not part of it: %2$s"
 msgstr ""
 
 #. translators: %d: number of files not listed.
-#: includes/features/class-checksums.php:914
+#: includes/features/class-checksums.php:971
 #, php-format
 msgid "and %d more"
 msgid_plural "and %d more"
@@ -2074,14 +2074,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: plugins left, 2: all plugins of the check.
-#: includes/features/class-checksums.php:959
-#: includes/features/class-checksums.php:1026
+#: includes/features/class-checksums.php:1016
+#: includes/features/class-checksums.php:1083
 #, php-format
 msgid "A check is running in the background: %1$d of %2$d plugins left."
 msgstr ""
 
 #. translators: 1: date and time, 2: WordPress version, 3: number of plugins.
-#: includes/features/class-checksums.php:968
+#: includes/features/class-checksums.php:1025
 #, php-format
 msgid "All files match WordPress.org. The last check ran: %1$s, WordPress %2$s and %3$d plugin."
 msgid_plural "All files match WordPress.org. The last check ran: %1$s, WordPress %2$s and %3$d plugins."
@@ -2089,7 +2089,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: date and time, 2: number of files.
-#: includes/features/class-checksums.php:976
+#: includes/features/class-checksums.php:1033
 #, php-format
 msgid "The last check ran: %1$s. Found %2$s file with problems."
 msgid_plural "The last check ran: %1$s. Found %2$s files with problems."
@@ -2097,104 +2097,104 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: date and time, 2: number of problems.
-#: includes/features/class-checksums.php:980
+#: includes/features/class-checksums.php:1037
 #, php-format
 msgid "The last check ran: %1$s. Found %2$s problem."
 msgid_plural "The last check ran: %1$s. Found %2$s problems."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/features/class-checksums.php:983
+#: includes/features/class-checksums.php:1040
 msgid "Open the check log"
 msgstr ""
 
-#: includes/features/class-checksums.php:987
+#: includes/features/class-checksums.php:1044
 msgid "Not checked yet: the first check runs in the background a few minutes after the setting is turned on, or press Check now."
 msgstr ""
 
-#: includes/features/class-checksums.php:1000
+#: includes/features/class-checksums.php:1057
 msgid "Check now"
 msgstr ""
 
-#: includes/features/class-checksums.php:1021
+#: includes/features/class-checksums.php:1078
 msgid "Checking the WordPress files…"
 msgstr ""
 
 #. translators: 1: plugins checked, 2: all plugins, 3: plugin name.
-#: includes/features/class-checksums.php:1023
+#: includes/features/class-checksums.php:1080
 #, php-format
 msgid "Plugins checked: %1$s of %2$s. Now: %3$s"
 msgstr ""
 
-#: includes/features/class-checksums.php:1024
+#: includes/features/class-checksums.php:1081
 msgid "Done. Loading the result…"
 msgstr ""
 
-#: includes/features/class-checksums.php:1027
+#: includes/features/class-checksums.php:1084
 msgid "The check stopped: the server did not answer. Reload the page and press Check now again."
 msgstr ""
 
 #. translators: 1: site name and address, 2: tab and setting name, 3: date and time.
-#: includes/features/class-checksums.php:1052
+#: includes/features/class-checksums.php:1109
 #, php-format
 msgid "On the site %1$s, the setting \"**%2$s**\" in the HelloAdmin Guard plugin was turned on, and the first check finished (%3$s)."
 msgstr ""
 
 #. translators: 1: site name and address, 2: date and time.
-#: includes/features/class-checksums.php:1055
+#: includes/features/class-checksums.php:1112
 #, php-format
 msgid "On the site %1$s, the WordPress and plugin files were checked against WordPress.org (%2$s)."
 msgstr ""
 
-#: includes/features/class-checksums.php:1062
+#: includes/features/class-checksums.php:1119
 msgid "All checked files match WordPress.org."
 msgstr ""
 
-#: includes/features/class-checksums.php:1068
+#: includes/features/class-checksums.php:1125
 msgid "WordPress files:"
 msgstr ""
 
 #. translators: %s: WordPress version.
-#: includes/features/class-checksums.php:1070
+#: includes/features/class-checksums.php:1127
 #, php-format
 msgid "most often an update stopped halfway. Put back a full copy of WordPress %1$s: Dashboard → Updates → \"Re-install version\", or wp core download --version=%1$s --force --skip-content. Your content and settings are not touched. If no update ran, someone changed the files: look at them before you replace them."
 msgstr ""
 
-#: includes/features/class-checksums.php:1080
+#: includes/features/class-checksums.php:1137
 msgid "Plugin files:"
 msgstr ""
 
-#: includes/features/class-checksums.php:1081
+#: includes/features/class-checksums.php:1138
 msgid "install the same version of the plugin again (wp plugin install <slug> --version=<version> --force), or update it. A plugin you edited yourself will show up here too."
 msgstr ""
 
-#: includes/features/class-checksums.php:1091
+#: includes/features/class-checksums.php:1148
 msgid "Extra PHP files:"
 msgstr ""
 
-#: includes/features/class-checksums.php:1092
+#: includes/features/class-checksums.php:1149
 msgid "often left from an older version. A file you do not know, for example with a random name, can be a backdoor: look inside before you delete it."
 msgstr ""
 
 #. translators: %s: address of the plugin settings page.
-#: includes/features/class-checksums.php:1097
+#: includes/features/class-checksums.php:1154
 #, php-format
 msgid "The result and the \"Check now\" button: %s"
 msgstr ""
 
-#: includes/features/class-checksums.php:1100
+#: includes/features/class-checksums.php:1157
 msgid "File check is on: all files match"
 msgstr ""
 
-#: includes/features/class-checksums.php:1102
+#: includes/features/class-checksums.php:1159
 msgid "File check: the WordPress files could not be checked"
 msgstr ""
 
-#: includes/features/class-checksums.php:1104
+#: includes/features/class-checksums.php:1161
 msgid "An update stopped: the site is in maintenance mode"
 msgstr ""
 
-#: includes/features/class-checksums.php:1106
+#: includes/features/class-checksums.php:1163
 msgid "Files differ from WordPress.org"
 msgstr ""
 
@@ -2264,7 +2264,7 @@ msgid "Turn this off and save. Nothing is deleted or changed in the database."
 msgstr ""
 
 #: includes/features/class-disable-xmlrpc.php:108
-#: includes/features/class-rest-for-users.php:229
+#: includes/features/class-rest-for-users.php:236
 msgid "Mode"
 msgstr ""
 
@@ -2296,80 +2296,80 @@ msgstr ""
 msgid "This server runs Windows: file permissions work differently there and are not checked."
 msgstr ""
 
-#: includes/features/class-file-permissions.php:399
+#: includes/features/class-file-permissions.php:444
 msgid "Permissions look wrong across the whole site. PHP on this server runs as another user than the owner of the files, so the right values depend on the hosting: ask the hosting support to fix them."
 msgstr ""
 
-#: includes/features/class-file-permissions.php:402
+#: includes/features/class-file-permissions.php:447
 msgid "Permissions look wrong across the whole site. To fix them all at once, run these commands over SSH in the site root:"
 msgstr ""
 
-#: includes/features/class-file-permissions.php:407
+#: includes/features/class-file-permissions.php:452
 msgid "If your hosting plan has no SSH, ask the hosting support to fix it."
 msgstr ""
 
 #. translators: %s: permissions, for example 777.
-#: includes/features/class-file-permissions.php:439
+#: includes/features/class-file-permissions.php:484
 #, php-format
 msgid "permissions %s: anyone on the server may change it."
 msgstr ""
 
 #. translators: %s: permissions, for example 644.
-#: includes/features/class-file-permissions.php:441
+#: includes/features/class-file-permissions.php:486
 #, php-format
 msgid "permissions %s: anyone on the server may read the database password in it."
 msgstr ""
 
-#: includes/features/class-file-permissions.php:444
+#: includes/features/class-file-permissions.php:489
 msgid "Ask the hosting support which value it needs: PHP on this server runs as another user than the owner of the files."
 msgstr ""
 
 #. translators: 1: permissions to set, for example 600; 2: command; 3: permissions to set again (file manager).
-#: includes/features/class-file-permissions.php:447
+#: includes/features/class-file-permissions.php:492
 #, php-format
 msgid "Set %1$s: over SSH %2$s, or in the hosting file manager: the file or folder → Permissions → %3$s."
 msgstr ""
 
 #. translators: 1: site name and address, 2: tab and setting name, 3: date and time.
-#: includes/features/class-file-permissions.php:463
+#: includes/features/class-file-permissions.php:508
 #: includes/features/class-old-plugins.php:389
 #, php-format
 msgid "On the site %1$s, the setting \"**%2$s**\" in the HelloAdmin Guard plugin was turned on (%3$s)."
 msgstr ""
 
 #. translators: 1: site name and address, 2: date and time.
-#: includes/features/class-file-permissions.php:466
+#: includes/features/class-file-permissions.php:511
 #, php-format
 msgid "On the site %1$s, the file permissions changed (%2$s)."
 msgstr ""
 
-#: includes/features/class-file-permissions.php:473
+#: includes/features/class-file-permissions.php:518
 msgid "Unsafe permissions:"
 msgstr ""
 
-#: includes/features/class-file-permissions.php:479
+#: includes/features/class-file-permissions.php:524
 msgid "No unsafe file permissions were found on this site right now."
 msgstr ""
 
-#: includes/features/class-file-permissions.php:483
+#: includes/features/class-file-permissions.php:528
 msgid "Later e-mails will name only problems that show up after this one."
 msgstr ""
 
-#: includes/features/class-file-permissions.php:487
+#: includes/features/class-file-permissions.php:532
 #: includes/features/class-old-plugins.php:409
 msgid "Important!"
 msgstr ""
 
-#: includes/features/class-file-permissions.php:488
+#: includes/features/class-file-permissions.php:533
 msgid "The plugin changes no permissions. Change them over FTP or in the hosting file manager; if the site stops opening after a change, set the old value back and ask the hosting which value it needs."
 msgstr ""
 
-#: includes/features/class-file-permissions.php:492
+#: includes/features/class-file-permissions.php:537
 msgid "File permissions check is on: nothing found"
 msgstr ""
 
 #. translators: %d: number of problems.
-#: includes/features/class-file-permissions.php:495
+#: includes/features/class-file-permissions.php:540
 #, php-format
 msgid "%d unsafe file permission"
 msgid_plural "%d unsafe file permissions"
@@ -2431,7 +2431,7 @@ msgstr ""
 msgid "Folders of the site root with their own installed copies of WordPress. Tick the forgotten copies and press \"Save Changes\" to block access to them (they start answering with a 404 error). Do not tick working folders."
 msgstr ""
 
-#: includes/features/class-forgotten-copies.php:178
+#: includes/features/class-forgotten-copies.php:196
 msgid "the site itself: there are no copies of WordPress in its folders"
 msgstr ""
 
@@ -2945,12 +2945,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/features/class-outgoing-table.php:51
-#: includes/features/class-outgoing.php:701
+#: includes/features/class-outgoing.php:730
 msgid "Server"
 msgstr ""
 
 #: includes/features/class-outgoing-table.php:52
-#: includes/features/class-outgoing.php:701
+#: includes/features/class-outgoing.php:730
 msgid "Plugin"
 msgstr ""
 
@@ -2969,17 +2969,17 @@ msgid "Average / longest"
 msgstr ""
 
 #: includes/features/class-outgoing-table.php:56
-#: includes/features/class-outgoing.php:701
+#: includes/features/class-outgoing.php:730
 msgid "Connection"
 msgstr ""
 
 #: includes/features/class-outgoing-table.php:57
-#: includes/features/class-outgoing.php:701
+#: includes/features/class-outgoing.php:730
 msgid "Last"
 msgstr ""
 
 #: includes/features/class-outgoing-table.php:161
-#: includes/features/class-outgoing.php:656
+#: includes/features/class-outgoing.php:685
 msgid "No outside requests noted yet. Open a few admin pages and come back."
 msgstr ""
 
@@ -3039,87 +3039,87 @@ msgstr ""
 msgid "Turn this off and save. The list stays saved until you clear it."
 msgstr ""
 
-#: includes/features/class-outgoing.php:183
+#: includes/features/class-outgoing.php:212
 msgid "Require verified HTTPS for outside servers"
 msgstr ""
 
-#: includes/features/class-outgoing.php:186
+#: includes/features/class-outgoing.php:215
 msgid "Every request to an outside server goes over HTTPS with the certificate checked: a plugin that turned the check off gets it back, an http:// address is sent as https://. A server without a valid certificate then gives no answer, and that plugin may lose its updates, licence or news. This site, localhost and local network addresses are left as they are."
 msgstr ""
 
 #. translators: %d: number of rows in the list.
-#: includes/features/class-outgoing.php:186
+#: includes/features/class-outgoing.php:215
 #, php-format
 msgid "Rows in the list above that this changes: %d."
 msgid_plural "Rows in the list above that this changes: %d."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/features/class-outgoing.php:443
+#: includes/features/class-outgoing.php:472
 msgid "WordPress"
 msgstr ""
 
 #. translators: %s: theme name.
-#: includes/features/class-outgoing.php:460
+#: includes/features/class-outgoing.php:489
 #, php-format
 msgid "theme %s"
 msgstr ""
 
 #. translators: %s: file name of a must-use plugin.
-#: includes/features/class-outgoing.php:463
+#: includes/features/class-outgoing.php:492
 #, php-format
 msgid "must-use plugin %s"
 msgstr ""
 
 #. translators: %d: number of requests. Follows the bold word HTTP.
-#: includes/features/class-outgoing.php:488
+#: includes/features/class-outgoing.php:517
 #, php-format
 msgid "not encrypted: %d"
 msgstr ""
 
 #. translators: %d: number of requests. Follows the bold word HTTPS.
-#: includes/features/class-outgoing.php:492
+#: includes/features/class-outgoing.php:521
 #, php-format
 msgid "without the certificate check: %d"
 msgstr ""
 
 #. translators: Follows the bold word HTTPS.
-#: includes/features/class-outgoing.php:495
+#: includes/features/class-outgoing.php:524
 msgid "certificate checked"
 msgstr ""
 
-#: includes/features/class-outgoing.php:538
+#: includes/features/class-outgoing.php:567
 msgid "Admin pages"
 msgstr ""
 
-#: includes/features/class-outgoing.php:539
+#: includes/features/class-outgoing.php:568
 msgid "Admin AJAX"
 msgstr ""
 
-#: includes/features/class-outgoing.php:540
+#: includes/features/class-outgoing.php:569
 msgid "Background (WP-Cron)"
 msgstr ""
 
-#: includes/features/class-outgoing.php:541
+#: includes/features/class-outgoing.php:570
 msgid "REST API"
 msgstr ""
 
-#: includes/features/class-outgoing.php:542
+#: includes/features/class-outgoing.php:571
 msgid "WP-CLI"
 msgstr ""
 
-#: includes/features/class-outgoing.php:543
+#: includes/features/class-outgoing.php:572
 msgid "Site pages"
 msgstr ""
 
 #. translators: 1: place, 2: number of requests.
-#: includes/features/class-outgoing.php:549
+#: includes/features/class-outgoing.php:578
 #, php-format
 msgid "%1$s: %2$d"
 msgstr ""
 
 #. translators: %s: number of servers.
-#: includes/features/class-outgoing.php:581
+#: includes/features/class-outgoing.php:610
 #, php-format
 msgid "From that moment until now the site contacted %s server outside WordPress.org."
 msgid_plural "From that moment until now the site contacted %s servers outside WordPress.org."
@@ -3127,7 +3127,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: date and time, 2: number of servers.
-#: includes/features/class-outgoing.php:585
+#: includes/features/class-outgoing.php:614
 #, php-format
 msgid "Since %1$s the site contacted %2$s server outside WordPress.org."
 msgid_plural "Since %1$s the site contacted %2$s servers outside WordPress.org."
@@ -3135,7 +3135,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of servers.
-#: includes/features/class-outgoing.php:589
+#: includes/features/class-outgoing.php:618
 #, php-format
 msgid "%d of them without verified HTTPS."
 msgid_plural "%d of them without verified HTTPS."
@@ -3143,245 +3143,249 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: login in bold.
-#: includes/features/class-outgoing.php:607
+#: includes/features/class-outgoing.php:636
 msgid "WP-CLI or a script"
 msgstr ""
 
 #. translators: 1: date, 2: time.
-#: includes/features/class-outgoing.php:611
-#: includes/features/class-rest-for-users.php:384
+#: includes/features/class-outgoing.php:640
+#: includes/features/class-rest-for-users.php:392
 #, php-format
 msgid "%1$s at %2$s"
 msgstr ""
 
 #. translators: 1: date and time, 2: who ("user admin").
-#: includes/features/class-outgoing.php:614
+#: includes/features/class-outgoing.php:643
 #, php-format
 msgid "%1$s %2$s cleared the list."
 msgstr ""
 
 #. translators: 1: date and time, 2: who ("user admin"), 3: setting name in quotes, 4: tab name in quotes.
-#: includes/features/class-outgoing.php:617
+#: includes/features/class-outgoing.php:646
 #, php-format
 msgid "%1$s %2$s turned on the setting %3$s on the %4$s tab."
 msgstr ""
 
 #. translators: %s: a name; use the quotes of your language.
-#: includes/features/class-outgoing.php:628
+#: includes/features/class-outgoing.php:657
 #, php-format
 msgid "\"%s\""
 msgstr ""
 
-#: includes/features/class-outgoing.php:664
+#: includes/features/class-outgoing.php:693
 msgid "Open the call log"
 msgstr ""
 
-#: includes/features/class-outgoing.php:699
+#: includes/features/class-outgoing.php:728
 msgid "Last connections"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:164
+#: includes/features/class-rest-for-users.php:171
 msgid "REST API only for logged-in users"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:173
+#: includes/features/class-rest-for-users.php:180
 msgid "Visitors who are not logged in get \"You are not currently logged in\" from the core REST API routes (/wp-json/wp/v2/...). Without this anyone can read the list of posts, pages and categories through the API, and /wp-json/wp/v2/media lists the address of every uploaded file, also files that no page links to, like a PDF you uploaded but never published. Fewer open routes also means fewer places where the next core bug can be used. In the first mode oEmbed and the routes of plugins stay open: forms, shops and statistics keep working. Logged-in users, the block editor and application passwords are not affected."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:173
+#: includes/features/class-rest-for-users.php:180
 msgid "The second mode closes the routes of plugins too, except the ones ticked below: the admin APIs of SEO, analytics, redirect and shop plugins stop answering visitors."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:182
+#: includes/features/class-rest-for-users.php:189
 msgid "A headless front end (Next.js, Gatsby, a mobile app) that reads posts through the API without logging in stops getting them, and so does a theme or plugin that loads posts in the visitor's browser through /wp/v2/ (\"load more\" buttons, live search, post sliders). If something on the site stops loading for visitors, add its route below. In the first mode plugin routes are not closed, so a plugin with its own security hole is not covered by this."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:182
+#: includes/features/class-rest-for-users.php:189
 msgid "In the second mode a plugin feature that visitors use stops working when its namespace is not ticked: a form that does not send, a cart that does not update, a service that can no longer reach the site. After switching, try your forms, cart and checkout as a visitor."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:191
+#: includes/features/class-rest-for-users.php:198
 msgid "Turn this off and save. The routes answer visitors again at once."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:233
+#: includes/features/class-rest-for-users.php:240
 msgid "Core protection: close the core routes (recommended)"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:234
+#: includes/features/class-rest-for-users.php:241
 msgid "Core and plugin protection: close all routes, except the ones ticked below (for experienced admins)"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:267
+#: includes/features/class-rest-for-users.php:274
 msgid "Keep open in the second mode"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:270
+#: includes/features/class-rest-for-users.php:277
 msgid "Plugins have been found on this site whose REST API routes (the addresses through which the site exchanges data with the browser and outside services) may be needed by visitors who are not logged in or by outside services. The other plugin routes close in the second mode – they are listed below, under \"Will close in the second mode\". If one of them is still needed for the site to work, add the address of its route from the brackets to the \"Open for visitors\" field."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:271
+#: includes/features/class-rest-for-users.php:278
 msgid "To make it easier for you to set up access, the plugins found are split into two groups:"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:272
+#: includes/features/class-rest-for-users.php:279
 msgid "Ticked:"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:272
+#: includes/features/class-rest-for-users.php:279
 msgid "visitors who are not logged in, or outside services, use these namespaces, so they stay open whole."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:273
+#: includes/features/class-rest-for-users.php:280
 msgid "Unticked:"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:273
+#: includes/features/class-rest-for-users.php:280
 msgid "by default the plugin made only some routes public. Only those routes stay open; if you need the rest, tick to open the whole namespace."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:284
+#: includes/features/class-rest-for-users.php:291
 msgid "Open for visitors"
 msgstr ""
 
 #. translators: keep the ** around the word: it is shown in bold.
-#: includes/features/class-rest-for-users.php:290
+#: includes/features/class-rest-for-users.php:297
 msgid "Routes **open** for every visitor of the site who is not logged in, whatever Mode is chosen above: Core protection or Core and plugin protection."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:291
-#: includes/features/class-rest-for-users.php:306
+#: includes/features/class-rest-for-users.php:298
+#: includes/features/class-rest-for-users.php:313
 msgid "If there are several routes, separate them with commas."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:292
-#: includes/features/class-rest-for-users.php:307
+#: includes/features/class-rest-for-users.php:299
+#: includes/features/class-rest-for-users.php:314
 msgid "**For example:** /wp/v2/posts, /wp/v2/search, /yoast/v1/get_head, /contact-form-7/v1/contact-forms"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:293
+#: includes/features/class-rest-for-users.php:300
 msgid "A route **opens** every address under it as well, that is, the ones that continue it after a slash: /wp/v2/posts opens /wp/v2/posts/123 too, and /wp/v2 opens every core route with this start (that undoes the protection of the core routes). Only whole parts between slashes count: /wp/v2/post opens neither /wp/v2/posts nor anything else."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:294
+#: includes/features/class-rest-for-users.php:301
 msgid "When the first mode is chosen, only core routes make sense in this field: plugin routes are not closed in that mode, so they are open anyway. When the second mode is chosen, any route can go in this field, both of the core and of a plugin."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:295
+#: includes/features/class-rest-for-users.php:302
 msgid "on most sites this field stays empty. It is filled in only when visitors who are not logged in read the site through the core API: a headless front end (Next.js, Gatsby, a mobile app), a theme or plugin that loads posts in the browser through /wp/v2/ (\"Load more\" buttons, infinite scroll, live search, post sliders and filters), or an outside service that reads posts through the REST API without logging in (an app, an aggregator, a newsletter service)."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:299
+#: includes/features/class-rest-for-users.php:306
 msgid "Close for visitors"
 msgstr ""
 
 #. translators: keep the ** around the word: it is shown in bold.
-#: includes/features/class-rest-for-users.php:305
+#: includes/features/class-rest-for-users.php:312
 msgid "Routes **closed** for every visitor of the site who is not logged in, whatever Mode is chosen above: Core protection or Core and plugin protection."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:308
+#: includes/features/class-rest-for-users.php:315
 msgid "A route **closes** every address under it as well, that is, the ones that continue it after a slash: /yoast/v1/get_head closes /yoast/v1/get_head/123 too, and /yoast/v1 closes every route of the plugin under that prefix. Only whole parts between slashes count: /yoast/v1/get closes neither /yoast/v1/get_head nor anything else."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:309
+#: includes/features/class-rest-for-users.php:316
 msgid "A route in both fields, \"Open for visitors\" and \"Close for visitors\", stays closed."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:310
+#: includes/features/class-rest-for-users.php:317
 msgid "by default this field is empty. It is used for a while only: as long as a hole found in a plugin route has no fix. All that time keep the potentially dangerous route closed. When the plugin developer releases the fix, update the plugin, then remove the route you added."
 msgstr ""
 
 #. translators: %s: name of an outside service, for example WordPress.com or PayPal.
-#: includes/features/class-rest-for-users.php:326
+#: includes/features/class-rest-for-users.php:333
 #, php-format
 msgid "%s connects to the site"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:329
+#: includes/features/class-rest-for-users.php:336
 msgid "embedding your posts on other sites"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:330
+#: includes/features/class-rest-for-users.php:337
 msgid "sends the form"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:331
+#: includes/features/class-rest-for-users.php:338
 msgid "cart and checkout"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:332
+#: includes/features/class-rest-for-users.php:339
 msgid "calendar navigation"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:333
+#: includes/features/class-rest-for-users.php:340
 msgid "PayPal payment notifications"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:334
+#: includes/features/class-rest-for-users.php:341
 msgid "PayPal and Square payment notifications"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:335
+#: includes/features/class-rest-for-users.php:342
 msgid "payment through WooPay"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:336
+#: includes/features/class-rest-for-users.php:343
 msgid "Microsoft sign-in when connecting Outlook"
 msgstr ""
 
 #. translators: 1: number of routes open to visitors, 2: number of all routes of the plugin namespace.
-#: includes/features/class-rest-for-users.php:352
+#: includes/features/class-rest-for-users.php:359
 #, php-format
 msgid "open routes: %1$d of %2$d"
-msgstr ""
-
-#. translators: 1: date and time, 2: number of attempts, 3: number of visitors, 4: number of requests from the pages of this site.
-#: includes/features/class-rest-for-users.php:390
-#, php-format
-msgid "last time %1$s · attempts: %2$d · visitors: %3$d · from the pages of the site: %4$d"
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:396
 msgid "already open"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:403
+#: includes/features/class-rest-for-users.php:398
+msgid "closed by hand"
+msgstr ""
+
+#. translators: 1: date and time, 2: number of attempts, 3: number of visitors, 4: number of requests from the pages of this site.
+#: includes/features/class-rest-for-users.php:404
+#, php-format
+msgid "last time %1$s · attempts: %2$d · visitors: %3$d · from the pages of the site: %4$d"
+msgstr ""
+
+#: includes/features/class-rest-for-users.php:417
 msgid "Clear the log"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:404
+#: includes/features/class-rest-for-users.php:418
 msgid "The log of blocked requests is deleted. The settings do not change. Go on?"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:408
+#: includes/features/class-rest-for-users.php:422
 msgid "Blocked requests"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:412
+#: includes/features/class-rest-for-users.php:426
 msgid "Requests of visitors who are not logged in to closed plugin routes, newest first. If the list has something the site needs (a form, a filter, a chat), press \"Keep open\" and save the changes."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:413
+#: includes/features/class-rest-for-users.php:427
 msgid "\"From the pages of the site\" counts requests that carried the key a page of this site gives to its scripts: such requests came from a visitor's browser on your site, not from a scanner calling the address directly. Visitors are counted without storing IP addresses."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:418
+#: includes/features/class-rest-for-users.php:432
 msgid "Nothing has been blocked yet."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:473
+#: includes/features/class-rest-for-users.php:487
 msgid "In total:"
 msgstr ""
 
 #. translators: 1: number of plugins with the word, for example "5 plugins"; 2: number of routes with the word, for example "320 routes".
-#: includes/features/class-rest-for-users.php:476
+#: includes/features/class-rest-for-users.php:490
 #, php-format
 msgid "%1$s, %2$s."
 msgstr ""
 
 #. translators: %d: number of plugins.
-#: includes/features/class-rest-for-users.php:478
+#: includes/features/class-rest-for-users.php:492
 #, php-format
 msgid "%d plugin"
 msgid_plural "%d plugins"
@@ -3389,7 +3393,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of REST API routes.
-#: includes/features/class-rest-for-users.php:480
+#: includes/features/class-rest-for-users.php:494
 #, php-format
 msgid "%d route"
 msgid_plural "%d routes"
@@ -3397,26 +3401,26 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of routes closed for visitors, 2: number of all routes of the plugin namespace.
-#: includes/features/class-rest-for-users.php:502
+#: includes/features/class-rest-for-users.php:516
 #, php-format
 msgid "closed routes: %1$d of %2$d"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:509
+#: includes/features/class-rest-for-users.php:523
 msgid "Below are the plugins whose REST API routes all close for visitors who are not logged in. For logged-in users everything works as before, including the admin pages of these plugins."
 msgstr ""
 
 #. translators: %s: address of a REST API namespace from the list below, for example /yoast/v1.
-#: includes/features/class-rest-for-users.php:512
+#: includes/features/class-rest-for-users.php:526
 #, php-format
 msgid "If one of them is still needed by visitors who are not logged in (for example, for a form, a filter or a chat) or by an outside service, add the address of its route from the brackets to the \"Open for visitors\" field below, with a slash at the start: for example, %s."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:519
+#: includes/features/class-rest-for-users.php:533
 msgid "Will close in the second mode"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:525
+#: includes/features/class-rest-for-users.php:539
 msgid "No other plugin routes on this site: nothing else closes in the second mode."
 msgstr ""
 

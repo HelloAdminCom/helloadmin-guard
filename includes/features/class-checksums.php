@@ -391,7 +391,7 @@ class Checksums extends Feature {
 				update_option( self::RESULT_OPTION, $result, false );
 			}
 			/* translators: 1: plugin name, 2: version. */
-			add_settings_error( Settings::OPTION, 'helloadmin_guard_reinstall', sprintf( __( '%1$s %2$s was reinstalled from WordPress.org. A new file check has started: the result shows here in a few minutes.', 'helloadmin-guard' ), $plugin['name'], $plugin['version'] ), 'success' );
+			add_settings_error( Settings::OPTION, 'helloadmin_guard_reinstall', sprintf( __( '%1$s %2$s was reinstalled from WordPress.org and its files were checked again. A check of the whole site runs in the background in a few minutes.', 'helloadmin-guard' ), $plugin['name'], $plugin['version'] ), 'success' );
 		} else {
 			$why = is_wp_error( $done ) ? $done->get_error_message() : implode( ' ', array_map( 'wp_strip_all_tags', (array) $skin->get_upgrade_messages() ) );
 			/* translators: 1: plugin name, 2: version, 3: error from WordPress. */
