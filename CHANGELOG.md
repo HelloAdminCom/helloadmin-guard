@@ -22,6 +22,7 @@ All notable changes to this project are documented here. Versions follow [Semant
 - File check: two runs at once (a second tab, WP-Cron) could overwrite each other; one run at a time, the page waits for the other.
 - Translations were loaded before init when the strict HTTPS box was never saved (WP-CLI notice).
 - Easy login marks on the network admin profile screens.
+- Tips and About tabs: the tab line was narrowed to the text column and wrapped the last tab with long translated names; it now grows to fit its tabs.
 - File permissions: chmod path for the site root ("."), full path for folders outside the root; a list deleted or changed outside the plugin now alerts.
 
 ## [0.12.0] - 2026-12-21

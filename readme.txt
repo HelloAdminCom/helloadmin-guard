@@ -202,6 +202,7 @@ I wrote this plugin to close security holes and fix the weak spots in WordPress 
 * REST API log: only requests to routes that exist are kept; routes closed by hand are marked so.
 * Close forgotten copies: a copy with a moved login page is found open too. Block backups: BackWPup and BackUpWordPress folders show in the found list.
 * Fixed: a WP-CLI notice about translations loaded too early; the easy login marks on the network admin profile screens.
+* The tab line no longer wraps on the Tips and About tabs with long translated names.
 * Clearer texts of the login cards; Ukrainian and Russian translations of the new texts.
 
 = 0.12.0 =
