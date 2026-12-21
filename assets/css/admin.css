@@ -9,9 +9,11 @@
 	.hag-intro,
 	.hag-welcome-wrap,
 	.hag-tab-about .hag-card,
-	.hag-tab-about .nav-tab-wrapper,
-	.hag-tab-tips .nav-tab-wrapper,
 	.hag-tips { max-width: calc((100% - 16px) / 2); }
+	/* The tab line is as wide as that column too, but never narrower than its tabs: long translated tab names
+	   (Russian, seven tabs) must not wrap to a second line. */
+	.hag-tab-about .nav-tab-wrapper,
+	.hag-tab-tips .nav-tab-wrapper { min-width: calc((100% - 16px) / 2); width: fit-content; max-width: 100%; box-sizing: border-box; }
 }
 /* Cards in one row share the height; the rules link sits at the bottom of each card. */
 .hag-cards .hag-card { max-width: none; margin: 0; display: flex; flex-direction: column; }
