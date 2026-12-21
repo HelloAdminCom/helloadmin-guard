@@ -160,7 +160,9 @@ class Outgoing extends Feature {
 		add_filter( 'pre_http_request', array( $this, 'start' ), PHP_INT_MAX, 3 );
 		add_action( 'http_api_debug', array( $this, 'finish' ), 10, 5 );
 		add_action( 'shutdown', array( $this, 'save' ) );
-		if ( '1' === $this->value( 'strict_tls' ) ) {
+		// Read the saved value directly: value() falls back to fields(), whose labels would load translations before init.
+		$saved = $this->saved_values();
+		if ( isset( $saved['strict_tls'] ) && '1' === (string) $saved['strict_tls'] ) {
 			add_filter( 'http_request_args', array( __CLASS__, 'verify_certificate' ), PHP_INT_MAX, 2 );
 			add_filter( 'pre_http_request', array( __CLASS__, 'upgrade_http' ), PHP_INT_MAX - 1, 3 );
 		}
