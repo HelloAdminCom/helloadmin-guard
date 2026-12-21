@@ -2,6 +2,28 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.13.0] - 2026-12-22
+
+### Added
+- E-mail me about unsafe file and folder permissions (General tab): wp-config.php (readable by others), .htaccess, PHP files in the site root, the site root, wp-admin, wp-includes, wp-content, uploads, plugins, mu-plugins, themes and every plugin and theme folder (one level); each line gives the value to set and the chmod command, or asks the hosting when PHP does not run as the owner of the files (owner found by posix or by a temporary file); a long list gets the three commands for the whole site; a closed card shows five lines and a count. Changes nothing itself.
+- Import in two steps: a preview of what the file turns off, turns on and changes, then the import; WP-CLI shows the same list, --dry-run applies nothing.
+- "Also send to": up to 5 addresses separated by commas, a warning on save for those not saved.
+
+### Changed
+- Import: when the server rules are not written, WP-CLI exits with an error and the admin shows a warning instead of success.
+- Login cards: strict mode threshold shown only while strict mode is ticked; clearer texts for the e-mail-only login and the Login URL downside about open registration.
+- REST API log of blocked requests: only addresses that match a route taking that method; rows of routes in "Close for visitors" say "closed by hand".
+- Close forgotten copies: each copy is also probed by a plain WordPress file, so a copy with a moved login page counts as open.
+- Block backups: backupwordpress*, backwpup-* and uploads/backwpup* folders listed in "Found on the disk", as the rules close them.
+- File check: "Reinstall this version" re-checks that plugin at once and also works while the plugin is paused.
+
+### Fixed
+- Strict HTTPS: a redirect to an outside http:// address went out unencrypted (redirects are followed inside Requests); now sent as https:// with the certificate checked, also after a redirect from a local address.
+- File check: two runs at once (a second tab, WP-Cron) could overwrite each other; one run at a time, the page waits for the other.
+- Translations were loaded before init when the strict HTTPS box was never saved (WP-CLI notice).
+- Easy login marks on the network admin profile screens.
+- File permissions: chmod path for the site root ("."), full path for folders outside the root; a list deleted or changed outside the plugin now alerts.
+
 ## [0.12.0] - 2026-12-21
 
 ### Added

@@ -4,7 +4,7 @@ Tags: hardening, security-headers, xml-rpc, hide-login, user-enumeration
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.12.0
+Stable tag: 0.13.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,7 @@ General tab
 * E-mail me about new administrators. A message when an account becomes an administrator, also when it was written straight into the database or hidden from the Users screen; also when an administrator's e-mail or password changes, the site e-mail changes, or anyone can register with a dangerous role.
 * E-mail me about changed must-use plugins and site files. A message about new and changed files in wp-content/mu-plugins and its subfolders, drop-ins like db.php, wp-config.php, index.php, .user.ini and php.ini, where malware likes to hide.
 * E-mail me about abandoned and closed plugins. Lists plugins that were not tested with the last 3 major WordPress releases and plugins WordPress.org no longer answers for (closed there, or installed from somewhere else), e-mails you the current list when you turn it on, and then each time a new one shows up. It reads the answer WordPress already gets when it checks for updates, so it makes no requests of its own.
+* E-mail me about unsafe file and folder permissions. Checks wp-config.php, .htaccess, the PHP files in the site root, the main WordPress folders and the folder of every plugin and theme: files and folders anyone on the server may change, and a wp-config.php anyone on the server may read. Each line gives the value to set and the command; when PHP does not run as the owner of the files, it tells you to ask the hosting instead. The plugin changes no permissions itself.
 
 * Check WordPress and plugin files after updates. Compares the WordPress files and the plugins from WordPress.org with the official checksums: changed and missing files, PHP files that are not part of the package, an update stuck halfway. Runs after every update (also automatic ones and WP-CLI), when versions change without an update (deploy, SFTP, host panel), once a day, and by "Check now"; a File check tab lists every file found. Each finding is e-mailed once. "Reinstall this version" puts back a clean copy of a WordPress.org plugin of the same version.
 * Show which outside servers the site contacts. Notes every request your site makes through WordPress to an outside server: which plugin or theme made it, from where (admin pages, background tasks, site pages), how often, how long it took and whether the connection was HTTPS with the certificate checked. Only the server name is kept, never the address path or data. Nothing is blocked; a switch can require verified HTTPS for every outside server. An Outgoing requests tab holds the full list.
@@ -76,7 +77,7 @@ Advanced tab: server rules (Apache and LiteSpeed write them into .htaccess, Ngin
 
 Also on the Advanced tab:
 
-* Copy the settings to another site. Export saves the switches and their fields to a .json file, import turns on the same on another site with the same checks as a normal save. The custom login URL goes into the file only if you tick it; on import you keep the address of the site or type one.
+* Copy the settings to another site. Export saves the switches and their fields to a .json file, import first shows what the file turns off, turns on and changes, and then applies it with the same checks as a normal save. The custom login URL goes into the file only if you tick it; on import you keep the address of the site or type one.
 * Something broke? Pause the plugin. Nothing of the plugin works while paused (no PHP checks, its block is removed from .htaccess), the settings stay, and Resume brings everything back. An e-mail tells who paused it and from which IP address.
 
 Tips tab
@@ -121,7 +122,7 @@ Two known conflicts: SiteGuard WP Plugin moves the login page itself by default 
 
 = Is there a command line? =
 
-Yes: wp helloadmin-guard status, check, enable, disable, sync, emergency (log out everyone), unlock <ip> (end a login lockout, --all for every address and the strict mode lock), pause and resume, export and import (--with-login, --slug, --login-from-file, --skip-login, --dry-run). The custom login URL needs its address: wp helloadmin-guard enable login_url --slug=your-address. WP-CLI cannot see which web server runs the site, so the plugin remembers it from your admin visits; on a site whose admin area was never opened, add --server=apache or --server=nginx. On a site with an object cache (Redis, Memcached), unlock --all cannot see the lockouts of single addresses: end them one by one with unlock <ip>.
+Yes: wp helloadmin-guard status, check, enable, disable, sync, emergency (log out everyone), unlock <ip> (end a login lockout, --all for every address and the strict mode lock), pause and resume, export and import (--with-login, --slug, --login-from-file, --skip-login, --dry-run, which shows the changes and applies nothing). The custom login URL needs its address: wp helloadmin-guard enable login_url --slug=your-address. WP-CLI cannot see which web server runs the site, so the plugin remembers it from your admin visits; on a site whose admin area was never opened, add --server=apache or --server=nginx. On a site with an object cache (Redis, Memcached), unlock --all cannot see the lockouts of single addresses: end them one by one with unlock <ip>.
 
 = Does it work on multisite? =
 
@@ -191,6 +192,17 @@ I wrote this plugin to close security holes and fix the weak spots in WordPress 
 4. The welcome message on the first visit to the settings page.
 
 == Changelog ==
+
+= 0.13.0 =
+* E-mail me about unsafe file and folder permissions: wp-config.php, .htaccess, the PHP files in the site root, the main WordPress folders and every plugin and theme folder, with the value to set; changes nothing itself.
+* Import in two steps: first the list of what the file turns off, turns on and changes, then the import (WP-CLI: the same list and --dry-run). When the server rules cannot be written, the import says so.
+* E-mail alerts: "Also send to" takes up to 5 addresses separated by commas.
+* With "Require verified HTTPS for outside servers" on, a redirect to an http:// address is sent as https:// too, with the certificate checked.
+* File check: one run at a time, also with two tabs open; "Reinstall this version" works while the plugin is paused and updates its row at once.
+* REST API log: only requests to routes that exist are kept; routes closed by hand are marked so.
+* Close forgotten copies: a copy with a moved login page is found open too. Block backups: BackWPup and BackUpWordPress folders show in the found list.
+* Fixed: a WP-CLI notice about translations loaded too early; the easy login marks on the network admin profile screens.
+* Clearer texts of the login cards; Ukrainian and Russian translations of the new texts.
 
 = 0.12.0 =
 * Close forgotten copies of the site: another WordPress in a folder of the site root (old/, dev/, staging/) is listed with its version, date and whether it opens from the internet; ticked copies answer 404.
