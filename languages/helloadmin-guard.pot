@@ -46,17 +46,17 @@ msgstr ""
 #. translators: 1: site name and address, 2: tab and setting name, 3: date and time.
 #. translators: 1: date and time, 2: who ("user admin"), 3: setting name in quotes, 4: tab name in quotes.
 #: includes/class-admin-page.php:78
-#: includes/class-feature.php:542
+#: includes/class-feature.php:551
 #: includes/features/class-checksums.php:1109
 #: includes/features/class-file-permissions.php:508
 #: includes/features/class-old-plugins.php:389
 #: includes/features/class-outgoing.php:646
-#: includes/features/class-ssl-expiry.php:623
+#: includes/features/class-ssl-expiry.php:648
 msgid "General"
 msgstr ""
 
 #: includes/class-admin-page.php:79
-#: includes/class-feature.php:542
+#: includes/class-feature.php:551
 msgid "Advanced"
 msgstr ""
 
@@ -648,13 +648,13 @@ msgid "HelloAdmin Guard was deactivated"
 msgstr ""
 
 #. translators: %s: tab and title of the setting, for example "General → E-mail me about new administrators".
-#: includes/class-feature.php:544
+#: includes/class-feature.php:553
 #, php-format
 msgid "This e-mail was sent by the HelloAdmin Guard plugin. To stop these e-mails, turn off \"**%s**\" in the settings of the HelloAdmin Guard plugin."
 msgstr ""
 
 #: includes/class-htaccess-feature.php:63
-msgid "Turn this setting off and save the changes: the plugin puts everything back by itself. If the site suddenly stopped opening, go to the hosting (through the file manager or FTP), open the .htaccess file and delete the block of code between the lines # BEGIN HelloAdmin Guard and # END HelloAdmin Guard."
+msgid "Turn this setting off and save the changes: the plugin puts everything back by itself. If the site suddenly stopped opening, go to your hosting account (through the file manager or FTP), open the .htaccess file and delete the block of code between the lines # BEGIN HelloAdmin Guard and # END HelloAdmin Guard."
 msgstr ""
 
 #: includes/class-pause.php:246
@@ -2069,7 +2069,7 @@ msgstr ""
 #. translators: %d: number of files not listed.
 #. translators: %d: number of other items.
 #: includes/features/class-checksums.php:971
-#: includes/features/class-ssl-expiry.php:443
+#: includes/features/class-ssl-expiry.php:468
 #, php-format
 msgid "and %d more"
 msgid_plural "and %d more"
@@ -2292,7 +2292,7 @@ msgid "Checks the permissions of wp-config.php, .htaccess, the PHP files in the 
 msgstr ""
 
 #: includes/features/class-file-permissions.php:76
-msgid "Nothing stops working: the plugin changes no permissions, it only shows them. Change them yourself over FTP or in the hosting file manager; if the site stops opening after a change, set the old value back and ask the hosting which value it needs."
+msgid "Nothing stops working: the plugin changes no permissions, it only shows them. Change them yourself over FTP or in the hosting file manager; if the site stops opening after a change, set the old value back and ask your hosting provider which value it needs."
 msgstr ""
 
 #: includes/features/class-file-permissions.php:148
@@ -2300,7 +2300,7 @@ msgid "This server runs Windows: file permissions work differently there and are
 msgstr ""
 
 #: includes/features/class-file-permissions.php:444
-msgid "Permissions look wrong across the whole site. PHP on this server runs as another user than the owner of the files, so the right values depend on the hosting: ask the hosting support to fix them."
+msgid "Permissions look wrong across the whole site. PHP on this server runs as another user than the owner of the files, so the right values depend on the hosting: ask your hosting provider to fix them."
 msgstr ""
 
 #: includes/features/class-file-permissions.php:447
@@ -2308,7 +2308,7 @@ msgid "Permissions look wrong across the whole site. To fix them all at once, ru
 msgstr ""
 
 #: includes/features/class-file-permissions.php:452
-msgid "If your hosting plan has no SSH, ask the hosting support to fix it."
+msgid "If your hosting plan has no SSH, ask your hosting provider to fix it."
 msgstr ""
 
 #. translators: %s: permissions, for example 777.
@@ -2324,7 +2324,7 @@ msgid "permissions %s: anyone on the server may read the database password in it
 msgstr ""
 
 #: includes/features/class-file-permissions.php:489
-msgid "Ask the hosting support which value it needs: PHP on this server runs as another user than the owner of the files."
+msgid "Ask your hosting provider which value it needs: PHP on this server runs as another user than the owner of the files."
 msgstr ""
 
 #. translators: 1: permissions to set, for example 600; 2: command; 3: permissions to set again (file manager).
@@ -2336,7 +2336,7 @@ msgstr ""
 #. translators: 1: site name and address, 2: tab and setting name, 3: date and time.
 #: includes/features/class-file-permissions.php:508
 #: includes/features/class-old-plugins.php:389
-#: includes/features/class-ssl-expiry.php:623
+#: includes/features/class-ssl-expiry.php:648
 #, php-format
 msgid "On the site %1$s, the setting \"**%2$s**\" in the HelloAdmin Guard plugin was turned on (%3$s)."
 msgstr ""
@@ -2365,7 +2365,7 @@ msgid "Important!"
 msgstr ""
 
 #: includes/features/class-file-permissions.php:533
-msgid "The plugin changes no permissions. Change them over FTP or in the hosting file manager; if the site stops opening after a change, set the old value back and ask the hosting which value it needs."
+msgid "The plugin changes no permissions. Change them over FTP or in the hosting file manager; if the site stops opening after a change, set the old value back and ask your hosting provider which value it needs."
 msgstr ""
 
 #: includes/features/class-file-permissions.php:537
@@ -3594,7 +3594,7 @@ msgid "Twice a day the site connects to its own address over HTTPS, the way a vi
 msgstr ""
 
 #: includes/features/class-ssl-expiry.php:93
-msgid "Nothing stops working: the plugin only reads the certificate, it does not renew or change it. Renew it in the hosting panel (SSL/TLS Status → Run AutoSSL in cPanel) or ask the hosting."
+msgid "Nothing stops working: the plugin only reads the certificate, it does not renew or change it. Renew it in the hosting panel (SSL/TLS Status → Run AutoSSL in cPanel) or ask your hosting provider."
 msgstr ""
 
 #: includes/features/class-ssl-expiry.php:100
@@ -3619,16 +3619,16 @@ msgstr ""
 msgid "Not checked yet: the first check runs when you save this setting turned on."
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:566
+#: includes/features/class-ssl-expiry.php:591
 msgid "ended"
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:570
+#: includes/features/class-ssl-expiry.php:595
 msgid "ends today"
 msgstr ""
 
 #. translators: %d: number of days.
-#: includes/features/class-ssl-expiry.php:573
+#: includes/features/class-ssl-expiry.php:598
 #, php-format
 msgid "%d day left"
 msgid_plural "%d days left"
@@ -3636,96 +3636,96 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: date.
-#: includes/features/class-ssl-expiry.php:587
+#: includes/features/class-ssl-expiry.php:612
 #, php-format
-msgid "The certificate ended on %s: browsers show visitors a warning instead of the site. Renew it in the hosting panel or ask the hosting."
+msgid "The certificate ended on %s: browsers show visitors a warning instead of the site. Renew it in the hosting panel or ask your hosting provider."
 msgstr ""
 
 #. translators: 1: host of the site, 2: names in the certificate.
-#: includes/features/class-ssl-expiry.php:590
+#: includes/features/class-ssl-expiry.php:615
 #, php-format
-msgid "The certificate does not cover %1$s (it is for %2$s): browsers show visitors a warning. Ask the hosting to issue one for this address."
+msgid "The certificate does not cover %1$s (it is for %2$s): browsers show visitors a warning. Ask your hosting provider to issue one for this address."
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:592
-msgid "Browsers do not trust this certificate (self-signed, or the chain of the issuer is missing on the server). On a local copy this is normal; on the live site ask the hosting."
+#: includes/features/class-ssl-expiry.php:617
+msgid "Browsers do not trust this certificate (self-signed, or the chain of the issuer is missing on the server). On a local copy this is normal; on the live site ask your hosting provider."
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:594
+#: includes/features/class-ssl-expiry.php:619
 msgid "The site address (Settings → General) starts with http://, so there is no certificate to check."
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:597
+#: includes/features/class-ssl-expiry.php:622
 msgid "PHP on this server has no OpenSSL extension, so the certificate cannot be read."
 msgstr ""
 
 #. translators: %s: error text from PHP.
-#: includes/features/class-ssl-expiry.php:600
+#: includes/features/class-ssl-expiry.php:625
 #, php-format
 msgid "The site could not connect to its own address over HTTPS (%s). Some servers do not let a site reach itself; this says nothing about what visitors see."
 msgstr ""
 
 #. translators: 1: date, 2: "5 days left".
-#: includes/features/class-ssl-expiry.php:605
+#: includes/features/class-ssl-expiry.php:630
 #, php-format
 msgid "The certificate ends on %1$s (%2$s) and has not been renewed yet. Automatic renewal usually happens about 30 days before the end: check the SSL page of the hosting panel."
 msgstr ""
 
 #. translators: 1: site name and address, 2: date and time.
-#: includes/features/class-ssl-expiry.php:626
+#: includes/features/class-ssl-expiry.php:651
 #, php-format
 msgid "The SSL certificate of the site %1$s needs attention (%2$s)."
 msgstr ""
 
 #. translators: %s: addresses.
-#: includes/features/class-ssl-expiry.php:630
+#: includes/features/class-ssl-expiry.php:655
 #, php-format
 msgid "Certificate for: %s"
 msgstr ""
 
 #. translators: %s: issuer.
-#: includes/features/class-ssl-expiry.php:632
+#: includes/features/class-ssl-expiry.php:657
 #, php-format
 msgid "Issued by: %s"
 msgstr ""
 
 #. translators: 1: date, 2: "5 days left".
-#: includes/features/class-ssl-expiry.php:634
+#: includes/features/class-ssl-expiry.php:659
 #, php-format
 msgid "Valid until: %1$s (%2$s)"
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:637
+#: includes/features/class-ssl-expiry.php:662
 msgid "Everything is fine now."
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:640
+#: includes/features/class-ssl-expiry.php:665
 msgid "You will get an e-mail 14, 7, 3 and 1 day before the end if the certificate is not renewed by then, and at once if it stops matching the site."
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:644
+#: includes/features/class-ssl-expiry.php:669
 msgid "The SSL certificate has ended"
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:647
+#: includes/features/class-ssl-expiry.php:672
 msgid "The SSL certificate does not match the site address"
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:650
+#: includes/features/class-ssl-expiry.php:675
 msgid "Browsers do not trust the SSL certificate"
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:654
+#: includes/features/class-ssl-expiry.php:679
 msgid "SSL certificate check is on: all fine"
 msgstr ""
 
 #. translators: %s: "5 days left".
-#: includes/features/class-ssl-expiry.php:656
+#: includes/features/class-ssl-expiry.php:681
 #, php-format
 msgid "SSL certificate: %s"
 msgstr ""
 
-#: includes/features/class-ssl-expiry.php:659
+#: includes/features/class-ssl-expiry.php:684
 msgid "SSL certificate check is on: the certificate could not be read"
 msgstr ""
 

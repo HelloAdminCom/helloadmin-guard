@@ -342,6 +342,15 @@ abstract class Feature {
 	}
 
 	/**
+	 * Called once when the setting is switched off (settings page or WP-CLI): settings with a WP-Cron event of their
+	 * own remove it here.
+	 *
+	 * @return void
+	 */
+	public function switched_off() {
+	}
+
+	/**
 	 * Watch lists this setting keeps with save_list(), and how to rebuild each one when the WordPress salts change.
 	 * The signature is made with the salts, so after new salts every list looks changed outside the plugin; the
 	 * plugin then saves them again with the new salts and sends one e-mail instead of one per list

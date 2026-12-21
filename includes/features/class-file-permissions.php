@@ -73,7 +73,7 @@ class File_Permissions extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function may_break() {
-		return __( 'Nothing stops working: the plugin changes no permissions, it only shows them. Change them yourself over FTP or in the hosting file manager; if the site stops opening after a change, set the old value back and ask the hosting which value it needs.', 'helloadmin-guard' );
+		return __( 'Nothing stops working: the plugin changes no permissions, it only shows them. Change them yourself over FTP or in the hosting file manager; if the site stops opening after a change, set the old value back and ask your hosting provider which value it needs.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -441,7 +441,7 @@ class File_Permissions extends Feature {
 		if ( ! self::root_owned() ) {
 			// PHP runs as another user than the owner of the files (or that cannot be told): 755 and 644 would keep it
 			// from writing uploads and updates, so the values are the hosting's call.
-			return array( __( 'Permissions look wrong across the whole site. PHP on this server runs as another user than the owner of the files, so the right values depend on the hosting: ask the hosting support to fix them.', 'helloadmin-guard' ) );
+			return array( __( 'Permissions look wrong across the whole site. PHP on this server runs as another user than the owner of the files, so the right values depend on the hosting: ask your hosting provider to fix them.', 'helloadmin-guard' ) );
 		}
 		return array(
 			__( 'Permissions look wrong across the whole site. To fix them all at once, run these commands over SSH in the site root:', 'helloadmin-guard' ),
@@ -449,7 +449,7 @@ class File_Permissions extends Feature {
 			'find . -type f -exec chmod 644 {} +',
 			// find gives wp-config.php 644 too: the third command closes it again.
 			'chmod ' . self::config_mode( $config ) . ' ' . self::command_path( self::show_path( $config, $root ) ),
-			__( 'If your hosting plan has no SSH, ask the hosting support to fix it.', 'helloadmin-guard' ),
+			__( 'If your hosting plan has no SSH, ask your hosting provider to fix it.', 'helloadmin-guard' ),
 		);
 	}
 
@@ -486,7 +486,7 @@ class File_Permissions extends Feature {
 			: sprintf( __( 'permissions %s: anyone on the server may read the database password in it.', 'helloadmin-guard' ), $item['mode'] );
 		if ( ! self::root_owned() ) {
 			// PHP runs as another user than the owner of the files: a stricter value could stop uploads and updates.
-			return $path . ' – ' . esc_html( $why ) . ' ' . esc_html__( 'Ask the hosting support which value it needs: PHP on this server runs as another user than the owner of the files.', 'helloadmin-guard' );
+			return $path . ' – ' . esc_html( $why ) . ' ' . esc_html__( 'Ask your hosting provider which value it needs: PHP on this server runs as another user than the owner of the files.', 'helloadmin-guard' );
 		}
 		/* translators: 1: permissions to set, for example 600; 2: command; 3: permissions to set again (file manager). */
 		$fix = sprintf( __( 'Set %1$s: over SSH %2$s, or in the hosting file manager: the file or folder → Permissions → %3$s.', 'helloadmin-guard' ), $item['set'], 'chmod ' . $item['set'] . ' ' . self::command_path( $item['path'] ), $item['set'] );
@@ -530,7 +530,7 @@ class File_Permissions extends Feature {
 		}
 		$lines[] = array(
 			'bold' => __( 'Important!', 'helloadmin-guard' ),
-			'text' => __( 'The plugin changes no permissions. Change them over FTP or in the hosting file manager; if the site stops opening after a change, set the old value back and ask the hosting which value it needs.', 'helloadmin-guard' ),
+			'text' => __( 'The plugin changes no permissions. Change them over FTP or in the hosting file manager; if the site stops opening after a change, set the old value back and ask your hosting provider which value it needs.', 'helloadmin-guard' ),
 		);
 		$count   = count( $items );
 		if ( 0 === $count ) {

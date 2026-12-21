@@ -46,20 +46,18 @@ msgstr "HelloAdmin"
 msgid "https://helloadmin.com/"
 msgstr "https://helloadmin.com/"
 
-#. translators: 1: site name and address, 2: tab and setting name, 3: date and
-#. time.
-#. translators: 1: date and time, 2: who ("user admin"), 3: setting name in
-#. quotes, 4: tab name in quotes.
-#: includes/class-admin-page.php:78 includes/class-feature.php:542
+#. translators: 1: site name and address, 2: tab and setting name, 3: date and time.
+#. translators: 1: date and time, 2: who ("user admin"), 3: setting name in quotes, 4: tab name in quotes.
+#: includes/class-admin-page.php:78 includes/class-feature.php:551
 #: includes/features/class-checksums.php:1109
 #: includes/features/class-file-permissions.php:508
 #: includes/features/class-old-plugins.php:389
 #: includes/features/class-outgoing.php:646
-#: includes/features/class-ssl-expiry.php:623
+#: includes/features/class-ssl-expiry.php:648
 msgid "General"
 msgstr "Загальні"
 
-#: includes/class-admin-page.php:79 includes/class-feature.php:542
+#: includes/class-admin-page.php:79 includes/class-feature.php:551
 msgid "Advanced"
 msgstr "Додатково"
 
@@ -83,8 +81,7 @@ msgstr "Якщо зламали"
 msgid "About"
 msgstr "Про плагін"
 
-#. translators: Short plugin name in the admin menu. HeAd = He(llo) Ad(min),
-#. reads as "head guard".
+#. translators: Short plugin name in the admin menu. HeAd = He(llo) Ad(min), reads as "head guard".
 #: includes/class-admin-page.php:137
 msgid "HeAd Guard"
 msgstr "HeAd Guard"
@@ -102,8 +99,7 @@ msgstr[0] "%d відкрита прогалина"
 msgstr[1] "%d відкриті прогалини"
 msgstr[2] "%d відкритих прогалин"
 
-#. translators: 1: setting title, 2: what was entered and refused, comma-
-#. separated.
+#. translators: 1: setting title, 2: what was entered and refused, comma-separated.
 #: includes/class-admin-page.php:295
 #, php-format
 msgid ""
@@ -113,8 +109,7 @@ msgstr ""
 "Налаштування збережено, але в «%1$s» це не адреси пошти, і їх не збережено: "
 "%2$s. Розділяйте адреси комами."
 
-#. translators: 1: setting title, 2: the most addresses, 3: addresses not
-#. saved, comma-separated.
+#. translators: 1: setting title, 2: the most addresses, 3: addresses not saved, comma-separated.
 #: includes/class-admin-page.php:304
 #, php-format
 msgid ""
@@ -230,8 +225,7 @@ msgstr ""
 "відкритою. Можливо, серверні правила не працюють на цьому сервері або інший "
 "плагін скасовує налаштування."
 
-#. translators: %s: what closes the gap, for example "wp-config.php
-#. (DISALLOW_FILE_EDIT)".
+#. translators: %s: what closes the gap, for example "wp-config.php (DISALLOW_FILE_EDIT)".
 #: includes/class-admin-page.php:1051
 #, php-format
 msgid "Closed by %s. You can leave this off."
@@ -428,8 +422,7 @@ msgstr "Згорнути"
 msgid "Card view"
 msgstr "Вигляд карток"
 
-#. translators: 1: number of sessions, 2: number of users, 3: number of
-#. application passwords.
+#. translators: 1: number of sessions, 2: number of users, 3: number of application passwords.
 #: includes/class-cli.php:411
 #, php-format
 msgid ""
@@ -588,8 +581,7 @@ msgstr ""
 msgid "Nothing was done: tick the box to confirm first."
 msgstr "Нічого не зроблено: спершу поставте позначку для підтвердження."
 
-#. translators: 1: number of sessions, 2: number of users, 3: number of
-#. application passwords.
+#. translators: 1: number of sessions, 2: number of users, 3: number of application passwords.
 #: includes/class-emergency.php:80
 #, php-format
 msgid ""
@@ -810,9 +802,8 @@ msgstr "Плагіни"
 msgid "HelloAdmin Guard was deactivated"
 msgstr "HelloAdmin Guard деактивовано"
 
-#. translators: %s: tab and title of the setting, for example "General → E-mail
-#. me about new administrators".
-#: includes/class-feature.php:544
+#. translators: %s: tab and title of the setting, for example "General → E-mail me about new administrators".
+#: includes/class-feature.php:553
 #, php-format
 msgid ""
 "This e-mail was sent by the HelloAdmin Guard plugin. To stop these e-mails, "
@@ -824,9 +815,10 @@ msgstr ""
 #: includes/class-htaccess-feature.php:63
 msgid ""
 "Turn this setting off and save the changes: the plugin puts everything back "
-"by itself. If the site suddenly stopped opening, go to the hosting (through "
-"the file manager or FTP), open the .htaccess file and delete the block of "
-"code between the lines # BEGIN HelloAdmin Guard and # END HelloAdmin Guard."
+"by itself. If the site suddenly stopped opening, go to your hosting account "
+"(through the file manager or FTP), open the .htaccess file and delete the "
+"block of code between the lines # BEGIN HelloAdmin Guard and # END "
+"HelloAdmin Guard."
 msgstr ""
 "Вимкніть це налаштування й збережіть зміни – плагін сам поверне все як було. "
 "Якщо сайт раптом перестав відкриватися, зайдіть на хостинг (через файловий "
@@ -2317,8 +2309,7 @@ msgstr ""
 "Якщо ви змінювали солі WordPress у **wp-config.php** або перенесли базу "
 "даних на інший сайт, так і має бути."
 
-#. translators: 1: site name and address, 2: user name, 3: old e-mail address,
-#. 4: new e-mail address.
+#. translators: 1: site name and address, 2: user name, 3: old e-mail address, 4: new e-mail address.
 #: includes/features/class-admin-alert.php:532
 #, php-format
 msgid ""
@@ -2906,15 +2897,13 @@ msgstr ""
 "Налаштування й дані залишаться, плагін залишиться ввімкненим. Файли, яких "
 "немає в цій версії, буде видалено з його теки. Продовжити?"
 
-#. translators: 1: "No reinstall:" in bold, 2: reason, for example "file
-#. changes are turned off on this site".
+#. translators: 1: "No reinstall:" in bold, 2: reason, for example "file changes are turned off on this site".
 #: includes/features/class-checksums-table.php:374
 #, php-format
 msgid "%1$s %2$s."
 msgstr "%1$s %2$s."
 
-#. translators: 1: "No reinstall:" in bold, 2: reason, for example "file
-#. changes are turned off on this site".
+#. translators: 1: "No reinstall:" in bold, 2: reason, for example "file changes are turned off on this site".
 #: includes/features/class-checksums-table.php:374
 msgid "No reinstall:"
 msgstr "Перевстановлення недоступне:"
@@ -3089,8 +3078,7 @@ msgstr[0] "%s зайвий PHP-файл"
 msgstr[1] "%s зайві PHP-файли"
 msgstr[2] "%s зайвих PHP-файлів"
 
-#. translators: 1: WordPress or plugin name with version, 2: what was found,
-#. comma-separated.
+#. translators: 1: WordPress or plugin name with version, 2: what was found, comma-separated.
 #: includes/features/class-checksums.php:952
 #, php-format
 msgid "%1$s: %2$s."
@@ -3117,7 +3105,7 @@ msgstr "%1$s: PHP-файли, яких у ньому немає: %2$s"
 #. translators: %d: number of files not listed.
 #. translators: %d: number of other items.
 #: includes/features/class-checksums.php:971
-#: includes/features/class-ssl-expiry.php:443
+#: includes/features/class-ssl-expiry.php:468
 #, php-format
 msgid "and %d more"
 msgid_plural "and %d more"
@@ -3210,8 +3198,7 @@ msgstr ""
 "Перевірка зупинилася: сервер не відповів. Оновіть сторінку й натисніть "
 "«Перевірити зараз» ще раз."
 
-#. translators: 1: site name and address, 2: tab and setting name, 3: date and
-#. time.
+#. translators: 1: site name and address, 2: tab and setting name, 3: date and time.
 #: includes/features/class-checksums.php:1109
 #, php-format
 msgid ""
@@ -3494,8 +3481,8 @@ msgstr ""
 msgid ""
 "Nothing stops working: the plugin changes no permissions, it only shows "
 "them. Change them yourself over FTP or in the hosting file manager; if the "
-"site stops opening after a change, set the old value back and ask the "
-"hosting which value it needs."
+"site stops opening after a change, set the old value back and ask your "
+"hosting provider which value it needs."
 msgstr ""
 "Нічого не перестає працювати: плагін не змінює права, а лише показує їх. "
 "Змінюйте їх самі через FTP або у файловому менеджері хостингу; якщо після "
@@ -3514,7 +3501,7 @@ msgstr ""
 msgid ""
 "Permissions look wrong across the whole site. PHP on this server runs as "
 "another user than the owner of the files, so the right values depend on the "
-"hosting: ask the hosting support to fix them."
+"hosting: ask your hosting provider to fix them."
 msgstr ""
 "Схоже, права неправильні по всьому сайту. PHP на цьому сервері працює не від "
 "власника файлів, тому потрібні права залежать від налаштувань хостингу: "
@@ -3529,7 +3516,7 @@ msgstr ""
 "виконайте через SSH у корені сайту команди:"
 
 #: includes/features/class-file-permissions.php:452
-msgid "If your hosting plan has no SSH, ask the hosting support to fix it."
+msgid "If your hosting plan has no SSH, ask your hosting provider to fix it."
 msgstr ""
 "Якщо у вашому тарифному плані немає SSH, зверніться для розв’язання проблеми "
 "до служби підтримки хостинг-провайдера."
@@ -3550,14 +3537,13 @@ msgstr ""
 
 #: includes/features/class-file-permissions.php:489
 msgid ""
-"Ask the hosting support which value it needs: PHP on this server runs as "
+"Ask your hosting provider which value it needs: PHP on this server runs as "
 "another user than the owner of the files."
 msgstr ""
 "Запитайте в службі підтримки хостинг-провайдера, яке значення потрібне: PHP "
 "на цьому сервері працює не від власника файлів."
 
-#. translators: 1: permissions to set, for example 600; 2: command; 3:
-#. permissions to set again (file manager).
+#. translators: 1: permissions to set, for example 600; 2: command; 3: permissions to set again (file manager).
 #: includes/features/class-file-permissions.php:492
 #, php-format
 msgid ""
@@ -3567,11 +3553,10 @@ msgstr ""
 "Встановіть %1$s: через SSH командою %2$s або у файловому менеджері хостингу: "
 "файл чи папка → «Права» (Permissions) → %3$s."
 
-#. translators: 1: site name and address, 2: tab and setting name, 3: date and
-#. time.
+#. translators: 1: site name and address, 2: tab and setting name, 3: date and time.
 #: includes/features/class-file-permissions.php:508
 #: includes/features/class-old-plugins.php:389
-#: includes/features/class-ssl-expiry.php:623
+#: includes/features/class-ssl-expiry.php:648
 #, php-format
 msgid ""
 "On the site %1$s, the setting \"**%2$s**\" in the HelloAdmin Guard plugin "
@@ -3608,7 +3593,7 @@ msgstr "Важливо!"
 msgid ""
 "The plugin changes no permissions. Change them over FTP or in the hosting "
 "file manager; if the site stops opening after a change, set the old value "
-"back and ask the hosting which value it needs."
+"back and ask your hosting provider which value it needs."
 msgstr ""
 "Плагін не змінює права. Змінюйте їх через FTP або у файловому менеджері "
 "хостингу; якщо після зміни сайт перестав відкриватися, поверніть старе "
@@ -3678,8 +3663,7 @@ msgstr "Знайдені копії"
 msgid "No copies of WordPress were found in the folders of the site root."
 msgstr "У папках кореня сайту копій WordPress не знайдено."
 
-#. translators: 1: WordPress version of the copy, 2: WordPress version of the
-#. site.
+#. translators: 1: WordPress version of the copy, 2: WordPress version of the site.
 #: includes/features/class-forgotten-copies.php:106
 #, php-format
 msgid "WordPress %1$s (the site has %2$s)"
@@ -4122,8 +4106,7 @@ msgstr[0] "Забагато невдалих спроб входу. Спробу
 msgstr[1] "Забагато невдалих спроб входу. Спробуйте знову через %d хвилини."
 msgstr[2] "Забагато невдалих спроб входу. Спробуйте знову через %d хвилин."
 
-#. translators: 1: number of failed logins, 2: minutes, 3: site name and
-#. address.
+#. translators: 1: number of failed logins, 2: minutes, 3: site name and address.
 #: includes/features/class-limit-login.php:613
 #, php-format
 msgid ""
@@ -4275,8 +4258,7 @@ msgstr ""
 "Цю адресу входу зарезервовано WordPress або її надто легко вгадати. Оберіть "
 "іншу."
 
-#. translators: %s: name of another setting of this plugin, for example "Block
-#. backup files".
+#. translators: %s: name of another setting of this plugin, for example "Block backup files".
 #: includes/features/class-login-url.php:241
 #, php-format
 msgid ""
@@ -4975,8 +4957,7 @@ msgstr "%1$s о %2$s"
 msgid "%1$s %2$s cleared the list."
 msgstr "%1$s %2$s очистив список."
 
-#. translators: 1: date and time, 2: who ("user admin"), 3: setting name in
-#. quotes, 4: tab name in quotes.
+#. translators: 1: date and time, 2: who ("user admin"), 3: setting name in quotes, 4: tab name in quotes.
 #: includes/features/class-outgoing.php:646
 #, php-format
 msgid "%1$s %2$s turned on the setting %3$s on the %4$s tab."
@@ -5257,8 +5238,7 @@ msgstr ""
 "плагіна випустить виправлення, оновіть плагін, а потім видаліть доданий "
 "раніше маршрут."
 
-#. translators: %s: name of an outside service, for example WordPress.com or
-#. PayPal.
+#. translators: %s: name of an outside service, for example WordPress.com or PayPal.
 #: includes/features/class-rest-for-users.php:333
 #, php-format
 msgid "%s connects to the site"
@@ -5296,8 +5276,7 @@ msgstr "оплата через WooPay"
 msgid "Microsoft sign-in when connecting Outlook"
 msgstr "вхід Microsoft під час підключення Outlook"
 
-#. translators: 1: number of routes open to visitors, 2: number of all routes
-#. of the plugin namespace.
+#. translators: 1: number of routes open to visitors, 2: number of all routes of the plugin namespace.
 #: includes/features/class-rest-for-users.php:359
 #, php-format
 msgid "open routes: %1$d of %2$d"
@@ -5311,8 +5290,7 @@ msgstr "вже відкрито"
 msgid "closed by hand"
 msgstr "закрито вручну"
 
-#. translators: 1: date and time, 2: number of attempts, 3: number of visitors,
-#. 4: number of requests from the pages of this site.
+#. translators: 1: date and time, 2: number of attempts, 3: number of visitors, 4: number of requests from the pages of this site.
 #: includes/features/class-rest-for-users.php:404
 #, php-format
 msgid ""
@@ -5366,8 +5344,7 @@ msgstr "Поки нічого не заблоковано."
 msgid "In total:"
 msgstr "Усього:"
 
-#. translators: 1: number of plugins with the word, for example "5 plugins"; 2:
-#. number of routes with the word, for example "320 routes".
+#. translators: 1: number of plugins with the word, for example "5 plugins"; 2: number of routes with the word, for example "320 routes".
 #: includes/features/class-rest-for-users.php:490
 #, php-format
 msgid "%1$s, %2$s."
@@ -5391,8 +5368,7 @@ msgstr[0] "%d маршрут"
 msgstr[1] "%d маршрути"
 msgstr[2] "%d маршрутів"
 
-#. translators: 1: number of routes closed for visitors, 2: number of all
-#. routes of the plugin namespace.
+#. translators: 1: number of routes closed for visitors, 2: number of all routes of the plugin namespace.
 #: includes/features/class-rest-for-users.php:516
 #, php-format
 msgid "closed routes: %1$d of %2$d"
@@ -5408,8 +5384,7 @@ msgstr ""
 "які не авторизувалися. Для авторизованих користувачів усе працює як раніше, "
 "зокрема сторінки цих плагінів в адмінці."
 
-#. translators: %s: address of a REST API namespace from the list below, for
-#. example /yoast/v1.
+#. translators: %s: address of a REST API namespace from the list below, for example /yoast/v1.
 #: includes/features/class-rest-for-users.php:526
 #, php-format
 msgid ""
@@ -5476,8 +5451,7 @@ msgstr ""
 msgid "Email address"
 msgstr "Адреса пошти"
 
-#. translators: 1: logins in bold, comma-separated, 2: why they are easy to
-#. guess.
+#. translators: 1: logins in bold, comma-separated, 2: why they are easy to guess.
 #: includes/features/class-risky-logins.php:172
 #, php-format
 msgid "Administrator login %1$s is easy to guess – %2$s."
@@ -5638,8 +5612,7 @@ msgstr ""
 "Permissions-Policy вимикає все, що не позначено. Пункти для плагінів, "
 "знайдених на цьому сайті, позначені за замовчуванням."
 
-#. translators: %s: header names in bold, for example "X-Frame-Options, Strict-
-#. Transport-Security".
+#. translators: %s: header names in bold, for example "X-Frame-Options, Strict-Transport-Security".
 #: includes/features/class-security-headers.php:268
 #, php-format
 msgid "The home page of the site sends the header %s twice."
@@ -5733,7 +5706,7 @@ msgstr ""
 msgid ""
 "Nothing stops working: the plugin only reads the certificate, it does not "
 "renew or change it. Renew it in the hosting panel (SSL/TLS Status → Run "
-"AutoSSL in cPanel) or ask the hosting."
+"AutoSSL in cPanel) or ask your hosting provider."
 msgstr ""
 "Нічого не перестає працювати: плагін лише читає сертифікат, не продовжує й "
 "не змінює його. Продовжіть його в панелі хостингу (SSL/TLS Status → Run "
@@ -5743,8 +5716,7 @@ msgstr ""
 msgid "Turn this off and save."
 msgstr "Вимкніть це налаштування і збережіть."
 
-#. translators: 1: date, 2: number of days, 3: issuer, for example "Let's
-#. Encrypt R11".
+#. translators: 1: date, 2: number of days, 3: issuer, for example "Let's Encrypt R11".
 #: includes/features/class-ssl-expiry.php:150
 #, php-format
 msgid "valid until %1$s (%2$s) · issued by %3$s"
@@ -5765,16 +5737,16 @@ msgstr ""
 "Ще не перевірено: перша перевірка запуститься, коли ви збережете це "
 "налаштування увімкненим."
 
-#: includes/features/class-ssl-expiry.php:566
+#: includes/features/class-ssl-expiry.php:591
 msgid "ended"
 msgstr "закінчився"
 
-#: includes/features/class-ssl-expiry.php:570
+#: includes/features/class-ssl-expiry.php:595
 msgid "ends today"
 msgstr "закінчується сьогодні"
 
 #. translators: %d: number of days.
-#: includes/features/class-ssl-expiry.php:573
+#: includes/features/class-ssl-expiry.php:598
 #, php-format
 msgid "%d day left"
 msgid_plural "%d days left"
@@ -5783,38 +5755,38 @@ msgstr[1] "залишилося %d дні"
 msgstr[2] "залишилося %d днів"
 
 #. translators: %s: date.
-#: includes/features/class-ssl-expiry.php:587
+#: includes/features/class-ssl-expiry.php:612
 #, php-format
 msgid ""
 "The certificate ended on %s: browsers show visitors a warning instead of the "
-"site. Renew it in the hosting panel or ask the hosting."
+"site. Renew it in the hosting panel or ask your hosting provider."
 msgstr ""
 "Сертифікат закінчився %s: браузери показують відвідувачам попередження "
 "замість сайту. Продовжіть його в панелі хостингу або зверніться до хостинг-"
 "провайдера."
 
 #. translators: 1: host of the site, 2: names in the certificate.
-#: includes/features/class-ssl-expiry.php:590
+#: includes/features/class-ssl-expiry.php:615
 #, php-format
 msgid ""
 "The certificate does not cover %1$s (it is for %2$s): browsers show visitors "
-"a warning. Ask the hosting to issue one for this address."
+"a warning. Ask your hosting provider to issue one for this address."
 msgstr ""
 "Сертифікат не охоплює %1$s (він для %2$s): браузери показують відвідувачам "
 "попередження. Попросіть хостинг-провайдера випустити сертифікат для цієї "
 "адреси."
 
-#: includes/features/class-ssl-expiry.php:592
+#: includes/features/class-ssl-expiry.php:617
 msgid ""
 "Browsers do not trust this certificate (self-signed, or the chain of the "
 "issuer is missing on the server). On a local copy this is normal; on the "
-"live site ask the hosting."
+"live site ask your hosting provider."
 msgstr ""
 "Браузери не довіряють цьому сертифікату (самопідписаний або на сервері немає "
 "ланцюжка видавця). На локальній копії це нормально; на робочому сайті "
 "зверніться до хостинг-провайдера."
 
-#: includes/features/class-ssl-expiry.php:594
+#: includes/features/class-ssl-expiry.php:619
 msgid ""
 "The site address (Settings → General) starts with http://, so there is no "
 "certificate to check."
@@ -5822,7 +5794,7 @@ msgstr ""
 "Адреса сайту («Налаштування → Загальні») починається з http://, тож "
 "перевіряти немає чого."
 
-#: includes/features/class-ssl-expiry.php:597
+#: includes/features/class-ssl-expiry.php:622
 msgid ""
 "PHP on this server has no OpenSSL extension, so the certificate cannot be "
 "read."
@@ -5831,7 +5803,7 @@ msgstr ""
 "прочитати."
 
 #. translators: %s: error text from PHP.
-#: includes/features/class-ssl-expiry.php:600
+#: includes/features/class-ssl-expiry.php:625
 #, php-format
 msgid ""
 "The site could not connect to its own address over HTTPS (%s). Some servers "
@@ -5842,7 +5814,7 @@ msgstr ""
 "нічого не каже."
 
 #. translators: 1: date, 2: "5 days left".
-#: includes/features/class-ssl-expiry.php:605
+#: includes/features/class-ssl-expiry.php:630
 #, php-format
 msgid ""
 "The certificate ends on %1$s (%2$s) and has not been renewed yet. Automatic "
@@ -5854,34 +5826,34 @@ msgstr ""
 "сторінку SSL у панелі хостингу."
 
 #. translators: 1: site name and address, 2: date and time.
-#: includes/features/class-ssl-expiry.php:626
+#: includes/features/class-ssl-expiry.php:651
 #, php-format
 msgid "The SSL certificate of the site %1$s needs attention (%2$s)."
 msgstr "SSL-сертифікат сайту %1$s потребує уваги (%2$s)."
 
 #. translators: %s: addresses.
-#: includes/features/class-ssl-expiry.php:630
+#: includes/features/class-ssl-expiry.php:655
 #, php-format
 msgid "Certificate for: %s"
 msgstr "Сертифікат для: %s"
 
 #. translators: %s: issuer.
-#: includes/features/class-ssl-expiry.php:632
+#: includes/features/class-ssl-expiry.php:657
 #, php-format
 msgid "Issued by: %s"
 msgstr "Видав: %s"
 
 #. translators: 1: date, 2: "5 days left".
-#: includes/features/class-ssl-expiry.php:634
+#: includes/features/class-ssl-expiry.php:659
 #, php-format
 msgid "Valid until: %1$s (%2$s)"
 msgstr "Дійсний до: %1$s (%2$s)"
 
-#: includes/features/class-ssl-expiry.php:637
+#: includes/features/class-ssl-expiry.php:662
 msgid "Everything is fine now."
 msgstr "Зараз усе гаразд."
 
-#: includes/features/class-ssl-expiry.php:640
+#: includes/features/class-ssl-expiry.php:665
 msgid ""
 "You will get an e-mail 14, 7, 3 and 1 day before the end if the certificate "
 "is not renewed by then, and at once if it stops matching the site."
@@ -5889,29 +5861,29 @@ msgstr ""
 "Ви отримаєте лист за 14, 7, 3 і 1 день до кінця, якщо сертифікат на той час "
 "не буде продовжено, і одразу, якщо він перестане відповідати сайту."
 
-#: includes/features/class-ssl-expiry.php:644
+#: includes/features/class-ssl-expiry.php:669
 msgid "The SSL certificate has ended"
 msgstr "SSL-сертифікат закінчився"
 
-#: includes/features/class-ssl-expiry.php:647
+#: includes/features/class-ssl-expiry.php:672
 msgid "The SSL certificate does not match the site address"
 msgstr "SSL-сертифікат не відповідає адресі сайту"
 
-#: includes/features/class-ssl-expiry.php:650
+#: includes/features/class-ssl-expiry.php:675
 msgid "Browsers do not trust the SSL certificate"
 msgstr "Браузери не довіряють SSL-сертифікату"
 
-#: includes/features/class-ssl-expiry.php:654
+#: includes/features/class-ssl-expiry.php:679
 msgid "SSL certificate check is on: all fine"
 msgstr "Перевірку SSL-сертифіката увімкнено: усе гаразд"
 
 #. translators: %s: "5 days left".
-#: includes/features/class-ssl-expiry.php:656
+#: includes/features/class-ssl-expiry.php:681
 #, php-format
 msgid "SSL certificate: %s"
 msgstr "SSL-сертифікат: %s"
 
-#: includes/features/class-ssl-expiry.php:659
+#: includes/features/class-ssl-expiry.php:684
 msgid "SSL certificate check is on: the certificate could not be read"
 msgstr "Перевірку SSL-сертифіката увімкнено: сертифікат не вдалося прочитати"
 

@@ -439,6 +439,8 @@ final class Plugin {
 		foreach ( $this->features as $id => $feature ) {
 			if ( ! empty( $after[ $id ] ) && empty( $before[ $id ] ) ) {
 				$feature->switched_on();
+			} elseif ( empty( $after[ $id ] ) && ! empty( $before[ $id ] ) ) {
+				$feature->switched_off();
 			}
 		}
 		// The upgrade.php file follows the setting right away, also for WP-CLI (admin_init catches anything missed).

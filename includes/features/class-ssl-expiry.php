@@ -90,7 +90,7 @@ class Ssl_Expiry extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function may_break() {
-		return __( 'Nothing stops working: the plugin only reads the certificate, it does not renew or change it. Renew it in the hosting panel (SSL/TLS Status → Run AutoSSL in cPanel) or ask the hosting.', 'helloadmin-guard' );
+		return __( 'Nothing stops working: the plugin only reads the certificate, it does not renew or change it. Renew it in the hosting panel (SSL/TLS Status → Run AutoSSL in cPanel) or ask your hosting provider.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -203,8 +203,9 @@ class Ssl_Expiry extends Feature {
 		add_action(
 			'admin_init',
 			function () {
+				// No reading at all (the setting came on without the first check, WP-Cron off) or an old one.
 				$last = self::stored();
-				if ( $last && time() - (int) $last['checked'] > 2 * self::EVERY * HOUR_IN_SECONDS ) {
+				if ( ! $last || time() - (int) $last['checked'] > 2 * self::EVERY * HOUR_IN_SECONDS ) {
 					add_action( 'shutdown', array( $this, 'check' ) );
 				}
 			}
@@ -218,6 +219,15 @@ class Ssl_Expiry extends Feature {
 	 */
 	public static function unschedule() {
 		wp_clear_scheduled_hook( self::CRON_HOOK );
+	}
+
+	/**
+	 * The setting was turned off: no event left in WP-Cron.
+	 *
+	 * @return void
+	 */
+	public function switched_off() {
+		self::unschedule();
 	}
 
 	/**
@@ -302,12 +312,7 @@ class Ssl_Expiry extends Feature {
 			'fp'      => '',
 		);
 		$url  = home_url( '/' );
-		$host = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
-		// A domain in letters other than Latin is sent and named in the certificate in its xn-- form.
-		if ( preg_match( '/[^\x20-\x7e]/', $host ) && function_exists( 'idn_to_ascii' ) ) {
-			$ascii = idn_to_ascii( $host, 0, INTL_IDNA_VARIANT_UTS46 );
-			$host  = false === $ascii ? $host : strtolower( $ascii );
-		}
+		$host = self::host();
 		if ( 'https' !== wp_parse_url( $url, PHP_URL_SCHEME ) ) {
 			$out['state'] = 'http';
 			return $out;
@@ -422,6 +427,21 @@ class Ssl_Expiry extends Feature {
 	}
 
 	/**
+	 * Host of the site address, lowercase; a domain in letters other than Latin in its xn-- form, as it is sent to
+	 * the server and named in the certificate.
+	 *
+	 * @return string
+	 */
+	private static function host() {
+		$host = strtolower( (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST ) );
+		if ( preg_match( '/[^\x20-\x7e]/', $host ) && function_exists( 'idn_to_ascii' ) ) {
+			$ascii = idn_to_ascii( $host, 0, INTL_IDNA_VARIANT_UTS46 );
+			$host  = false === $ascii ? $host : strtolower( $ascii );
+		}
+		return $host;
+	}
+
+	/**
 	 * Names for the card and the e-mail: the site address first (a hosting certificate may list dozens of other
 	 * sites), five at most and how many more.
 	 *
@@ -429,11 +449,16 @@ class Ssl_Expiry extends Feature {
 	 * @return string
 	 */
 	private static function names_text( array $names ) {
-		$host  = strtolower( (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST ) );
+		$host = self::host();
+		$own  = array( $host, 'www.' . $host, '*.' . $host );
+		// A wildcard one level up covers the site too (*.example.com for shop.example.com), not *.com.
+		if ( substr_count( $host, '.' ) >= 2 ) {
+			$own[] = '*.' . substr( $host, (int) strpos( $host, '.' ) + 1 );
+		}
 		$first = array();
-		foreach ( array( $host, 'www.' . $host, '*.' . substr( $host, (int) strpos( $host, '.' ) + 1 ) ) as $own ) {
-			if ( in_array( $own, $names, true ) ) {
-				$first[] = $own;
+		foreach ( $own as $own_name ) {
+			if ( in_array( $own_name, $names, true ) ) {
+				$first[] = $own_name;
 			}
 		}
 		$names = array_values( array_unique( array_merge( $first, $names ) ) );
@@ -580,16 +605,16 @@ class Ssl_Expiry extends Feature {
 	 * @return string
 	 */
 	private static function problem_text( array $result ) {
-		$host = (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST );
+		$host = self::host();
 		switch ( $result['state'] ) {
 			case 'expired':
 				/* translators: %s: date. */
-				return sprintf( __( 'The certificate ended on %s: browsers show visitors a warning instead of the site. Renew it in the hosting panel or ask the hosting.', 'helloadmin-guard' ), wp_date( (string) get_option( 'date_format' ), (int) $result['end'] ) );
+				return sprintf( __( 'The certificate ended on %s: browsers show visitors a warning instead of the site. Renew it in the hosting panel or ask your hosting provider.', 'helloadmin-guard' ), wp_date( (string) get_option( 'date_format' ), (int) $result['end'] ) );
 			case 'name':
 				/* translators: 1: host of the site, 2: names in the certificate. */
-				return sprintf( __( 'The certificate does not cover %1$s (it is for %2$s): browsers show visitors a warning. Ask the hosting to issue one for this address.', 'helloadmin-guard' ), $host, self::names_text( (array) $result['names'] ) );
+				return sprintf( __( 'The certificate does not cover %1$s (it is for %2$s): browsers show visitors a warning. Ask your hosting provider to issue one for this address.', 'helloadmin-guard' ), $host, self::names_text( (array) $result['names'] ) );
 			case 'untrusted':
-				return __( 'Browsers do not trust this certificate (self-signed, or the chain of the issuer is missing on the server). On a local copy this is normal; on the live site ask the hosting.', 'helloadmin-guard' );
+				return __( 'Browsers do not trust this certificate (self-signed, or the chain of the issuer is missing on the server). On a local copy this is normal; on the live site ask your hosting provider.', 'helloadmin-guard' );
 			case 'http':
 				return __( 'The site address (Settings → General) starts with http://, so there is no certificate to check.', 'helloadmin-guard' );
 			case 'unknown':
