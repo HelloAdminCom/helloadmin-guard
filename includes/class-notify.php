@@ -164,26 +164,15 @@ class Notify {
 	}
 
 	/**
-	 * Claims the send of a digest or report for a day or month: add_option() inserts a unique row, so of two cron
-	 * runs at the same moment only one gets it. The previous period's row is removed.
+	 * Claims the send of a digest or report for a day or month: Atomic::set() lets one of two cron
+	 * runs at the same moment have it.
 	 *
 	 * @param string $what   digest or report.
 	 * @param string $period Day or month.
 	 * @return bool Whether this run sends it.
 	 */
 	private static function claim( $what, $period ) {
-		$name = 'helloadmin_guard_sent_' . $what;
-		$last = get_option( $name, '' );
-		if ( $last === $period ) {
-			return false;
-		}
-		global $wpdb;
-		if ( '' === $last ) {
-			$done = add_option( $name, $period, '', false );
-		} else {
-			$done = 1 === (int) $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND option_value = %s", $period, $name, $last ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- compare-and-swap.
-			wp_cache_delete( $name, 'options' );
-		}
+		$done = Atomic::set( 'helloadmin_guard_sent_' . $what, $period );
 		if ( $done ) {
 			self::mark_sent( $what, $period );
 		}

@@ -100,14 +100,16 @@ class Achievements {
 			'citadel'      => 100 === $total && ! $skips,
 		);
 		$history = (array) get_option( Monitor::HISTORY, array() );
-		$clean   = 0;
-		$high    = 0;
-		foreach ( $history as $day ) {
-			$clean += ( isset( $day['checksums'] ) && 'ok' === $day['checksums'] ) ? 1 : 0;
-			$high  += ( isset( $day['_score'] ) && (int) $day['_score'] >= 90 ) ? 1 : 0;
+		// 30 days in a row, ending today: a missing day or one bad day starts the count again.
+		$clean = 0;
+		$high  = 0;
+		for ( $i = 0; $i < 30; $i++ ) {
+			$day    = isset( $history[ Monitor::day( $i ) ] ) ? (array) $history[ Monitor::day( $i ) ] : array();
+			$clean += ( $clean === $i && isset( $day['checksums'] ) && 'ok' === $day['checksums'] ) ? 1 : 0;
+			$high  += ( $high === $i && isset( $day['_score'] ) && (int) $day['_score'] >= 90 ) ? 1 : 0;
 		}
-		$tests['clean_files']  = $clean >= 30;
-		$tests['no_step_back'] = $high >= 30;
+		$tests['clean_files']  = 30 === $clean;
+		$tests['no_step_back'] = 30 === $high;
 		$tips                  = array();
 		foreach ( Tips::groups() as $group ) {
 			foreach ( array_keys( $group['tips'] ) as $key ) {

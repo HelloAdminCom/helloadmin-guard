@@ -556,7 +556,7 @@ class Status_Tab {
 			'mid'    => '<rect x="2" y="2" width="10" height="10" fill="#ffa400"/>',
 			'on'     => '<circle cx="7" cy="7" r="6" fill="#0cce6b"/>',
 		);
-		return '<svg class="hag2-shape" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">' . $shapes[ $state ] . '</svg>';
+		return '<svg class="hag2-shape" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">' . ( isset( $shapes[ $state ] ) ? $shapes[ $state ] : $shapes['off'] ) . '</svg>';
 	}
 
 	/**

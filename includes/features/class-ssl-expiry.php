@@ -7,6 +7,7 @@
 
 namespace HelloAdmin\Guard\Features;
 
+use HelloAdmin\Guard\Atomic;
 use HelloAdmin\Guard\Feature;
 use HelloAdmin\Guard\Mail;
 use HelloAdmin\Guard\Settings;
@@ -254,18 +255,8 @@ class Ssl_Expiry extends Feature {
 			return;
 		}
 		// One check at a time: two requests at the same moment would both connect and send the same e-mail.
-		if ( ! add_option( self::LOCK_OPTION, time(), '', false ) ) {
-			global $wpdb;
-			$held = (string) $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", self::LOCK_OPTION ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- lock, must read the database.
-			if ( time() - (int) $held < 2 * MINUTE_IN_SECONDS ) {
-				return;
-			}
-			// A lock left by a request that died: taken over only if nobody took it first (compare and swap).
-			$took = $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND option_value = %s", (string) time(), self::LOCK_OPTION, $held ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- compare-and-swap.
-			wp_cache_delete( self::LOCK_OPTION, 'options' );
-			if ( 1 !== (int) $took ) {
-				return;
-			}
+		if ( ! Atomic::lock( self::LOCK_OPTION, time() + 2 * MINUTE_IN_SECONDS ) ) {
+			return;
 		}
 		try {
 			$result = self::read();

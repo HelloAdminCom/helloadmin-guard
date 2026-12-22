@@ -7,6 +7,7 @@
 
 namespace HelloAdmin\Guard\Features;
 
+use HelloAdmin\Guard\Atomic;
 use HelloAdmin\Guard\Feature;
 use HelloAdmin\Guard\Settings;
 
@@ -574,7 +575,7 @@ class Admin_Alert extends Feature {
 		if ( $now === $seen ) {
 			return;
 		}
-		if ( ! self::swap( self::SITE_EMAIL_OPTION, $now ) ) {
+		if ( ! Atomic::set( self::SITE_EMAIL_OPTION, $now ) ) {
 			return;
 		}
 		if ( ! is_string( $seen ) || '' === $seen ) {
@@ -621,7 +622,7 @@ class Admin_Alert extends Feature {
 	public function check_registration() {
 		$key  = self::registration_key();
 		$seen = get_option( self::REGISTRATION_OPTION, null );
-		if ( $key === $seen || ! self::swap( self::REGISTRATION_OPTION, $key ) ) {
+		if ( $key === $seen || ! Atomic::set( self::REGISTRATION_OPTION, $key ) ) {
 			return;
 		}
 		$state = self::registration_state();
@@ -945,28 +946,5 @@ class Admin_Alert extends Feature {
 	 */
 	public static function unschedule() {
 		wp_clear_scheduled_hook( self::CRON_HOOK );
-	}
-
-	/**
-	 * Stores a new value only if nobody else changed the option since this request read it (compare and swap), so
-	 * two requests that see the same change send one e-mail, not two.
-	 *
-	 * @param string $option Option name.
-	 * @param string $value  New value.
-	 * @return bool Whether this request stored it.
-	 */
-	private static function swap( $option, $value ) {
-		global $wpdb;
-		$old = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $option ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- compare-and-swap, must read the database.
-		if ( null === $old ) {
-			return add_option( $option, $value, '', false );
-		}
-		if ( (string) $old === (string) $value ) {
-			return false;
-		}
-		$done = (int) $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND option_value = %s", $value, $option, $old ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- compare-and-swap.
-		wp_cache_delete( $option, 'options' );
-		wp_cache_delete( 'alloptions', 'options' );
-		return 1 === $done;
 	}
 }

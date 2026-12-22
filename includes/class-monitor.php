@@ -234,7 +234,7 @@ class Monitor {
 			$days   = array();
 			$max    = 1;
 			for ( $i = 6; $i >= 0; $i-- ) {
-				$day          = wp_date( 'Y-m-d', time() - $i * DAY_IN_SECONDS );
+				$day          = self::day( $i );
 				$days[ $day ] = isset( $failed[ $day ] ) ? (int) $failed[ $day ] : 0;
 				$max          = max( $max, $days[ $day ] );
 			}
@@ -278,6 +278,17 @@ class Monitor {
 		Status::forget();
 		wp_safe_redirect( Admin_Page::url( 'monitoring' ) );
 		exit;
+	}
+
+	/**
+	 * A site date some days ago, counted in calendar days of the site timezone (a daylight saving change does
+	 * not shift it to the neighbour day).
+	 *
+	 * @param int $ago Days ago, 0 = today.
+	 * @return string Y-m-d.
+	 */
+	public static function day( $ago ) {
+		return ( new \DateTimeImmutable( 'today', wp_timezone() ) )->modify( '-' . (int) $ago . ' days' )->format( 'Y-m-d' );
 	}
 
 	/**
@@ -332,7 +343,7 @@ class Monitor {
 		$week   = 0;
 		foreach ( $failed as $day => $count ) {
 			// Days are compared as site dates (Y-m-d strings sort as dates): today and the six days before.
-			$week += $day >= wp_date( 'Y-m-d', time() - 6 * DAY_IN_SECONDS ) ? (int) $count : 0;
+			$week += $day >= self::day( 6 ) ? (int) $count : 0;
 		}
 		$on_login       = $this->settings->is_enabled( 'limit_login' );
 		$out['attacks'] = array(
@@ -501,13 +512,15 @@ class Monitor {
 		echo '</p></div>';
 		$view = get_user_meta( get_current_user_id(), self::VIEW_META, true ) === 'tiles' ? 'tiles' : 'list';
 		printf(
-			'<form method="post" action="%1$s" class="hag2-vs"><input type="hidden" name="action" value="helloadmin_guard_monitor_view">%2$s<button name="view" value="list" class="%3$s">☰ %4$s</button><button name="view" value="tiles" class="%5$s">▦ %6$s</button></form>',
+			'<form method="post" action="%1$s" class="hag2-vs"><input type="hidden" name="action" value="helloadmin_guard_monitor_view">%2$s<button name="view" value="list" class="%3$s">%7$s %4$s</button><button name="view" value="tiles" class="%5$s">%8$s %6$s</button></form>',
 			esc_url( admin_url( 'admin-post.php' ) ),
 			wp_nonce_field( 'helloadmin_guard_monitor_view', '_wpnonce', true, false ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core nonce field markup.
 			'list' === $view ? 'on' : '',
 			esc_html__( 'List', 'helloadmin-guard' ),
 			'tiles' === $view ? 'on' : '',
-			esc_html__( 'Tiles', 'helloadmin-guard' )
+			esc_html__( 'Tiles', 'helloadmin-guard' ),
+			Icons::svg( 'list-ul', 14 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+			Icons::svg( 'grid', 14 ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 		);
 		echo '</div>';
 
@@ -526,7 +539,7 @@ class Monitor {
 
 		$days = array();
 		for ( $i = 29; $i >= 0; $i-- ) {
-			$days[] = wp_date( 'Y-m-d', time() - $i * DAY_IN_SECONDS );
+			$days[] = self::day( $i );
 		}
 		$on  = array_filter(
 			$monitors,

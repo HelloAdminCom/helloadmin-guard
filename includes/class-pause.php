@@ -220,7 +220,7 @@ class Pause {
 		if ( Htaccess::ids_in_file() || file_exists( Upgrade_Helper::path() ) ) {
 			self::strip();
 		}
-		if ( self::by_constant() && add_option( self::CONSTANT_MAILED, time(), '', false ) ) {
+		if ( self::by_constant() && Atomic::insert( self::CONSTANT_MAILED, (string) time() ) ) {
 			add_action(
 				'shutdown',
 				static function () {

@@ -112,7 +112,9 @@ class Tips {
 		$user  = get_user_by( 'login', $login );
 		$sent  = false;
 		if ( $user && user_can( $user, 'manage_options' ) ) {
-			$sent = (bool) wp_mail(
+			// To this admin only, not to the Notifications list (Mail::send() would add it); logged like the rest.
+			$subject = __( 'Please turn on two-factor login', 'helloadmin-guard' );
+			$sent    = (bool) wp_mail(
 				$user->user_email,
 				/* translators: %s: site name. */
 				sprintf( __( '[%s] Please turn on two-factor login', 'helloadmin-guard' ), wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ) ),
@@ -129,6 +131,7 @@ class Tips {
 					)
 				)
 			);
+			Notify::log( array( $user->user_email ), $subject, $sent );
 		}
 		wp_safe_redirect( Admin_Page::url( 'tips', array( 'reminded' => $sent ? 1 : 0 ) ) . '#hag-tip-two-factor' );
 		exit;
