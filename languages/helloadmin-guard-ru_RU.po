@@ -146,7 +146,7 @@ msgstr "Исходящие запросы"
 msgid "File check"
 msgstr "Проверка файлов"
 
-#: includes/class-admin-page.php:683 includes/class-monitor.php:326
+#: includes/class-admin-page.php:683 includes/class-monitor.php:379
 msgid "All monitors"
 msgstr "Все наблюдения"
 
@@ -799,16 +799,16 @@ msgstr[0] "%d сервер вне WordPress.org"
 msgstr[1] "%d сервера вне WordPress.org"
 msgstr[2] "%d серверов вне WordPress.org"
 
-#: includes/class-monitor.php:185
+#: includes/class-monitor.php:186
 msgid "Nothing found"
 msgstr "Ничего не найдено"
 
-#: includes/class-monitor.php:197
+#: includes/class-monitor.php:199
 msgid "Login attacks"
 msgstr "Атаки на вход"
 
 #. translators: %d: failed logins in the last 7 days.
-#: includes/class-monitor.php:201
+#: includes/class-monitor.php:203
 #, php-format
 msgid "%d failed login in 7 days"
 msgid_plural "%d failed logins in 7 days"
@@ -817,12 +817,12 @@ msgstr[1] "%d неудачных входа за 7 дней"
 msgstr[2] "%d неудачных входов за 7 дней"
 
 #. translators: %d: plugin updates waiting.
-#: includes/class-monitor.php:213
+#: includes/class-monitor.php:215
 msgid "no updates waiting"
 msgstr "обновлений нет"
 
 #. translators: %d: plugin updates waiting.
-#: includes/class-monitor.php:213 includes/class-tips.php:130
+#: includes/class-monitor.php:215 includes/class-tips.php:130
 #, php-format
 msgid "%d plugin update waiting"
 msgid_plural "%d plugin updates waiting"
@@ -830,28 +830,40 @@ msgstr[0] "ждёт %d обновление плагина"
 msgstr[1] "ждут %d обновления плагинов"
 msgstr[2] "ждут %d обновлений плагинов"
 
-#: includes/class-monitor.php:215
+#: includes/class-monitor.php:218
 msgid "Deadlines: PHP and updates"
 msgstr "Сроки: PHP и обновления"
 
-#: includes/class-monitor.php:288
+#. translators: %s: time of day.
+#: includes/class-monitor.php:268
+#, php-format
+msgid "today %s"
+msgstr "сегодня %s"
+
+#. translators: %s: time of day.
+#: includes/class-monitor.php:272
+#, php-format
+msgid "yesterday %s"
+msgstr "вчера %s"
+
+#: includes/class-monitor.php:341
 msgid "Needs action"
 msgstr "Нужно действие"
 
-#: includes/class-monitor.php:289
+#: includes/class-monitor.php:342
 msgid "Attention"
 msgstr "Обратите внимание"
 
-#: includes/class-monitor.php:290
+#: includes/class-monitor.php:343
 msgid "Fine"
 msgstr "В порядке"
 
-#: includes/class-monitor.php:291
+#: includes/class-monitor.php:344
 msgid "Off"
 msgstr "Выключено"
 
 #. translators: %d: number of monitors that run.
-#: includes/class-monitor.php:297
+#: includes/class-monitor.php:350
 #, php-format
 msgid "%d monitor running"
 msgid_plural "%d monitors running"
@@ -859,27 +871,27 @@ msgstr[0] "%d наблюдение работает"
 msgstr[1] "%d наблюдения работают"
 msgstr[2] "%d наблюдений работают"
 
-#: includes/class-monitor.php:308
+#: includes/class-monitor.php:361
 msgid "List"
 msgstr "Список"
 
-#: includes/class-monitor.php:310
+#: includes/class-monitor.php:363
 msgid "Tiles"
 msgstr "Плитка"
 
-#: includes/class-monitor.php:326
+#: includes/class-monitor.php:379
 msgid "bars = last 30 days · what needs attention first"
 msgstr "полоски – последние 30 дней · сначала то, что требует внимания"
 
-#: includes/class-monitor.php:353
+#: includes/class-monitor.php:407
 msgid "Can be turned on"
 msgstr "Можно включить"
 
-#: includes/class-monitor.php:353
+#: includes/class-monitor.php:407
 msgid "new monitors arrive with plugin updates"
 msgstr "новые наблюдения появляются с обновлениями плагина"
 
-#: includes/class-monitor.php:361
+#: includes/class-monitor.php:415
 msgid "Turn on"
 msgstr "Включить"
 

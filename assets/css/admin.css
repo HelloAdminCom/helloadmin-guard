@@ -812,3 +812,4 @@
 .hag2 .hag2-tile .hag2-hist i{width:4px;height:16px}
 @media (max-width:1200px){.hag2 .hag2-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hag2 .hag2-tile .hag2-chip{align-self:flex-start}
+.hag2 .hag2-when{width:96px;color:#6c757d;font-size:12px;text-align:right;flex:none;white-space:nowrap}.hag2 .hag2-tile .hag2-when{width:auto;text-align:left}

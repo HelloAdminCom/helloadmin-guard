@@ -179,6 +179,7 @@ class Monitor {
 				$found = array();
 			}
 			$out[ $id ] = array(
+				'time'  => $on ? self::checked( $id ) : 0,
 				'name'  => $feature->title(),
 				'group' => $groups[ Score::group_of( $id ) ][0],
 				'state' => ! $on ? 'off' : ( $found ? $bad : 'ok' ),
@@ -194,6 +195,7 @@ class Monitor {
 		}
 		$on_login       = $this->settings->is_enabled( 'limit_login' );
 		$out['attacks'] = array(
+			'time'  => $on_login ? time() : 0,
 			'name'  => __( 'Login attacks', 'helloadmin-guard' ),
 			'group' => $groups['login'][0],
 			'state' => ! $on_login ? 'off' : ( get_option( Features\Limit_Login::ALL_LOCK_OPTION ) ? 'warn' : 'ok' ),
@@ -212,6 +214,7 @@ class Monitor {
 		/* translators: %d: plugin updates waiting. */
 		$parts[]          = $waiting ? sprintf( _n( '%d plugin update waiting', '%d plugin updates waiting', $waiting, 'helloadmin-guard' ), $waiting ) : __( 'no updates waiting', 'helloadmin-guard' );
 		$out['deadlines'] = array(
+			'time'  => time(),
 			'name'  => __( 'Deadlines: PHP and updates', 'helloadmin-guard' ),
 			'group' => $groups['code'][0],
 			'state' => ( $php && ! $php['done'] ) ? 'alert' : ( $waiting ? 'warn' : 'ok' ),
@@ -219,6 +222,56 @@ class Monitor {
 			'link'  => Admin_Page::url( 'tips' ) . '#hag-tip-php',
 		);
 		return $out;
+	}
+
+	/**
+	 * When a monitor last checked, from the option its setting keeps.
+	 *
+	 * @param string $id Setting id.
+	 * @return int Unix time, 0 when unknown.
+	 */
+	private static function checked( $id ) {
+		$options = array(
+			'admin_alert'      => 'helloadmin_guard_admins_checked',
+			'mu_plugins_watch' => 'helloadmin_guard_mu_checked',
+			'old_plugins'      => 'helloadmin_guard_old_plugins_checked',
+			'file_permissions' => 'helloadmin_guard_file_permissions_checked',
+		);
+		if ( isset( $options[ $id ] ) ) {
+			return (int) get_option( $options[ $id ], 0 );
+		}
+		$stored = array(
+			'ssl_expiry' => 'helloadmin_guard_ssl_result',
+			'checksums'  => 'helloadmin_guard_checksums',
+		);
+		if ( isset( $stored[ $id ] ) ) {
+			$value = get_option( $stored[ $id ] );
+			return is_array( $value ) && isset( $value['checked'] ) ? (int) $value['checked'] : 0;
+		}
+		return 'outgoing' === $id ? time() : 0;
+	}
+
+	/**
+	 * Short date and time: today, yesterday, or the date (the year only when it is not this year).
+	 *
+	 * @param int $time Unix time.
+	 * @return string
+	 */
+	public static function when( $time ) {
+		if ( ! $time ) {
+			return '–';
+		}
+		$day   = wp_date( 'Y-m-d', $time );
+		$clock = wp_date( 'H:i', $time );
+		if ( wp_date( 'Y-m-d' ) === $day ) {
+			/* translators: %s: time of day. */
+			return sprintf( __( 'today %s', 'helloadmin-guard' ), $clock );
+		}
+		if ( wp_date( 'Y-m-d', time() - DAY_IN_SECONDS ) === $day ) {
+			/* translators: %s: time of day. */
+			return sprintf( __( 'yesterday %s', 'helloadmin-guard' ), $clock );
+		}
+		return wp_date( wp_date( 'Y' ) === wp_date( 'Y', $time ) ? 'd.m H:i' : 'd.m.Y', $time );
 	}
 
 	/**
@@ -333,7 +386,7 @@ class Monitor {
 			}
 			$c = $colors[ $m['state'] ];
 			printf(
-				'<a class="%1$s" href="%2$s">%3$s<span class="hag2-tx"><b>%4$s</b><small>%5$s</small></span><span class="hag2-chip">%6$s</span><span class="hag2-hist">%7$s</span><span class="hag2-ms" style="color:%8$s;background:%9$s">%10$s</span></a>',
+				'<a class="%1$s" href="%2$s">%3$s<span class="hag2-tx"><b>%4$s</b><small>%5$s</small></span><span class="hag2-chip">%6$s</span><span class="hag2-hist">%7$s</span><span class="hag2-when">%11$s</span><span class="hag2-ms" style="color:%8$s;background:%9$s">%10$s</span></a>',
 				'tiles' === $view ? 'hag2-tile' : 'hag2-row hag2-mrow',
 				esc_url( $m['link'] ),
 				Status_Tab::shape( $c[3] ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
@@ -343,7 +396,8 @@ class Monitor {
 				$bars, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 				esc_attr( $c[1] ),
 				esc_attr( $c[2] ),
-				esc_html( $labels[ $m['state'] ] )
+				esc_html( $labels[ $m['state'] ] ),
+				esc_html( self::when( $m['time'] ) )
 			);
 		}
 		echo 'tiles' === $view ? '</div>' : '';

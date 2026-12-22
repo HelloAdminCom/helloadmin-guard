@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-22 16:10+0000\n"
+"POT-Creation-Date: 2026-12-22 16:20+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -147,7 +147,7 @@ msgstr ""
 msgid "File check"
 msgstr ""
 
-#: includes/class-admin-page.php:683 includes/class-monitor.php:326
+#: includes/class-admin-page.php:683 includes/class-monitor.php:379
 msgid "All monitors"
 msgstr ""
 
@@ -796,16 +796,16 @@ msgid_plural "%d servers outside WordPress.org"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-monitor.php:185
+#: includes/class-monitor.php:186
 msgid "Nothing found"
 msgstr ""
 
-#: includes/class-monitor.php:197
+#: includes/class-monitor.php:199
 msgid "Login attacks"
 msgstr ""
 
 #. translators: %d: failed logins in the last 7 days.
-#: includes/class-monitor.php:201
+#: includes/class-monitor.php:203
 #, php-format
 msgid "%d failed login in 7 days"
 msgid_plural "%d failed logins in 7 days"
@@ -813,67 +813,79 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: plugin updates waiting.
-#: includes/class-monitor.php:213
+#: includes/class-monitor.php:215
 msgid "no updates waiting"
 msgstr ""
 
 #. translators: %d: plugin updates waiting.
-#: includes/class-monitor.php:213 includes/class-tips.php:130
+#: includes/class-monitor.php:215 includes/class-tips.php:130
 #, php-format
 msgid "%d plugin update waiting"
 msgid_plural "%d plugin updates waiting"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-monitor.php:215
+#: includes/class-monitor.php:218
 msgid "Deadlines: PHP and updates"
 msgstr ""
 
-#: includes/class-monitor.php:288
+#. translators: %s: time of day.
+#: includes/class-monitor.php:268
+#, php-format
+msgid "today %s"
+msgstr ""
+
+#. translators: %s: time of day.
+#: includes/class-monitor.php:272
+#, php-format
+msgid "yesterday %s"
+msgstr ""
+
+#: includes/class-monitor.php:341
 msgid "Needs action"
 msgstr ""
 
-#: includes/class-monitor.php:289
+#: includes/class-monitor.php:342
 msgid "Attention"
 msgstr ""
 
-#: includes/class-monitor.php:290
+#: includes/class-monitor.php:343
 msgid "Fine"
 msgstr ""
 
-#: includes/class-monitor.php:291
+#: includes/class-monitor.php:344
 msgid "Off"
 msgstr ""
 
 #. translators: %d: number of monitors that run.
-#: includes/class-monitor.php:297
+#: includes/class-monitor.php:350
 #, php-format
 msgid "%d monitor running"
 msgid_plural "%d monitors running"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-monitor.php:308
+#: includes/class-monitor.php:361
 msgid "List"
 msgstr ""
 
-#: includes/class-monitor.php:310
+#: includes/class-monitor.php:363
 msgid "Tiles"
 msgstr ""
 
-#: includes/class-monitor.php:326
+#: includes/class-monitor.php:379
 msgid "bars = last 30 days · what needs attention first"
 msgstr ""
 
-#: includes/class-monitor.php:353
+#: includes/class-monitor.php:407
 msgid "Can be turned on"
 msgstr ""
 
-#: includes/class-monitor.php:353
+#: includes/class-monitor.php:407
 msgid "new monitors arrive with plugin updates"
 msgstr ""
 
-#: includes/class-monitor.php:361
+#: includes/class-monitor.php:415
 msgid "Turn on"
 msgstr ""
 
