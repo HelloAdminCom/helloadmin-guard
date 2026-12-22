@@ -174,6 +174,16 @@ class Status_Tab {
 			esc_attr( $total < 50 ? __( 'Nothing to boast about yet?', 'helloadmin-guard' ) : __( 'A picture with the score and the rank, without the site address', 'helloadmin-guard' ) ),
 			esc_html__( 'Share the result', 'helloadmin-guard' )
 		);
+		if ( $total >= 50 ) {
+			/* translators: 1: score, 2: rank name. */
+			$text = sprintf( __( 'My WordPress site security score: %1$d/100, %2$s. Checked with HelloAdmin Guard.', 'helloadmin-guard' ), $total, $rank[0] );
+			$page = 'https://wordpress.org/plugins/helloadmin-guard/';
+			printf(
+				'<span class="hag2-share-links"><a href="%1$s" target="_blank" rel="noopener">X</a> <a href="%2$s" target="_blank" rel="noopener">LinkedIn</a></span>',
+				esc_url( 'https://x.com/intent/post?text=' . rawurlencode( $text ) . '&url=' . rawurlencode( $page ) ),
+				esc_url( 'https://www.linkedin.com/sharing/share-offsite/?url=' . rawurlencode( $page ) )
+			);
+		}
 		echo '<p>' . esc_html__( 'Important settings weigh more. "Skipped by you" and "done by hand" do not count in the score.', 'helloadmin-guard' ) . '</p>';
 		$quotes = Achievements::quotes();
 		$quote  = $total >= 90 ? $quotes[ wp_rand( 0, count( $quotes ) - 1 ) ] : $quotes[0];

@@ -850,3 +850,4 @@
 .hag2 .hag2-ach:not(.on) b{color:#8c8f94}
 @media (max-width:960px){.hag2 .hag2-achs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hag2 .hag2-hero-text{position:relative;flex:1}.hag2 .hag2-hero-text .hag2-share{position:absolute;top:0;right:0}.hag2 .hag2-hero-text h2{padding-right:180px}
+.hag2 .hag2-inline{display:inline;margin-left:8px}.hag2 .hag2-share-links{position:absolute;top:40px;right:0;font-size:12px}.hag2 .hag2-share-links a{margin-left:8px}

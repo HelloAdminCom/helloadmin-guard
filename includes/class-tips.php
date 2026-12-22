@@ -66,6 +66,7 @@ class Tips {
 	 */
 	public static function register() {
 		add_action( 'admin_post_' . self::MARK, array( __CLASS__, 'mark' ) );
+		add_action( 'admin_post_helloadmin_guard_remind_2fa', array( __CLASS__, 'remind' ) );
 	}
 
 	/**
@@ -94,6 +95,32 @@ class Tips {
 			update_option( self::MARKS, $marks, false );
 		}
 		wp_safe_redirect( Admin_Page::url( 'tips' ) . '#hag-tip-' . $key );
+		exit;
+	}
+
+	/**
+	 * E-mails one admin a reminder to turn on two-factor login.
+	 *
+	 * @return void
+	 */
+	public static function remind() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to do this.', 'helloadmin-guard' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'helloadmin_guard_remind_2fa' );
+		$login = isset( $_POST['login'] ) ? sanitize_user( wp_unslash( $_POST['login'] ) ) : '';
+		$user  = get_user_by( 'login', $login );
+		$sent  = false;
+		if ( $user && user_can( $user, 'manage_options' ) ) {
+			$sent = (bool) wp_mail(
+				$user->user_email,
+				/* translators: %s: site name. */
+				sprintf( __( '[%s] Please turn on two-factor login', 'helloadmin-guard' ), wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ) ),
+				/* translators: 1: user name, 2: site address, 3: profile page address. */
+				sprintf( __( "Hello %1\$s,\n\nyou are an administrator of %2\$s. Please turn on two-factor login for your account: a stolen password alone will not let anyone in.\n\nYour profile: %3\$s\n\nThis e-mail was sent from the HelloAdmin Guard plugin by another administrator of the site.", 'helloadmin-guard' ), $user->display_name, home_url( '/' ), admin_url( 'profile.php' ) )
+			);
+		}
+		wp_safe_redirect( Admin_Page::url( 'tips', array( 'reminded' => $sent ? 1 : 0 ) ) . '#hag-tip-two-factor' );
 		exit;
 	}
 
@@ -303,6 +330,12 @@ class Tips {
 	 * @return void
 	 */
 	public static function render() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows the result of a checked form.
+		if ( isset( $_GET['reminded'] ) ) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- same.
+			$ok = '1' === $_GET['reminded'];
+			wp_admin_notice( esc_html( $ok ? __( 'Reminder sent.', 'helloadmin-guard' ) : __( 'The reminder could not be sent.', 'helloadmin-guard' ) ), array( 'type' => $ok ? 'success' : 'error', 'dismissible' => true ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- short.
+		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only DNS lookup, nothing is saved.
 		$check  = isset( $_GET[ self::DNS_ARG ] );
 		$groups = self::groups();
@@ -458,11 +491,22 @@ class Tips {
 		}
 		echo '<p><strong>' . esc_html__( 'Which admins turned it on', 'helloadmin-guard' ) . '</strong></p><ul class="hag2-admins">';
 		foreach ( $admins as $login => $on ) {
+			$remind = '';
+			if ( ! $on && wp_get_current_user()->user_login !== $login ) {
+				$remind = sprintf(
+					'<form method="post" action="%1$s" class="hag2-inline"><input type="hidden" name="action" value="helloadmin_guard_remind_2fa"><input type="hidden" name="login" value="%2$s">%3$s<button type="submit" class="button button-small">%4$s</button></form>',
+					esc_url( admin_url( 'admin-post.php' ) ),
+					esc_attr( $login ),
+					wp_nonce_field( 'helloadmin_guard_remind_2fa', '_wpnonce', true, false ),
+					esc_html__( 'Remind by e-mail', 'helloadmin-guard' )
+				);
+			}
 			printf(
-				'<li><b>%s</b> <span class="%s">%s</span></li>',
+				'<li><b>%s</b> <span class="%s">%s</span> %s</li>',
 				esc_html( $login ),
 				$on ? 'hag2-ok' : 'hag2-no',
-				esc_html( $on ? __( '✓ on', 'helloadmin-guard' ) : __( '▲ not on', 'helloadmin-guard' ) )
+				esc_html( $on ? __( '✓ on', 'helloadmin-guard' ) : __( '▲ not on', 'helloadmin-guard' ) ),
+				$remind // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.
 			);
 		}
 		echo '</ul>';
