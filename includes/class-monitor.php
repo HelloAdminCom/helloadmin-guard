@@ -38,6 +38,11 @@ class Monitor {
 	const VIEW_META = 'helloadmin_guard_monitor_view';
 
 	/**
+	 * Pinned monitors of the user (user meta): their panels stay open even when all is fine.
+	 */
+	const PIN_META = 'helloadmin_guard_monitor_pins';
+
+	/**
 	 * State order, worst first.
 	 */
 	const ORDER = array(
@@ -83,6 +88,7 @@ class Monitor {
 		add_action( 'admin_init', array( __CLASS__, 'schedule' ) );
 		add_action( 'admin_post_helloadmin_guard_monitor_view', array( __CLASS__, 'switch_view' ) );
 		add_action( 'admin_post_helloadmin_guard_monitor_all', array( __CLASS__, 'turn_on_all' ) );
+		add_action( 'admin_post_helloadmin_guard_monitor_pin', array( __CLASS__, 'pin' ) );
 	}
 
 	/**
@@ -130,6 +136,105 @@ class Monitor {
 		update_user_meta( get_current_user_id(), self::VIEW_META, $view );
 		wp_safe_redirect( Admin_Page::url( 'monitoring' ) );
 		exit;
+	}
+
+	/**
+	 * Pins or unpins a monitor for the current user.
+	 *
+	 * @return void
+	 */
+	public static function pin() {
+		check_admin_referer( 'helloadmin_guard_monitor_pin' );
+		$id   = isset( $_POST['monitor'] ) ? sanitize_key( wp_unslash( $_POST['monitor'] ) ) : '';
+		$pins = (array) get_user_meta( get_current_user_id(), self::PIN_META, true );
+		$pins = in_array( $id, $pins, true ) ? array_values( array_diff( $pins, array( $id ) ) ) : array_merge( $pins, array( $id ) );
+		update_user_meta( get_current_user_id(), self::PIN_META, array_slice( array_filter( $pins ), 0, 20 ) );
+		wp_safe_redirect( Admin_Page::url( 'monitoring' ) . '#hag-panel-' . $id );
+		exit;
+	}
+
+	/**
+	 * Star button that pins a monitor.
+	 *
+	 * @param string $id     Monitor id.
+	 * @param bool   $pinned Whether it is pinned.
+	 * @return string
+	 */
+	private static function star( $id, $pinned ) {
+		return sprintf(
+			'<form method="post" action="%1$s" class="hag2-pin-f"><input type="hidden" name="action" value="helloadmin_guard_monitor_pin"><input type="hidden" name="monitor" value="%2$s">%3$s<button type="submit" class="hag2-pin%4$s" title="%5$s" aria-pressed="%6$s">%7$s</button></form>',
+			esc_url( admin_url( 'admin-post.php' ) ),
+			esc_attr( $id ),
+			wp_nonce_field( 'helloadmin_guard_monitor_pin', '_wpnonce', true, false ),
+			$pinned ? ' on' : '',
+			esc_attr( $pinned ? __( 'Unpin', 'helloadmin-guard' ) : __( 'Pin: keep the panel open', 'helloadmin-guard' ) ),
+			$pinned ? 'true' : 'false',
+			$pinned ? '★' : '☆'
+		);
+	}
+
+	/**
+	 * Detail panels: monitors that need attention and the pinned ones, two per row.
+	 *
+	 * @param array<string, array{time: int, name: string, group: string, state: string, line: string, link: string}> $monitors Monitors.
+	 * @param array<string, array<string, string>>                                                             $colors   State colours.
+	 * @return void
+	 */
+	private function render_panels( array $monitors, array $colors ) {
+		$pins  = (array) get_user_meta( get_current_user_id(), self::PIN_META, true );
+		$shown = array_filter(
+			$monitors,
+			static function ( $m, $id ) use ( $pins ) {
+				return 'off' !== $m['state'] && ( in_array( $m['state'], array( 'alert', 'warn' ), true ) || in_array( $id, $pins, true ) );
+			},
+			ARRAY_FILTER_USE_BOTH
+		);
+		if ( ! $shown ) {
+			return;
+		}
+		echo '<div class="hag2-panels">';
+		foreach ( $shown as $id => $m ) {
+			printf( '<div class="hag2-panel" id="hag-panel-%1$s" style="border-top-color:%2$s"><header>%3$s<h4>%4$s</h4>%5$s</header><div class="hag2-pbody">', esc_attr( $id ), esc_attr( $colors[ $m['state'] ][0] ), Status_Tab::shape( $colors[ $m['state'] ][3] ), esc_html( $m['name'] ), self::star( $id, in_array( $id, $pins, true ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG and escaped form.
+			$this->panel_body( $id, $m );
+			printf( '</div><footer><a class="button" href="%1$s">%2$s</a></footer></div>', esc_url( $m['link'] ), esc_html__( 'Open →', 'helloadmin-guard' ) );
+		}
+		echo '</div>';
+	}
+
+	/**
+	 * What a panel shows: all findings, or the numbers of the monitor.
+	 *
+	 * @param string                                                                              $id Monitor id.
+	 * @param array{time: int, name: string, group: string, state: string, line: string, link: string} $m  Monitor.
+	 * @return void
+	 */
+	private function panel_body( $id, array $m ) {
+		if ( 'attacks' === $id ) {
+			$failed = (array) get_option( self::FAILED, array() );
+			$days   = array();
+			$max    = 1;
+			for ( $i = 6; $i >= 0; $i-- ) {
+				$day          = gmdate( 'Y-m-d', strtotime( "-{$i} days" ) );
+				$days[ $day ] = isset( $failed[ $day ] ) ? (int) $failed[ $day ] : 0;
+				$max          = max( $max, $days[ $day ] );
+			}
+			echo '<div class="hag2-chart">';
+			foreach ( $days as $day => $n ) {
+				printf( '<div><span>%1$d</span><i style="height:%2$dpx"></i><small>%3$s</small></div>', (int) $n, (int) round( 70 * $n / $max ) + 2, esc_html( wp_date( 'd.m', strtotime( $day ) ) ) );
+			}
+			echo '</div><p class="hag2-mut">' . esc_html( $m['line'] ) . '</p>';
+			return;
+		}
+		$found = isset( $this->features[ $id ] ) ? array_values( array_filter( array_map( 'wp_strip_all_tags', (array) $this->features[ $id ]->warnings() ) ) ) : array();
+		if ( ! $found ) {
+			echo '<p>' . esc_html( $m['line'] ) . '</p>';
+			return;
+		}
+		echo '<ul class="hag2-found">';
+		foreach ( array_slice( $found, 0, 5 ) as $line ) {
+			echo '<li>' . esc_html( $line ) . '</li>';
+		}
+		echo '</ul>';
 	}
 
 	/**
@@ -445,6 +550,7 @@ class Monitor {
 		}
 		echo 'tiles' === $view ? '</div>' : '';
 		echo '</section>';
+		$this->render_panels( $on, $colors );
 
 		if ( $off ) {
 			printf( '<section class="hag2-sec"><header>%1$s<h3>%2$s</h3><span class="hag2-n">%3$d</span><span class="hag2-hint">%4$s</span></header>', Status_Tab::shape( 'skip' ), esc_html__( 'Can be turned on', 'helloadmin-guard' ), count( $off ), esc_html__( 'new monitors arrive with plugin updates', 'helloadmin-guard' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.

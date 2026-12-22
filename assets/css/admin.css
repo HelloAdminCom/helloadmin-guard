@@ -851,3 +851,20 @@
 @media (max-width:960px){.hag2 .hag2-achs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hag2 .hag2-hero-text{position:relative;flex:1}.hag2 .hag2-hero-text .hag2-share{position:absolute;top:0;right:0}.hag2 .hag2-hero-text h2{padding-right:180px}
 .hag2 .hag2-inline{display:inline;margin-left:8px}.hag2 .hag2-share-links{position:absolute;top:40px;right:0;font-size:12px}.hag2 .hag2-share-links a{margin-left:8px}
+.hag2 .hag2-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+.hag2 .hag2-panel{background:#fff;border:1px solid #dcdcde;border-top:3px solid;border-radius:8px;display:flex;flex-direction:column}
+.hag2 .hag2-panel header{display:flex;align-items:center;gap:10px;padding:12px 16px 4px}
+.hag2 .hag2-panel h4{margin:0;font-size:14px;flex:1}
+.hag2 .hag2-pbody{padding:6px 16px 12px;flex:1}
+.hag2 .hag2-pbody p{margin:4px 0}
+.hag2 .hag2-panel footer{padding:10px 16px;border-top:1px solid #f0f0f1}
+.hag2 .hag2-pin-f{margin:0}
+.hag2 .hag2-pin{border:0;background:none;font-size:18px;color:#adb5bd;cursor:pointer;line-height:1}
+.hag2 .hag2-pin.on{color:#f5b800}
+.hag2 .hag2-found{margin:4px 0 0 18px;list-style:disc}
+.hag2 .hag2-found li{margin:4px 0}
+.hag2 .hag2-chart{display:flex;align-items:flex-end;gap:10px;height:110px;border-bottom:1px solid #dee2e6;padding:0 4px}
+.hag2 .hag2-chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;font-size:11px;color:#6c757d}
+.hag2 .hag2-chart i{display:block;width:100%;background:#0cce6b;border-radius:3px 3px 0 0}
+.hag2 .hag2-chart span{color:#1d2327;font-weight:600}
+@media (max-width:960px){.hag2 .hag2-panels{grid-template-columns:1fr}}
