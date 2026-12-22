@@ -294,6 +294,9 @@ class Notify {
 			),
 			__( 'This e-mail was sent by the HelloAdmin Guard plugin.', 'helloadmin-guard' )
 		);
+		if ( $ok ) {
+			Achievements::earn( 'fire_drill' );
+		}
 		wp_safe_redirect( Admin_Page::url( 'notifications', array( 'drill' => $ok ? 'ok' : 'fail' ) ) );
 		exit;
 	}

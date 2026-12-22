@@ -835,3 +835,18 @@
 .hag2 .hag2-warnb .button{margin-left:auto}
 @media (max-width:960px){.hag2 .hag2-freq{grid-template-columns:1fr}}
 .hag2 .hag2-sec .hag2-cron{margin:0 18px 14px}.hag2 .hag2-cron .button{margin-left:auto}
+
+/* ---- Game layer (1.0) ---- */
+.hag2 .hag2-share{margin-left:auto}
+.hag2 .hag2-share[disabled]{cursor:help}
+.hag2 .hag2-toast{position:fixed;right:24px;bottom:24px;z-index:9999;background:#1d2327;color:#fff;border-radius:8px;padding:12px 18px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.2);animation:hag2-toast 6s forwards}
+@keyframes hag2-toast{0%{opacity:0;transform:translateY(10px)}8%,85%{opacity:1;transform:none}100%{opacity:0;visibility:hidden}}
+.hag2 .hag2-ach-h{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}.hag2 .hag2-ach-h h3{margin:0}.hag2 .hag2-ach-h span{color:#6c757d}
+.hag2 .hag2-achs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.hag2 .hag2-ach{border:1px solid #e3e5e8;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:3px;background:#fafafa}
+.hag2 .hag2-ach.on{background:#fff;border-color:#b6d2fb}
+.hag2 .hag2-ach small{color:#6c757d;font-size:12px;min-height:32px}
+.hag2 .hag2-ach span{font-size:11.5px;color:#6c757d}.hag2 .hag2-ach.on span{color:#1967d2;font-weight:600}
+.hag2 .hag2-ach:not(.on) b{color:#8c8f94}
+@media (max-width:960px){.hag2 .hag2-achs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hag2 .hag2-hero-text{position:relative;flex:1}.hag2 .hag2-hero-text .hag2-share{position:absolute;top:0;right:0}.hag2 .hag2-hero-text h2{padding-right:180px}

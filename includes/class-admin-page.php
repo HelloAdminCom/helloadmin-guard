@@ -1352,6 +1352,7 @@ class Admin_Page {
 			esc_url( 'https://github.com/HelloAdminCom/helloadmin-guard/issues' ),
 			esc_html__( 'Report a problem', 'helloadmin-guard' )
 		);
+		Achievements::render_gallery();
 		$links = array(
 			array( 'emoji-smile', Welcome::url( 'show', 'about' ), __( 'Show the welcome message again', 'helloadmin-guard' ), false ),
 			array( 'stars', self_admin_url( 'plugin-install.php?tab=plugin-information&plugin=helloadmin-guard&section=changelog' ), __( "What's new", 'helloadmin-guard' ), false ),

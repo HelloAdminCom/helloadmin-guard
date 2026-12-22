@@ -311,11 +311,17 @@ class Monitor {
 		$today    = isset( $history[ $day ] ) && is_array( $history[ $day ] ) ? $history[ $day ] : array();
 		$changed  = false;
 		foreach ( $monitors as $id => $m ) {
-			$old = isset( $today[ $id ] ) ? $today[ $id ] : 'off';
+			$old = isset( $today[ $id ] ) && isset( self::ORDER[ $today[ $id ] ] ) ? $today[ $id ] : 'off';
 			if ( ! isset( $today[ $id ] ) || self::ORDER[ $m['state'] ] < self::ORDER[ $old ] ) {
 				$today[ $id ] = $m['state'];
 				$changed      = true;
 			}
+		}
+		$status = new Status( $this->settings, $this->features );
+		$score  = ( new Score( $status, $this->features ) )->total();
+		if ( ! isset( $today['_score'] ) || $score < (int) $today['_score'] ) {
+			$today['_score'] = $score;
+			$changed         = true;
 		}
 		if ( $changed ) {
 			$history[ $day ] = $today;

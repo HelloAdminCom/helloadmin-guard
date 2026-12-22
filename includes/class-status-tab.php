@@ -142,6 +142,7 @@ class Status_Tab {
 		$score = new Score( $this->status, $this->features );
 		$total = $score->total();
 		$band  = Score::band( $total );
+		Achievements::render_toast( Achievements::check( $this->settings, $this->features, $score, $this->status ) );
 
 		echo '<div class="hag2-card hag2-score">';
 		echo '<div class="hag2-rings">';
@@ -164,8 +165,19 @@ class Status_Tab {
 			Icons::svg( $rank[1], 18, self::COLORS[ $band ][0] ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 			esc_html( $rank[0] )
 		);
+		printf(
+			'<button type="button" class="button hag2-share"%1$s data-score="%2$d" data-rank="%3$s" data-color="%4$s" title="%5$s">%6$s</button>',
+			$total < 50 ? ' disabled' : '',
+			(int) $total,
+			esc_attr( $rank[0] ),
+			esc_attr( self::COLORS[ $band ][0] ),
+			esc_attr( $total < 50 ? __( 'Nothing to boast about yet?', 'helloadmin-guard' ) : __( 'A picture with the score and the rank, without the site address', 'helloadmin-guard' ) ),
+			esc_html__( 'Share the result', 'helloadmin-guard' )
+		);
 		echo '<p>' . esc_html__( 'Important settings weigh more. "Skipped by you" and "done by hand" do not count in the score.', 'helloadmin-guard' ) . '</p>';
-		echo '<p class="hag2-quote">' . esc_html__( '100 – all basic attack vectors are closed. But do not relax.', 'helloadmin-guard' ) . '<br>' . esc_html__( '"Security is a process, not a product." – Bruce Schneier', 'helloadmin-guard' ) . '</p>';
+		$quotes = Achievements::quotes();
+		$quote  = $total >= 90 ? $quotes[ wp_rand( 0, count( $quotes ) - 1 ) ] : $quotes[0];
+		echo '<p class="hag2-quote">' . esc_html__( '100 – all basic attack vectors are closed. But do not relax.', 'helloadmin-guard' ) . '<br><span class="hag2-q">' . esc_html( $quote ) . '</span></p>';
 		printf(
 			'<p class="hag2-legend"><span>%1$s 0–49</span><span>%2$s 50–89</span><span>%3$s 90–100</span></p>',
 			self::shape( 'off' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.

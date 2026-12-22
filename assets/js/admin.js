@@ -854,3 +854,78 @@ function hagScrollToTop( element, done ) {
 		} );
 	} );
 }() );
+
+/* Status tab: rings fill and numbers count up once on load (skipped when the visitor asks for less motion). */
+( function () {
+	var rings = document.querySelectorAll( '.hag2 .hag2-ring' );
+	if ( ! rings.length || ( window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) ) {
+		return;
+	}
+	rings.forEach( function ( svg ) {
+		var arc = svg.querySelector( '.hag2-arc' );
+		var text = svg.querySelector( 'text' );
+		var end = parseInt( text ? text.textContent : '', 10 );
+		if ( ! arc || isNaN( end ) ) {
+			return;
+		}
+		var dash = arc.getAttribute( 'stroke-dasharray' ).split( ' ' );
+		var full = parseFloat( dash[ 0 ] );
+		var circ = parseFloat( dash[ 1 ] );
+		var start = null;
+		var step = function ( now ) {
+			start = start || now;
+			var t = Math.min( 1, ( now - start ) / 900 );
+			var e = 1 - Math.pow( 1 - t, 3 );
+			arc.setAttribute( 'stroke-dasharray', ( full * e ).toFixed( 1 ) + ' ' + circ );
+			text.textContent = Math.round( end * e );
+			if ( t < 1 ) {
+				window.requestAnimationFrame( step );
+			}
+		};
+		arc.setAttribute( 'stroke-dasharray', '0 ' + circ );
+		text.textContent = '0';
+		window.requestAnimationFrame( step );
+	} );
+}() );
+
+/* Share the result: a picture drawn in the browser (score, rank, plugin name; no site address), downloaded. */
+( function () {
+	var button = document.querySelector( '.hag2-share' );
+	if ( ! button ) {
+		return;
+	}
+	button.addEventListener( 'click', function () {
+		var score = parseInt( button.getAttribute( 'data-score' ), 10 );
+		var color = button.getAttribute( 'data-color' );
+		var c = document.createElement( 'canvas' );
+		c.width = 1200;
+		c.height = 630;
+		var x = c.getContext( '2d' );
+		x.fillStyle = '#ffffff';
+		x.fillRect( 0, 0, 1200, 630 );
+		x.lineWidth = 22;
+		x.strokeStyle = '#e8eaed';
+		x.beginPath();
+		x.arc( 300, 315, 170, 0, Math.PI * 2 );
+		x.stroke();
+		x.strokeStyle = color;
+		x.lineCap = 'round';
+		x.beginPath();
+		x.arc( 300, 315, 170, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * score / 100 );
+		x.stroke();
+		x.fillStyle = '#1d2327';
+		x.textAlign = 'center';
+		x.font = '600 130px -apple-system, Segoe UI, Roboto, sans-serif';
+		x.fillText( String( score ), 300, 360 );
+		x.textAlign = 'left';
+		x.font = '600 64px -apple-system, Segoe UI, Roboto, sans-serif';
+		x.fillText( button.getAttribute( 'data-rank' ), 560, 290 );
+		x.font = '400 34px -apple-system, Segoe UI, Roboto, sans-serif';
+		x.fillStyle = '#50575e';
+		x.fillText( 'HelloAdmin Guard', 560, 360 );
+		var a = document.createElement( 'a' );
+		a.download = 'helloadmin-guard-' + score + '.png';
+		a.href = c.toDataURL( 'image/png' );
+		a.click();
+	} );
+}() );

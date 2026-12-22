@@ -472,7 +472,7 @@ class Tips {
 	 *
 	 * @return array<string, array{title: string, text: string, tips: array<string, array{title: string, text: string[], code?: string, limit?: string}>}>
 	 */
-	private static function groups() {
+	public static function groups() {
 		return array(
 			'admin'     => array(
 				'title' => __( 'Ten minutes in the admin area', 'helloadmin-guard' ),
