@@ -153,15 +153,26 @@ class Admin_Page {
 	}
 
 	/**
-	 * Menu icon (head with a gear) as a data URI. WordPress repaints SVG menu icons in the admin color scheme with
-	 * JavaScript after the page loads; the icon comes already in that color, so it does not blink on every load.
+	 * Menu icon argument. The icon itself comes from the inline CSS in enqueue(): WordPress repaints data URI SVG
+	 * icons in one colour with JavaScript, which would also repaint the score dot.
 	 *
 	 * @return string
 	 */
 	private function svg_icon() {
+		return 'none';
+	}
+
+	/**
+	 * Menu icon as SVG: the head with the score dot in place of the gears (red, yellow or green), or an orange
+	 * pause sign while the plugin is paused. The head takes the icon colour of the admin colour scheme.
+	 *
+	 * @return string
+	 */
+	private function menu_svg() {
 		global $_wp_admin_css_colors, $plugin_page;
-		$svg = (string) file_get_contents( HELLOADMIN_GUARD_DIR . 'assets/img/icon.svg' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local plugin file.
-		// The menu is built before admin_init, where WordPress registers its color schemes.
+		if ( Pause::active() ) {
+			return str_replace( '<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', Icons::svg( 'pause-circle-fill', 20, '#ffa400' ) );
+		}
 		if ( empty( $_wp_admin_css_colors ) && function_exists( 'register_admin_color_schemes' ) ) {
 			register_admin_color_schemes();
 		}
@@ -169,10 +180,22 @@ class Admin_Page {
 		$scheme = isset( $_wp_admin_css_colors[ $scheme ] ) ? $scheme : 'fresh';
 		$colors = isset( $_wp_admin_css_colors[ $scheme ]->icon_colors ) ? (array) $_wp_admin_css_colors[ $scheme ]->icon_colors : array();
 		$key    = self::SLUG === $plugin_page ? 'current' : 'base';
-		if ( ! empty( $colors[ $key ] ) ) {
-			$svg = str_replace( 'fill="black"', 'fill="' . esc_attr( $colors[ $key ] ) . '"', $svg );
-		}
-		return 'data:image/svg+xml;base64,' . base64_encode( $svg ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- data URI for the menu icon.
+		$head   = ! empty( $colors[ $key ] ) ? $colors[ $key ] : '#a7aaad';
+		$svg    = (string) file_get_contents( HELLOADMIN_GUARD_DIR . 'assets/img/icon.svg' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local plugin file.
+		// The first two sub-paths draw the head; the rest are the gears, replaced by the dot.
+		$path = preg_match( '/ d="([^"]+)"/', $svg, $m ) && preg_match_all( '/M[^M]*/', $m[1], $parts ) ? implode( '', array_slice( $parts[0], 0, 2 ) ) : '';
+		$dot  = array(
+			'low'  => '#ff4e42',
+			'mid'  => '#ffa400',
+			'high' => '#0cce6b',
+		);
+		$band = Score::band( ( new Score( $this->status, $this->features ) )->total() );
+		return sprintf(
+			'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="%1$s" fill-rule="evenodd" d="%2$s"/><circle cx="9.2" cy="6.1" r="2.6" fill="%3$s"/></svg>',
+			esc_attr( $head ),
+			esc_attr( $path ),
+			esc_attr( $dot[ $band ] )
+		);
 	}
 
 	/**
@@ -360,6 +383,8 @@ class Admin_Page {
 	public function enqueue( $hook_suffix ) {
 		// The open gaps number in the menu stays red in every admin color scheme, also on the plugin's own page.
 		wp_add_inline_style( 'admin-menu', '#adminmenu #toplevel_page_' . self::SLUG . ' .awaiting-mod{background:#d63638;color:#fff}#adminmenu #toplevel_page_' . self::SLUG . ' .awaiting-mod.hag-paused-mark{background:#dba617;color:#1d2327}#adminmenu .hag-paused-mark .hag-bars{display:inline-block;width:8px;height:8px;border-left:3px solid currentColor;border-right:3px solid currentColor;box-sizing:border-box;vertical-align:-.5px}.hag-paused-notice{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.hag-paused-notice .hag-inline-form{margin:6px 0}' );
+		// Menu icon on every admin page: head with the score dot, or a pause sign.
+		wp_add_inline_style( 'admin-menu', '#adminmenu #toplevel_page_' . self::SLUG . ' .wp-menu-image{background:url("data:image/svg+xml;base64,' . base64_encode( $this->menu_svg() ) . '") no-repeat center;background-size:20px 20px}' ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- data URI for the menu icon.
 		if ( ! in_array( $hook_suffix, array( 'toplevel_page_' . self::SLUG ), true ) ) {
 			return;
 		}
