@@ -665,3 +665,29 @@
 .hag2 .hag2-snack .hag2-ok,.hag2 .hag2-snack b{color:#018642;font-weight:700;white-space:nowrap}
 .hag2 .hag2-undo{color:#1a73e8;font-weight:600;border:1px solid #1a73e8;border-radius:4px;padding:2px 10px;background:#fff;cursor:pointer}
 .hag2 .hag2-x{border:0;background:none;color:#6c757d;cursor:pointer;font-size:14px}
+
+/* ---- Info tab (1.0): toolbar, groups, one column of cards ---- */
+.hag2 .hag2-tool{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px}
+.hag2 .hag2-search{display:flex;align-items:center;gap:6px;border:1px solid #8c8f94;border-radius:4px;padding:0 8px;background:#fff}
+.hag2 .hag2-search input{border:0;box-shadow:none;min-width:190px;padding:4px 0}
+.hag2 .hag2-search input:focus{box-shadow:none;outline:0}
+.hag2 .hag2-f{display:inline-flex;align-items:center;gap:6px;border:1px solid #dcdcde;border-radius:14px;padding:3px 11px;background:#fff;color:#2c3338;cursor:pointer}
+.hag2 .hag2-f span{color:#646970}
+.hag2 .hag2-f-on{background:#1d2327;border-color:#1d2327;color:#fff}
+.hag2 .hag2-f-on span{color:#c3c4c7}
+.hag2 .hag2-tool .hag-view-switch,.hag2 .hag2-tool .hag-views{margin-left:auto}
+.hag2 .hag2-grp{background:#fff;border:1px solid #dcdcde;border-radius:8px;margin-bottom:12px}
+.hag2 .hag2-grp>summary{display:flex;align-items:center;gap:12px;padding:10px 16px;cursor:pointer;list-style:none}
+.hag2 .hag2-grp>summary::-webkit-details-marker{display:none}
+.hag2 .hag2-grp[open]>summary{border-bottom:1px solid #dcdcde}
+.hag2 .hag2-grp h3{margin:0;font-size:15px}
+.hag2 .hag2-sub-t{color:#646970}
+.hag2 .hag2-cnt{margin-left:auto;color:#646970;white-space:nowrap}
+.hag2 .hag2-grp .hag-cards.hag2-one{display:block;padding:12px}
+.hag2 .hag2-grp .hag-cards.hag2-one .hag-col{display:flex;flex-direction:column;gap:10px}
+.hag2 .hag2-item[hidden]{display:none}
+.hag2 .hag2-nothing{padding:12px 16px;background:#fff;border:1px dashed #c3c4c7;border-radius:8px}
+.hag2 .hag2-tool .hag-views{position:static}
+.hag2 .hag2-one .hag-card:not(.hag-open){min-height:0}
+.hag2 .hag2-one.hag-view-brief .hag-card:not(.hag-open),.hag2 .hag2-one.hag-view-compact .hag-card:not(.hag-open){height:auto}
+.hag2 .hag2-one.hag-view-compact .hag-card:not(.hag-open) .hag-foot{display:none}

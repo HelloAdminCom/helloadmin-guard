@@ -306,9 +306,10 @@ class Admin_Page {
 			return $this->apply_htaccess( $clean );
 		}
 
+		// The Info tab sends every setting in one form ('all'); the old General and Advanced forms send their own.
 		$on_tab = array();
 		foreach ( $this->features as $id => $feature ) {
-			if ( $feature->tab() === $tab ) {
+			if ( 'all' === $tab || $feature->tab() === $tab ) {
 				$on_tab[ $id ] = $feature;
 			}
 		}
@@ -323,8 +324,8 @@ class Admin_Page {
 
 			$clean[ $key ] = array_merge( $keep, $clean[ $key ] );
 		}
-		// Display preferences live on the General tab.
-		if ( 'general' === $tab ) {
+		// Display preferences live on the General tab (on the Info tab since 1.0).
+		if ( in_array( $tab, array( 'general', 'all' ), true ) ) {
 			$clean['prefs'] = array( 'menu_count' => ! empty( $input['prefs']['menu_count'] ) );
 		} else {
 			$clean['prefs'] = isset( $stored['prefs'] ) && is_array( $stored['prefs'] ) ? $stored['prefs'] : array();
@@ -554,26 +555,108 @@ class Admin_Page {
 	}
 
 	/**
-	 * Info tab: today's cards, General and Advanced, as before.
+	 * Info tab: every setting in one form, by group. Each group has its score ring and folds; each card folds to one
+	 * line in the short views. Search, the group list and the state filters work in the browser (admin.js).
 	 *
-	 * @param string $sub general or advanced.
+	 * @param string $sub Old slug (general, advanced): opens the same page.
 	 * @return void
 	 */
 	private function render_info_tab( $sub ) {
-		echo '<nav class="nav-tab-wrapper hag2-sub">';
-		foreach ( array(
-			'general'  => __( 'General', 'helloadmin-guard' ),
-			'advanced' => __( 'Advanced', 'helloadmin-guard' ),
-		) as $slug => $label ) {
-			printf( '<a href="%s" class="nav-tab%s">%s</a>', esc_url( self::url( $slug ) ), $slug === $sub ? ' nav-tab-active' : '', esc_html( $label ) );
+		unset( $sub );
+		$score  = new Score( $this->status, $this->features );
+		$groups = Score::groups();
+		$counts = array(
+			'off'  => 0,
+			'skip' => 0,
+			'on'   => 0,
+		);
+		$states = array();
+		foreach ( array_keys( $this->features ) as $id ) {
+			$state         = $this->status->of( $id );
+			$states[ $id ] = 'on' === $state ? 'on' : ( in_array( $state, array( 'skipped', 'covered', 'off' ), true ) ? 'skip' : 'off' );
+			++$counts[ $states[ $id ] ];
+		}
+
+		echo '<div class="hag2-card hag2-tool">';
+		printf(
+			'<label class="hag2-search">%1$s<input type="search" id="hag2-search" placeholder="%2$s" aria-label="%2$s"></label>',
+			Icons::svg( 'search', 15, '#8c8f94' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+			esc_attr__( 'Find a setting…', 'helloadmin-guard' )
+		);
+		echo '<select id="hag2-group" aria-label="' . esc_attr__( 'Group', 'helloadmin-guard' ) . '"><option value="">' . esc_html__( 'All groups', 'helloadmin-guard' ) . '</option>';
+		foreach ( $groups as $key => $group ) {
+			printf( '<option value="%s">%s</option>', esc_attr( $key ), esc_html( $group[0] ) );
+		}
+		echo '</select>';
+		$chips = array(
+			''     => array( __( 'All', 'helloadmin-guard' ), array_sum( $counts ) ),
+			'off'  => array( __( 'Not protected', 'helloadmin-guard' ), $counts['off'] ),
+			'skip' => array( __( 'Skipped', 'helloadmin-guard' ), $counts['skip'] ),
+			'on'   => array( __( 'Closed', 'helloadmin-guard' ), $counts['on'] ),
+		);
+		foreach ( $chips as $key => $chip ) {
+			printf(
+				'<button type="button" class="hag2-f%1$s" data-state="%2$s" aria-pressed="%3$s">%4$s%5$s <span>%6$d</span></button>',
+				'' === $key ? ' hag2-f-on' : '',
+				esc_attr( $key ),
+				'' === $key ? 'true' : 'false',
+				'' === $key ? '' : Status_Tab::shape( $key ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+				esc_html( $chip[0] ),
+				(int) $chip[1]
+			);
 		}
 		Card_View::render_switch();
-		echo '</nav>';
-		// The same short line the page had before the welcome message, for admins who removed it.
-		if ( Welcome::hidden() ) {
-			echo '<p class="hag-intro">' . esc_html__( 'Each setting is off until you turn it on. Read what it does and what may break before you save.', 'helloadmin-guard' ) . '</p>';
+		echo '</div>';
+
+		$this->render_server_note();
+		$this->render_check_line();
+
+		echo '<form method="post" action="options.php" class="hag2-info-form">';
+		settings_fields( self::GROUP );
+		printf( '<input type="hidden" name="%s[tab]" value="all">', esc_attr( Settings::OPTION ) );
+		foreach ( $groups as $key => $group ) {
+			// Settings that also show in a second group stay in their first one: a card is in the form only once.
+			$ids = array_filter(
+				$score->ids( $key ),
+				static function ( $id ) use ( $key ) {
+					return Score::group_of( $id ) === $key;
+				}
+			);
+			if ( ! $ids ) {
+				continue;
+			}
+			printf(
+				'<details class="hag2-grp" id="hag-group-%1$s" data-group="%1$s" open><summary>%2$s<h3>%3$s</h3><span class="hag2-sub-t">%4$s</span><span class="hag2-cnt">%5$s</span></summary>',
+				esc_attr( $key ),
+				Status_Tab::ring( $score->of_group( $key ), 36, 2.5, 12 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG built from numbers.
+				esc_html( $group[0] ),
+				esc_html( $group[1] ),
+				/* translators: %d: number of settings in the group. */
+				esc_html( sprintf( _n( '%d setting', '%d settings', count( $ids ), 'helloadmin-guard' ), count( $ids ) ) )
+			);
+			printf( '<div class="hag-cards hag2-one hag-view-%s"><div class="hag-col">', esc_attr( Card_View::current() ) );
+			foreach ( array_values( $ids ) as $i => $id ) {
+				$feature          = $this->features[ $id ];
+				$this->card_order = $i;
+				printf(
+					'<div class="hag2-item" data-state="%s" data-text="%s">',
+					esc_attr( $states[ $id ] ),
+					esc_attr( function_exists( 'mb_strtolower' ) ? mb_strtolower( $feature->title() . ' ' . wp_strip_all_tags( $feature->what() ) ) : strtolower( $feature->title() ) )
+				);
+				$this->render_card( $feature );
+				echo '</div>';
+			}
+			echo '</div></div></details>';
 		}
-		$this->render_features( $sub );
+		echo '<p class="hag2-nothing" hidden>' . esc_html__( 'Nothing found. Try another word or show all settings.', 'helloadmin-guard' ) . '</p>';
+		printf(
+			'<p class="hag-pref"><label><input type="checkbox" name="%s[prefs][menu_count]" value="1"%s> %s</label></p>',
+			esc_attr( Settings::OPTION ),
+			checked( $this->settings->menu_count(), true, false ),
+			esc_html__( 'Show the number of open gaps next to HeAd Guard in the admin menu', 'helloadmin-guard' )
+		);
+		submit_button();
+		echo '</form>';
 	}
 
 	/**
@@ -605,67 +688,6 @@ class Admin_Page {
 		} elseif ( $this->features['checksums'] instanceof Features\Checksums ) {
 			Features\Checksums_Table::render_tab( $this->features['checksums'] );
 		}
-	}
-
-	/**
-	 * Renders the form with the feature cards of one tab.
-	 *
-	 * @param string $tab Tab slug.
-	 * @return void
-	 */
-	private function render_features( $tab ) {
-		$features = array_filter(
-			$this->features,
-			static function ( Feature $feature ) use ( $tab ) {
-				return $feature->tab() === $tab;
-			}
-		);
-
-		if ( ! $features ) {
-			echo '<p>' . esc_html__( 'No settings on this tab yet.', 'helloadmin-guard' ) . '</p>';
-			return;
-		}
-
-		if ( 'advanced' === $tab ) {
-			$this->render_server_note();
-		}
-
-		$this->render_check_line();
-
-		echo '<form method="post" action="options.php">';
-		settings_fields( self::GROUP );
-		printf( '<input type="hidden" name="%s[tab]" value="%s">', esc_attr( Settings::OPTION ), esc_attr( $tab ) );
-		// One list from the biggest risk down to the cheap rules (Feature::priority()), not grouped by topic.
-		usort(
-			$features,
-			static function ( Feature $a, Feature $b ) {
-				return $a->priority() <=> $b->priority();
-			}
-		);
-		// Two columns in the markup: in the short views each column is its own stack, so an opened card pushes down only
-		// the cards under it. Elsewhere the columns dissolve into one grid and "order" keeps the list order.
-		printf( '<div class="hag-cards hag-view-%s">', esc_attr( Card_View::current() ) );
-		foreach ( array( 0, 1 ) as $column ) {
-			echo '<div class="hag-col">';
-			foreach ( $features as $i => $feature ) {
-				if ( $i % 2 === $column ) {
-					$this->card_order = $i;
-					$this->render_card( $feature );
-				}
-			}
-			echo '</div>';
-		}
-		echo '</div>';
-		if ( 'general' === $tab ) {
-			printf(
-				'<p class="hag-pref"><label><input type="checkbox" name="%s[prefs][menu_count]" value="1"%s> %s</label></p>',
-				esc_attr( Settings::OPTION ),
-				checked( $this->settings->menu_count(), true, false ),
-				esc_html__( 'Show the number of open gaps next to HeAd Guard in the admin menu', 'helloadmin-guard' )
-			);
-		}
-		submit_button();
-		echo '</form>';
 	}
 
 	/**

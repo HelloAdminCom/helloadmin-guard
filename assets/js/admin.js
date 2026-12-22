@@ -809,3 +809,48 @@ function hagScrollToTop( element, done ) {
 		}
 	} );
 }() );
+
+/* Info tab: search, group list and state filters hide the cards in the browser; nothing is sent. */
+( function () {
+	var search = document.getElementById( 'hag2-search' );
+	var group = document.getElementById( 'hag2-group' );
+	var chips = document.querySelectorAll( '.hag2-f' );
+	if ( ! search || ! group ) {
+		return;
+	}
+	var state = '';
+	var apply = function () {
+		var q = search.value.trim().toLowerCase();
+		var shown = 0;
+		document.querySelectorAll( '.hag2-grp' ).forEach( function ( box ) {
+			var inGroup = ! group.value || box.getAttribute( 'data-group' ) === group.value;
+			var visible = 0;
+			box.querySelectorAll( '.hag2-item' ).forEach( function ( item ) {
+				var ok = inGroup && ( ! state || item.getAttribute( 'data-state' ) === state ) && ( ! q || item.getAttribute( 'data-text' ).indexOf( q ) !== -1 );
+				item.hidden = ! ok;
+				visible += ok ? 1 : 0;
+			} );
+			box.hidden = 0 === visible;
+			if ( visible && ( q || state ) ) {
+				box.open = true;
+			}
+			shown += visible;
+		} );
+		var none = document.querySelector( '.hag2-nothing' );
+		if ( none ) {
+			none.hidden = shown > 0;
+		}
+	};
+	search.addEventListener( 'input', apply );
+	group.addEventListener( 'change', apply );
+	chips.forEach( function ( chip ) {
+		chip.addEventListener( 'click', function () {
+			state = chip.getAttribute( 'data-state' );
+			chips.forEach( function ( c ) {
+				c.classList.toggle( 'hag2-f-on', c === chip );
+				c.setAttribute( 'aria-pressed', c === chip ? 'true' : 'false' );
+			} );
+			apply();
+		} );
+	} );
+}() );
