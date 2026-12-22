@@ -169,7 +169,7 @@ class Monitor {
 	/**
 	 * All monitors with their current state.
 	 *
-	 * @return array<string, array{name: string, group: string, state: string, line: string, link: string}>
+	 * @return array<string, array{time: int, name: string, group: string, state: string, line: string, link: string}>
 	 */
 	public function monitors() {
 		$groups = Score::groups();
@@ -301,7 +301,7 @@ class Monitor {
 	/**
 	 * Stores today's worst state of each monitor.
 	 *
-	 * @param array<string, array<string, string>>|null $monitors Monitors, computed when null.
+	 * @param array<string, array{time: int, name: string, group: string, state: string, line: string, link: string}>|null $monitors Monitors, computed when null.
 	 * @return array<string, array<string, string>> History.
 	 */
 	public function record( $monitors = null ) {

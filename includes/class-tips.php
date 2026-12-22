@@ -190,9 +190,10 @@ class Tips {
 					'line' => __( 'WP-Cron runs only when someone visits the site', 'helloadmin-guard' ),
 				);
 			case 'file-mods':
+				$locked = ! wp_is_file_mod_allowed( 'helloadmin_guard_tips' );
 				return array(
-					'done' => defined( 'DISALLOW_FILE_MODS' ) && DISALLOW_FILE_MODS,
-					'line' => defined( 'DISALLOW_FILE_MODS' ) && DISALLOW_FILE_MODS ? __( 'DISALLOW_FILE_MODS is set', 'helloadmin-guard' ) : __( 'DISALLOW_FILE_MODS is not set', 'helloadmin-guard' ),
+					'done' => $locked,
+					'line' => $locked ? __( 'DISALLOW_FILE_MODS is set', 'helloadmin-guard' ) : __( 'DISALLOW_FILE_MODS is not set', 'helloadmin-guard' ),
 				);
 			case 'checksums':
 				$on = Plugin::instance()->settings()->is_enabled( 'checksums' );

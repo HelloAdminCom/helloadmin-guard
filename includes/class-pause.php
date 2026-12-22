@@ -72,7 +72,7 @@ class Pause {
 	/**
 	 * Who paused it and when.
 	 *
-	 * @return array{time: int, user: string, ip: string, source: string}|null Null when not paused by the button
+	 * @return array{time: int, user: string, ip: string, source: string, until: int}|null Null when not paused by the button
 	 *                                                                         or WP-CLI.
 	 */
 	public static function info() {
