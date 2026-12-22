@@ -72,6 +72,12 @@ class Checksums extends Feature {
 	const RUN_LOCK = 'helloadmin_guard_checksums_lock';
 
 	/**
+	 * Set when a check must start from scratch; the run clears the old result itself, under its lock, so a run
+	 * already going cannot write the old result back.
+	 */
+	const FRESH = 'helloadmin_guard_checksums_fresh';
+
+	/**
 	 * Seconds of work per run; the rest goes on in the next WP-Cron run.
 	 */
 	const BUDGET = 20;
@@ -218,7 +224,7 @@ class Checksums extends Feature {
 	 * @return void
 	 */
 	public function switched_on() {
-		delete_option( self::RESULT_OPTION );
+		update_option( self::FRESH, 1, false );
 		self::save_list( self::LIST_OPTION, array() );
 		update_option( self::VERSIONS_OPTION, 'first', false );
 		self::soon();
@@ -268,7 +274,7 @@ class Checksums extends Feature {
 			wp_die( esc_html__( 'Sorry, you are not allowed to do this.', 'helloadmin-guard' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( self::ACTION );
-		delete_option( self::RESULT_OPTION );
+		update_option( self::FRESH, 1, false );
 		$this->run( 'button' );
 		$back = wp_get_referer();
 		wp_safe_redirect( $back && false !== strpos( $back, 'tab=checksums' ) ? $back : add_query_arg( array( 'page' => Admin_Page::SLUG ), admin_url( 'admin.php' ) ) . '#hag-checksums' );
@@ -474,7 +480,7 @@ class Checksums extends Feature {
 		}
 		check_ajax_referer( self::ACTION, 'nonce' );
 		if ( ! empty( $_POST['start'] ) ) {
-			delete_option( self::RESULT_OPTION );
+			update_option( self::FRESH, 1, false );
 			wp_clear_scheduled_hook( self::HOOK );
 		}
 		$progress = $this->run( 'button', 2, false );
@@ -510,6 +516,10 @@ class Checksums extends Feature {
 			return $progress;
 		}
 		try {
+			if ( Atomic::read( self::FRESH ) ) {
+				delete_option( self::FRESH );
+				delete_option( self::RESULT_OPTION );
+			}
 			return $this->run_locked( $why, $budget, $go_on, $start );
 		} finally {
 			Atomic::release( self::RUN_LOCK, $until );
@@ -833,7 +843,7 @@ class Checksums extends Feature {
 		}
 		$groups = array( 'core' => isset( $result['core'] ) ? $result['core'] : array() );
 		foreach ( isset( $result['plugins'] ) ? (array) $result['plugins'] : array() as $file => $res ) {
-			$groups[ 'plugin:' . $file . ':' . $res['version'] ] = $res;
+			$groups[ 'plugin:' . $file . ':' . ( isset( $res['version'] ) ? (string) $res['version'] : '' ) ] = $res;
 		}
 		foreach ( $groups as $group => $res ) {
 			foreach ( array( 'modified', 'missing', 'extra' ) as $kind ) {

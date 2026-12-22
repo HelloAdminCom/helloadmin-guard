@@ -56,6 +56,7 @@ class Atomic {
 		$done = $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND option_value = %s", (string) $value, $option, (string) $old ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- compare-and-swap.
 		wp_cache_delete( $option, 'options' );
 		wp_cache_delete( 'alloptions', 'options' );
+		wp_cache_delete( 'notoptions', 'options' );
 		return 1 === (int) $done;
 	}
 

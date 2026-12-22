@@ -237,14 +237,15 @@ class Ssl_Expiry extends Feature {
 	 * @return void
 	 */
 	public function switched_on() {
-		delete_option( self::SENT_OPTION );
-		// The same lock as the regular check: a check running right now sends what is due, and the two do not
-		// write SENT_OPTION over each other.
+		// The same lock as the regular check, and the list of sent e-mails is cleared only inside it: a check that
+		// slipped in between could otherwise send the same e-mail as this one. When a check is running right now,
+		// it sends what is due itself.
 		$until = time() + 2 * MINUTE_IN_SECONDS;
 		if ( ! Atomic::lock( self::LOCK_OPTION, $until ) ) {
 			return;
 		}
 		try {
+			delete_option( self::SENT_OPTION );
 			$result = self::read();
 			update_option( self::RESULT_OPTION, $result, true );
 			$this->send( $result, true );
