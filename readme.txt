@@ -4,7 +4,7 @@ Tags: hardening, security-headers, xml-rpc, hide-login, user-enumeration
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.13.0
+Stable tag: 0.14.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,7 @@ General tab
 * E-mail me about changed must-use plugins and site files. A message about new and changed files in wp-content/mu-plugins and its subfolders, drop-ins like db.php, wp-config.php, index.php, .user.ini and php.ini, where malware likes to hide.
 * E-mail me about abandoned and closed plugins. Lists plugins that were not tested with the last 3 major WordPress releases and plugins WordPress.org no longer answers for (closed there, or installed from somewhere else), e-mails you the current list when you turn it on, and then each time a new one shows up. It reads the answer WordPress already gets when it checks for updates, so it makes no requests of its own.
 * E-mail me about unsafe file and folder permissions. Checks wp-config.php, .htaccess, the PHP files in the site root, the main WordPress folders and the folder of every plugin and theme: files and folders anyone on the server may change, and a wp-config.php anyone on the server may read. Each line gives the value to set and the command; when PHP does not run as the owner of the files, it tells you to ask your hosting provider instead. The plugin changes no permissions itself.
+* E-mail me before the SSL certificate expires. Twice a day the site connects to its own address over HTTPS, the way a browser does, and reads its certificate. You get an e-mail 14, 7, 3 and 1 day before it ends, and at once when it has ended, does not cover the site address or is not trusted. Automatic renewal (Let's Encrypt, AutoSSL) fails quietly more often than it seems. No outside service: the site asks itself, and the plugin renews nothing.
 
 * Check WordPress and plugin files after updates. Compares the WordPress files and the plugins from WordPress.org with the official checksums: changed and missing files, PHP files that are not part of the package, an update stuck halfway. Runs after every update (also automatic ones and WP-CLI), when versions change without an update (deploy, SFTP, host panel), once a day, and by "Check now"; a File check tab lists every file found. Each finding is e-mailed once. "Reinstall this version" puts back a clean copy of a WordPress.org plugin of the same version.
 * Show which outside servers the site contacts. Notes every request your site makes through WordPress to an outside server: which plugin or theme made it, from where (admin pages, background tasks, site pages), how often, how long it took and whether the connection was HTTPS with the certificate checked. Only the server name is kept, never the address path or data. Nothing is blocked; a switch can require verified HTTPS for every outside server. An Outgoing requests tab holds the full list.
@@ -170,7 +171,7 @@ The General tab works on any server. Nginx does not read .htaccess, so on the Ad
 
 = Does the plugin send any data? =
 
-No. The only outside server it contacts is WordPress.org, and only while "Check WordPress and plugin files after updates" is on: it downloads the official checksums of WordPress and of your plugins, the same lists WordPress itself uses. The e-mail settings send their messages through your site's own mail to the addresses you set. Otherwise the plugin only sends requests to your own site, as a visitor who is not logged in: to check which gaps are open and, right after writing .htaccess, to check that the site still opens.
+No. The only outside server it contacts is WordPress.org, and only while "Check WordPress and plugin files after updates" is on: it downloads the official checksums of WordPress and of your plugins, the same lists WordPress itself uses. The e-mail settings send their messages through your site's own mail to the addresses you set. Otherwise the plugin only sends requests to your own site, as a visitor who is not logged in: to check which gaps are open, right after writing .htaccess to check that the site still opens, and twice a day, while the SSL card is on, to read the site's own certificate.
 
 = How do I copy the settings to another site? =
 
@@ -192,6 +193,11 @@ I wrote this plugin to close security holes and fix the weak spots in WordPress 
 4. The welcome message on the first visit to the settings page.
 
 == Changelog ==
+
+= 0.14.0 =
+* E-mail me before the SSL certificate expires: the site reads its own certificate twice a day and e-mails 14, 7, 3 and 1 day before the end, and at once when it has ended, does not cover the site address or is not trusted. No outside service.
+* Texts that send you to the hosting now say "your hosting provider".
+* Ukrainian and Russian translations of the new texts.
 
 = 0.13.0 =
 * E-mail me about unsafe file and folder permissions: wp-config.php, .htaccess, the PHP files in the site root, the main WordPress folders and every plugin and theme folder, with the value to set; changes nothing itself.

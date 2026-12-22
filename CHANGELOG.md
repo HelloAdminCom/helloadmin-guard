@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.14.0] - 2026-12-23
+
+### Added
+- E-mail me before the SSL certificate expires (General tab): twice a day (WP-Cron, the admin page catches up when the last reading is older than a day) the site connects to its own address over HTTPS and reads the certificate: the names it covers, the issuer, the end date. E-mails to the administration address (plus "Also send to") 14, 7, 3 and 1 day before the end and at once when it has ended, does not cover the site address (wildcard one level only) or is not trusted; each state e-mailed once per certificate (told apart by fingerprint), a lock against two e-mails from two requests at once. 5 s timeout, no second try when the server does not answer, nothing e-mailed without a connection or without openssl in PHP. IDN hosts in xn-- form. The cron event is removed when the card is switched off, on deactivation and on uninstall. Renews and changes nothing.
+
+### Changed
+- English texts that send the reader to the hosting: "your hosting provider" / "your hosting account" instead of "the hosting" / "the hosting support"; uk, ru "хостинг-провайдер".
+
 ## [0.13.0] - 2026-12-22
 
 ### Added
