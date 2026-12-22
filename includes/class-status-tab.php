@@ -331,9 +331,14 @@ class Status_Tab {
 			'php'        => array( __( 'A PHP version that still gets security fixes', 'helloadmin-guard' ), __( 'Changed in the hosting panel', 'helloadmin-guard' ), 'code' ),
 		);
 		$groups = Score::groups();
+		$state  = Tips::state( $key );
+		$check  = Tips::check( $key );
+		if ( null !== $check ) {
+			$rows[ $key ][1] = $check['line'];
+		}
 		printf(
 			'<div class="hag2-row">%1$s<div class="hag2-tx"><b>%2$s</b><small>%3$s</small></div><span class="hag2-chip">%4$s</span><span class="hag2-warn hag2-warn-0"></span><a class="button hag2-how" href="%5$s">%6$s</a><span class="hag2-more"></span></div>',
-			self::shape( 'manual' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+			self::shape( 'done' === $state ? 'on' : ( 'skip' === $state ? 'skip' : 'manual' ) ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 			esc_html( $rows[ $key ][0] ),
 			esc_html( $rows[ $key ][1] ),
 			esc_html( $groups[ $rows[ $key ][2] ][0] ),

@@ -72,6 +72,7 @@ class Admin_Page {
 	public function register() {
 		add_action( 'admin_menu', array( $this, 'add_menu' ) );
 		$this->tab->register();
+		Tips::register();
 		add_action( 'admin_init', array( $this, 'register_setting' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( HELLOADMIN_GUARD_FILE ), array( $this, 'action_links' ) );

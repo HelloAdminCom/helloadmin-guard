@@ -37,52 +37,434 @@ class Tips {
 	);
 
 	/**
-	 * Renders the tab.
+	 * Action of the Done / Not for me buttons (admin-post.php).
+	 */
+	const MARK = 'helloadmin_guard_tip';
+
+	/**
+	 * Option with the marks of the admin: tip key => done or skip.
+	 */
+	const MARKS = 'helloadmin_guard_tip_marks';
+
+	/**
+	 * PHP versions and the end of their security support (php.net/supported-versions).
+	 */
+	const PHP_EOL = array(
+		'7.4' => '2022-11-28',
+		'8.0' => '2023-11-26',
+		'8.1' => '2025-12-31',
+		'8.2' => '2026-12-31',
+		'8.3' => '2027-12-31',
+		'8.4' => '2028-12-31',
+		'8.5' => '2029-12-31',
+	);
+
+	/**
+	 * Hooks the Done / Not for me handler.
+	 *
+	 * @return void
+	 */
+	public static function register() {
+		add_action( 'admin_post_' . self::MARK, array( __CLASS__, 'mark' ) );
+	}
+
+	/**
+	 * Stores Done, Not for me, or clears the mark of one tip.
+	 *
+	 * @return void
+	 */
+	public static function mark() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to do this.', 'helloadmin-guard' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( self::MARK );
+		$key   = isset( $_POST['tip'] ) ? sanitize_key( wp_unslash( $_POST['tip'] ) ) : '';
+		$value = isset( $_POST['mark'] ) ? sanitize_key( wp_unslash( $_POST['mark'] ) ) : '';
+		$marks = (array) get_option( self::MARKS, array() );
+		$known = array();
+		foreach ( self::groups() as $group ) {
+			$known = array_merge( $known, array_keys( $group['tips'] ) );
+		}
+		if ( in_array( $key, $known, true ) ) {
+			if ( in_array( $value, array( 'done', 'skip' ), true ) ) {
+				$marks[ $key ] = $value;
+			} else {
+				unset( $marks[ $key ] );
+			}
+			update_option( self::MARKS, $marks, false );
+		}
+		wp_safe_redirect( Admin_Page::url( 'tips' ) . '#hag-tip-' . $key );
+		exit;
+	}
+
+	/**
+	 * What the plugin can see for a tip: null when it cannot tell (the admin marks it), otherwise whether it is done
+	 * and a short line with what was found.
+	 *
+	 * @param string $key Tip key.
+	 * @return array{done: bool, line: string}|null
+	 */
+	public static function check( $key ) {
+		switch ( $key ) {
+			case 'two-factor':
+				$admins = self::two_factor_admins();
+				if ( ! $admins ) {
+					return null;
+				}
+				$on = count( array_filter( $admins ) );
+				return array(
+					'done' => count( $admins ) === $on,
+					/* translators: 1: admins with two-factor login, 2: all admins. */
+					'line' => sprintf( __( 'On for %1$d of %2$d admins', 'helloadmin-guard' ), $on, count( $admins ) ),
+				);
+			case 'updates':
+				$inactive_plugins = count( array_diff( array_keys( get_plugins() ), (array) get_option( 'active_plugins', array() ) ) );
+				$themes           = wp_get_themes();
+				$used             = array_unique( array( get_stylesheet(), get_template() ) );
+				$inactive_themes  = max( 0, count( $themes ) - count( $used ) );
+				$updates          = get_site_transient( 'update_plugins' );
+				$waiting          = is_object( $updates ) && ! empty( $updates->response ) ? count( (array) $updates->response ) : 0;
+				$parts            = array();
+				if ( $waiting ) {
+					/* translators: %d: number of plugin updates waiting. */
+					$parts[] = sprintf( _n( '%d plugin update waiting', '%d plugin updates waiting', $waiting, 'helloadmin-guard' ), $waiting );
+				}
+				if ( $inactive_plugins || $inactive_themes ) {
+					/* translators: 1: inactive plugins, 2: inactive themes. */
+					$parts[] = sprintf( __( '%1$d inactive plugins and %2$d inactive themes are still on the server', 'helloadmin-guard' ), $inactive_plugins, $inactive_themes );
+				}
+				return array(
+					'done' => ! $parts,
+					'line' => $parts ? implode( '; ', $parts ) : __( 'Everything updated, nothing inactive', 'helloadmin-guard' ),
+				);
+			case 'roles':
+				$count = count(
+					get_users(
+						array(
+							'role'   => 'administrator',
+							'fields' => 'ID',
+						)
+					)
+				);
+				return array(
+					'done' => $count <= 3,
+					/* translators: %d: number of administrators. */
+					'line' => sprintf( _n( '%d administrator', '%d administrators', $count, 'helloadmin-guard' ), $count ),
+				);
+			case 'register':
+				$open = (bool) get_option( 'users_can_register' );
+				return array(
+					'done' => ! $open,
+					'line' => $open ? __( 'Anyone can register', 'helloadmin-guard' ) : __( 'Registration is off', 'helloadmin-guard' ),
+				);
+			case 'firewall':
+				// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only checked for presence.
+				if ( isset( $_SERVER['HTTP_CF_RAY'] ) || isset( $_SERVER['HTTP_X_SUCURI_ID'] ) ) {
+					return array(
+						'done' => true,
+						'line' => isset( $_SERVER['HTTP_CF_RAY'] ) ? __( 'Cloudflare found', 'helloadmin-guard' ) : __( 'Sucuri found', 'helloadmin-guard' ),
+					);
+				}
+				return null;
+			case 'php':
+				$version = PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION;
+				if ( ! isset( self::PHP_EOL[ $version ] ) ) {
+					return null;
+				}
+				$end = self::PHP_EOL[ $version ];
+				return array(
+					'done' => strtotime( $end ) > time(),
+					/* translators: 1: PHP version, 2: date. */
+					'line' => sprintf( __( 'PHP %1$s – security fixes until %2$s', 'helloadmin-guard' ), $version, date_i18n( get_option( 'date_format' ), strtotime( $end ) ) ),
+				);
+			case 'cron':
+				if ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ) {
+					$late = self::cron_late();
+					return array(
+						'done' => $late < 15 * MINUTE_IN_SECONDS,
+						'line' => $late < 15 * MINUTE_IN_SECONDS ? __( 'System cron: working', 'helloadmin-guard' ) : __( 'WP-Cron is off, but tasks are late: check the system cron', 'helloadmin-guard' ),
+					);
+				}
+				return array(
+					'done' => false,
+					'line' => __( 'WP-Cron runs only when someone visits the site', 'helloadmin-guard' ),
+				);
+			case 'file-mods':
+				return array(
+					'done' => defined( 'DISALLOW_FILE_MODS' ) && DISALLOW_FILE_MODS,
+					'line' => defined( 'DISALLOW_FILE_MODS' ) && DISALLOW_FILE_MODS ? __( 'DISALLOW_FILE_MODS is set', 'helloadmin-guard' ) : __( 'DISALLOW_FILE_MODS is not set', 'helloadmin-guard' ),
+				);
+			case 'checksums':
+				$on = Plugin::instance()->settings()->is_enabled( 'checksums' );
+				return array(
+					'done' => $on,
+					'line' => $on ? __( 'This plugin does it every night', 'helloadmin-guard' ) : __( 'Turn on the file check on the Info tab', 'helloadmin-guard' ),
+				);
+			case 'config':
+				$file = file_exists( ABSPATH . 'wp-config.php' ) ? ABSPATH . 'wp-config.php' : dirname( ABSPATH ) . '/wp-config.php';
+				if ( ! file_exists( $file ) ) {
+					return null;
+				}
+				$perms = fileperms( $file ) & 0777;
+				return array(
+					'done' => 0 === ( $perms & 0007 ),
+					/* translators: %s: file permissions, like 600. */
+					'line' => sprintf( __( 'Permissions %s', 'helloadmin-guard' ), decoct( $perms ) ),
+				);
+			case 'salts':
+				foreach ( array( 'AUTH_KEY', 'SECURE_AUTH_KEY', 'LOGGED_IN_KEY', 'NONCE_KEY' ) as $name ) {
+					if ( ! defined( $name ) || strlen( (string) constant( $name ) ) < 32 || false !== stripos( (string) constant( $name ), 'unique phrase' ) ) {
+						return array(
+							'done' => false,
+							'line' => __( 'Some secret keys are missing or default', 'helloadmin-guard' ),
+						);
+					}
+				}
+				return array(
+					'done' => true,
+					'line' => __( 'Keys are unique', 'helloadmin-guard' ),
+				);
+			case 'prefix':
+				global $wpdb;
+				return array(
+					'done' => 'wp_' !== $wpdb->prefix,
+					/* translators: %s: database table prefix. */
+					'line' => sprintf( __( 'Prefix %s', 'helloadmin-guard' ), $wpdb->prefix ),
+				);
+		}
+		return null;
+	}
+
+	/**
+	 * State of a tip: done, skip (not for me) or todo. The plugin's own check wins over the admin's mark when it
+	 * finds the tip done; otherwise the mark counts.
+	 *
+	 * @param string $key Tip key.
+	 * @return string
+	 */
+	public static function state( $key ) {
+		$check = self::check( $key );
+		$marks = (array) get_option( self::MARKS, array() );
+		if ( null !== $check && $check['done'] ) {
+			return 'done';
+		}
+		if ( isset( $marks[ $key ] ) && in_array( $marks[ $key ], array( 'done', 'skip' ), true ) ) {
+			// A tip the plugin can check is done only when the check says so; "not for me" still counts.
+			return null !== $check && 'done' === $marks[ $key ] ? 'todo' : $marks[ $key ];
+		}
+		return 'todo';
+	}
+
+	/**
+	 * Administrators and whether each has two-factor login on, read from the settings of Two Factor, WP 2FA and
+	 * Wordfence Login Security. Empty when none of these plugins is found (the admin marks the tip).
+	 *
+	 * @return array<string, bool> User login => on.
+	 */
+	public static function two_factor_admins() {
+		global $wpdb;
+		$wordfence = false;
+		$table     = $wpdb->base_prefix . 'wfls_2fa_secrets';
+		if ( $table === $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- one cheap check on the Tips tab.
+			$wordfence = array_map( 'intval', (array) $wpdb->get_col( "SELECT user_id FROM `{$table}`" ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name built from the prefix.
+		}
+		$known = false !== $wordfence || class_exists( 'Two_Factor_Core' ) || defined( 'WP_2FA_VERSION' );
+		if ( ! $known ) {
+			return array();
+		}
+		$out = array();
+		foreach ( get_users( array( 'role' => 'administrator' ) ) as $user ) {
+			$two = get_user_meta( $user->ID, '_two_factor_enabled_providers', true );
+			$wp2 = get_user_meta( $user->ID, 'wp_2fa_enabled_methods', true );
+
+			$out[ $user->user_login ] = ( is_array( $two ) && $two ) || ! empty( $wp2 ) || ( is_array( $wordfence ) && in_array( (int) $user->ID, $wordfence, true ) );
+		}
+		return $out;
+	}
+
+	/**
+	 * How late the earliest scheduled task is, in seconds (0 when nothing is late).
+	 *
+	 * @return int
+	 */
+	private static function cron_late() {
+		$crons = function_exists( '_get_cron_array' ) ? _get_cron_array() : array();
+		if ( ! $crons ) {
+			return 0;
+		}
+		$first = (int) min( array_keys( $crons ) );
+		return max( 0, time() - $first );
+	}
+
+	/**
+	 * Renders the tab: progress, then the groups; each tip folds out with its text.
 	 *
 	 * @return void
 	 */
 	public static function render() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only DNS lookup, nothing is saved.
-		$check = isset( $_GET[ self::DNS_ARG ] );
+		$check  = isset( $_GET[ self::DNS_ARG ] );
+		$groups = self::groups();
+		$states = array();
+		foreach ( $groups as $group ) {
+			foreach ( array_keys( $group['tips'] ) as $key ) {
+				$states[ $key ] = self::state( $key );
+			}
+		}
+		$count = array_count_values( $states ) + array(
+			'done' => 0,
+			'todo' => 0,
+			'skip' => 0,
+		);
+		$base  = count( $states ) - $count['skip'];
+		$pct   = $base ? (int) round( 100 * $count['done'] / $base ) : 100;
 
-		echo '<div class="hag-tips">';
-		echo '<p class="hag-tips-intro">' . esc_html__( 'Some protection cannot be a switch in a plugin: it lives in your hosting, your DNS or your habits. These are the steps worth taking, strongest first in each group. Each one says what it protects against and what it does not.', 'helloadmin-guard' ) . '</p>';
-		foreach ( self::groups() as $id => $group ) {
-			$open = $check && 'hosting' === $id;
+		echo '<div class="hag2-card hag2-tips-hero"><div><h2>' . esc_html__( 'What to do by hand', 'helloadmin-guard' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Some protection cannot be a switch in a plugin: it lives in your hosting, your DNS or your habits. What the site can see, the plugin checks; tick the rest yourself. Each tip says what it protects against and what it does not.', 'helloadmin-guard' ) . '</p>';
+		printf( '<div class="hag2-pb"><i style="width:%d%%"></i></div>', (int) $pct );
+		printf(
+			'<p class="hag2-pills"><span class="hag2-pl hag2-pl-done">%1$s %2$s</span><span class="hag2-pl hag2-pl-todo">%3$s %4$s</span><span class="hag2-pl hag2-pl-skip">%5$s %6$s</span></p></div>',
+			Status_Tab::shape( 'on' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+			/* translators: %d: number of tips done. */
+			esc_html( sprintf( _n( '%d done', '%d done', $count['done'], 'helloadmin-guard' ), $count['done'] ) ),
+			Status_Tab::shape( 'manual' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+			/* translators: %d: number of tips to do. */
+			esc_html( sprintf( _n( '%d to do', '%d to do', $count['todo'], 'helloadmin-guard' ), $count['todo'] ) ),
+			Status_Tab::shape( 'skip' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+			/* translators: %d: number of tips marked not for me. */
+			esc_html( sprintf( _n( '%d not for me', '%d not for me', $count['skip'], 'helloadmin-guard' ), $count['skip'] ) )
+		);
+		echo '</div>';
+
+		foreach ( $groups as $id => $group ) {
+			$done = 0;
+			foreach ( array_keys( $group['tips'] ) as $key ) {
+				$done += 'done' === $states[ $key ] ? 1 : 0;
+			}
 			printf(
-				'<details class="hag-tip-group" name="hag-tip-groups" id="hag-tips-%1$s"%2$s><summary><span class="hag-tip-group-head"><span class="hag-tip-group-title">%3$s</span> <span class="hag-tip-count">%4$s</span></span><span class="hag-tip-group-text">%5$s</span><span class="hag-welcome-arrow" aria-hidden="true"></span></summary><div class="hag-tip-list">',
+				'<details class="hag2-grp" id="hag-tips-%1$s" open><summary><h3>%2$s</h3><span class="hag2-sub-t">%3$s</span><span class="hag2-cnt">%4$s</span></summary>',
 				esc_attr( $id ),
-				$open ? ' open' : '',
 				esc_html( $group['title'] ),
-				/* translators: %d: number of tips in the group. */
-				esc_html( sprintf( _n( '%d tip', '%d tips', count( $group['tips'] ), 'helloadmin-guard' ), count( $group['tips'] ) ) ),
-				esc_html( $group['text'] )
+				esc_html( $group['text'] ),
+				/* translators: 1: tips done, 2: tips in the group. */
+				esc_html( sprintf( __( '%1$d of %2$d', 'helloadmin-guard' ), $done, count( $group['tips'] ) ) )
 			);
 			foreach ( $group['tips'] as $key => $tip ) {
-				printf(
-					'<details class="hag-tip" name="hag-tips-%4$s" id="hag-tip-%1$s"%2$s><summary>%3$s</summary><div class="hag-tip-body">',
-					esc_attr( $key ),
-					$open && 'mail' === $key ? ' open' : '',
-					esc_html( $tip['title'] ),
-					esc_attr( $id )
-				);
-				foreach ( $tip['text'] as $paragraph ) {
-					echo '<p>' . wp_kses( $paragraph, self::KSES ) . '</p>';
-				}
-				if ( ! empty( $tip['code'] ) ) {
-					echo '<pre><code>' . esc_html( $tip['code'] ) . '</code></pre>';
-				}
-				if ( ! empty( $tip['limit'] ) ) {
-					printf( '<p class="hag-tip-limit"><strong>%s</strong> %s</p>', esc_html__( 'Does not help against:', 'helloadmin-guard' ), wp_kses( $tip['limit'], self::KSES ) );
-				}
-				if ( 'mail' === $key ) {
-					self::render_mail_check( $check );
-				}
-				echo '</div></details>';
+				self::render_tip( $key, $tip, $states[ $key ], $check && 'mail' === $key );
 			}
-			echo '</div></details>';
+			echo '</details>';
 		}
-		echo '</div>';
+	}
+
+	/**
+	 * One tip: a folding row with the state, then the text.
+	 *
+	 * @param string               $key   Tip key.
+	 * @param array<string, mixed> $tip   Tip.
+	 * @param string               $state done, todo or skip.
+	 * @param bool                 $dns   Whether the mail DNS check was asked for.
+	 * @return void
+	 */
+	private static function render_tip( $key, array $tip, $state, $dns ) {
+		$check  = self::check( $key );
+		$auto   = null !== $check;
+		$shapes = array(
+			'done' => 'on',
+			'todo' => 'manual',
+			'skip' => 'skip',
+		);
+		$labels = array(
+			'done' => __( 'Done', 'helloadmin-guard' ),
+			'todo' => __( 'To do', 'helloadmin-guard' ),
+			'skip' => __( 'Not for me', 'helloadmin-guard' ),
+		);
+		$line   = $auto ? $check['line'] : __( 'The plugin cannot see this – tick it yourself', 'helloadmin-guard' );
+		printf(
+			'<details class="hag2-tip" id="hag-tip-%1$s"%2$s><summary>%3$s<span class="hag2-tx"><b>%4$s</b><span class="hag2-who %5$s">%6$s</span><small>%7$s</small></span>',
+			esc_attr( $key ),
+			$dns || ( 'two-factor' === $key && 'todo' === $state ) ? ' open' : '',
+			Status_Tab::shape( $shapes[ $state ] ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+			esc_html( $tip['title'] ),
+			$auto ? 'hag2-who-auto' : '',
+			esc_html( $auto ? __( 'checked by the plugin', 'helloadmin-guard' ) : __( 'tick it yourself', 'helloadmin-guard' ) ),
+			esc_html( $line )
+		);
+		if ( 'done' !== $state || ! $auto ) {
+			self::mark_buttons( $key, $state, $auto );
+		}
+		printf( '<span class="hag2-state hag2-state-%s">%s</span></summary><div class="hag-tip-body">', esc_attr( $state ), esc_html( $labels[ $state ] ) );
+		if ( 'two-factor' === $key ) {
+			self::render_two_factor();
+		}
+		foreach ( $tip['text'] as $paragraph ) {
+			echo '<p>' . wp_kses( $paragraph, self::KSES ) . '</p>';
+		}
+		if ( ! empty( $tip['code'] ) ) {
+			echo '<pre><code>' . esc_html( $tip['code'] ) . '</code></pre>';
+		}
+		if ( ! empty( $tip['limit'] ) ) {
+			printf( '<p class="hag-tip-limit"><strong>%s</strong> %s</p>', esc_html__( 'Does not help against:', 'helloadmin-guard' ), wp_kses( $tip['limit'], self::KSES ) );
+		}
+		if ( 'mail' === $key ) {
+			self::render_mail_check( $dns );
+		}
+		echo '</div></details>';
+	}
+
+	/**
+	 * Done / Not for me buttons, or Undo for a marked tip.
+	 *
+	 * @param string $key   Tip key.
+	 * @param string $state done, todo or skip.
+	 * @param bool   $auto  Whether the plugin checks this tip.
+	 * @return void
+	 */
+	private static function mark_buttons( $key, $state, $auto ) {
+		$buttons = array();
+		if ( 'todo' === $state ) {
+			if ( ! $auto ) {
+				$buttons['done'] = __( '✓ Done', 'helloadmin-guard' );
+			}
+			$buttons['skip'] = __( 'Not for me', 'helloadmin-guard' );
+		} else {
+			$buttons['clear'] = __( 'Undo', 'helloadmin-guard' );
+		}
+		echo '<span class="hag2-marks">';
+		foreach ( $buttons as $value => $label ) {
+			printf(
+				'<form method="post" action="%1$s"><input type="hidden" name="action" value="%2$s"><input type="hidden" name="tip" value="%3$s"><input type="hidden" name="mark" value="%4$s">%5$s<button type="submit" class="hag2-mk hag2-mk-%4$s">%6$s</button></form>',
+				esc_url( admin_url( 'admin-post.php' ) ),
+				esc_attr( self::MARK ),
+				esc_attr( $key ),
+				esc_attr( $value ),
+				wp_nonce_field( self::MARK, '_wpnonce', true, false ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core nonce field markup.
+				esc_html( $label )
+			);
+		}
+		echo '</span>';
+	}
+
+	/**
+	 * Which admins have two-factor login on.
+	 *
+	 * @return void
+	 */
+	private static function render_two_factor() {
+		$admins = self::two_factor_admins();
+		if ( ! $admins ) {
+			echo '<p class="hag2-mut">' . esc_html__( 'No two-factor plugin found that this plugin can read (Two Factor, WP 2FA, Wordfence Login Security). With another one, tick the tip yourself.', 'helloadmin-guard' ) . '</p>';
+			return;
+		}
+		echo '<p><strong>' . esc_html__( 'Which admins turned it on', 'helloadmin-guard' ) . '</strong></p><ul class="hag2-admins">';
+		foreach ( $admins as $login => $on ) {
+			printf(
+				'<li><b>%s</b> <span class="%s">%s</span></li>',
+				esc_html( $login ),
+				$on ? 'hag2-ok' : 'hag2-no',
+				esc_html( $on ? __( '✓ on', 'helloadmin-guard' ) : __( '▲ not on', 'helloadmin-guard' ) )
+			);
+		}
+		echo '</ul>';
 	}
 
 	/**
@@ -175,6 +557,15 @@ class Tips {
 							/* translators: %s: PHP version of this site. */
 							sprintf( __( 'This site runs PHP %s. Versions past their end of life get no security fixes; Tools → Site Health warns about them. Your host can switch the version in the panel. Try the new one on a copy first: very old plugins can break.', 'helloadmin-guard' ), '<code>' . PHP_VERSION . '</code>' ),
 						),
+					),
+					'cron'     => array(
+						'title' => __( 'A system cron instead of WP-Cron', 'helloadmin-guard' ),
+						'text'  => array(
+							__( 'WP-Cron runs only when someone opens the site. On a quiet site the night file check may run in the morning, and e-mails of this plugin come late. A system cron runs the tasks on the clock, with no visitors.', 'helloadmin-guard' ),
+							__( 'In cPanel: open <strong>Cron Jobs</strong>, choose <strong>Once Per Five Minutes</strong> and paste the command below with your address. Other panels (Plesk, DirectAdmin, ISPmanager) usually call it Scheduled Tasks. Then add the second line to wp-config.php, above "That\'s all, stop editing!".', 'helloadmin-guard' ),
+						),
+						'code'  => 'wget -q -O - ' . site_url( 'wp-cron.php?doing_wp_cron' ) . " >/dev/null 2>&1\ndefine( 'DISABLE_WP_CRON', true );",
+						'limit' => __( 'a site that is down: cron does not run there either.', 'helloadmin-guard' ),
 					),
 					'mail'     => array(
 						'title' => __( 'SPF, DKIM and DMARC records for your domain', 'helloadmin-guard' ),
