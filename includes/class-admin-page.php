@@ -1304,20 +1304,48 @@ class Admin_Page {
 	 * @return void
 	 */
 	private function render_about() {
-		echo '<div class="hag-card">';
-		echo '<p><strong>' . esc_html__( 'HelloAdmin Guard is free and will stay free.', 'helloadmin-guard' ) . '</strong> '
-			. esc_html__( 'No paid version, no locked settings, no ads, no calls to outside servers.', 'helloadmin-guard' ) . '</p>';
-		echo '<p>' . esc_html__( 'Every setting tells you what it changes, what may break and how to turn it back, because a security setting you do not understand is a risk too.', 'helloadmin-guard' ) . '</p>';
-		echo '<h2>' . esc_html__( 'Need help with your site?', 'helloadmin-guard' ) . '</h2>';
-		echo '<p>' . esc_html__( 'This plugin was built and is maintained by a developer with more than 10 years of experience with WordPress and WooCommerce. Is your site slow, showing errors, broken after an update or hacked? Need someone to look after it? Write to me.', 'helloadmin-guard' ) . '</p>';
 		printf(
-			'<p class="hag-about-actions"><a class="button button-primary" href="%s" target="_blank" rel="noopener">%s</a> <a class="button" href="%s" target="_blank" rel="noopener">%s</a></p>',
+			'<div class="hag2-card hag2-about-hero"><img src="%1$s" width="84" height="84" alt=""><div><h2>%2$s</h2><p>%3$s</p><p class="hag2-quote">%4$s</p><p class="hag2-facts-row"><span>%5$s</span><span>%6$s</span><span>%7$s</span><span>GPL</span></p></div></div>',
+			esc_url( add_query_arg( 'ver', (string) filemtime( HELLOADMIN_GUARD_DIR . 'assets/img/icon.svg' ), HELLOADMIN_GUARD_URL . 'assets/img/icon.svg' ) ),
+			esc_html__( 'Free, and will stay free', 'helloadmin-guard' ),
+			esc_html__( 'No paid version, no locked settings, no ads, no calls to outside servers.', 'helloadmin-guard' ),
+			esc_html__( '"Complexity is the worst enemy of security." – Bruce Schneier', 'helloadmin-guard' ),
+			/* translators: %s: plugin version. */
+			esc_html( sprintf( __( 'version %s', 'helloadmin-guard' ), HELLOADMIN_GUARD_VERSION ) ),
+			esc_html__( 'talks only to WordPress.org', 'helloadmin-guard' ),
+			/* translators: %d: number of protection settings. */
+			esc_html( sprintf( _n( '%d protection setting', '%d protection settings', count( $this->features ), 'helloadmin-guard' ), count( $this->features ) ) )
+		);
+		$principles = array(
+			array( 'info-circle', __( 'Clear', 'helloadmin-guard' ), __( 'Every setting tells you what it changes, what may break and how to turn it back. A security setting you do not understand is a risk too.', 'helloadmin-guard' ) ),
+			array( 'feather', __( 'Light', 'helloadmin-guard' ), __( 'Does not slow the site: checks run at night, pages load only what is needed that second.', 'helloadmin-guard' ) ),
+			array( 'arrow-counterclockwise', __( 'Reversible', 'helloadmin-guard' ), __( 'Any protection can be undone with one button, the whole plugin can be paused.', 'helloadmin-guard' ) ),
+		);
+		echo '<div class="hag2-principles">';
+		foreach ( $principles as $p ) {
+			printf( '<div class="hag2-card"><b>%1$s %2$s</b><p>%3$s</p></div>', Icons::svg( $p[0], 18, '#1a73e8' ), esc_html( $p[1] ), esc_html( $p[2] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+		}
+		echo '</div>';
+		printf(
+			'<div class="hag2-card hag2-help"><div><h3>%1$s</h3><p>%2$s</p></div><p class="hag-about-actions"><a class="button button-primary" href="%3$s" target="_blank" rel="noopener">%4$s</a> <a class="button" href="%5$s" target="_blank" rel="noopener">%6$s</a></p></div>',
+			esc_html__( 'Need help with your site?', 'helloadmin-guard' ),
+			esc_html__( 'This plugin was built and is maintained by a developer with more than 10 years of experience with WordPress and WooCommerce. Is your site slow, showing errors, broken after an update or hacked? Need someone to look after it? Write.', 'helloadmin-guard' ),
 			esc_url( 'https://helloadmin.com/#contact' ),
 			esc_html__( 'Contact HelloAdmin', 'helloadmin-guard' ),
 			esc_url( 'https://github.com/HelloAdminCom/helloadmin-guard/issues' ),
 			esc_html__( 'Report a problem', 'helloadmin-guard' )
 		);
-		printf( '<p><a href="%s">%s</a></p>', esc_url( Welcome::url( 'show', 'about' ) ), esc_html__( 'Show the welcome message again', 'helloadmin-guard' ) );
-		echo '</div>';
+		$links = array(
+			array( 'emoji-smile', Welcome::url( 'show', 'about' ), __( 'Show the welcome message again', 'helloadmin-guard' ), false ),
+			array( 'stars', self_admin_url( 'plugin-install.php?tab=plugin-information&plugin=helloadmin-guard&section=changelog' ), __( "What's new", 'helloadmin-guard' ), false ),
+			array( 'star', 'https://wordpress.org/support/plugin/helloadmin-guard/reviews/', __( 'Rate on WordPress.org', 'helloadmin-guard' ), true ),
+			array( 'github', 'https://github.com/HelloAdminCom/helloadmin-guard', 'GitHub', true ),
+			array( 'globe', 'https://helloadmin.com/', 'HelloAdmin', true ),
+		);
+		echo '<p class="hag2-foot">';
+		foreach ( $links as $l ) {
+			printf( '<a href="%1$s"%2$s>%3$s%4$s</a>', esc_url( $l[1] ), $l[3] ? ' target="_blank" rel="noopener"' : '', Icons::svg( $l[0], 15, '#1a73e8' ), esc_html( $l[2] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+		}
+		echo '</p>';
 	}
 }
