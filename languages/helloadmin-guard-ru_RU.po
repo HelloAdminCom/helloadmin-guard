@@ -146,12 +146,12 @@ msgstr "Исходящие запросы"
 msgid "File check"
 msgstr "Проверка файлов"
 
-#: includes/class-admin-page.php:678
-msgid "Turn on \"Show which outside servers the site contacts\" or \"Check WordPress and plugin files after updates\" on the Info tab: their results show here."
-msgstr "Включите «Показывать, к каким внешним серверам обращается сайт» или «Проверять файлы WordPress и плагинов после обновлений» на вкладке «Инфо»: их результаты появятся здесь."
+#: includes/class-admin-page.php:683 includes/class-monitor.php:326
+msgid "All monitors"
+msgstr "Все наблюдения"
 
 #. translators: %d: number of warnings not shown on the closed card.
-#: includes/class-admin-page.php:749
+#: includes/class-admin-page.php:750
 #, php-format
 msgid "And %d more warning: open Details."
 msgid_plural "And %d more warnings: open Details."
@@ -159,204 +159,204 @@ msgstr[0] "И ещё %d предупреждение – откройте «По
 msgstr[1] "И ещё %d предупреждения – откройте «Подробнее»."
 msgstr[2] "И ещё %d предупреждений – откройте «Подробнее»."
 
-#: includes/class-admin-page.php:763
+#: includes/class-admin-page.php:764
 msgid "Learn more"
 msgstr "Подробнее"
 
-#: includes/class-admin-page.php:777
+#: includes/class-admin-page.php:778
 msgid "Description"
 msgstr "Описание"
 
-#: includes/class-admin-page.php:778
+#: includes/class-admin-page.php:779
 msgid "Downsides"
 msgstr "Риски"
 
-#: includes/class-admin-page.php:781
+#: includes/class-admin-page.php:782
 msgid "How to undo"
 msgstr "Как вернуть"
 
-#: includes/class-admin-page.php:882 includes/class-admin-page.php:924 includes/class-card-view.php:101
+#: includes/class-admin-page.php:883 includes/class-admin-page.php:925 includes/class-card-view.php:101
 msgid "Details"
 msgstr "Подробнее"
 
-#: includes/class-admin-page.php:914
+#: includes/class-admin-page.php:915
 msgid "I do not need this on this site (it stops counting as an open gap)"
 msgstr "Мне это не нужно на этом сайте (лазейка перестанет считаться открытой)"
 
 #. translators: %s: a route, for example /fluentform/v1/submit.
-#: includes/class-admin-page.php:986
+#: includes/class-admin-page.php:987
 #, php-format
 msgid "%s is added to \"Open for visitors\": save the changes"
 msgstr "%s добавлен в «Открыть для посетителей»: сохраните изменения"
 
 #. translators: %s: a route, for example /fluentform/v1/submit.
-#: includes/class-admin-page.php:987
+#: includes/class-admin-page.php:988
 msgid "Keep open"
 msgstr "Оставить открытым"
 
-#: includes/class-admin-page.php:1172
+#: includes/class-admin-page.php:1173
 msgid "Full list"
 msgstr "Полный список"
 
-#: includes/class-admin-page.php:1173
+#: includes/class-admin-page.php:1174
 msgid "Collapse the list"
 msgstr "Свернуть список"
 
-#: includes/class-admin-page.php:1187
+#: includes/class-admin-page.php:1188
 msgid "high risk"
 msgstr "высокий риск"
 
-#: includes/class-admin-page.php:1188
+#: includes/class-admin-page.php:1189
 msgid "medium risk"
 msgstr "средний риск"
 
-#: includes/class-admin-page.php:1189
+#: includes/class-admin-page.php:1190
 msgid "low risk"
 msgstr "низкий риск"
 
-#: includes/class-admin-page.php:1193 includes/class-status-tab.php:202
+#: includes/class-admin-page.php:1194 includes/class-status-tab.php:202
 msgid "Closed by this plugin"
 msgstr "Закрыто этим плагином"
 
-#: includes/class-admin-page.php:1195
+#: includes/class-admin-page.php:1196
 msgid "Not working"
 msgstr "Не работает"
 
-#: includes/class-admin-page.php:1195
+#: includes/class-admin-page.php:1196
 msgid "The setting is on, but the last check still found this gap open. Server rules may not work on this server, or another plugin undoes the setting."
 msgstr "Настройка включена, но последняя проверка всё ещё находит эту лазейку открытой. Возможно, серверные правила не работают на этом сервере или другой плагин отменяет настройку."
 
 #. translators: %s: what closes the gap, for example "wp-config.php (DISALLOW_FILE_EDIT)".
-#: includes/class-admin-page.php:1201
+#: includes/class-admin-page.php:1202
 #, php-format
 msgid "Closed by %s. You can leave this off."
 msgstr "Закрыто: %s. Эту настройку можно не включать."
 
 #. translators: %s: names of active security plugins.
-#: includes/class-admin-page.php:1204
+#: includes/class-admin-page.php:1205
 #, php-format
 msgid "Probably by %s, the theme or the server settings. You can leave this off."
 msgstr "Вероятно, это делает %s, тема или настройки сервера. Эту настройку можно не включать."
 
-#: includes/class-admin-page.php:1206
+#: includes/class-admin-page.php:1207
 msgid "By the theme, the server settings or another plugin. You can leave this off."
 msgstr "Это делают тема, настройки сервера или другой плагин. Эту настройку можно не включать."
 
-#: includes/class-admin-page.php:1208
+#: includes/class-admin-page.php:1209
 msgid "Already closed"
 msgstr "Уже закрыто"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-admin-page.php:1211
+#: includes/class-admin-page.php:1212
 #, php-format
 msgid "Open, %s"
 msgstr "Открыто, %s"
 
-#: includes/class-admin-page.php:1213
+#: includes/class-admin-page.php:1214
 msgid "Not needed"
 msgstr "Не нужно"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-admin-page.php:1216
+#: includes/class-admin-page.php:1217
 #, php-format
 msgid "Off, %s"
 msgstr "Выключено, %s"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-admin-page.php:1219
+#: includes/class-admin-page.php:1220
 #, php-format
 msgid "Not checked yet, %s"
 msgstr "Ещё не проверено, %s"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-admin-page.php:1219
+#: includes/class-admin-page.php:1220
 #, php-format
 msgid "Cannot be checked, %s"
 msgstr "Не удаётся проверить, %s"
 
-#: includes/class-admin-page.php:1232
+#: includes/class-admin-page.php:1233
 msgid "Checking what your site answers to visitors..."
 msgstr "Проверяю, что ваш сайт отвечает посетителям..."
 
 #. translators: %s: time since the last check, for example "5 minutes".
-#: includes/class-admin-page.php:1235
+#: includes/class-admin-page.php:1236
 #, php-format
 msgid "Last check: %s ago."
 msgstr "Последняя проверка: %s назад."
 
-#: includes/class-admin-page.php:1240
+#: includes/class-admin-page.php:1241
 msgid "Check again"
 msgstr "Проверить снова"
 
-#: includes/class-admin-page.php:1256
+#: includes/class-admin-page.php:1257
 msgid "Optional: the same for Nginx, to add to the server block"
 msgstr "Необязательно: то же для Nginx, добавить в блок server"
 
-#: includes/class-admin-page.php:1256
+#: includes/class-admin-page.php:1257
 msgid "Rules to add to the server block, above the PHP location"
 msgstr "Правила для блока server, над location для PHP"
 
-#: includes/class-admin-page.php:1260
+#: includes/class-admin-page.php:1261
 msgid "Also added to .htaccess, so the server answers before PHP starts"
 msgstr "Также добавляется в .htaccess, чтобы сервер отвечал ещё до запуска PHP"
 
-#: includes/class-admin-page.php:1260
+#: includes/class-admin-page.php:1261
 msgid "Optional: the same in .htaccess, to add by hand"
 msgstr "Необязательно: то же в .htaccess, добавить вручную"
 
-#: includes/class-admin-page.php:1262
+#: includes/class-admin-page.php:1263
 msgid "Rules to add to .htaccess by hand"
 msgstr "Правила, которые нужно добавить в .htaccess вручную"
 
-#: includes/class-admin-page.php:1262
+#: includes/class-admin-page.php:1263
 msgid "Rules the plugin adds to .htaccess"
 msgstr "Правила, которые плагин добавляет в .htaccess"
 
-#: includes/class-admin-page.php:1267
+#: includes/class-admin-page.php:1268
 msgid "This setting needs Apache, LiteSpeed or Nginx."
 msgstr "Для этой настройки нужен Apache, LiteSpeed или Nginx."
 
-#: includes/class-admin-page.php:1290
+#: includes/class-admin-page.php:1291
 msgid "Some settings on this tab write rules into the .htaccess file in the site root. Before every change the plugin keeps a copy of the file and then opens your home page; if the page answers with a server error, the old file is put back."
 msgstr "Некоторые настройки на этой вкладке записывают правила в файл .htaccess в корне сайта. Перед каждым изменением плагин сохраняет копию файла, а затем открывает главную страницу; если она отвечает ошибкой сервера, старый файл возвращается."
 
-#: includes/class-admin-page.php:1292
+#: includes/class-admin-page.php:1293
 msgid "WordPress cannot write the .htaccess file on this site, so the rules below cannot be switched on here. Copy them into .htaccess by hand, or ask your host to make the file writable."
 msgstr "WordPress не может записать файл .htaccess на этом сайте, поэтому правила ниже здесь не включить. Скопируйте их в .htaccess вручную или попросите хостинг-провайдера разрешить запись в файл."
 
-#: includes/class-admin-page.php:1294
+#: includes/class-admin-page.php:1295
 msgid "This site runs on Nginx, which does not read .htaccess files. Copy the rules from each card into the server block of your site, or send them to your host."
 msgstr "Этот сайт работает на Nginx, а он не читает файлы .htaccess. Скопируйте правила из каждой карточки в блок server вашего сайта или отправьте их хостингу."
 
-#: includes/class-admin-page.php:1296
+#: includes/class-admin-page.php:1297
 msgid "The server rules below need Apache, LiteSpeed or Nginx."
 msgstr "Для серверных правил ниже нужен Apache, LiteSpeed или Nginx."
 
-#: includes/class-admin-page.php:1310
+#: includes/class-admin-page.php:1311
 msgid "Free, and will stay free"
 msgstr "Бесплатный и останется бесплатным"
 
-#: includes/class-admin-page.php:1311
+#: includes/class-admin-page.php:1312
 msgid "No paid version, no locked settings, no ads, no calls to outside servers."
 msgstr "Без платной версии, без закрытых настроек, без рекламы, без запросов к сторонним серверам."
 
-#: includes/class-admin-page.php:1312
+#: includes/class-admin-page.php:1313
 msgid "\"Complexity is the worst enemy of security.\" – Bruce Schneier"
 msgstr "«Сложность – злейший враг безопасности» – Брюс Шнайер"
 
 #. translators: %s: plugin version.
-#: includes/class-admin-page.php:1314
+#: includes/class-admin-page.php:1315
 #, php-format
 msgid "version %s"
 msgstr "версия %s"
 
 #. translators: %s: plugin version.
-#: includes/class-admin-page.php:1315
+#: includes/class-admin-page.php:1316
 msgid "talks only to WordPress.org"
 msgstr "связывается только с WordPress.org"
 
 #. translators: %d: number of protection settings.
-#: includes/class-admin-page.php:1317
+#: includes/class-admin-page.php:1318
 #, php-format
 msgid "%d protection setting"
 msgid_plural "%d protection settings"
@@ -364,51 +364,51 @@ msgstr[0] "%d настройка защиты"
 msgstr[1] "%d настройки защиты"
 msgstr[2] "%d настроек защиты"
 
-#: includes/class-admin-page.php:1320
+#: includes/class-admin-page.php:1321
 msgid "Clear"
 msgstr "Понятный"
 
-#: includes/class-admin-page.php:1320
+#: includes/class-admin-page.php:1321
 msgid "Every setting tells you what it changes, what may break and how to turn it back. A security setting you do not understand is a risk too."
 msgstr "Каждая настройка говорит, что меняет, что может сломаться и как вернуть. Непонятная настройка безопасности – тоже риск."
 
-#: includes/class-admin-page.php:1321
+#: includes/class-admin-page.php:1322
 msgid "Light"
 msgstr "Лёгкий"
 
-#: includes/class-admin-page.php:1321
+#: includes/class-admin-page.php:1322
 msgid "Does not slow the site: checks run at night, pages load only what is needed that second."
 msgstr "Не тормозит сайт: проверки идут ночью, на страницах – только то, что нужно в эту секунду."
 
-#: includes/class-admin-page.php:1322
+#: includes/class-admin-page.php:1323
 msgid "Reversible"
 msgstr "Обратимый"
 
-#: includes/class-admin-page.php:1322
+#: includes/class-admin-page.php:1323
 msgid "Any protection can be undone with one button, the whole plugin can be paused."
 msgstr "Любую защиту можно отменить одной кнопкой, весь плагин – поставить на паузу."
 
-#: includes/class-admin-page.php:1331
+#: includes/class-admin-page.php:1332
 msgid "Need help with your site?"
 msgstr "Нужна помощь с сайтом?"
 
-#: includes/class-admin-page.php:1332
+#: includes/class-admin-page.php:1333
 msgid "This plugin was built and is maintained by a developer with more than 10 years of experience with WordPress and WooCommerce. Is your site slow, showing errors, broken after an update or hacked? Need someone to look after it? Write."
 msgstr "Плагин создал и поддерживает разработчик с более чем 10-летним опытом работы с WordPress и WooCommerce. Сайт тормозит, выдаёт ошибки, сломался после обновления или взломан? Нужен кто-то, кто будет за ним следить? Напишите."
 
-#: includes/class-admin-page.php:1334
+#: includes/class-admin-page.php:1335
 msgid "Contact HelloAdmin"
 msgstr "Написать HelloAdmin"
 
-#: includes/class-admin-page.php:1336
+#: includes/class-admin-page.php:1337
 msgid "Report a problem"
 msgstr "Сообщить о проблеме"
 
-#: includes/class-admin-page.php:1339
+#: includes/class-admin-page.php:1340
 msgid "Show the welcome message again"
 msgstr "Показать приветствие ещё раз"
 
-#: includes/class-admin-page.php:1341
+#: includes/class-admin-page.php:1342
 msgid "Rate on WordPress.org"
 msgstr "Оценить на WordPress.org"
 
@@ -577,7 +577,7 @@ msgstr "Если это не вы и не ваша команда, у кого-�
 msgid "Everyone was logged out"
 msgstr "Все сессии завершены"
 
-#: includes/class-emergency.php:179 includes/class-pause.php:459 includes/class-pause.php:478 includes/class-plugin.php:379
+#: includes/class-emergency.php:179 includes/class-pause.php:459 includes/class-pause.php:478 includes/class-plugin.php:382
 msgid "This e-mail was sent by the HelloAdmin Guard plugin."
 msgstr "Данное письмо отправлено плагином HelloAdmin Guard."
 
@@ -790,6 +790,99 @@ msgstr "Данное письмо отправлено плагином HelloAdm
 msgid "Turn this setting off and save the changes: the plugin puts everything back by itself. If the site suddenly stopped opening, go to your hosting account (through the file manager or FTP), open the .htaccess file and delete the block of code between the lines # BEGIN HelloAdmin Guard and # END HelloAdmin Guard."
 msgstr "Выключите эту настройку и сохраните изменения: плагин сам всё вернёт. Если сайт вдруг перестал открываться, зайдите на хостинг (через файловый менеджер или FTP), откройте файл .htaccess и удалите блок кода между строками # BEGIN HelloAdmin Guard и # END HelloAdmin Guard."
 
+#. translators: %d: number of outside servers.
+#: includes/class-monitor.php:178
+#, php-format
+msgid "%d server outside WordPress.org"
+msgid_plural "%d servers outside WordPress.org"
+msgstr[0] "%d сервер вне WordPress.org"
+msgstr[1] "%d сервера вне WordPress.org"
+msgstr[2] "%d серверов вне WordPress.org"
+
+#: includes/class-monitor.php:185
+msgid "Nothing found"
+msgstr "Ничего не найдено"
+
+#: includes/class-monitor.php:197
+msgid "Login attacks"
+msgstr "Атаки на вход"
+
+#. translators: %d: failed logins in the last 7 days.
+#: includes/class-monitor.php:201
+#, php-format
+msgid "%d failed login in 7 days"
+msgid_plural "%d failed logins in 7 days"
+msgstr[0] "%d неудачный вход за 7 дней"
+msgstr[1] "%d неудачных входа за 7 дней"
+msgstr[2] "%d неудачных входов за 7 дней"
+
+#. translators: %d: plugin updates waiting.
+#: includes/class-monitor.php:213
+msgid "no updates waiting"
+msgstr "обновлений нет"
+
+#. translators: %d: plugin updates waiting.
+#: includes/class-monitor.php:213 includes/class-tips.php:130
+#, php-format
+msgid "%d plugin update waiting"
+msgid_plural "%d plugin updates waiting"
+msgstr[0] "ждёт %d обновление плагина"
+msgstr[1] "ждут %d обновления плагинов"
+msgstr[2] "ждут %d обновлений плагинов"
+
+#: includes/class-monitor.php:215
+msgid "Deadlines: PHP and updates"
+msgstr "Сроки: PHP и обновления"
+
+#: includes/class-monitor.php:288
+msgid "Needs action"
+msgstr "Нужно действие"
+
+#: includes/class-monitor.php:289
+msgid "Attention"
+msgstr "Обратите внимание"
+
+#: includes/class-monitor.php:290
+msgid "Fine"
+msgstr "В порядке"
+
+#: includes/class-monitor.php:291
+msgid "Off"
+msgstr "Выключено"
+
+#. translators: %d: number of monitors that run.
+#: includes/class-monitor.php:297
+#, php-format
+msgid "%d monitor running"
+msgid_plural "%d monitors running"
+msgstr[0] "%d наблюдение работает"
+msgstr[1] "%d наблюдения работают"
+msgstr[2] "%d наблюдений работают"
+
+#: includes/class-monitor.php:308
+msgid "List"
+msgstr "Список"
+
+#: includes/class-monitor.php:310
+msgid "Tiles"
+msgstr "Плитка"
+
+#: includes/class-monitor.php:326
+msgid "bars = last 30 days · what needs attention first"
+msgstr "полоски – последние 30 дней · сначала то, что требует внимания"
+
+#: includes/class-monitor.php:353
+msgid "Can be turned on"
+msgstr "Можно включить"
+
+#: includes/class-monitor.php:353
+msgid "new monitors arrive with plugin updates"
+msgstr "новые наблюдения появляются с обновлениями плагина"
+
+#: includes/class-monitor.php:361
+msgid "Turn on"
+msgstr "Включить"
+
 #: includes/class-pause.php:262 includes/class-pause.php:331
 msgid "To resume, remove the line define( 'HELLOADMIN_GUARD_PAUSE', true ); from wp-config.php."
 msgstr "Чтобы снять паузу, удалите строку define( 'HELLOADMIN_GUARD_PAUSE', true ); из wp-config.php."
@@ -965,33 +1058,33 @@ msgid "HelloAdmin Guard protection is on again"
 msgstr "Защита HelloAdmin Guard снова включена"
 
 #. translators: %s: site name and address.
-#: includes/class-plugin.php:349
+#: includes/class-plugin.php:352
 #, php-format
 msgid "On the site %s, the WordPress salts in **wp-config.php** changed, or the database was moved to a site with other salts."
 msgstr "На сайте %s изменились соли WordPress в **wp-config.php** или базу данных перенесли на сайт с другими солями."
 
 #. translators: %s: site name and address.
-#: includes/class-plugin.php:350
+#: includes/class-plugin.php:353
 msgid "The HelloAdmin Guard plugin signs the lists it watches with the salts, so it saved them again with the new salts. Changes made at the same moment as the new salts cannot be told apart, so here is everything the alerts watch now."
 msgstr "Плагин HelloAdmin Guard подписывает солями списки, за которыми следит, поэтому сохранил их заново с новыми солями. Изменения, сделанные в тот же момент, что и новые соли, от них не отличить, поэтому вот всё, за чем сейчас следят уведомления."
 
-#: includes/class-plugin.php:367
+#: includes/class-plugin.php:370
 msgid "If you changed the salts or moved the database, nothing to do."
 msgstr "Если вы сменили соли или перенесли базу данных, ничего делать не нужно."
 
-#: includes/class-plugin.php:368
+#: includes/class-plugin.php:371
 msgid "**If not:** someone changed wp-config.php or the records of the plugin in the database. Check the lists above, change the passwords of all administrators and of the hosting."
 msgstr "**Если нет:** кто-то изменил wp-config.php или записи плагина в базе данных. Проверьте списки выше, смените пароли всех администраторов и хостинга."
 
-#: includes/class-plugin.php:373 includes/features/class-admin-alert.php:500 includes/features/class-admin-alert.php:791 includes/features/class-admin-alert.php:935
+#: includes/class-plugin.php:376 includes/features/class-admin-alert.php:500 includes/features/class-admin-alert.php:791 includes/features/class-admin-alert.php:935
 msgid "Users → Administrators"
 msgstr "Пользователи → Администраторы"
 
-#: includes/class-plugin.php:376 includes/features/class-mu-plugins-watch.php:565
+#: includes/class-plugin.php:379 includes/features/class-mu-plugins-watch.php:565
 msgid "Plugins → Must-Use"
 msgstr "Плагины → Must-Use"
 
-#: includes/class-plugin.php:379
+#: includes/class-plugin.php:382
 msgid "The WordPress salts changed"
 msgstr "Изменились соли WordPress"
 
@@ -1352,15 +1445,6 @@ msgstr "Сайт ещё не проверяли."
 #: includes/class-tips.php:118
 msgid "On for %1$d of %2$d admins"
 msgstr "Включён у %1$d из %2$d админов"
-
-#. translators: %d: number of plugin updates waiting.
-#: includes/class-tips.php:130
-#, php-format
-msgid "%d plugin update waiting"
-msgid_plural "%d plugin updates waiting"
-msgstr[0] "ждёт %d обновление плагина"
-msgstr[1] "ждут %d обновления плагинов"
-msgstr[2] "ждут %d обновлений плагинов"
 
 #. translators: 1: inactive plugins, 2: inactive themes.
 #: includes/class-tips.php:134

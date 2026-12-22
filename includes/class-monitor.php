@@ -1,0 +1,367 @@
+<?php
+/**
+ * Monitoring tab: every watching setting as one row with its state and a 30-day history.
+ *
+ * @package HelloAdmin\Guard
+ */
+
+namespace HelloAdmin\Guard;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * A monitor is a setting that watches the site (alerts, the file check, outgoing requests) or a deadline the plugin
+ * reads itself. Each has a state: alert (needs action), warn (attention), ok, off. The worst state of each day is
+ * kept for 30 days in one small option, so the tab draws a bar per day. A new monitor is one more entry in
+ * monitors(); the layout does not change.
+ */
+class Monitor {
+
+	/**
+	 * Option with the history: Y-m-d => monitor id => state, last 30 days.
+	 */
+	const HISTORY = 'helloadmin_guard_history';
+
+	/**
+	 * Option with failed logins per day: Y-m-d => count, last 30 days.
+	 */
+	const FAILED = 'helloadmin_guard_failed_logins';
+
+	/**
+	 * Daily WP-Cron hook that writes the history on quiet days too.
+	 */
+	const CRON = 'helloadmin_guard_history';
+
+	/**
+	 * Display preference: list or tiles (user meta).
+	 */
+	const VIEW_META = 'helloadmin_guard_monitor_view';
+
+	/**
+	 * State order, worst first.
+	 */
+	const ORDER = array(
+		'alert' => 0,
+		'warn'  => 1,
+		'ok'    => 2,
+		'off'   => 3,
+	);
+
+	/**
+	 * Settings, statuses, features.
+	 *
+	 * @var Settings
+	 */
+	private $settings;
+
+	/**
+	 * All settings, keyed by id.
+	 *
+	 * @var Feature[]
+	 */
+	private $features;
+
+	/**
+	 * Sets up the monitors.
+	 *
+	 * @param Settings  $settings Stored settings.
+	 * @param Feature[] $features All settings, keyed by id.
+	 */
+	public function __construct( Settings $settings, array $features ) {
+		$this->settings = $settings;
+		$this->features = $features;
+	}
+
+	/**
+	 * Hooks: failed login counter, daily history, list/tiles switch.
+	 *
+	 * @return void
+	 */
+	public static function register() {
+		add_action( 'wp_login_failed', array( __CLASS__, 'count_failed' ) );
+		add_action( self::CRON, array( __CLASS__, 'daily' ) );
+		add_action( 'admin_init', array( __CLASS__, 'schedule' ) );
+		add_action( 'admin_post_helloadmin_guard_monitor_view', array( __CLASS__, 'switch_view' ) );
+	}
+
+	/**
+	 * Schedules the daily history run once.
+	 *
+	 * @return void
+	 */
+	public static function schedule() {
+		if ( ! wp_next_scheduled( self::CRON ) ) {
+			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', self::CRON );
+		}
+	}
+
+	/**
+	 * Daily run: stores today's states.
+	 *
+	 * @return void
+	 */
+	public static function daily() {
+		$plugin = Plugin::instance();
+		( new self( $plugin->settings(), $plugin->features() ) )->record();
+	}
+
+	/**
+	 * One more failed login today.
+	 *
+	 * @return void
+	 */
+	public static function count_failed() {
+		$day    = gmdate( 'Y-m-d' );
+		$counts = (array) get_option( self::FAILED, array() );
+
+		$counts[ $day ] = ( isset( $counts[ $day ] ) ? (int) $counts[ $day ] : 0 ) + 1;
+		update_option( self::FAILED, self::last_days( $counts ), false );
+	}
+
+	/**
+	 * Saves the list/tiles choice of the current user.
+	 *
+	 * @return void
+	 */
+	public static function switch_view() {
+		check_admin_referer( 'helloadmin_guard_monitor_view' );
+		$view = isset( $_POST['view'] ) && 'tiles' === $_POST['view'] ? 'tiles' : 'list';
+		update_user_meta( get_current_user_id(), self::VIEW_META, $view );
+		wp_safe_redirect( Admin_Page::url( 'monitoring' ) );
+		exit;
+	}
+
+	/**
+	 * Keeps the last 30 days of a dated list.
+	 *
+	 * @param array<string, mixed> $items Y-m-d => value.
+	 * @return array<string, mixed>
+	 */
+	private static function last_days( array $items ) {
+		ksort( $items );
+		return array_slice( $items, -30, null, true );
+	}
+
+	/**
+	 * All monitors with their current state.
+	 *
+	 * @return array<string, array{name: string, group: string, state: string, line: string, link: string}>
+	 */
+	public function monitors() {
+		$groups = Score::groups();
+		$out    = array();
+		$alerts = array(
+			'checksums'        => 'alert',
+			'mu_plugins_watch' => 'alert',
+			'admin_alert'      => 'alert',
+			'old_plugins'      => 'warn',
+			'file_permissions' => 'warn',
+			'outgoing'         => 'warn',
+			'ssl_expiry'       => 'warn',
+		);
+		foreach ( $alerts as $id => $bad ) {
+			if ( ! isset( $this->features[ $id ] ) ) {
+				continue;
+			}
+			$feature = $this->features[ $id ];
+			$on      = $this->settings->is_enabled( $id );
+			$found   = $on ? array_values( array_filter( array_map( 'wp_strip_all_tags', (array) $feature->warnings() ) ) ) : array();
+			$line    = $found ? self::short( $found[0] ) : '';
+			if ( 'outgoing' === $id && $on ) {
+				$hosts = array_filter(
+					array_keys( Features\Outgoing::stored() ),
+					static function ( $host ) {
+						return ! Features\Outgoing::is_wordpress_org( $host );
+					}
+				);
+				/* translators: %d: number of outside servers. */
+				$line  = sprintf( _n( '%d server outside WordPress.org', '%d servers outside WordPress.org', count( $hosts ), 'helloadmin-guard' ), count( $hosts ) );
+				$found = array();
+			}
+			$out[ $id ] = array(
+				'name'  => $feature->title(),
+				'group' => $groups[ Score::group_of( $id ) ][0],
+				'state' => ! $on ? 'off' : ( $found ? $bad : 'ok' ),
+				'line'  => ! $on ? self::short( wp_strip_all_tags( $feature->what() ) ) : ( '' !== $line ? $line : __( 'Nothing found', 'helloadmin-guard' ) ),
+				'link'  => 'outgoing' === $id ? Admin_Page::url( 'outgoing' ) : ( 'checksums' === $id ? Admin_Page::url( 'checksums' ) : Admin_Page::url( 'info' ) . '#hag-' . str_replace( '_', '-', $id ) . '-card' ),
+			);
+		}
+
+		$failed = (array) get_option( self::FAILED, array() );
+		$week   = 0;
+		foreach ( $failed as $day => $count ) {
+			$week += strtotime( $day ) >= strtotime( '-7 days' ) ? (int) $count : 0;
+		}
+		$on_login       = $this->settings->is_enabled( 'limit_login' );
+		$out['attacks'] = array(
+			'name'  => __( 'Login attacks', 'helloadmin-guard' ),
+			'group' => $groups['login'][0],
+			'state' => ! $on_login ? 'off' : ( get_option( Features\Limit_Login::ALL_LOCK_OPTION ) ? 'warn' : 'ok' ),
+			/* translators: %d: failed logins in the last 7 days. */
+			'line'  => sprintf( _n( '%d failed login in 7 days', '%d failed logins in 7 days', $week, 'helloadmin-guard' ), $week ),
+			'link'  => Admin_Page::url( 'info' ) . '#hag-limit-login-card',
+		);
+
+		$php     = Tips::check( 'php' );
+		$updates = get_site_transient( 'update_plugins' );
+		$waiting = is_object( $updates ) && ! empty( $updates->response ) ? count( (array) $updates->response ) : 0;
+		$parts   = array();
+		if ( $php ) {
+			$parts[] = $php['line'];
+		}
+		/* translators: %d: plugin updates waiting. */
+		$parts[]          = $waiting ? sprintf( _n( '%d plugin update waiting', '%d plugin updates waiting', $waiting, 'helloadmin-guard' ), $waiting ) : __( 'no updates waiting', 'helloadmin-guard' );
+		$out['deadlines'] = array(
+			'name'  => __( 'Deadlines: PHP and updates', 'helloadmin-guard' ),
+			'group' => $groups['code'][0],
+			'state' => ( $php && ! $php['done'] ) ? 'alert' : ( $waiting ? 'warn' : 'ok' ),
+			'line'  => implode( ' · ', $parts ),
+			'link'  => Admin_Page::url( 'tips' ) . '#hag-tip-php',
+		);
+		return $out;
+	}
+
+	/**
+	 * Stores today's worst state of each monitor.
+	 *
+	 * @param array<string, array<string, string>>|null $monitors Monitors, computed when null.
+	 * @return array<string, array<string, string>> History.
+	 */
+	public function record( $monitors = null ) {
+		$monitors = null === $monitors ? $this->monitors() : $monitors;
+		$day      = gmdate( 'Y-m-d' );
+		$history  = (array) get_option( self::HISTORY, array() );
+		$today    = isset( $history[ $day ] ) && is_array( $history[ $day ] ) ? $history[ $day ] : array();
+		$changed  = false;
+		foreach ( $monitors as $id => $m ) {
+			$old = isset( $today[ $id ] ) ? $today[ $id ] : 'off';
+			if ( ! isset( $today[ $id ] ) || self::ORDER[ $m['state'] ] < self::ORDER[ $old ] ) {
+				$today[ $id ] = $m['state'];
+				$changed      = true;
+			}
+		}
+		if ( $changed ) {
+			$history[ $day ] = $today;
+			$history         = self::last_days( $history );
+			update_option( self::HISTORY, $history, false );
+		}
+		return $history;
+	}
+
+	/**
+	 * First sentence, at most about 110 characters.
+	 *
+	 * @param string $text Text.
+	 * @return string
+	 */
+	private static function short( $text ) {
+		$text = trim( preg_replace( '/\s+/', ' ', $text ) );
+		$text = preg_match( '/^(.+?[.!?])(\s|$)/u', $text, $m ) ? $m[1] : $text;
+		return function_exists( 'mb_strimwidth' ) ? mb_strimwidth( $text, 0, 110, '…' ) : $text;
+	}
+
+	/**
+	 * Renders the tab.
+	 *
+	 * @return void
+	 */
+	public function render() {
+		$monitors = $this->monitors();
+		$history  = $this->record( $monitors );
+		uasort(
+			$monitors,
+			static function ( $a, $b ) {
+				return self::ORDER[ $a['state'] ] <=> self::ORDER[ $b['state'] ];
+			}
+		);
+		$count = array_fill_keys( array_keys( self::ORDER ), 0 );
+		foreach ( $monitors as $m ) {
+			++$count[ $m['state'] ];
+		}
+		$colors  = array(
+			'alert' => array( '#ff4e42', '#cc0000', '#ffedeb', 'off' ),
+			'warn'  => array( '#ffa400', '#c33300', '#fff4e0', 'mid' ),
+			'ok'    => array( '#0cce6b', '#018642', '#e6faf0', 'on' ),
+			'off'   => array( '#1a73e8', '#1967d2', '#e8f0fe', 'skip' ),
+		);
+		$labels  = array(
+			'alert' => __( 'Needs action', 'helloadmin-guard' ),
+			'warn'  => __( 'Attention', 'helloadmin-guard' ),
+			'ok'    => __( 'Fine', 'helloadmin-guard' ),
+			'off'   => __( 'Off', 'helloadmin-guard' ),
+		);
+		$running = count( $monitors ) - $count['off'];
+
+		echo '<div class="hag2-card hag2-msum"><div>';
+		/* translators: %d: number of monitors that run. */
+		printf( '<div class="hag2-big">%s</div><p class="hag2-pills">', esc_html( sprintf( _n( '%d monitor running', '%d monitors running', $running, 'helloadmin-guard' ), $running ) ) );
+		foreach ( $count as $state => $n ) {
+			printf( '<span class="hag2-pl" style="background:%1$s;color:%2$s">%3$d %4$s</span>', esc_attr( $colors[ $state ][2] ), esc_attr( $colors[ $state ][1] ), (int) $n, esc_html( mb_strtolower( $labels[ $state ] ) ) );
+		}
+		echo '</p></div>';
+		$view = get_user_meta( get_current_user_id(), self::VIEW_META, true ) === 'tiles' ? 'tiles' : 'list';
+		printf(
+			'<form method="post" action="%1$s" class="hag2-vs"><input type="hidden" name="action" value="helloadmin_guard_monitor_view">%2$s<button name="view" value="list" class="%3$s">☰ %4$s</button><button name="view" value="tiles" class="%5$s">▦ %6$s</button></form>',
+			esc_url( admin_url( 'admin-post.php' ) ),
+			wp_nonce_field( 'helloadmin_guard_monitor_view', '_wpnonce', true, false ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core nonce field markup.
+			'list' === $view ? 'on' : '',
+			esc_html__( 'List', 'helloadmin-guard' ),
+			'tiles' === $view ? 'on' : '',
+			esc_html__( 'Tiles', 'helloadmin-guard' )
+		);
+		echo '</div>';
+
+		$days = array();
+		for ( $i = 29; $i >= 0; $i-- ) {
+			$days[] = gmdate( 'Y-m-d', strtotime( "-{$i} days" ) );
+		}
+		$on  = array_filter(
+			$monitors,
+			static function ( $m ) {
+				return 'off' !== $m['state'];
+			}
+		);
+		$off = array_diff_key( $monitors, $on );
+
+		printf( '<section class="hag2-sec hag2-mon"><header><h3>%1$s</h3><span class="hag2-n">%2$d</span><span class="hag2-hint">%3$s</span></header>', esc_html__( 'All monitors', 'helloadmin-guard' ), count( $on ), esc_html__( 'bars = last 30 days · what needs attention first', 'helloadmin-guard' ) );
+		echo 'tiles' === $view ? '<div class="hag2-tiles">' : '';
+		foreach ( $on as $id => $m ) {
+			$bars = '';
+			foreach ( $days as $day ) {
+				$s     = isset( $history[ $day ][ $id ] ) ? $history[ $day ][ $id ] : '';
+				$bars .= '<i style="background:' . esc_attr( '' === $s || 'off' === $s ? '#e9ecef' : $colors[ $s ][0] ) . '" title="' . esc_attr( $day ) . '"></i>';
+			}
+			$c = $colors[ $m['state'] ];
+			printf(
+				'<a class="%1$s" href="%2$s">%3$s<span class="hag2-tx"><b>%4$s</b><small>%5$s</small></span><span class="hag2-chip">%6$s</span><span class="hag2-hist">%7$s</span><span class="hag2-ms" style="color:%8$s;background:%9$s">%10$s</span></a>',
+				'tiles' === $view ? 'hag2-tile' : 'hag2-row hag2-mrow',
+				esc_url( $m['link'] ),
+				Status_Tab::shape( $c[3] ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+				esc_html( $m['name'] ),
+				esc_html( $m['line'] ),
+				esc_html( $m['group'] ),
+				$bars, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+				esc_attr( $c[1] ),
+				esc_attr( $c[2] ),
+				esc_html( $labels[ $m['state'] ] )
+			);
+		}
+		echo 'tiles' === $view ? '</div>' : '';
+		echo '</section>';
+
+		if ( $off ) {
+			printf( '<section class="hag2-sec"><header>%1$s<h3>%2$s</h3><span class="hag2-n">%3$d</span><span class="hag2-hint">%4$s</span></header>', Status_Tab::shape( 'skip' ), esc_html__( 'Can be turned on', 'helloadmin-guard' ), count( $off ), esc_html__( 'new monitors arrive with plugin updates', 'helloadmin-guard' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+			foreach ( $off as $id => $m ) {
+				printf(
+					'<a class="hag2-row hag2-mrow" href="%1$s"><span class="hag2-tx"><b>%2$s</b><small>%3$s</small></span><span class="hag2-chip">%4$s</span><span class="button">%5$s</span></a>',
+					esc_url( $m['link'] ),
+					esc_html( $m['name'] ),
+					esc_html( $m['line'] ),
+					esc_html( $m['group'] ),
+					esc_html__( 'Turn on', 'helloadmin-guard' )
+				);
+			}
+			echo '</section>';
+		}
+	}
+}

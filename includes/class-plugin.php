@@ -111,6 +111,9 @@ final class Plugin {
 			}
 		);
 
+		// Monitoring history: failed logins counted on the front too, the daily run fills quiet days.
+		Monitor::register();
+
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			\WP_CLI::add_command( 'helloadmin-guard', new Cli( $this->features ) );
 		}

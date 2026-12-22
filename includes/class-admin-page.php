@@ -674,12 +674,13 @@ class Admin_Page {
 		if ( $this->settings->is_enabled( 'checksums' ) && isset( $this->features['checksums'] ) ) {
 			$subs['checksums'] = __( 'File check', 'helloadmin-guard' );
 		}
-		if ( ! $subs ) {
-			echo '<div class="hag2-card"><p>' . esc_html__( 'Turn on "Show which outside servers the site contacts" or "Check WordPress and plugin files after updates" on the Info tab: their results show here.', 'helloadmin-guard' ) . '</p></div>';
+		if ( 'monitoring' === $tab || ! $subs ) {
+			( new Monitor( $this->settings, $this->features ) )->render();
 			return;
 		}
 		$tab = isset( $subs[ $tab ] ) ? $tab : (string) array_key_first( $subs );
 		echo '<nav class="nav-tab-wrapper hag2-sub">';
+		printf( '<a href="%s" class="nav-tab">%s</a>', esc_url( self::url( 'monitoring' ) ), esc_html__( 'All monitors', 'helloadmin-guard' ) );
 		foreach ( $subs as $slug => $label ) {
 			printf( '<a href="%s" class="nav-tab%s">%s</a>', esc_url( self::url( $slug ) ), $slug === $tab ? ' nav-tab-active' : '', esc_html( $label ) );
 		}

@@ -26,6 +26,7 @@ function helloadmin_guard_uninstall_site() {
 	wp_clear_scheduled_hook( 'helloadmin_guard_check_mu_plugins' );
 	wp_clear_scheduled_hook( 'helloadmin_guard_checksums' );
 	wp_clear_scheduled_hook( 'helloadmin_guard_check_ssl' );
+	wp_clear_scheduled_hook( 'helloadmin_guard_history' );
 	$like = array();
 	foreach ( array( 'helloadmin_guard_', '_transient_helloadmin_guard_', '_transient_timeout_helloadmin_guard_', '_transient_hag_login_', '_transient_timeout_hag_login_' ) as $prefix ) {
 		$like[] = $wpdb->esc_like( $prefix ) . '%';

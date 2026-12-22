@@ -789,3 +789,26 @@
 .hag2 .hag2-foot{display:flex;gap:22px;flex-wrap:wrap}
 .hag2 .hag2-foot a{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 @media (max-width:960px){.hag2 .hag2-principles{grid-template-columns:1fr}.hag2 .hag2-help{flex-direction:column;align-items:flex-start}}
+
+/* ---- Monitoring tab (1.0) ---- */
+.hag2 .hag2-msum{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hag2 .hag2-big{font-size:22px;font-weight:600;margin-bottom:6px}
+.hag2 .hag2-vs{display:flex;margin:0}
+.hag2 .hag2-vs button{padding:3px 10px;border:1px solid #c3c4c7;background:#fff;color:#50575e;margin-left:-1px;cursor:pointer}
+.hag2 .hag2-vs button:first-of-type{border-radius:4px 0 0 4px}.hag2 .hag2-vs button:last-of-type{border-radius:0 4px 4px 0}
+.hag2 .hag2-vs button.on{background:#1a73e8;border-color:#1a73e8;color:#fff;position:relative}
+.hag2 .hag2-sec>header{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid #dcdcde}
+.hag2 .hag2-hint{margin-left:auto;color:#6c757d;font-size:12px}
+.hag2 .hag2-mrow{color:inherit;text-decoration:none}
+.hag2 .hag2-mrow:hover{background:#f0f6fc!important}
+.hag2 .hag2-hist{display:flex;gap:2px;flex:none}
+.hag2 .hag2-hist i{display:block;width:3px;height:20px;border-radius:1px}
+.hag2 .hag2-ms{width:120px;text-align:center;border-radius:12px;padding:2px 0;font-weight:600;font-size:12px;flex:none}
+.hag2 .hag2-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:14px}
+.hag2 .hag2-tile{border:1px solid #e3e5e8;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;color:inherit;text-decoration:none}
+.hag2 .hag2-tile:hover{border-color:#1a73e8}
+.hag2 .hag2-tile .hag2-tx{min-width:0}
+.hag2 .hag2-tile .hag2-ms{align-self:flex-start;width:auto;padding:1px 10px}
+.hag2 .hag2-tile .hag2-hist i{width:4px;height:16px}
+@media (max-width:1200px){.hag2 .hag2-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hag2 .hag2-tile .hag2-chip{align-self:flex-start}
