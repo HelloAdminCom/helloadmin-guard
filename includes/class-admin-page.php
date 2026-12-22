@@ -519,7 +519,7 @@ class Admin_Page {
 				continue;
 			}
 			$active = $slug === $nav;
-			$color  = '#50575e';
+			$color  = 'emergency' === $slug ? '#d63638' : '#50575e';
 			if ( 'status' === $slug ) {
 				$band  = Score::band( ( new Score( $this->status, $this->features ) )->total() );
 				$color = Status_Tab::COLORS[ $band ][0];
@@ -529,7 +529,7 @@ class Admin_Page {
 				esc_url( self::url( $slug ) ),
 				$active ? 'hag2-act' : '',
 				$active ? ' aria-current="page"' : '',
-				Icons::svg( $item[1], 18, $active && 'status' !== $slug ? '#1a73e8' : $color ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+				Icons::svg( $item[1], 18, $active && ! in_array( $slug, array( 'status', 'emergency' ), true ) ? '#1a73e8' : $color ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 				esc_html( $item[0] )
 			);
 		}
