@@ -82,6 +82,7 @@ class Status_Tab {
 	 */
 	public function register() {
 		add_action( 'admin_post_' . self::ACTION, array( $this, 'toggle' ) );
+		add_action( 'admin_post_helloadmin_guard_status_view', array( __CLASS__, 'switch_view' ) );
 	}
 
 	/**
@@ -134,6 +135,99 @@ class Status_Tab {
 	}
 
 	/**
+	 * Saves the Modern / Classic choice of the user.
+	 *
+	 * @return void
+	 */
+	public static function switch_view() {
+		check_admin_referer( 'helloadmin_guard_status_view' );
+		update_user_meta( get_current_user_id(), 'helloadmin_guard_status_view', isset( $_POST['view'] ) && 'classic' === $_POST['view'] ? 'classic' : 'modern' );
+		wp_safe_redirect( Admin_Page::url( 'status' ) );
+		exit;
+	}
+
+	/**
+	 * Modern / Classic switch.
+	 *
+	 * @param string $view Current view.
+	 * @return void
+	 */
+	private static function view_switch( $view ) {
+		printf(
+			'<form method="post" action="%1$s" class="hag2-vs hag2-sv"><input type="hidden" name="action" value="helloadmin_guard_status_view">%2$s<button name="view" value="modern" class="%3$s">%4$s</button><button name="view" value="classic" class="%5$s">%6$s</button></form>',
+			esc_url( admin_url( 'admin-post.php' ) ),
+			wp_nonce_field( 'helloadmin_guard_status_view', '_wpnonce', true, false ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core nonce field markup.
+			'modern' === $view ? 'on' : '',
+			esc_html__( 'Modern', 'helloadmin-guard' ),
+			'classic' === $view ? 'on' : '',
+			esc_html__( 'Classic', 'helloadmin-guard' )
+		);
+	}
+
+	/**
+	 * Classic view: no rings, ranks or quotes; a table of every setting by group.
+	 *
+	 * @param Score $score Score.
+	 * @param int   $total Total score.
+	 * @return void
+	 */
+	private function render_classic( Score $score, $total ) {
+		$groups = Score::groups();
+		printf(
+			'<div class="hag2-card hag2-classic-sum"><b>%1$s</b> <span style="color:%2$s;font-weight:700">%3$d / 100</span>%4$s</div>',
+			esc_html__( 'Site security', 'helloadmin-guard' ),
+			esc_attr( self::COLORS[ Score::band( $total ) ][1] ),
+			(int) $total,
+			self::view_switch_html( 'classic' ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.
+		);
+		Notify::render_failed();
+		echo '<div class="hag2-classic-wrap">';
+		$manual = array(
+			'two-factor' => 'login',
+			'php'        => 'code',
+		);
+		foreach ( $groups as $key => $group ) {
+			$ids = array_filter(
+				$score->ids( $key ),
+				static function ( $id ) use ( $key ) {
+					return Score::group_of( $id ) === $key;
+				}
+			);
+			if ( ! $ids ) {
+				continue;
+			}
+			printf(
+				'<details class="hag2-sec" open><summary><h3>%1$s</h3><span class="hag2-sub-t">%2$s</span><span class="hag2-cnt">%3$s</span></summary>',
+				esc_html( $group[0] ),
+				esc_html( $group[1] ),
+				$score->counted( $key ) ? (int) $score->of_group( $key ) . ' / 100' : '–'
+			);
+			foreach ( $ids as $id ) {
+				$this->render_row( $id );
+			}
+			foreach ( $manual as $tip => $in ) {
+				if ( $in === $key ) {
+					$this->render_manual( $tip );
+				}
+			}
+			echo '</details>';
+		}
+		echo '</div>';
+	}
+
+	/**
+	 * Switch as a string.
+	 *
+	 * @param string $view Current view.
+	 * @return string
+	 */
+	private static function view_switch_html( $view ) {
+		ob_start();
+		self::view_switch( $view );
+		return (string) ob_get_clean();
+	}
+
+	/**
 	 * Renders the tab.
 	 *
 	 * @return void
@@ -142,7 +236,12 @@ class Status_Tab {
 		$score = new Score( $this->status, $this->features );
 		$total = $score->total();
 		$band  = Score::band( $total );
+		if ( 'classic' === get_user_meta( get_current_user_id(), 'helloadmin_guard_status_view', true ) ) {
+			$this->render_classic( $score, $total );
+			return;
+		}
 		Achievements::render_toast( Achievements::check( $this->settings, $this->features, $score, $this->status ) );
+		self::view_switch( 'modern' );
 
 		echo '<div class="hag2-card hag2-score">';
 		echo '<div class="hag2-rings">';

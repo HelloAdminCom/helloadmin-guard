@@ -116,8 +116,18 @@ class Tips {
 				$user->user_email,
 				/* translators: %s: site name. */
 				sprintf( __( '[%s] Please turn on two-factor login', 'helloadmin-guard' ), wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ) ),
-				/* translators: 1: user name, 2: site address, 3: profile page address. */
-				sprintf( __( "Hello %1\$s,\n\nyou are an administrator of %2\$s. Please turn on two-factor login for your account: a stolen password alone will not let anyone in.\n\nYour profile: %3\$s\n\nThis e-mail was sent from the HelloAdmin Guard plugin by another administrator of the site.", 'helloadmin-guard' ), $user->display_name, home_url( '/' ), admin_url( 'profile.php' ) )
+				implode(
+					"\n\n",
+					array(
+						/* translators: %s: user name. */
+						sprintf( __( 'Hello %s,', 'helloadmin-guard' ), $user->display_name ),
+						/* translators: %s: site address. */
+						sprintf( __( 'you are an administrator of %s. Please turn on two-factor login for your account: a stolen password alone will not let anyone in.', 'helloadmin-guard' ), home_url( '/' ) ),
+						/* translators: %s: profile page address. */
+						sprintf( __( 'Your profile: %s', 'helloadmin-guard' ), admin_url( 'profile.php' ) ),
+						__( 'This e-mail was sent from the HelloAdmin Guard plugin by another administrator of the site.', 'helloadmin-guard' ),
+					)
+				)
 			);
 		}
 		wp_safe_redirect( Admin_Page::url( 'tips', array( 'reminded' => $sent ? 1 : 0 ) ) . '#hag-tip-two-factor' );

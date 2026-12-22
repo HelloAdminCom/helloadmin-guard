@@ -65,7 +65,7 @@ msgstr "Власними руками"
 msgid "All tips done except \"not for me\""
 msgstr "Усі поради зроблено, крім «не для мене»"
 
-#: includes/class-achievements.php:49 includes/class-status-tab.php:430
+#: includes/class-achievements.php:49 includes/class-status-tab.php:539
 msgid "Citadel"
 msgstr "Цитадель"
 
@@ -103,7 +103,7 @@ msgid "Achievements"
 msgstr "Досягнення"
 
 #. translators: 1: earned, 2: all achievements.
-#: includes/class-achievements.php:151 includes/class-emergency.php:211 includes/class-tips.php:350
+#: includes/class-achievements.php:151 includes/class-emergency.php:211 includes/class-tips.php:394
 msgid "%1$d of %2$d"
 msgstr "%1$d з %2$d"
 
@@ -220,7 +220,7 @@ msgstr "Усі групи"
 msgid "All"
 msgstr "Усі"
 
-#: includes/class-admin-page.php:610 includes/class-status-tab.php:212
+#: includes/class-admin-page.php:610 includes/class-status-tab.php:321
 msgid "Not protected"
 msgstr "Не захищено"
 
@@ -257,7 +257,7 @@ msgstr "Вихідні запити"
 msgid "File check"
 msgstr "Перевірка файлів"
 
-#: includes/class-admin-page.php:699 includes/class-monitor.php:422
+#: includes/class-admin-page.php:699 includes/class-monitor.php:527
 msgid "All monitors"
 msgstr "Усі спостереження"
 
@@ -325,7 +325,7 @@ msgstr "середній ризик"
 msgid "low risk"
 msgstr "низький ризик"
 
-#: includes/class-admin-page.php:1210 includes/class-status-tab.php:215
+#: includes/class-admin-page.php:1210 includes/class-status-tab.php:324
 msgid "Closed by this plugin"
 msgstr "Закрито цим плагіном"
 
@@ -556,7 +556,7 @@ msgstr "Увімкнути вхід"
 msgid "Turn off login"
 msgstr "Вимкнути вхід"
 
-#: includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:293 includes/class-monitor.php:143 includes/class-notify.php:248 includes/class-notify.php:285 includes/class-pause.php:395 includes/class-status-tab.php:94 includes/class-tips.php:78 includes/class-transfer.php:293 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:267 includes/features/class-checksums.php:345 includes/features/class-outgoing.php:753 includes/features/class-rest-for-users.php:1056 includes/features/class-risky-logins.php:417 includes/features/class-risky-logins.php:440
+#: includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:293 includes/class-monitor.php:248 includes/class-notify.php:248 includes/class-notify.php:285 includes/class-pause.php:395 includes/class-status-tab.php:95 includes/class-tips.php:79 includes/class-tips.php:108 includes/class-transfer.php:293 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:267 includes/features/class-checksums.php:345 includes/features/class-outgoing.php:753 includes/features/class-rest-for-users.php:1056 includes/features/class-risky-logins.php:417 includes/features/class-risky-logins.php:440
 msgid "Sorry, you are not allowed to do this."
 msgstr "Вибачте, вам не можна це робити."
 
@@ -793,7 +793,7 @@ msgstr "Потрібна допомога?"
 msgid "Cleanup, finding the hole and protection after a hack."
 msgstr "Чищення, пошук діри і захист після зламу."
 
-#: includes/class-emergency.php:283 includes/class-tips.php:426
+#: includes/class-emergency.php:283 includes/class-tips.php:470
 msgid "✓ Done"
 msgstr "✓ Зроблено"
 
@@ -809,7 +809,7 @@ msgstr "Завершує всі сеанси всіх користувачів, 
 msgid "Even stronger: new secret keys in wp-config.php. Old login cookies stop working, even if the attacker read wp-config.php."
 msgstr "Ще надійніше – нові секретні ключі у wp-config.php: старі cookie входу перестануть працювати, навіть якщо зловмисник читав wp-config.php."
 
-#: includes/class-emergency.php:313 includes/class-status-tab.php:359
+#: includes/class-emergency.php:313 includes/class-status-tab.php:468
 msgid "How to →"
 msgstr "Як зробити →"
 
@@ -892,8 +892,20 @@ msgstr "Цей лист надіслано плагіном HelloAdmin Guard. Щ
 msgid "Turn this setting off and save the changes: the plugin puts everything back by itself. If the site suddenly stopped opening, go to your hosting account (through the file manager or FTP), open the .htaccess file and delete the block of code between the lines # BEGIN HelloAdmin Guard and # END HelloAdmin Guard."
 msgstr "Вимкніть це налаштування і збережіть зміни: плагін сам усе поверне. Якщо сайт раптом перестав відкриватися, зайдіть на хостинг (через файловий менеджер або FTP), відкрийте файл .htaccess і видаліть блок коду між рядками # BEGIN HelloAdmin Guard та # END HelloAdmin Guard."
 
+#: includes/class-monitor.php:170
+msgid "Unpin"
+msgstr "Відкріпити"
+
+#: includes/class-monitor.php:170
+msgid "Pin: keep the panel open"
+msgstr "Закріпити: панель завжди відкрита"
+
+#: includes/class-monitor.php:199
+msgid "Open →"
+msgstr "Відкрити →"
+
 #. translators: %d: number of outside servers.
-#: includes/class-monitor.php:202
+#: includes/class-monitor.php:307
 #, php-format
 msgid "%d server outside WordPress.org"
 msgid_plural "%d servers outside WordPress.org"
@@ -901,16 +913,16 @@ msgstr[0] "%d сервер поза WordPress.org"
 msgstr[1] "%d сервери поза WordPress.org"
 msgstr[2] "%d серверів поза WordPress.org"
 
-#: includes/class-monitor.php:210
+#: includes/class-monitor.php:315
 msgid "Nothing found"
 msgstr "Нічого не знайдено"
 
-#: includes/class-monitor.php:223
+#: includes/class-monitor.php:328
 msgid "Login attacks"
 msgstr "Атаки на вхід"
 
 #. translators: %d: failed logins in the last 7 days.
-#: includes/class-monitor.php:227
+#: includes/class-monitor.php:332
 #, php-format
 msgid "%d failed login in 7 days"
 msgid_plural "%d failed logins in 7 days"
@@ -919,12 +931,12 @@ msgstr[1] "%d невдалі входи за 7 днів"
 msgstr[2] "%d невдалих входів за 7 днів"
 
 #. translators: %d: plugin updates waiting.
-#: includes/class-monitor.php:239
+#: includes/class-monitor.php:344
 msgid "no updates waiting"
 msgstr "оновлень немає"
 
 #. translators: %d: plugin updates waiting.
-#: includes/class-monitor.php:239 includes/class-tips.php:130
+#: includes/class-monitor.php:344 includes/class-tips.php:167
 #, php-format
 msgid "%d plugin update waiting"
 msgid_plural "%d plugin updates waiting"
@@ -932,40 +944,40 @@ msgstr[0] "чекає %d оновлення плагіна"
 msgstr[1] "чекають %d оновлення плагінів"
 msgstr[2] "чекають %d оновлень плагінів"
 
-#: includes/class-monitor.php:242
+#: includes/class-monitor.php:347
 msgid "Deadlines: PHP and updates"
 msgstr "Терміни: PHP і оновлення"
 
 #. translators: %s: time of day.
-#: includes/class-monitor.php:292
+#: includes/class-monitor.php:397
 #, php-format
 msgid "today %s"
 msgstr "сьогодні %s"
 
 #. translators: %s: time of day.
-#: includes/class-monitor.php:296
+#: includes/class-monitor.php:401
 #, php-format
 msgid "yesterday %s"
 msgstr "вчора %s"
 
-#: includes/class-monitor.php:371
+#: includes/class-monitor.php:476
 msgid "Needs action"
 msgstr "Потрібна дія"
 
-#: includes/class-monitor.php:372
+#: includes/class-monitor.php:477
 msgid "Attention"
 msgstr "Зверніть увагу"
 
-#: includes/class-monitor.php:373
+#: includes/class-monitor.php:478
 msgid "Fine"
 msgstr "Гаразд"
 
-#: includes/class-monitor.php:374
+#: includes/class-monitor.php:479
 msgid "Off"
 msgstr "Вимкнено"
 
 #. translators: %d: number of monitors that run.
-#: includes/class-monitor.php:380
+#: includes/class-monitor.php:485
 #, php-format
 msgid "%d monitor running"
 msgid_plural "%d monitors running"
@@ -973,41 +985,41 @@ msgstr[0] "%d спостереження працює"
 msgstr[1] "%d спостереження працюють"
 msgstr[2] "%d спостережень працюють"
 
-#: includes/class-monitor.php:391
+#: includes/class-monitor.php:496
 msgid "List"
 msgstr "Список"
 
-#: includes/class-monitor.php:393
+#: includes/class-monitor.php:498
 msgid "Tiles"
 msgstr "Плитка"
 
 #. translators: 1: monitors running, 2: all monitors.
-#: includes/class-monitor.php:404
+#: includes/class-monitor.php:509
 msgid "%1$d of %2$d monitors running."
 msgstr "Працює спостережень: %1$d з %2$d."
 
 #. translators: 1: monitors running, 2: all monitors.
-#: includes/class-monitor.php:405
+#: includes/class-monitor.php:510
 msgid "Turn the others on: they only watch and e-mail, nothing on the site changes."
 msgstr "Увімкніть решту: вони лише стежать і пишуть на пошту, на сайті нічого не змінюється."
 
-#: includes/class-monitor.php:406
+#: includes/class-monitor.php:511
 msgid "Turn all on"
 msgstr "Увімкнути всі"
 
-#: includes/class-monitor.php:422
+#: includes/class-monitor.php:527
 msgid "bars = last 30 days · what needs attention first"
 msgstr "смужки – останні 30 днів · спершу те, що потребує уваги"
 
-#: includes/class-monitor.php:450
+#: includes/class-monitor.php:556
 msgid "Can be turned on"
 msgstr "Можна увімкнути"
 
-#: includes/class-monitor.php:450
+#: includes/class-monitor.php:556
 msgid "new monitors arrive with plugin updates"
 msgstr "нові спостереження з’являються з оновленнями плагіна"
 
-#: includes/class-monitor.php:458
+#: includes/class-monitor.php:564
 msgid "Turn on"
 msgstr "Увімкнути"
 
@@ -1144,7 +1156,7 @@ msgstr "надсилати"
 msgid "day %d"
 msgstr "%d-го числа"
 
-#: includes/class-notify.php:387 includes/class-tips.php:185
+#: includes/class-notify.php:387 includes/class-tips.php:222
 msgid "System cron: working"
 msgstr "Системний cron: працює"
 
@@ -1522,223 +1534,236 @@ msgstr[2] "HelloAdmin Guard: відкрито %d прогалин"
 msgid "Some things bots look for are still open on this site. Every switch on the settings page explains what it closes, what may break and how to undo it."
 msgstr "Частина того, що шукають боти, на цьому сайті досі відкрита. Кожен перемикач на сторінці налаштувань пояснює, що він закриває, що може зламатися і як усе повернути."
 
-#: includes/class-status-tab.php:162
+#: includes/class-status-tab.php:161
+msgid "Modern"
+msgstr "Сучасний"
+
+#: includes/class-status-tab.php:163
+msgid "Classic"
+msgstr "Класичний"
+
+#: includes/class-status-tab.php:178 includes/class-status-tab.php:261
 msgid "Site security"
 msgstr "Захищеність сайту"
 
-#: includes/class-status-tab.php:174
+#: includes/class-status-tab.php:273
 msgid "Nothing to boast about yet?"
 msgstr "А чим хвалитимемося?"
 
-#: includes/class-status-tab.php:174
+#: includes/class-status-tab.php:273
 msgid "A picture with the score and the rank, without the site address"
 msgstr "Картинка з оцінкою і рангом, без адреси сайту"
 
-#: includes/class-status-tab.php:175
+#: includes/class-status-tab.php:274
 msgid "Share the result"
 msgstr "Поділитися результатом"
 
-#: includes/class-status-tab.php:177
+#. translators: 1: score, 2: rank name.
+#: includes/class-status-tab.php:278
+msgid "My WordPress site security score: %1$d/100, %2$s. Checked with HelloAdmin Guard."
+msgstr "Оцінка захищеності мого сайту на WordPress: %1$d/100, %2$s. Перевірено HelloAdmin Guard."
+
+#: includes/class-status-tab.php:286
 msgid "Important settings weigh more. \"Skipped by you\" and \"done by hand\" do not count in the score."
 msgstr "Важливі пункти важать більше. «Пропущено вами» та «вручну» в оцінку не входять."
 
-#: includes/class-status-tab.php:180
+#: includes/class-status-tab.php:289
 msgid "100 – all basic attack vectors are closed. But do not relax."
 msgstr "100 – усі базові вектори атак закрито. Але розслаблятися не варто."
 
-#: includes/class-status-tab.php:213
+#: includes/class-status-tab.php:322
 msgid "Done by hand"
 msgstr "Робиться вручну"
 
-#: includes/class-status-tab.php:214
+#: includes/class-status-tab.php:323
 msgid "Skipped or closed by another"
 msgstr "Пропущено або закрито іншим"
 
-#: includes/class-status-tab.php:256
+#: includes/class-status-tab.php:365
 msgid "Closed by another"
 msgstr "Закрито іншим"
 
-#: includes/class-status-tab.php:258
+#: includes/class-status-tab.php:367
 msgid "Skipped by you"
 msgstr "Пропущено вами"
 
-#: includes/class-status-tab.php:260
+#: includes/class-status-tab.php:369
 msgid "Alert off"
 msgstr "Сповіщення вимкнено"
 
-#: includes/class-status-tab.php:262
+#: includes/class-status-tab.php:371
 msgid "On, but the gap is still open"
 msgstr "Увімкнено, але діра все ще відкрита"
 
-#: includes/class-status-tab.php:296
+#: includes/class-status-tab.php:405
 msgid "Settings and details"
 msgstr "Налаштування й подробиці"
 
-#: includes/class-status-tab.php:323
+#: includes/class-status-tab.php:432
 msgid "Turned on."
 msgstr "Увімкнено."
 
-#: includes/class-status-tab.php:323
+#: includes/class-status-tab.php:432
 msgid "Turned off."
 msgstr "Вимкнено."
 
-#: includes/class-status-tab.php:330 includes/class-tips.php:430
+#: includes/class-status-tab.php:439 includes/class-tips.php:474
 msgid "Undo"
 msgstr "Скасувати"
 
-#: includes/class-status-tab.php:331
+#: includes/class-status-tab.php:440
 msgid "Close"
 msgstr "Закрити"
 
-#: includes/class-status-tab.php:343
+#: includes/class-status-tab.php:452
 msgid "Two-factor login for every admin"
 msgstr "Двофакторний вхід для кожного адміна"
 
-#: includes/class-status-tab.php:343
+#: includes/class-status-tab.php:452
 msgid "This plugin does not do it, it is a separate step"
 msgstr "Плагін цього не робить, потрібен окремий крок"
 
-#: includes/class-status-tab.php:344 includes/class-tips.php:555
+#: includes/class-status-tab.php:453 includes/class-tips.php:610
 msgid "A PHP version that still gets security fixes"
 msgstr "Версія PHP, яка ще отримує виправлення безпеки"
 
-#: includes/class-status-tab.php:344
+#: includes/class-status-tab.php:453
 msgid "Changed in the hosting panel"
 msgstr "Змінюється в панелі хостингу"
 
-#: includes/class-status-tab.php:371
+#: includes/class-status-tab.php:480
 msgid "Password guessing stops after a few failures"
 msgstr "Підбір паролів зупиняється після кількох помилок"
 
-#: includes/class-status-tab.php:372
+#: includes/class-status-tab.php:481
 msgid "The user name admin no longer works for login"
 msgstr "Логін admin більше не підходить для входу"
 
-#: includes/class-status-tab.php:373
+#: includes/class-status-tab.php:482
 msgid "Bots do not find /wp-login.php"
 msgstr "Боти не знаходять /wp-login.php"
 
-#: includes/class-status-tab.php:374
+#: includes/class-status-tab.php:483
 msgid "Names are not shown via /?author=1 and REST"
 msgstr "Імена не видно через /?author=1 і REST"
 
-#: includes/class-status-tab.php:375
+#: includes/class-status-tab.php:484
 msgid "An e-mail when a new admin appears"
 msgstr "Лист, якщо з’явився новий адмін"
 
-#: includes/class-status-tab.php:376
+#: includes/class-status-tab.php:485
 msgid "Old login for apps, a favourite target of guessing"
 msgstr "Старий вхід для застосунків, улюблена ціль підбору"
 
-#: includes/class-status-tab.php:377
+#: includes/class-status-tab.php:486
 msgid "Second passwords people often forget"
 msgstr "Другі паролі, про які часто забувають"
 
-#: includes/class-status-tab.php:378
+#: includes/class-status-tab.php:487
 msgid "Strangers do not see the list of all site routes"
 msgstr "Список усіх маршрутів сайту не видно чужим"
 
-#: includes/class-status-tab.php:379
+#: includes/class-status-tab.php:488
 msgid "Guests get only what the site needs"
 msgstr "Гості отримують лише те, що потрібно сайту"
 
-#: includes/class-status-tab.php:380
+#: includes/class-status-tab.php:489
 msgid "Passwords and source code cannot be downloaded"
 msgstr "Паролі й вихідний код не завантажити"
 
-#: includes/class-status-tab.php:381
+#: includes/class-status-tab.php:490
 msgid "Archives and .sql are not served by link"
 msgstr "Архіви та .sql не віддаються за посиланням"
 
-#: includes/class-status-tab.php:382
+#: includes/class-status-tab.php:491
 msgid "Folders /old/, /backup/, /test/ are closed"
 msgstr "Теки /old/, /backup/, /test/ закрито"
 
-#: includes/class-status-tab.php:383
+#: includes/class-status-tab.php:492
 msgid "debug.log and phpinfo are not visible"
 msgstr "debug.log і phpinfo не видно"
 
-#: includes/class-status-tab.php:384
+#: includes/class-status-tab.php:493
 msgid "No file list instead of a page"
 msgstr "Немає списку файлів замість сторінки"
 
-#: includes/class-status-tab.php:385
+#: includes/class-status-tab.php:494
 msgid "composer.json, package.json and the like"
 msgstr "composer.json, package.json тощо"
 
-#: includes/class-status-tab.php:386
+#: includes/class-status-tab.php:495
 msgid "wp-includes and service files"
 msgstr "wp-includes і службові файли"
 
-#: includes/class-status-tab.php:387
+#: includes/class-status-tab.php:496
 msgid "A hacked admin cannot add code from the admin area"
 msgstr "Зламаний адмін не впише код з адмінки"
 
-#: includes/class-status-tab.php:388
+#: includes/class-status-tab.php:497
 msgid "An uploaded virus will not run"
 msgstr "Завантажений вірус не запуститься"
 
-#: includes/class-status-tab.php:389
+#: includes/class-status-tab.php:498
 msgid "Old code cannot be called directly"
 msgstr "Старий код не викликати напряму"
 
-#: includes/class-status-tab.php:390
+#: includes/class-status-tab.php:499
 msgid "Compared with the originals on WordPress.org"
 msgstr "Порівняння з оригіналами на WordPress.org"
 
-#: includes/class-status-tab.php:391
+#: includes/class-status-tab.php:500
 msgid "Quiet changes do not go unnoticed"
 msgstr "Тихі зміни не пройдуть непомітно"
 
-#: includes/class-status-tab.php:392
+#: includes/class-status-tab.php:501
 msgid "Plugins nobody fixes any more"
 msgstr "Плагіни, які більше не виправляють"
 
-#: includes/class-status-tab.php:393
+#: includes/class-status-tab.php:502
 msgid "777 and a readable wp-config.php"
 msgstr "777 і відкритий wp-config.php"
 
-#: includes/class-status-tab.php:394
+#: includes/class-status-tab.php:503
 msgid "The version is not in the page code"
 msgstr "Версію не видно в коді сторінок"
 
-#: includes/class-status-tab.php:395
+#: includes/class-status-tab.php:504
 msgid "readme.html, license.txt and the like"
 msgstr "readme.html, license.txt тощо"
 
-#: includes/class-status-tab.php:396
+#: includes/class-status-tab.php:505
 msgid "Every page only over the secure address"
 msgstr "Усі сторінки лише за захищеною адресою"
 
-#: includes/class-status-tab.php:397
+#: includes/class-status-tab.php:506
 msgid "The browser itself will not use http://"
 msgstr "Браузер сам не піде по http://"
 
-#: includes/class-status-tab.php:398
+#: includes/class-status-tab.php:507
 msgid "No embedding in other sites, and more"
 msgstr "Заборона вбудовування в чужі сайти тощо"
 
-#: includes/class-status-tab.php:399
+#: includes/class-status-tab.php:508
 msgid "An e-mail before the certificate expires"
 msgstr "Лист до закінчення сертифіката"
 
-#: includes/class-status-tab.php:400
+#: includes/class-status-tab.php:509
 msgid "Old debugging requests"
 msgstr "Старі налагоджувальні запити"
 
-#: includes/class-status-tab.php:401
+#: includes/class-status-tab.php:510
 msgid "Server list on the Monitoring tab"
 msgstr "Список серверів на вкладці «Моніторинг»"
 
-#: includes/class-status-tab.php:425
+#: includes/class-status-tab.php:534
 msgid "Open door"
 msgstr "Відчинені двері"
 
-#: includes/class-status-tab.php:428
+#: includes/class-status-tab.php:537
 msgid "Under lock"
 msgstr "Під замком"
 
-#: includes/class-status-tab.php:430
+#: includes/class-status-tab.php:539
 msgid "Fortress"
 msgstr "Фортеця"
 
@@ -1754,22 +1779,51 @@ msgstr "Перевірка не відбулася: сервер не відпо
 msgid "The site has not been checked yet."
 msgstr "Сайт ще не перевіряли."
 
-#. translators: 1: admins with two-factor login, 2: all admins.
+#. translators: %s: site name.
 #: includes/class-tips.php:118
+#, php-format
+msgid "[%s] Please turn on two-factor login"
+msgstr "[%s] Увімкніть, будь ласка, двофакторний вхід"
+
+#. translators: %s: user name.
+#: includes/class-tips.php:123
+#, php-format
+msgid "Hello %s,"
+msgstr "Вітаємо, %s!"
+
+#. translators: %s: site address.
+#: includes/class-tips.php:125
+#, php-format
+msgid "you are an administrator of %s. Please turn on two-factor login for your account: a stolen password alone will not let anyone in."
+msgstr "ви адміністратор сайту %s. Увімкніть, будь ласка, двофакторний вхід для свого акаунта: тоді одного вкраденого пароля для входу не вистачить."
+
+#. translators: %s: profile page address.
+#: includes/class-tips.php:127
+#, php-format
+msgid "Your profile: %s"
+msgstr "Ваш профіль: %s"
+
+#. translators: %s: profile page address.
+#: includes/class-tips.php:128
+msgid "This e-mail was sent from the HelloAdmin Guard plugin by another administrator of the site."
+msgstr "Цей лист надіслав інший адміністратор сайту через плагін HelloAdmin Guard."
+
+#. translators: 1: admins with two-factor login, 2: all admins.
+#: includes/class-tips.php:155
 msgid "On for %1$d of %2$d admins"
 msgstr "Увімкнено в %1$d з %2$d адмінів"
 
 #. translators: 1: inactive plugins, 2: inactive themes.
-#: includes/class-tips.php:134
+#: includes/class-tips.php:171
 msgid "%1$d inactive plugins and %2$d inactive themes are still on the server"
 msgstr "неактивних плагінів: %1$d, неактивних тем: %2$d – досі лежать на сервері"
 
-#: includes/class-tips.php:138
+#: includes/class-tips.php:175
 msgid "Everything updated, nothing inactive"
 msgstr "Усе оновлено, зайвого немає"
 
 #. translators: %d: number of administrators.
-#: includes/class-tips.php:152
+#: includes/class-tips.php:189
 #, php-format
 msgid "%d administrator"
 msgid_plural "%d administrators"
@@ -1777,81 +1831,89 @@ msgstr[0] "%d адміністратор"
 msgstr[1] "%d адміністратори"
 msgstr[2] "%d адміністраторів"
 
-#: includes/class-tips.php:158
+#: includes/class-tips.php:195
 msgid "Anyone can register"
 msgstr "Зареєструватися може будь-хто"
 
-#: includes/class-tips.php:158
+#: includes/class-tips.php:195
 msgid "Registration is off"
 msgstr "Реєстрацію вимкнено"
 
-#: includes/class-tips.php:165
+#: includes/class-tips.php:202
 msgid "Cloudflare found"
 msgstr "Знайдено Cloudflare"
 
-#: includes/class-tips.php:165
+#: includes/class-tips.php:202
 msgid "Sucuri found"
 msgstr "Знайдено Sucuri"
 
 #. translators: 1: PHP version, 2: date.
-#: includes/class-tips.php:178
+#: includes/class-tips.php:215
 msgid "PHP %1$s – security fixes until %2$s"
 msgstr "PHP %1$s – виправлення безпеки до %2$s"
 
-#: includes/class-tips.php:185
+#: includes/class-tips.php:222
 msgid "WP-Cron is off, but tasks are late: check the system cron"
 msgstr "WP-Cron вимкнено, але завдання запізнюються: перевірте системний cron"
 
-#: includes/class-tips.php:190
+#: includes/class-tips.php:227
 msgid "WP-Cron runs only when someone visits the site"
 msgstr "WP-Cron спрацьовує лише під час відвідувань сайту"
 
-#: includes/class-tips.php:195
+#: includes/class-tips.php:233
 msgid "DISALLOW_FILE_MODS is set"
 msgstr "DISALLOW_FILE_MODS задано"
 
-#: includes/class-tips.php:195
+#: includes/class-tips.php:233
 msgid "DISALLOW_FILE_MODS is not set"
 msgstr "DISALLOW_FILE_MODS не задано"
 
-#: includes/class-tips.php:201
+#: includes/class-tips.php:239
 msgid "This plugin does it every night"
 msgstr "Це робить цей плагін щоночі"
 
-#: includes/class-tips.php:201
+#: includes/class-tips.php:239
 msgid "Turn on the file check on the Info tab"
 msgstr "Увімкніть перевірку файлів на вкладці «Інфо»"
 
 #. translators: %s: file permissions, like 600.
-#: includes/class-tips.php:212
+#: includes/class-tips.php:250
 #, php-format
 msgid "Permissions %s"
 msgstr "Права %s"
 
-#: includes/class-tips.php:219
+#: includes/class-tips.php:257
 msgid "Some secret keys are missing or default"
 msgstr "Деяких секретних ключів немає або вони стандартні"
 
-#: includes/class-tips.php:225
+#: includes/class-tips.php:263
 msgid "Keys are unique"
 msgstr "Ключі унікальні"
 
 #. translators: %s: database table prefix.
-#: includes/class-tips.php:232
+#: includes/class-tips.php:270
 #, php-format
 msgid "Prefix %s"
 msgstr "Префікс %s"
 
-#: includes/class-tips.php:322
+#: includes/class-tips.php:347
+msgid "Reminder sent."
+msgstr "Нагадування надіслано."
+
+#: includes/class-tips.php:347
+msgid "The reminder could not be sent."
+msgstr "Нагадування не вдалося надіслати."
+
+#: includes/class-tips.php:366
 msgid "What to do by hand"
 msgstr "Що зробити руками"
 
-#: includes/class-tips.php:323
+#: includes/class-tips.php:367
 msgid "Some protection cannot be a switch in a plugin: it lives in your hosting, your DNS or your habits. What the site can see, the plugin checks; tick the rest yourself. Each tip says what it protects against and what it does not."
 msgstr "Частина захисту не може бути перемикачем у плагіні: вона в хостингу, у DNS або у звичках. Що видно із сайту, плагін перевірить сам, решту позначте. Кожна порада каже, від чого захищає і від чого ні."
 
 #. translators: %d: number of tips done.
-#: includes/class-tips.php:329
+#: includes/class-tips.php:373
 #, php-format
 msgid "%d done"
 msgid_plural "%d done"
@@ -1860,7 +1922,7 @@ msgstr[1] "%d зроблено"
 msgstr[2] "%d зроблено"
 
 #. translators: %d: number of tips to do.
-#: includes/class-tips.php:332
+#: includes/class-tips.php:376
 #, php-format
 msgid "%d to do"
 msgid_plural "%d to do"
@@ -1869,7 +1931,7 @@ msgstr[1] "%d зробити"
 msgstr[2] "%d зробити"
 
 #. translators: %d: number of tips marked not for me.
-#: includes/class-tips.php:335
+#: includes/class-tips.php:379
 #, php-format
 msgid "%d not for me"
 msgid_plural "%d not for me"
@@ -1877,331 +1939,335 @@ msgstr[0] "%d не для мене"
 msgstr[1] "%d не для мене"
 msgstr[2] "%d не для мене"
 
-#: includes/class-tips.php:377
+#: includes/class-tips.php:421
 msgid "Done"
 msgstr "Зроблено"
 
-#: includes/class-tips.php:378
+#: includes/class-tips.php:422
 msgid "To do"
 msgstr "Зробити"
 
-#: includes/class-tips.php:379 includes/class-tips.php:428
+#: includes/class-tips.php:423 includes/class-tips.php:472
 msgid "Not for me"
 msgstr "Не для мене"
 
-#: includes/class-tips.php:381
+#: includes/class-tips.php:425
 msgid "The plugin cannot see this – tick it yourself"
 msgstr "Плагіну не видно – позначте самі"
 
-#: includes/class-tips.php:389
+#: includes/class-tips.php:433
 msgid "checked by the plugin"
 msgstr "перевіряє плагін"
 
-#: includes/class-tips.php:389
+#: includes/class-tips.php:433
 msgid "tick it yourself"
 msgstr "позначте самі"
 
-#: includes/class-tips.php:406
+#: includes/class-tips.php:450
 msgid "Does not help against:"
 msgstr "Не допомагає від:"
 
-#: includes/class-tips.php:455
+#: includes/class-tips.php:499
 msgid "No two-factor plugin found that this plugin can read (Two Factor, WP 2FA, Wordfence Login Security). With another one, tick the tip yourself."
 msgstr "Не знайдено плагін двофакторного входу, який цей плагін уміє читати (Two Factor, WP 2FA, Wordfence Login Security). З іншим плагіном позначте пораду самі."
 
-#: includes/class-tips.php:458
+#: includes/class-tips.php:502
 msgid "Which admins turned it on"
 msgstr "Хто з адмінів увімкнув"
 
-#: includes/class-tips.php:464
+#: includes/class-tips.php:511
+msgid "Remind by e-mail"
+msgstr "Нагадати листом"
+
+#: includes/class-tips.php:518
 msgid "✓ on"
 msgstr "✓ увімкнено"
 
-#: includes/class-tips.php:464
+#: includes/class-tips.php:518
 msgid "▲ not on"
 msgstr "▲ не увімкнено"
 
-#: includes/class-tips.php:478
+#: includes/class-tips.php:533
 msgid "Ten minutes in the admin area"
 msgstr "Десять хвилин в адмінці"
 
-#: includes/class-tips.php:479
+#: includes/class-tips.php:534
 msgid "Things any admin can do today, without hosting access."
 msgstr "Те, що будь-який адміністратор може зробити сьогодні, без доступу до хостингу."
 
-#: includes/class-tips.php:482
+#: includes/class-tips.php:537
 msgid "Turn on two-factor login for every admin"
 msgstr "Увімкніть двофакторний вхід для кожного адміністратора"
 
-#: includes/class-tips.php:484
+#: includes/class-tips.php:539
 msgid "A second step at login, a code from an app on your phone, stops someone who guessed, bought or phished an admin password. Stolen and reused passwords are one of the most common ways into a WordPress site."
 msgstr "Другий крок під час входу, код із застосунку на телефоні, зупиняє того, хто вгадав, купив або виманив пароль адміністратора. Викрадені та повторно використані паролі – один із найчастіших шляхів у сайт на WordPress."
 
-#: includes/class-tips.php:485
+#: includes/class-tips.php:540
 msgid "Free options: the Two Factor plugin, made by WordPress core contributors, or the login security part of a security plugin you already use."
 msgstr "Безкоштовні варіанти: плагін Two Factor від розробників ядра WordPress або захист входу в плагіні безпеки, який у вас уже стоїть."
 
-#: includes/class-tips.php:487
+#: includes/class-tips.php:542
 msgid "holes in plugins and themes: they let an attacker in without logging in at all."
 msgstr "дір у плагінах і темах: через них зловмисник потрапляє на сайт узагалі без авторизації."
 
-#: includes/class-tips.php:490
+#: includes/class-tips.php:545
 msgid "Keep plugins and themes updated, delete the ones you do not use"
 msgstr "Оновлюйте плагіни й теми, видаляйте ті, якими не користуєтеся"
 
-#: includes/class-tips.php:492
+#: includes/class-tips.php:547
 msgid "Most break-ins go through a known hole in an old plugin or theme. Turn on auto-updates for plugins you trust (the Auto-updates column on the Plugins screen); minor WordPress releases update themselves by default."
 msgstr "Більшість зломів іде через відому діру в старому плагіні чи темі. Увімкніть автооновлення для плагінів, яким довіряєте (стовпець «Автооновлення» на сторінці «Плагіни»); дрібні релізи WordPress і так оновлюються самі."
 
-#: includes/class-tips.php:493
+#: includes/class-tips.php:548
 msgid "Delete plugins and themes you have switched off: their files stay on the server and can still be opened directly. Until you delete them, the <strong>Block PHP files of inactive plugins</strong> setting on the Advanced tab keeps them shut."
 msgstr "Видаляйте вимкнені плагіни й теми: їхні файли лишаються на сервері, і їх досі можна відкрити напряму. Поки ви їх не видалили, налаштування <strong>Закрити PHP-файли неактивних плагінів</strong> на вкладці «Додатково» тримає їх закритими."
 
-#: includes/class-tips.php:494
+#: includes/class-tips.php:549
 msgid "Never install \"nulled\" copies of paid plugins from unofficial sites. Many of them come with a backdoor already inside."
 msgstr "Ніколи не ставте «nulled» копії платних плагінів із неофіційних сайтів. Багато з них уже мають бекдор усередині."
 
-#: includes/class-tips.php:496
+#: includes/class-tips.php:551
 msgid "a site that is already hacked: an update replaces the plugin files, but not the backdoors an attacker left elsewhere."
 msgstr "вже зламаного сайту: оновлення замінює файли плагіна, але не бекдори, які зловмисник залишив деінде."
 
-#: includes/class-tips.php:499
+#: includes/class-tips.php:554
 msgid "Keep the number of admins small"
 msgstr "Тримайте мало адміністраторів"
 
-#: includes/class-tips.php:501
+#: includes/class-tips.php:556
 msgid "Every admin account is a full key to the site. Give people the lowest role that does the job: Editor for content, Shop manager for orders. Remove the accounts of people and agencies who no longer work on the site."
 msgstr "Кожен обліковий запис адміністратора – повний ключ до сайту. Давайте людям найнижчу роль, якої вистачає для роботи: Редактор для контенту, Менеджер магазину для замовлень. Видаляйте облікові записи людей і агенцій, які вже не працюють із сайтом."
 
-#: includes/class-tips.php:503
+#: includes/class-tips.php:558
 msgid "plugin holes that run code without a login."
 msgstr "дір у плагінах, які виконують код без авторизації."
 
-#: includes/class-tips.php:506
+#: includes/class-tips.php:561
 msgid "A different password for each admin, kept in a password manager"
 msgstr "Окремий пароль для кожного адміністратора, у менеджері паролів"
 
-#: includes/class-tips.php:508
+#: includes/class-tips.php:563
 msgid "Passwords leaked from other sites are tried on WordPress logins every day. A password manager makes a long unique password as easy to use as a short one."
 msgstr "Паролі, що витекли з інших сайтів, щодня пробують на сторінках входу WordPress. Менеджер паролів робить довгий унікальний пароль таким самим зручним, як короткий."
 
-#: includes/class-tips.php:510
+#: includes/class-tips.php:565
 msgid "phishing pages and malware on your own computer. Two-factor login covers part of that."
 msgstr "фішингових сторінок і шкідливих програм на вашому комп’ютері. Двофакторний вхід закриває частину цього."
 
-#: includes/class-tips.php:513
+#: includes/class-tips.php:568
 msgid "Keep registration closed unless you need it"
 msgstr "Тримайте реєстрацію закритою, якщо вона не потрібна"
 
-#: includes/class-tips.php:515
+#: includes/class-tips.php:570
 msgid "In Settings → General, leave \"Anyone can register\" off unless the site needs accounts, and keep \"New User Default Role\" at Subscriber or Customer. A role with more rights there gives it to everyone who signs up."
 msgstr "У «Налаштування → Загальні» не вмикайте «Будь-хто може зареєструватися», якщо сайту не потрібні облікові записи, а «Роль нового користувача за замовчуванням» лишайте «Підписник» або «Клієнт». Роль із більшими правами там отримає кожен, хто зареєструється."
 
-#: includes/class-tips.php:516
+#: includes/class-tips.php:571
 msgid "The <strong>E-mail me about new administrators</strong> setting on the General tab also e-mails you when registration opens with a risky role."
 msgstr "Налаштування <strong>Повідомляти поштою про нових адміністраторів</strong> на вкладці «Загальні» також надсилає лист, коли реєстрацію відкривають із ризикованою роллю."
 
-#: includes/class-tips.php:522
+#: includes/class-tips.php:577
 msgid "Hosting and DNS"
 msgstr "Хостинг і DNS"
 
-#: includes/class-tips.php:523
+#: includes/class-tips.php:578
 msgid "Done once, in the hosting panel or at the domain registrar."
 msgstr "Робиться один раз, у панелі хостингу або в реєстратора домену."
 
-#: includes/class-tips.php:526
+#: includes/class-tips.php:581
 msgid "Backups kept away from the server, and one test restore"
 msgstr "Бекапи поза сервером і одне пробне відновлення"
 
-#: includes/class-tips.php:528
+#: includes/class-tips.php:583
 msgid "A backup that lives on the same server can be deleted or encrypted together with the site. Keep copies somewhere else, for example in your host's backup service or in cloud storage, for at least a few weeks: an infection is often found weeks after it started."
 msgstr "Бекап, що лежить на тому самому сервері, можуть видалити або зашифрувати разом із сайтом. Зберігайте копії деінде, наприклад у сервісі бекапів хостингу чи у хмарному сховищі, щонайменше кілька тижнів: зараження часто помічають через тижні після його початку."
 
-#: includes/class-tips.php:529
+#: includes/class-tips.php:584
 msgid "Restore a backup to a test copy once, so you know it works before you need it."
 msgstr "Один раз відновіть бекап на тестову копію, щоб знати, що він працює, ще до того, як він знадобиться."
 
-#: includes/class-tips.php:531
+#: includes/class-tips.php:586
 msgid "the hole that let the attacker in. After a restore, close it, or the site gets hacked again."
 msgstr "діри, через яку зловмисник потрапив на сайт. Після відновлення закрийте її, інакше сайт зламають знову."
 
-#: includes/class-tips.php:534
+#: includes/class-tips.php:589
 msgid "Two-factor login for the hosting panel, SFTP or SSH instead of FTP"
 msgstr "Двофакторний вхід у панель хостингу, SFTP або SSH замість FTP"
 
-#: includes/class-tips.php:536
+#: includes/class-tips.php:591
 msgid "Whoever gets into the hosting panel or FTP gets every file and the database, and no WordPress setting can stop them. Turn on two-factor login in the hosting panel and at your domain registrar."
 msgstr "Хто потрапив у панель хостингу чи FTP, отримує всі файли й базу даних, і жодне налаштування WordPress його не зупинить. Увімкніть двофакторний вхід у панелі хостингу та в реєстратора домену."
 
-#: includes/class-tips.php:537
+#: includes/class-tips.php:592
 msgid "Plain FTP sends the password unencrypted. Use SFTP or SSH, with a key instead of a password if your host allows it."
 msgstr "Звичайний FTP передає пароль без шифрування. Користуйтеся SFTP або SSH, із ключем замість пароля, якщо хостинг дозволяє."
 
-#: includes/class-tips.php:541
+#: includes/class-tips.php:596
 msgid "One site, one hosting user"
 msgstr "Один сайт – один користувач хостингу"
 
-#: includes/class-tips.php:543
+#: includes/class-tips.php:598
 msgid "When several sites run under one hosting user, a hole in one of them lets the attacker change the files of all the others. Cleaning one site and leaving the rest infected is a common reason a site gets hacked again a week later."
 msgstr "Коли кілька сайтів працюють під одним користувачем хостингу, діра в одному з них дає зловмиснику змінювати файли всіх інших. Почистити один сайт і лишити інші зараженими – часта причина, чому сайт зламують знову за тиждень."
 
-#: includes/class-tips.php:544
+#: includes/class-tips.php:599
 msgid "Ask your host for a separate user, or at least a separate PHP pool, for each site."
 msgstr "Попросіть хостинг-провайдера про окремого користувача або хоча б окремий PHP-пул для кожного сайту."
 
-#: includes/class-tips.php:548
+#: includes/class-tips.php:603
 msgid "A firewall in front of the site"
 msgstr "Файрвол перед сайтом"
 
-#: includes/class-tips.php:550
+#: includes/class-tips.php:605
 msgid "A web application firewall at your host or a service like Cloudflare stops much of the bot traffic and known attacks before they reach WordPress, and takes load off the server."
 msgstr "Вебфайрвол на хостингу або сервіс на кшталт Cloudflare зупиняє значну частину бот-трафіку та відомих атак ще до WordPress і знімає навантаження із сервера."
 
-#: includes/class-tips.php:552
+#: includes/class-tips.php:607
 msgid "an outdated plugin. New or unusual attacks still get through, so updates still matter."
 msgstr "застарілого плагіна. Нові чи незвичні атаки все одно проходять, тож оновлення досі важливі."
 
 #. translators: %s: PHP version of this site.
-#: includes/class-tips.php:558
+#: includes/class-tips.php:613
 #, php-format
 msgid "This site runs PHP %s. Versions past their end of life get no security fixes; Tools → Site Health warns about them. Your host can switch the version in the panel. Try the new one on a copy first: very old plugins can break."
 msgstr "Цей сайт працює на PHP %s. Версії, підтримку яких завершено, не отримують виправлень безпеки; «Інструменти → Здоров’я сайту» попереджає про них. Хостинг дозволяє змінити версію в панелі. Спершу спробуйте нову на копії: дуже старі плагіни можуть зламатися."
 
-#: includes/class-tips.php:562
+#: includes/class-tips.php:617
 msgid "A system cron instead of WP-Cron"
 msgstr "Системний cron замість WP-Cron"
 
-#: includes/class-tips.php:564
+#: includes/class-tips.php:619
 msgid "WP-Cron runs only when someone opens the site. On a quiet site the night file check may run in the morning, and e-mails of this plugin come late. A system cron runs the tasks on the clock, with no visitors."
 msgstr "WP-Cron спрацьовує, лише коли хтось відкриває сайт. На тихому сайті нічна перевірка файлів може пройти зранку, а листи цього плагіна – прийти із запізненням. Системний cron запускає завдання за годинником, без відвідувачів."
 
-#: includes/class-tips.php:565
+#: includes/class-tips.php:620
 msgid "In cPanel: open <strong>Cron Jobs</strong>, choose <strong>Once Per Five Minutes</strong> and paste the command below with your address. Other panels (Plesk, DirectAdmin, ISPmanager) usually call it Scheduled Tasks. Then add the second line to wp-config.php, above \"That's all, stop editing!\"."
 msgstr "У cPanel: відкрийте <strong>Cron Jobs</strong>, виберіть <strong>Once Per Five Minutes</strong> і вставте команду нижче з вашою адресою. В інших панелях (Plesk, DirectAdmin, ISPmanager) розділ зазвичай називається «Планувальник» або Scheduled Tasks. Потім додайте другий рядок у wp-config.php вище «That's all, stop editing!»."
 
-#: includes/class-tips.php:568
+#: includes/class-tips.php:623
 msgid "a site that is down: cron does not run there either."
 msgstr "сайту, який лежить: cron там теж не запуститься."
 
-#: includes/class-tips.php:571
+#: includes/class-tips.php:626
 msgid "SPF, DKIM and DMARC records for your domain"
 msgstr "Записи SPF, DKIM і DMARC для вашого домену"
 
-#: includes/class-tips.php:573
+#: includes/class-tips.php:628
 msgid "These DNS records tell mail servers which servers may send mail for your domain. Without them, password reset e-mails and this plugin's alerts often land in spam, and anyone can send mail that looks like it comes from your domain."
 msgstr "Ці DNS-записи кажуть поштовим серверам, які сервери можуть надсилати пошту від імені вашого домену. Без них листи для скидання пароля та сповіщення цього плагіна часто потрапляють у спам, а будь-хто може надіслати лист, який виглядає так, ніби він із вашого домену."
 
-#: includes/class-tips.php:574
+#: includes/class-tips.php:629
 msgid "Your host or mail provider gives you the exact values; you add them at your DNS provider."
 msgstr "Точні значення дає хостинг або поштовий сервіс; додаєте їх у свого DNS-провайдера."
 
-#: includes/class-tips.php:576
+#: includes/class-tips.php:631
 msgid "look-alike domains. DMARC stops fake mail from your exact domain only."
 msgstr "схожих доменів. DMARC зупиняє підроблені листи лише з вашого точного домену."
 
-#: includes/class-tips.php:581
+#: includes/class-tips.php:636
 msgid "For developers"
 msgstr "Для розробників"
 
-#: includes/class-tips.php:582
+#: includes/class-tips.php:637
 msgid "Server and code settings for sites you deploy and look after."
 msgstr "Налаштування сервера й коду для сайтів, які ви деплоїте та підтримуєте."
 
-#: includes/class-tips.php:585
+#: includes/class-tips.php:640
 msgid "Lock file changes on sites deployed with Git"
 msgstr "Заборона змін файлів на сайтах із деплоєм через Git"
 
-#: includes/class-tips.php:587
+#: includes/class-tips.php:642
 msgid "When code reaches the site only through your deploy, turn off installing, updating and editing from the admin area. Then a stolen admin password alone cannot upload a plugin with a backdoor. Updates then come only through your deploy too. Add this line to wp-config.php:"
 msgstr "Коли код потрапляє на сайт лише через ваш деплой, вимкніть встановлення, оновлення та редагування з адмінки. Тоді сам лише викрадений пароль адміністратора не дасть завантажити плагін із бекдором. Оновлення теж ідуть тільки через деплой. Додайте цей рядок у wp-config.php:"
 
-#: includes/class-tips.php:590
+#: includes/class-tips.php:645
 msgid "holes in the plugins that are already installed."
 msgstr "дір у вже встановлених плагінах."
 
-#: includes/class-tips.php:593
+#: includes/class-tips.php:648
 msgid "Compare files with the originals on WordPress.org"
 msgstr "Порівнюйте файли з оригіналами на WordPress.org"
 
-#: includes/class-tips.php:595
+#: includes/class-tips.php:650
 msgid "WP-CLI checks WordPress and plugin files against the copies on WordPress.org and lists every changed or extra file. On sites deployed with Git, git status does the same for your own code. Run it from cron and send yourself the output."
 msgstr "WP-CLI звіряє файли WordPress і плагінів із копіями на WordPress.org і показує кожен змінений або зайвий файл. На сайтах із деплоєм через Git те саме для вашого коду робить git status. Запускайте це з cron і надсилайте собі результат."
 
-#: includes/class-tips.php:598
+#: includes/class-tips.php:653
 msgid "premium plugins and themes: they are not on WordPress.org, so there is nothing to compare them with."
 msgstr "преміум-плагінів і тем: їх немає на WordPress.org, тож порівнювати немає з чим."
 
-#: includes/class-tips.php:601
+#: includes/class-tips.php:656
 msgid "Protect wp-config.php"
 msgstr "Захистіть wp-config.php"
 
-#: includes/class-tips.php:603
+#: includes/class-tips.php:658
 msgid "It holds the database password and the secret keys. Set its permissions to 400 or 440, so only the owner can read it, or move it one folder above the site root: WordPress finds it there by itself."
 msgstr "У ньому пароль до бази даних і секретні ключі. Поставте права 400 або 440, щоб його міг читати лише власник, або перенесіть його на одну папку вище від кореня сайту: WordPress сам знайде його там."
 
-#: includes/class-tips.php:608
+#: includes/class-tips.php:663
 msgid "New secret keys after a break-in"
 msgstr "Нові секретні ключі після злому"
 
-#: includes/class-tips.php:610
+#: includes/class-tips.php:665
 msgid "New keys and salts in wp-config.php log everyone out, and login cookies made with the old keys stop working, even if the attacker read wp-config.php. The <strong>Log out everyone</strong> button on the If hacked tab ends all sessions and deletes application passwords, but keeps the keys. Do both, and give every admin a new password."
 msgstr "Нові ключі та солі у wp-config.php виводять усіх із сайту, а cookie входу, зроблені зі старими ключами, перестають працювати, навіть якщо зловмисник прочитав wp-config.php. Кнопка <strong>Завершити всі сесії</strong> на вкладці «Якщо зламали» завершує всі сесії та видаляє паролі застосунків, але ключі не змінює. Зробіть і те, і те, а кожному адміністратору дайте новий пароль."
 
-#: includes/class-tips.php:615
+#: includes/class-tips.php:670
 msgid "Limit the login page by IP address or a second password"
 msgstr "Обмежте сторінку входу за IP-адресою або другим паролем"
 
-#: includes/class-tips.php:617
+#: includes/class-tips.php:672
 msgid "An IP allow list or HTTP Basic Auth on wp-login.php and wp-admin stops password guessing before WordPress even starts. Leave wp-admin/admin-ajax.php open: forms and plugins on the public pages use it."
 msgstr "Список дозволених IP або HTTP Basic Auth на wp-login.php та wp-admin зупиняє підбір паролів ще до запуску WordPress. Лишіть wp-admin/admin-ajax.php відкритим: ним користуються форми й плагіни на публічних сторінках."
 
-#: includes/class-tips.php:619
+#: includes/class-tips.php:674
 msgid "plugin holes reached through admin-ajax.php or the REST API, which stay open to everyone."
 msgstr "дір у плагінах, до яких дістаються через admin-ajax.php чи REST API, – вони лишаються відкритими для всіх."
 
-#: includes/class-tips.php:622
+#: includes/class-tips.php:677
 msgid "A database user with only the rights WordPress needs"
 msgstr "Користувач бази даних лише з потрібними WordPress правами"
 
-#: includes/class-tips.php:624
+#: includes/class-tips.php:679
 msgid "A separate database user for each site keeps one hacked site out of the others' databases. Taking away more rights helps less than it seems: updates and plugin activation need CREATE and ALTER, and without them updates fail quietly."
 msgstr "Окремий користувач бази даних для кожного сайту не пускає зламаний сайт у бази інших. Забирати більше прав допомагає менше, ніж здається: оновленням і активації плагінів потрібні CREATE та ALTER, а без них оновлення тихо ламаються."
 
-#: includes/class-tips.php:628
+#: includes/class-tips.php:683
 msgid "A table prefix other than wp_"
 msgstr "Префікс таблиць, відмінний від wp_"
 
-#: includes/class-tips.php:630
+#: includes/class-tips.php:685
 msgid "Last on the list for a reason. An SQL injection that can read your data can read the table names too, so a different prefix stops only the most basic automated attacks. Choose one when you install a new site; on a live site, change it only with a fresh backup and a tested script."
 msgstr "Останній у списку не випадково. SQL-ін’єкція, яка може читати ваші дані, прочитає й назви таблиць, тож інший префікс зупиняє лише найпростіші автоматичні атаки. Обирайте його під час встановлення нового сайту; на робочому сайті змінюйте лише зі свіжим бекапом і перевіреним скриптом."
 
 #. translators: %s: domain name.
-#: includes/class-tips.php:706
+#: includes/class-tips.php:761
 #, php-format
 msgid "Check the records of %s"
 msgstr "Перевірити записи %s"
 
 #. translators: %s: domain name.
-#: includes/class-tips.php:712
+#: includes/class-tips.php:767
 #, php-format
 msgid "DNS records of %s:"
 msgstr "DNS-записи %s:"
 
 #. translators: %s: record type, SPF or DMARC.
-#: includes/class-tips.php:721
+#: includes/class-tips.php:776
 #, php-format
 msgid "%s: not found."
 msgstr "%s: не знайдено."
 
-#: includes/class-tips.php:724
+#: includes/class-tips.php:779
 msgid "DKIM: not checked here, because its address depends on your mail provider. Ask them, or send a test e-mail to a checker such as mail-tester.com."
 msgstr "DKIM: тут не перевіряється, бо його адреса залежить від поштового сервісу. Запитайте в них або надішліть тестовий лист на сервіс перевірки, наприклад mail-tester.com."
 
-#: includes/class-tips.php:727
+#: includes/class-tips.php:782
 msgid "The server could not ask DNS for some of the records, so \"not found\" may be wrong. Check them with your DNS provider."
 msgstr "Сервер не зміг запитати в DNS частину записів, тож «не знайдено» може бути помилкою. Перевірте їх у DNS-провайдера."
 
-#: includes/class-tips.php:730
+#: includes/class-tips.php:785
 msgid "DMARC is in watch mode (p=none): it reports fake mail but does not stop it. Once the reports look clean, move to p=quarantine."
 msgstr "DMARC у режимі спостереження (p=none): він повідомляє про підроблені листи, але не зупиняє їх. Коли звіти виглядатимуть чистими, переходьте на p=quarantine."
 

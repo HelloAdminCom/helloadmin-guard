@@ -868,3 +868,8 @@
 .hag2 .hag2-chart i{display:block;width:100%;background:#0cce6b;border-radius:3px 3px 0 0}
 .hag2 .hag2-chart span{color:#1d2327;font-weight:600}
 @media (max-width:960px){.hag2 .hag2-panels{grid-template-columns:1fr}}
+.hag2 .hag2-sv{justify-content:flex-end;margin:0 0 10px}
+.hag2 .hag2-classic-sum{display:flex;align-items:center;gap:12px;font-size:15px}
+.hag2 .hag2-classic-sum .hag2-sv{margin:0 0 0 auto}
+.hag2 details.hag2-sec>summary .hag2-cnt{margin-left:auto;color:#646970}
+.hag2 .hag2-classic-wrap .hag2-chip{display:none}
