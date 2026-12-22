@@ -1,0 +1,218 @@
+<?php
+/**
+ * Groups of settings and the security score shown on the Status tab and in the admin menu.
+ *
+ * @package HelloAdmin\Guard
+ */
+
+namespace HelloAdmin\Guard;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Seven groups by topic, each setting in one primary group (some also show in a second one). The score counts every
+ * setting that is closed, by this plugin or by someone else (the host, another plugin). Settings the admin skipped
+ * and alerts that are off are left out, so the score is never lowered by a choice the admin made on purpose.
+ * Important settings weigh more: priority up to 25 counts three times, up to 50 twice, the rest once.
+ */
+class Score {
+
+	/**
+	 * Score bands: 0-49 red, 50-89 yellow, 90-100 green (as in PageSpeed Insights).
+	 */
+	const BANDS = array(
+		'low'  => 49,
+		'mid'  => 89,
+		'high' => 100,
+	);
+
+	/**
+	 * Setting id => group key. The order inside a group follows priority().
+	 */
+	const MAP = array(
+		'limit_login'            => 'login',
+		'risky_logins'           => 'login',
+		'login_url'              => 'login',
+		'user_enumeration'       => 'login',
+		'admin_alert'            => 'login',
+		'disable_xmlrpc'         => 'api',
+		'disable_app_passwords'  => 'api',
+		'hide_rest_index'        => 'api',
+		'rest_for_users'         => 'api',
+		'block_hidden_files'     => 'leaks',
+		'block_backups'          => 'leaks',
+		'forgotten_copies'       => 'leaks',
+		'block_logs'             => 'leaks',
+		'disable_listing'        => 'leaks',
+		'block_dev_files'        => 'leaks',
+		'block_core_internals'   => 'leaks',
+		'disable_file_editor'    => 'code',
+		'no_php_in_uploads'      => 'code',
+		'block_inactive_plugins' => 'code',
+		'checksums'              => 'code',
+		'mu_plugins_watch'       => 'code',
+		'old_plugins'            => 'code',
+		'file_permissions'       => 'code',
+		'hide_wp_version'        => 'mask',
+		'hide_version_files'     => 'mask',
+		'https_redirect'         => 'https',
+		'hsts'                   => 'https',
+		'security_headers'       => 'https',
+		'ssl_expiry'             => 'https',
+		'block_trace'            => 'https',
+		'outgoing'               => 'watch',
+	);
+
+	/**
+	 * Settings that also show in a second group (not counted twice in the total).
+	 */
+	const ALSO = array(
+		'user_enumeration' => 'mask',
+		'hide_rest_index'  => 'mask',
+	);
+
+	/**
+	 * Status of every setting.
+	 *
+	 * @var Status
+	 */
+	private $status;
+
+	/**
+	 * All settings, keyed by id.
+	 *
+	 * @var Feature[]
+	 */
+	private $features;
+
+	/**
+	 * Builds the score from the stored check results.
+	 *
+	 * @param Status    $status   Status of the settings.
+	 * @param Feature[] $features All settings, keyed by id.
+	 */
+	public function __construct( Status $status, array $features ) {
+		$this->status   = $status;
+		$this->features = $features;
+	}
+
+	/**
+	 * Group titles and one-line descriptions, in display order.
+	 *
+	 * @return array<string, array{0: string, 1: string}>
+	 */
+	public static function groups() {
+		return array(
+			'login' => array( __( 'Login and accounts', 'helloadmin-guard' ), __( 'Who can log in to the admin area, and how', 'helloadmin-guard' ) ),
+			'api'   => array( __( 'API and remote access', 'helloadmin-guard' ), __( 'Doors for apps and bots', 'helloadmin-guard' ) ),
+			'leaks' => array( __( 'File leaks', 'helloadmin-guard' ), __( 'What can be downloaded by a direct link', 'helloadmin-guard' ) ),
+			'code'  => array( __( 'Site code and files', 'helloadmin-guard' ), __( 'So foreign code does not appear or run', 'helloadmin-guard' ) ),
+			'mask'  => array( __( 'Hide WordPress traces', 'helloadmin-guard' ), __( 'The less is visible from outside, the fewer targeted attacks', 'helloadmin-guard' ) ),
+			'https' => array( __( 'HTTPS and browser', 'helloadmin-guard' ), __( 'Secure connection and browser rules', 'helloadmin-guard' ) ),
+			'watch' => array( __( 'Watching', 'helloadmin-guard' ), __( 'What the site does by itself', 'helloadmin-guard' ) ),
+		);
+	}
+
+	/**
+	 * Group of a setting.
+	 *
+	 * @param string $id Setting id.
+	 * @return string Group key, 'watch' for an unknown id.
+	 */
+	public static function group_of( $id ) {
+		return isset( self::MAP[ $id ] ) ? self::MAP[ $id ] : 'watch';
+	}
+
+	/**
+	 * Weight of a setting in the score.
+	 *
+	 * @param Feature $feature Setting.
+	 * @return int 3, 2 or 1.
+	 */
+	public static function weight( Feature $feature ) {
+		$priority = $feature->priority();
+		if ( $priority <= 25 ) {
+			return 3;
+		}
+		return $priority <= 50 ? 2 : 1;
+	}
+
+	/**
+	 * Band of a score.
+	 *
+	 * @param int $score 0-100.
+	 * @return string low, mid or high.
+	 */
+	public static function band( $score ) {
+		foreach ( self::BANDS as $band => $max ) {
+			if ( $score <= $max ) {
+				return $band;
+			}
+		}
+		return 'high';
+	}
+
+	/**
+	 * Score of the given settings, or of all of them.
+	 *
+	 * @param string[]|null $ids Setting ids, null for all.
+	 * @return int 0-100; 100 when nothing counts.
+	 */
+	public function of( $ids = null ) {
+		$got   = 0;
+		$total = 0;
+		foreach ( null === $ids ? array_keys( $this->features ) : $ids as $id ) {
+			if ( ! isset( $this->features[ $id ] ) ) {
+				continue;
+			}
+			$state = $this->status->of( $id );
+			// A choice of the admin, or not known yet: left out.
+			if ( in_array( $state, array( 'skipped', 'off', 'unknown' ), true ) ) {
+				continue;
+			}
+			$weight = self::weight( $this->features[ $id ] );
+			$total += $weight;
+			if ( in_array( $state, array( 'on', 'covered' ), true ) ) {
+				$got += $weight;
+			}
+		}
+		return $total ? (int) round( 100 * $got / $total ) : 100;
+	}
+
+	/**
+	 * Score of one group (settings of the group plus the ones that also show in it).
+	 *
+	 * @param string $group Group key.
+	 * @return int
+	 */
+	public function of_group( $group ) {
+		return $this->of( $this->ids( $group ) );
+	}
+
+	/**
+	 * Setting ids of a group, in priority order, including the ones that also show in it.
+	 *
+	 * @param string $group Group key.
+	 * @return string[]
+	 */
+	public function ids( $group ) {
+		$ids = array();
+		foreach ( $this->features as $id => $feature ) {
+			if ( self::group_of( $id ) === $group || ( isset( self::ALSO[ $id ] ) && self::ALSO[ $id ] === $group ) ) {
+				$ids[ $id ] = $feature->priority();
+			}
+		}
+		asort( $ids );
+		return array_keys( $ids );
+	}
+
+	/**
+	 * Total score. Cheap: it reads the stored check results (Status), it does not run any check, so the admin menu
+	 * can show it on every page.
+	 *
+	 * @return int
+	 */
+	public function total() {
+		return $this->of();
+	}
+}
