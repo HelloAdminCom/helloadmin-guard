@@ -718,3 +718,22 @@
 .hag2 .hag2-admins li{padding:3px 0}
 .hag2 .hag2-ok{color:#018642;font-weight:600}.hag2 .hag2-no{color:#c33300;font-weight:600}
 .hag2 .hag2-mut{color:#6c757d}
+
+/* ---- Pause tab (1.0) ---- */
+.hag2 .hag-pause h2{margin-top:0}
+.hag2 .hag2-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.hag2 .hag2-fact{display:flex;gap:10px;align-items:flex-start;background:#f8f9fa;border-radius:6px;padding:10px 12px}
+.hag2 .hag2-fact svg{flex:none;margin-top:2px}
+.hag2 .hag2-fact small{display:block;color:#6c757d;font-size:12.5px}
+.hag2 .hag2-len{display:flex;align-items:center;gap:10px;margin:14px 0 10px;border:0;padding:0}
+.hag2 .hag2-len legend{float:left;font-weight:600;margin-right:10px;padding:0}
+.hag2 .hag2-seg{display:inline-flex}
+.hag2 .hag2-seg label{display:block;margin-left:-1px}
+.hag2 .hag2-seg input{position:absolute;opacity:0}
+.hag2 .hag2-seg span{display:block;line-height:20px;padding:4px 12px;border:1px solid #c3c4c7;background:#fff;color:#50575e;cursor:pointer}
+.hag2 .hag2-seg label:first-child span{border-radius:4px 0 0 4px}
+.hag2 .hag2-seg label:last-child span{border-radius:0 4px 4px 0}
+.hag2 .hag2-seg input:checked+span{background:#1a73e8;border-color:#1a73e8;color:#fff;position:relative}
+.hag2 .hag2-seg input:focus-visible+span{outline:2px solid #1a73e8;outline-offset:2px}
+.hag2 .hag2-cf{display:flex;align-items:center;gap:10px;border-top:1px solid #f0f0f1;padding-top:14px;margin:6px 0 0}
+.hag2 .hag2-btn-warn{margin-left:auto!important;background:#ffa400!important;border-color:#ffa400!important;color:#1d2327!important;font-weight:600}

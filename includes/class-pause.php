@@ -85,6 +85,7 @@ class Pause {
 			'user'   => isset( $info['user'] ) ? (string) $info['user'] : '',
 			'ip'     => isset( $info['ip'] ) ? (string) $info['ip'] : '',
 			'source' => isset( $info['source'] ) ? (string) $info['source'] : 'admin',
+			'until'  => isset( $info['until'] ) ? (int) $info['until'] : 0,
 		);
 	}
 
@@ -101,16 +102,18 @@ class Pause {
 	 * Pauses the plugin: stores who and when, removes the server rules and the upgrade.php file, sends the e-mail.
 	 *
 	 * @param string $source admin or cli.
+	 * @param int    $hours  Pause length in hours; 0 = until resumed by hand.
 	 * @return bool|\WP_Error False when it was paused already; a WP_Error when the server rules could not be removed
 	 *                        (the plugin is paused in PHP anyway).
 	 */
-	public static function start( $source = 'admin' ) {
+	public static function start( $source = 'admin', $hours = 0 ) {
 		$user = wp_get_current_user();
 		$info = array(
 			'time'   => time(),
 			'user'   => $user->exists() ? (string) $user->user_login : '',
 			'ip'     => 'cli' === $source ? '' : Feature::visitor_ip(),
 			'source' => 'cli' === $source ? 'cli' : 'admin',
+			'until'  => $hours > 0 ? time() + (int) $hours * HOUR_IN_SECONDS : 0,
 		);
 		if ( ! self::claim( $info ) ) {
 			return false;
@@ -201,6 +204,19 @@ class Pause {
 	 * @return void
 	 */
 	public static function on_paused_request() {
+		$info = self::info();
+		if ( ! self::by_constant() && $info && $info['until'] > 0 && time() >= $info['until'] ) {
+			// The pause ran out: protection comes back by itself, and the admin hears about it.
+			if ( true === self::resume() || ! self::active() ) {
+				add_action(
+					'shutdown',
+					static function () {
+						self::mail_resumed();
+					}
+				);
+			}
+			return;
+		}
 		if ( Htaccess::ids_in_file() || file_exists( Upgrade_Helper::path() ) ) {
 			self::strip();
 		}
@@ -262,6 +278,11 @@ class Pause {
 		}
 		$info = self::info();
 		$when = $info && $info['time'] ? Mail::time( $info['time'] ) : '';
+		if ( $info && $info['until'] > 0 ) {
+			$who = '' !== $info['user'] ? $info['user'] : '-';
+			/* translators: 1: date and time the pause ends, 2: user name, 3: IP address or "-". */
+			return sprintf( __( 'Protection is paused until %1$s. Paused by user %2$s from %3$s. No protection works, the settings are kept.', 'helloadmin-guard' ), Mail::time( $info['until'] ), $who, '' !== $info['ip'] ? $info['ip'] : '-' );
+		}
 		if ( $info && '' !== $info['user'] ) {
 			/* translators: 1: date and time, 2: user name. */
 			return sprintf( __( 'HelloAdmin Guard is paused since %1$s by %2$s: no protection works, the settings are kept.', 'helloadmin-guard' ), $when, $info['user'] );
@@ -302,7 +323,7 @@ class Pause {
 				)
 			);
 		}
-		echo '<div class="hag-card hag-pause" id="hag-pause">';
+		echo '<div class="hag2-card hag-pause" id="hag-pause">';
 		echo '<h2>' . esc_html__( 'Something broke? Pause the plugin', 'helloadmin-guard' ) . '</h2>';
 		if ( self::active() ) {
 			echo '<p><strong>' . esc_html( self::status_text() ) . '</strong></p>';
@@ -315,22 +336,43 @@ class Pause {
 			echo '</div>';
 			return;
 		}
-		echo '<p>' . esc_html__( 'If something stopped working on this site and you think it may be this plugin, pause it instead of turning the cards off one by one. While paused, nothing of the plugin works: no PHP checks and no server rules (the block is removed from .htaccess). The settings stay, so one click on Resume brings everything back. While paused, log in at the standard /wp-login.php address: the custom login URL works again after Resume.', 'helloadmin-guard' ) . '</p>';
-		echo '<p>' . esc_html__( 'An e-mail goes to the administration address of the site (Settings → General → Administration Email Address): which user paused the plugin and from which IP address. An attacker who got into the site turns the protection off first.', 'helloadmin-guard' ) . '</p>';
-		echo '<p><strong>' . esc_html__( 'No access to the admin area?', 'helloadmin-guard' ) . '</strong> ' . esc_html__( 'Add this line to wp-config.php above "That\'s all, stop editing!": on the next page view the server rules are removed and the plugin is paused. To take the plugin off pause, remove the line: the PHP part works again at once, the server rules with the next visit to the admin area or the login page.', 'helloadmin-guard' ) . '</p>';
-		echo '<p><code>define( \'HELLOADMIN_GUARD_PAUSE\', true );</code></p>';
+		echo '<p>' . esc_html__( 'If something stopped working and it may be this plugin, pause it instead of turning the protection settings off one by one. Works again? Then it is the plugin: after the pause, turn the protection settings on one by one and you will find which one.', 'helloadmin-guard' ) . '</p>';
+		$facts = array(
+			array( 'pause-circle', __( 'Nothing works', 'helloadmin-guard' ), __( 'All protection is off, the rules are removed from .htaccess. Log in at the standard /wp-login.php address.', 'helloadmin-guard' ) ),
+			array( 'floppy', __( 'Settings are kept', 'helloadmin-guard' ), __( '"Resume" turns on everything that was on', 'helloadmin-guard' ) ),
+			array( 'envelope', __( 'An e-mail to the admin', 'helloadmin-guard' ), __( 'Who paused and from which IP – in case it was not you', 'helloadmin-guard' ) ),
+		);
 		if ( 'nginx' === Htaccess::server() ) {
-			echo '<p>' . esc_html__( 'This site runs on Nginx: rules you copied into the server config stay there while paused. Comment them out by hand if needed.', 'helloadmin-guard' ) . '</p>';
+			$facts[] = array( 'hdd-network', __( 'Nginx', 'helloadmin-guard' ), __( 'Rules you copied into the server config stay – comment them out yourself', 'helloadmin-guard' ) );
 		}
+		echo '<div class="hag2-facts">';
+		foreach ( $facts as $fact ) {
+			printf( '<div class="hag2-fact">%1$s<div><b>%2$s</b><small>%3$s</small></div></div>', Icons::svg( $fact[0], 18, '#50575e' ), esc_html( $fact[1] ), esc_html( $fact[2] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+		}
+		echo '</div>';
 		if ( self::allowed() ) {
-			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="hag2-pause-form">';
 			echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '">';
 			echo '<input type="hidden" name="hag_do" value="pause">';
 			wp_nonce_field( self::ACTION );
-			echo '<p><label><input type="checkbox" name="hag_confirm" value="1" required> ' . esc_html__( 'I understand that the site has no protection from this plugin until I press Resume.', 'helloadmin-guard' ) . '</label></p>';
-			echo '<p><button type="submit" class="button">' . esc_html__( 'Pause the plugin', 'helloadmin-guard' ) . '</button></p>';
+			echo '<fieldset class="hag2-len"><legend>' . esc_html__( 'Pause for', 'helloadmin-guard' ) . '</legend><span class="hag2-seg">';
+			foreach ( array(
+				1  => __( '1 hour', 'helloadmin-guard' ),
+				24 => __( '24 hours', 'helloadmin-guard' ),
+				0  => __( 'until I resume', 'helloadmin-guard' ),
+			) as $hours => $label ) {
+				printf( '<label><input type="radio" name="hag_hours" value="%d"%s><span>%s</span></label>', (int) $hours, checked( 24, $hours, false ), esc_html( $label ) );
+			}
+			echo '</span><span class="hag2-mut">' . esc_html__( 'then protection turns on by itself and e-mails you', 'helloadmin-guard' ) . '</span></fieldset>';
+			echo '<p class="hag2-cf"><label><input type="checkbox" name="hag_confirm" value="1" required> ' . esc_html__( 'I understand that this plugin does not protect the site until the pause ends', 'helloadmin-guard' ) . '</label>';
+			echo '<button type="submit" class="button hag2-btn-warn">' . esc_html__( 'Pause the plugin', 'helloadmin-guard' ) . '</button></p>';
 			echo '</form>';
 		}
+		echo '</div>';
+		echo '<div class="hag2-card"><h3>' . esc_html__( 'No access to the admin area?', 'helloadmin-guard' ) . '</h3>';
+		echo '<p>' . esc_html__( 'Add this line to wp-config.php above "That\'s all, stop editing!": on the next page view the server rules are removed and the plugin is paused. To take the plugin off pause, remove the line: the PHP part works again at once, the server rules with the next visit to the admin area or the login page.', 'helloadmin-guard' ) . '</p>';
+		echo '<p><code>define( \'HELLOADMIN_GUARD_PAUSE\', true );</code></p>';
+		echo '<p class="hag2-mut">' . esc_html__( 'With WP-CLI:', 'helloadmin-guard' ) . ' <code>wp helloadmin-guard pause</code> <code>wp helloadmin-guard resume</code></p>';
 		echo '</div>';
 	}
 
@@ -366,7 +408,8 @@ class Pause {
 			if ( empty( $_POST['hag_confirm'] ) ) {
 				set_transient( $key, array( 'error', __( 'Nothing was done: tick the box to confirm first.', 'helloadmin-guard' ) ), 5 * MINUTE_IN_SECONDS );
 			} else {
-				$result = self::start( 'admin' );
+				$hours  = isset( $_POST['hag_hours'] ) ? absint( $_POST['hag_hours'] ) : 24;
+				$result = self::start( 'admin', in_array( $hours, array( 0, 1, 24 ), true ) ? $hours : 24 );
 				if ( is_wp_error( $result ) ) {
 					set_transient( $key, array( 'warning', __( 'The plugin is paused, but its block could not be removed from .htaccess. Delete everything between "# BEGIN HelloAdmin Guard" and "# END HelloAdmin Guard" in .htaccess by hand.', 'helloadmin-guard' ) ), 5 * MINUTE_IN_SECONDS );
 				} else {
@@ -414,5 +457,24 @@ class Pause {
 		$to    = is_multisite() ? (string) get_site_option( 'admin_email' ) : (string) get_option( 'admin_email' );
 		$to    = array_values( array_unique( array_merge( array( $to ), Plugin::instance()->alert_addresses() ) ) );
 		return Mail::send( $to, __( 'HelloAdmin Guard was paused', 'helloadmin-guard' ), $lines, __( 'This e-mail was sent by the HelloAdmin Guard plugin.', 'helloadmin-guard' ) );
+	}
+
+	/**
+	 * The e-mail when a timed pause ran out and protection came back by itself.
+	 *
+	 * @return bool
+	 */
+	public static function mail_resumed() {
+		$lines = array(
+			/* translators: %s: site name and address. */
+			sprintf( __( 'On the site %s, the pause of the HelloAdmin Guard plugin ran out: protection is on again, every setting that was on works again.', 'helloadmin-guard' ), Mail::site() ),
+			'',
+			__( 'If the problem you paused it for is back, pause it again and turn the protection settings on one by one to find which one causes it.', 'helloadmin-guard' ),
+			'',
+			Mail::link( __( 'Open the plugin page', 'helloadmin-guard' ), add_query_arg( array( 'page' => Admin_Page::SLUG ), admin_url( 'admin.php' ) ) ), // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- short.
+		);
+		$to    = is_multisite() ? (string) get_site_option( 'admin_email' ) : (string) get_option( 'admin_email' );
+		$to    = array_values( array_unique( array_merge( array( $to ), Plugin::instance()->alert_addresses() ) ) );
+		return Mail::send( $to, __( 'HelloAdmin Guard protection is on again', 'helloadmin-guard' ), $lines, __( 'This e-mail was sent by the HelloAdmin Guard plugin.', 'helloadmin-guard' ) );
 	}
 }
