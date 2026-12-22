@@ -177,7 +177,7 @@ class Monitor {
 	 * Detail panels: monitors that need attention and the pinned ones, two per row.
 	 *
 	 * @param array<string, array{time: int, name: string, group: string, state: string, line: string, link: string}> $monitors Monitors.
-	 * @param array<string, array<string, string>>                                                                    $colors   State colours.
+	 * @param array<string, array{0: string, 1: string, 2: string, 3: string}>                                        $colors State colours.
 	 * @return void
 	 */
 	private function render_panels( array $monitors, array $colors ) {
