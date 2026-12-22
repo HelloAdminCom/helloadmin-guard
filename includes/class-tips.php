@@ -267,7 +267,7 @@ class Tips {
 		$wordfence = false;
 		$table     = $wpdb->base_prefix . 'wfls_2fa_secrets';
 		if ( $table === $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- one cheap check on the Tips tab.
-			$wordfence = array_map( 'intval', (array) $wpdb->get_col( "SELECT user_id FROM `{$table}`" ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name built from the prefix.
+			$wordfence = array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( 'SELECT user_id FROM %i', $table ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- one cheap read on the Tips tab.
 		}
 		$known = false !== $wordfence || class_exists( 'Two_Factor_Core' ) || defined( 'WP_2FA_VERSION' );
 		if ( ! $known ) {
