@@ -93,16 +93,16 @@ class Admin_Page {
 			'high' => 'shield-check',
 		);
 		return array(
-			'status'     => array( __( 'Status', 'helloadmin-guard' ), $shield[ $score ] ),
-			'monitoring' => array( __( 'Monitoring', 'helloadmin-guard' ), 'activity' ),
+			'status'        => array( __( 'Status', 'helloadmin-guard' ), $shield[ $score ] ),
+			'monitoring'    => array( __( 'Monitoring', 'helloadmin-guard' ), 'activity' ),
 			'notifications' => array( __( 'Notifications', 'helloadmin-guard' ), 'bell' ),
-			'info'       => array( __( 'Info', 'helloadmin-guard' ), 'info-circle' ),
-			'tips'       => array( __( 'Tips', 'helloadmin-guard' ), 'lightbulb' ),
-			'-'          => null,
-			'transfer'   => array( __( 'Transfer settings', 'helloadmin-guard' ), 'arrow-left-right' ),
-			'pause'      => array( __( 'Something broke?', 'helloadmin-guard' ), 'pause-circle' ),
-			'emergency'  => array( __( 'If hacked', 'helloadmin-guard' ), 'exclamation-octagon' ),
-			'about'      => array( __( 'About', 'helloadmin-guard' ), 'heart' ),
+			'info'          => array( __( 'Info', 'helloadmin-guard' ), 'info-circle' ),
+			'tips'          => array( __( 'Tips', 'helloadmin-guard' ), 'lightbulb' ),
+			'-'             => null,
+			'transfer'      => array( __( 'Transfer settings', 'helloadmin-guard' ), 'arrow-left-right' ),
+			'pause'         => array( __( 'Something broke?', 'helloadmin-guard' ), 'pause-circle' ),
+			'emergency'     => array( __( 'If hacked', 'helloadmin-guard' ), 'exclamation-octagon' ),
+			'about'         => array( __( 'About', 'helloadmin-guard' ), 'heart' ),
 		);
 	}
 
@@ -211,9 +211,6 @@ class Admin_Page {
 	 */
 	private function menu_svg() {
 		global $_wp_admin_css_colors, $plugin_page;
-		if ( Pause::active() ) {
-			return str_replace( '<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', Icons::svg( 'pause-circle-fill', 20, '#ffa400' ) );
-		}
 		if ( empty( $_wp_admin_css_colors ) && function_exists( 'register_admin_color_schemes' ) ) {
 			register_admin_color_schemes();
 		}
@@ -223,21 +220,32 @@ class Admin_Page {
 		$key    = self::SLUG === $plugin_page ? 'current' : 'base';
 		$head   = ! empty( $colors[ $key ] ) ? $colors[ $key ] : '#a7aaad';
 		$svg    = (string) file_get_contents( HELLOADMIN_GUARD_DIR . 'assets/img/icon.svg' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local plugin file.
-		// The first two sub-paths draw the head; the rest are the gears, replaced by the dot.
+		// The first two sub-paths draw the head; the gears are left out, the dot is drawn on top (menu_dot_css()).
 		$path = preg_match( '/ d="([^"]+)"/', $svg, $m ) && preg_match_all( '/M[^M]*/', $m[1], $parts ) ? implode( '', array_slice( $parts[0], 0, 2 ) ) : '';
+		return sprintf( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="%1$s" fill-rule="evenodd" d="%2$s"/></svg>', esc_attr( $head ), esc_attr( $path ) );
+	}
+
+	/**
+	 * The dot in the score colour (or the pause sign) as a layer over the menu icon. WordPress repaints every colour
+	 * of an SVG menu icon after the page loads (svg-painter.js), so the dot cannot live inside the icon.
+	 *
+	 * @return string CSS.
+	 */
+	private function menu_dot_css() {
+		$sel = '#adminmenu #toplevel_page_' . self::SLUG . ' .wp-menu-image';
+		if ( Pause::active() ) {
+			$pause = str_replace( '<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', Icons::svg( 'pause-circle-fill', 20, '#ffa400' ) );
+			return $sel . '{position:relative;background:none!important}' . $sel . '::after{content:"";position:absolute;left:8px;top:7px;width:20px;height:20px;background:url("data:image/svg+xml;base64,' . base64_encode( $pause ) . '") no-repeat center/20px}'; // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- data URI.
+		}
 		$dot  = array(
 			'low'  => '#ff4e42',
 			'mid'  => '#ffa400',
 			'high' => '#0cce6b',
 		);
 		$band = Score::band( ( new Score( $this->status, $this->features ) )->total() );
-		return sprintf(
-			'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="%1$s" fill-rule="evenodd" d="%2$s"/><circle cx="9.2" cy="6.1" r="2.6" fill="%3$s"/></svg>',
-			esc_attr( $head ),
-			esc_attr( $path ),
-			esc_attr( $dot[ $band ] )
-		);
+		return $sel . '{position:relative}' . $sel . '::after{content:"";position:absolute;left:14px;top:10px;width:7px;height:7px;border-radius:50%;background:' . $dot[ $band ] . ';box-shadow:0 0 0 1.5px #1d2327}';
 	}
+
 
 	/**
 	 * URL of the settings page, optionally on a tab.
@@ -423,9 +431,9 @@ class Admin_Page {
 	 */
 	public function enqueue( $hook_suffix ) {
 		// The open gaps number in the menu stays red in every admin color scheme, also on the plugin's own page.
-		wp_add_inline_style( 'admin-menu', '#adminmenu #toplevel_page_' . self::SLUG . ' .awaiting-mod{background:#d63638;color:#fff}#adminmenu #toplevel_page_' . self::SLUG . ' .awaiting-mod.hag-paused-mark{background:#dba617;color:#1d2327}#adminmenu .hag-paused-mark .hag-bars{display:inline-block;width:8px;height:8px;border-left:3px solid currentColor;border-right:3px solid currentColor;box-sizing:border-box;vertical-align:-.5px}.hag-paused-notice{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.hag-paused-notice .hag-inline-form{margin:6px 0}' );
+		wp_add_inline_style( 'admin-menu', '#adminmenu #toplevel_page_' . self::SLUG . ' .awaiting-mod{background:#ff4e42;color:#fff}#adminmenu #toplevel_page_' . self::SLUG . ' .awaiting-mod.hag-paused-mark{background:#ffa400;color:#1d2327}#adminmenu .hag-paused-mark .hag-bars{display:inline-block;width:8px;height:8px;border-left:3px solid currentColor;border-right:3px solid currentColor;box-sizing:border-box;vertical-align:-.5px}.hag-paused-notice{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.hag-paused-notice .hag-inline-form{margin:6px 0}' );
 		// Menu icon on every admin page: head with the score dot, or a pause sign.
-		wp_add_inline_style( 'admin-menu', '#adminmenu #toplevel_page_' . self::SLUG . ' .wp-menu-image{background:url("data:image/svg+xml;base64,' . base64_encode( $this->menu_svg() ) . '") no-repeat center;background-size:20px 20px}' ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- data URI for the menu icon.
+		wp_add_inline_style( 'admin-menu', '#adminmenu #toplevel_page_' . self::SLUG . ' .wp-menu-image{background:url("data:image/svg+xml;base64,' . base64_encode( $this->menu_svg() ) . '") no-repeat center;background-size:20px 20px}' . $this->menu_dot_css() ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- data URI for the menu icon.
 		if ( ! in_array( $hook_suffix, array( 'toplevel_page_' . self::SLUG ), true ) ) {
 			return;
 		}
@@ -505,13 +513,12 @@ class Admin_Page {
 			esc_html__( 'HelloAdmin Guard', 'helloadmin-guard' ),
 			esc_html( HELLOADMIN_GUARD_VERSION ),
 			esc_url( self::url( 'pause' ) ),
-			Icons::svg( 'pause-circle', 15, '#d63638' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+			Icons::svg( 'pause-circle', 15, '#ff4e42' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 			esc_html__( 'Something broke? Pause the plugin', 'helloadmin-guard' )
 		);
 		// Notices of other plugins go here (WordPress moves them after this line), not into the header row.
 		echo '<hr class="wp-header-end">';
 		$this->render_notices();
-		Welcome::render( $tab );
 
 		echo '<div class="hag2-lay"><nav class="hag2-nav" aria-label="' . esc_attr__( 'HelloAdmin Guard sections', 'helloadmin-guard' ) . '">';
 		foreach ( $this->tabs() as $slug => $item ) {
@@ -520,7 +527,12 @@ class Admin_Page {
 				continue;
 			}
 			$active = $slug === $nav;
-			$color  = 'emergency' === $slug ? '#d63638' : '#50575e';
+			$fixed  = array(
+				'emergency' => '#ff4e42',
+				'tips'      => '#ffa400',
+				'info'      => '#1a73e8',
+			);
+			$color  = isset( $fixed[ $slug ] ) ? $fixed[ $slug ] : '#50575e';
 			if ( 'status' === $slug ) {
 				$band  = Score::band( ( new Score( $this->status, $this->features ) )->total() );
 				$color = Status_Tab::COLORS[ $band ][0];
@@ -530,11 +542,12 @@ class Admin_Page {
 				esc_url( self::url( $slug ) ),
 				$active ? 'hag2-act' : '',
 				$active ? ' aria-current="page"' : '',
-				Icons::svg( $item[1], 18, $active && ! in_array( $slug, array( 'status', 'emergency' ), true ) ? '#1a73e8' : $color ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+				Icons::svg( $item[1], 18, $active && ! in_array( $slug, array( 'status', 'emergency', 'tips', 'info' ), true ) ? '#1a73e8' : $color ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 				esc_html( $item[0] )
 			);
 		}
 		echo '</nav><div class="hag2-cont">';
+		Welcome::render( $tab );
 
 		if ( 'status' === $tab ) {
 			$this->tab->render();
@@ -632,7 +645,7 @@ class Admin_Page {
 			printf(
 				'<details class="hag2-grp" id="hag-group-%1$s" data-group="%1$s" open><summary>%2$s<h3>%3$s</h3><span class="hag2-sub-t">%4$s</span><span class="hag2-cnt">%5$s</span></summary>',
 				esc_attr( $key ),
-				Status_Tab::ring( $score->of_group( $key ), 36, 2.5, 12 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG built from numbers.
+				$score->counted( $key ) ? Status_Tab::ring( $score->of_group( $key ), 36, 2.5, 12 ) : Status_Tab::ring_empty( 36, 2.5, 12 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG built from numbers.
 				esc_html( $group[0] ),
 				esc_html( $group[1] ),
 				/* translators: %d: number of settings in the group. */

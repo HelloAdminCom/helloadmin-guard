@@ -4,14 +4,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-22 16:41+0000\n"
+"POT-Creation-Date: 2026-12-22 16:51+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: helloadmin-guard\n"
 
 #. Plugin Name of the plugin
-#: helloadmin-guard.php includes/class-admin-page.php:161 includes/class-admin-page.php:480 includes/class-admin-page.php:505 includes/class-site-health.php:51
+#: helloadmin-guard.php includes/class-admin-page.php:161 includes/class-admin-page.php:488 includes/class-admin-page.php:513 includes/class-site-health.php:51
 msgid "HelloAdmin Guard"
 msgstr ""
 
@@ -74,344 +74,344 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: setting title, 2: what was entered and refused, comma-separated.
-#: includes/class-admin-page.php:359
+#: includes/class-admin-page.php:367
 msgid "Settings saved, but in \"%1$s\" these are not e-mail addresses and were not saved: %2$s. Separate the addresses with commas."
 msgstr ""
 
 #. translators: 1: setting title, 2: the most addresses, 3: addresses not saved, comma-separated.
-#: includes/class-admin-page.php:368
+#: includes/class-admin-page.php:376
 msgid "Settings saved, but \"%1$s\" keeps up to %2$d addresses. Not saved: %3$s."
 msgstr ""
 
-#: includes/class-admin-page.php:448
+#: includes/class-admin-page.php:456
 msgid "Settings"
 msgstr ""
 
-#: includes/class-admin-page.php:467 includes/class-notify.php:331
+#: includes/class-admin-page.php:475 includes/class-notify.php:331
 msgid "Settings saved."
 msgstr ""
 
-#: includes/class-admin-page.php:509 includes/class-pause.php:327
+#: includes/class-admin-page.php:517 includes/class-pause.php:327
 msgid "Something broke? Pause the plugin"
 msgstr ""
 
-#: includes/class-admin-page.php:516
+#: includes/class-admin-page.php:523
 msgid "HelloAdmin Guard sections"
 msgstr ""
 
-#: includes/class-admin-page.php:588
+#: includes/class-admin-page.php:601
 msgid "Find a setting…"
 msgstr ""
 
-#: includes/class-admin-page.php:590
+#: includes/class-admin-page.php:603
 msgid "Group"
 msgstr ""
 
-#: includes/class-admin-page.php:590
+#: includes/class-admin-page.php:603
 msgid "All groups"
 msgstr ""
 
-#: includes/class-admin-page.php:596
+#: includes/class-admin-page.php:609
 msgid "All"
 msgstr ""
 
-#: includes/class-admin-page.php:597 includes/class-status-tab.php:200
+#: includes/class-admin-page.php:610 includes/class-status-tab.php:200
 msgid "Not protected"
 msgstr ""
 
-#: includes/class-admin-page.php:598
+#: includes/class-admin-page.php:611
 msgid "Skipped"
 msgstr ""
 
-#: includes/class-admin-page.php:599
+#: includes/class-admin-page.php:612
 msgid "Closed"
 msgstr ""
 
 #. translators: %d: number of settings in the group.
-#: includes/class-admin-page.php:639
+#: includes/class-admin-page.php:652
 #, php-format
 msgid "%d setting"
 msgid_plural "%d settings"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-admin-page.php:655
+#: includes/class-admin-page.php:668
 msgid "Nothing found. Try another word or show all settings."
 msgstr ""
 
-#: includes/class-admin-page.php:660
+#: includes/class-admin-page.php:673
 msgid "Show the number of open gaps next to HeAd Guard in the admin menu"
 msgstr ""
 
-#: includes/class-admin-page.php:675
+#: includes/class-admin-page.php:688
 msgid "Outgoing requests"
 msgstr ""
 
-#: includes/class-admin-page.php:678
+#: includes/class-admin-page.php:691
 msgid "File check"
 msgstr ""
 
-#: includes/class-admin-page.php:686 includes/class-monitor.php:379
+#: includes/class-admin-page.php:699 includes/class-monitor.php:416
 msgid "All monitors"
 msgstr ""
 
 #. translators: %d: number of warnings not shown on the closed card.
-#: includes/class-admin-page.php:753
+#: includes/class-admin-page.php:766
 #, php-format
 msgid "And %d more warning: open Details."
 msgid_plural "And %d more warnings: open Details."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-admin-page.php:767
+#: includes/class-admin-page.php:780
 msgid "Learn more"
 msgstr ""
 
-#: includes/class-admin-page.php:781
+#: includes/class-admin-page.php:794
 msgid "Description"
 msgstr ""
 
-#: includes/class-admin-page.php:782
+#: includes/class-admin-page.php:795
 msgid "Downsides"
 msgstr ""
 
-#: includes/class-admin-page.php:785
+#: includes/class-admin-page.php:798
 msgid "How to undo"
 msgstr ""
 
-#: includes/class-admin-page.php:886 includes/class-admin-page.php:928 includes/class-card-view.php:101
+#: includes/class-admin-page.php:899 includes/class-admin-page.php:941 includes/class-card-view.php:101
 msgid "Details"
 msgstr ""
 
-#: includes/class-admin-page.php:918
+#: includes/class-admin-page.php:931
 msgid "I do not need this on this site (it stops counting as an open gap)"
 msgstr ""
 
 #. translators: %s: a route, for example /fluentform/v1/submit.
-#: includes/class-admin-page.php:990
+#: includes/class-admin-page.php:1003
 #, php-format
 msgid "%s is added to \"Open for visitors\": save the changes"
 msgstr ""
 
 #. translators: %s: a route, for example /fluentform/v1/submit.
-#: includes/class-admin-page.php:991
+#: includes/class-admin-page.php:1004
 msgid "Keep open"
 msgstr ""
 
-#: includes/class-admin-page.php:1176
+#: includes/class-admin-page.php:1189
 msgid "Full list"
 msgstr ""
 
-#: includes/class-admin-page.php:1177
+#: includes/class-admin-page.php:1190
 msgid "Collapse the list"
 msgstr ""
 
-#: includes/class-admin-page.php:1191
+#: includes/class-admin-page.php:1204
 msgid "high risk"
 msgstr ""
 
-#: includes/class-admin-page.php:1192
+#: includes/class-admin-page.php:1205
 msgid "medium risk"
 msgstr ""
 
-#: includes/class-admin-page.php:1193
+#: includes/class-admin-page.php:1206
 msgid "low risk"
 msgstr ""
 
-#: includes/class-admin-page.php:1197 includes/class-status-tab.php:203
+#: includes/class-admin-page.php:1210 includes/class-status-tab.php:203
 msgid "Closed by this plugin"
 msgstr ""
 
-#: includes/class-admin-page.php:1199
+#: includes/class-admin-page.php:1212
 msgid "Not working"
 msgstr ""
 
-#: includes/class-admin-page.php:1199
+#: includes/class-admin-page.php:1212
 msgid "The setting is on, but the last check still found this gap open. Server rules may not work on this server, or another plugin undoes the setting."
 msgstr ""
 
 #. translators: %s: what closes the gap, for example "wp-config.php (DISALLOW_FILE_EDIT)".
-#: includes/class-admin-page.php:1205
+#: includes/class-admin-page.php:1218
 #, php-format
 msgid "Closed by %s. You can leave this off."
 msgstr ""
 
 #. translators: %s: names of active security plugins.
-#: includes/class-admin-page.php:1208
+#: includes/class-admin-page.php:1221
 #, php-format
 msgid "Probably by %s, the theme or the server settings. You can leave this off."
 msgstr ""
 
-#: includes/class-admin-page.php:1210
+#: includes/class-admin-page.php:1223
 msgid "By the theme, the server settings or another plugin. You can leave this off."
 msgstr ""
 
-#: includes/class-admin-page.php:1212
+#: includes/class-admin-page.php:1225
 msgid "Already closed"
 msgstr ""
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-admin-page.php:1215
+#: includes/class-admin-page.php:1228
 #, php-format
 msgid "Open, %s"
 msgstr ""
 
-#: includes/class-admin-page.php:1217
+#: includes/class-admin-page.php:1230
 msgid "Not needed"
 msgstr ""
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-admin-page.php:1220
+#: includes/class-admin-page.php:1233
 #, php-format
 msgid "Off, %s"
 msgstr ""
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-admin-page.php:1223
+#: includes/class-admin-page.php:1236
 #, php-format
 msgid "Not checked yet, %s"
 msgstr ""
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-admin-page.php:1223
+#: includes/class-admin-page.php:1236
 #, php-format
 msgid "Cannot be checked, %s"
 msgstr ""
 
-#: includes/class-admin-page.php:1236
+#: includes/class-admin-page.php:1249
 msgid "Checking what your site answers to visitors..."
 msgstr ""
 
 #. translators: %s: time since the last check, for example "5 minutes".
-#: includes/class-admin-page.php:1239
+#: includes/class-admin-page.php:1252
 #, php-format
 msgid "Last check: %s ago."
 msgstr ""
 
-#: includes/class-admin-page.php:1244
+#: includes/class-admin-page.php:1257
 msgid "Check again"
 msgstr ""
 
-#: includes/class-admin-page.php:1260
+#: includes/class-admin-page.php:1273
 msgid "Optional: the same for Nginx, to add to the server block"
 msgstr ""
 
-#: includes/class-admin-page.php:1260
+#: includes/class-admin-page.php:1273
 msgid "Rules to add to the server block, above the PHP location"
 msgstr ""
 
-#: includes/class-admin-page.php:1264
+#: includes/class-admin-page.php:1277
 msgid "Also added to .htaccess, so the server answers before PHP starts"
 msgstr ""
 
-#: includes/class-admin-page.php:1264
+#: includes/class-admin-page.php:1277
 msgid "Optional: the same in .htaccess, to add by hand"
 msgstr ""
 
-#: includes/class-admin-page.php:1266
+#: includes/class-admin-page.php:1279
 msgid "Rules to add to .htaccess by hand"
 msgstr ""
 
-#: includes/class-admin-page.php:1266
+#: includes/class-admin-page.php:1279
 msgid "Rules the plugin adds to .htaccess"
 msgstr ""
 
-#: includes/class-admin-page.php:1271
+#: includes/class-admin-page.php:1284
 msgid "This setting needs Apache, LiteSpeed or Nginx."
 msgstr ""
 
-#: includes/class-admin-page.php:1294
+#: includes/class-admin-page.php:1307
 msgid "Some settings on this tab write rules into the .htaccess file in the site root. Before every change the plugin keeps a copy of the file and then opens your home page; if the page answers with a server error, the old file is put back."
 msgstr ""
 
-#: includes/class-admin-page.php:1296
+#: includes/class-admin-page.php:1309
 msgid "WordPress cannot write the .htaccess file on this site, so the rules below cannot be switched on here. Copy them into .htaccess by hand, or ask your host to make the file writable."
 msgstr ""
 
-#: includes/class-admin-page.php:1298
+#: includes/class-admin-page.php:1311
 msgid "This site runs on Nginx, which does not read .htaccess files. Copy the rules from each card into the server block of your site, or send them to your host."
 msgstr ""
 
-#: includes/class-admin-page.php:1300
+#: includes/class-admin-page.php:1313
 msgid "The server rules below need Apache, LiteSpeed or Nginx."
 msgstr ""
 
-#: includes/class-admin-page.php:1314
+#: includes/class-admin-page.php:1327
 msgid "Free, and will stay free"
 msgstr ""
 
-#: includes/class-admin-page.php:1315
+#: includes/class-admin-page.php:1328
 msgid "No paid version, no locked settings, no ads, no calls to outside servers."
 msgstr ""
 
-#: includes/class-admin-page.php:1316
+#: includes/class-admin-page.php:1329
 msgid "\"Complexity is the worst enemy of security.\" – Bruce Schneier"
 msgstr ""
 
 #. translators: %s: plugin version.
-#: includes/class-admin-page.php:1318
+#: includes/class-admin-page.php:1331
 #, php-format
 msgid "version %s"
 msgstr ""
 
 #. translators: %s: plugin version.
-#: includes/class-admin-page.php:1319
+#: includes/class-admin-page.php:1332
 msgid "talks only to WordPress.org"
 msgstr ""
 
 #. translators: %d: number of protection settings.
-#: includes/class-admin-page.php:1321
+#: includes/class-admin-page.php:1334
 #, php-format
 msgid "%d protection setting"
 msgid_plural "%d protection settings"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-admin-page.php:1324
+#: includes/class-admin-page.php:1337
 msgid "Clear"
 msgstr ""
 
-#: includes/class-admin-page.php:1324
+#: includes/class-admin-page.php:1337
 msgid "Every setting tells you what it changes, what may break and how to turn it back. A security setting you do not understand is a risk too."
 msgstr ""
 
-#: includes/class-admin-page.php:1325
+#: includes/class-admin-page.php:1338
 msgid "Light"
 msgstr ""
 
-#: includes/class-admin-page.php:1325
+#: includes/class-admin-page.php:1338
 msgid "Does not slow the site: checks run at night, pages load only what is needed that second."
 msgstr ""
 
-#: includes/class-admin-page.php:1326
+#: includes/class-admin-page.php:1339
 msgid "Reversible"
 msgstr ""
 
-#: includes/class-admin-page.php:1326
+#: includes/class-admin-page.php:1339
 msgid "Any protection can be undone with one button, the whole plugin can be paused."
 msgstr ""
 
-#: includes/class-admin-page.php:1335
+#: includes/class-admin-page.php:1348
 msgid "Need help with your site?"
 msgstr ""
 
-#: includes/class-admin-page.php:1336
+#: includes/class-admin-page.php:1349
 msgid "This plugin was built and is maintained by a developer with more than 10 years of experience with WordPress and WooCommerce. Is your site slow, showing errors, broken after an update or hacked? Need someone to look after it? Write."
 msgstr ""
 
-#: includes/class-admin-page.php:1338
+#: includes/class-admin-page.php:1351
 msgid "Contact HelloAdmin"
 msgstr ""
 
-#: includes/class-admin-page.php:1340
+#: includes/class-admin-page.php:1353
 msgid "Report a problem"
 msgstr ""
 
-#: includes/class-admin-page.php:1343
+#: includes/class-admin-page.php:1356
 msgid "Show the welcome message again"
 msgstr ""
 
-#: includes/class-admin-page.php:1345
+#: includes/class-admin-page.php:1358
 msgid "Rate on WordPress.org"
 msgstr ""
 
@@ -452,7 +452,7 @@ msgstr ""
 msgid "Turn off login"
 msgstr ""
 
-#: includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:293 includes/class-notify.php:248 includes/class-notify.php:285 includes/class-pause.php:395 includes/class-status-tab.php:94 includes/class-tips.php:78 includes/class-transfer.php:293 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:267 includes/features/class-checksums.php:345 includes/features/class-outgoing.php:753 includes/features/class-rest-for-users.php:1056 includes/features/class-risky-logins.php:417 includes/features/class-risky-logins.php:440
+#: includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:293 includes/class-monitor.php:143 includes/class-notify.php:248 includes/class-notify.php:285 includes/class-pause.php:395 includes/class-status-tab.php:94 includes/class-tips.php:78 includes/class-transfer.php:293 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:267 includes/features/class-checksums.php:345 includes/features/class-outgoing.php:753 includes/features/class-rest-for-users.php:1056 includes/features/class-risky-logins.php:417 includes/features/class-risky-logins.php:440
 msgid "Sorry, you are not allowed to do this."
 msgstr ""
 
@@ -793,23 +793,23 @@ msgid "Turn this setting off and save the changes: the plugin puts everything ba
 msgstr ""
 
 #. translators: %d: number of outside servers.
-#: includes/class-monitor.php:178
+#: includes/class-monitor.php:202
 #, php-format
 msgid "%d server outside WordPress.org"
 msgid_plural "%d servers outside WordPress.org"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-monitor.php:186
+#: includes/class-monitor.php:210
 msgid "Nothing found"
 msgstr ""
 
-#: includes/class-monitor.php:199
+#: includes/class-monitor.php:223
 msgid "Login attacks"
 msgstr ""
 
 #. translators: %d: failed logins in the last 7 days.
-#: includes/class-monitor.php:203
+#: includes/class-monitor.php:227
 #, php-format
 msgid "%d failed login in 7 days"
 msgid_plural "%d failed logins in 7 days"
@@ -817,79 +817,93 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: plugin updates waiting.
-#: includes/class-monitor.php:215
+#: includes/class-monitor.php:239
 msgid "no updates waiting"
 msgstr ""
 
 #. translators: %d: plugin updates waiting.
-#: includes/class-monitor.php:215 includes/class-tips.php:130
+#: includes/class-monitor.php:239 includes/class-tips.php:130
 #, php-format
 msgid "%d plugin update waiting"
 msgid_plural "%d plugin updates waiting"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-monitor.php:218
+#: includes/class-monitor.php:242
 msgid "Deadlines: PHP and updates"
 msgstr ""
 
 #. translators: %s: time of day.
-#: includes/class-monitor.php:268
+#: includes/class-monitor.php:292
 #, php-format
 msgid "today %s"
 msgstr ""
 
 #. translators: %s: time of day.
-#: includes/class-monitor.php:272
+#: includes/class-monitor.php:296
 #, php-format
 msgid "yesterday %s"
 msgstr ""
 
-#: includes/class-monitor.php:341
+#: includes/class-monitor.php:365
 msgid "Needs action"
 msgstr ""
 
-#: includes/class-monitor.php:342
+#: includes/class-monitor.php:366
 msgid "Attention"
 msgstr ""
 
-#: includes/class-monitor.php:343
+#: includes/class-monitor.php:367
 msgid "Fine"
 msgstr ""
 
-#: includes/class-monitor.php:344
+#: includes/class-monitor.php:368
 msgid "Off"
 msgstr ""
 
 #. translators: %d: number of monitors that run.
-#: includes/class-monitor.php:350
+#: includes/class-monitor.php:374
 #, php-format
 msgid "%d monitor running"
 msgid_plural "%d monitors running"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-monitor.php:361
+#: includes/class-monitor.php:385
 msgid "List"
 msgstr ""
 
-#: includes/class-monitor.php:363
+#: includes/class-monitor.php:387
 msgid "Tiles"
 msgstr ""
 
-#: includes/class-monitor.php:379
+#. translators: 1: monitors running, 2: all monitors.
+#: includes/class-monitor.php:398
+msgid "%1$d of %2$d monitors running."
+msgstr ""
+
+#. translators: 1: monitors running, 2: all monitors.
+#: includes/class-monitor.php:399
+msgid "Turn the others on: they only watch and e-mail, nothing on the site changes."
+msgstr ""
+
+#: includes/class-monitor.php:400
+msgid "Turn all on"
+msgstr ""
+
+#: includes/class-monitor.php:416
 msgid "bars = last 30 days · what needs attention first"
 msgstr ""
 
-#: includes/class-monitor.php:407
+#: includes/class-monitor.php:444
 msgid "Can be turned on"
 msgstr ""
 
-#: includes/class-monitor.php:407
+#: includes/class-monitor.php:444
 msgid "new monitors arrive with plugin updates"
 msgstr ""
 
-#: includes/class-monitor.php:415
+#: includes/class-monitor.php:452
 msgid "Turn on"
 msgstr ""
 

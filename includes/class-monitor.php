@@ -82,6 +82,7 @@ class Monitor {
 		add_action( self::CRON, array( __CLASS__, 'daily' ) );
 		add_action( 'admin_init', array( __CLASS__, 'schedule' ) );
 		add_action( 'admin_post_helloadmin_guard_monitor_view', array( __CLASS__, 'switch_view' ) );
+		add_action( 'admin_post_helloadmin_guard_monitor_all', array( __CLASS__, 'turn_on_all' ) );
 	}
 
 	/**
@@ -127,6 +128,29 @@ class Monitor {
 		check_admin_referer( 'helloadmin_guard_monitor_view' );
 		$view = isset( $_POST['view'] ) && 'tiles' === $_POST['view'] ? 'tiles' : 'list';
 		update_user_meta( get_current_user_id(), self::VIEW_META, $view );
+		wp_safe_redirect( Admin_Page::url( 'monitoring' ) );
+		exit;
+	}
+
+	/**
+	 * Turns on every watching setting that is off (same path as the Status toggles: the option is saved and the
+	 * registered sanitize callback applies it).
+	 *
+	 * @return void
+	 */
+	public static function turn_on_all() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to do this.', 'helloadmin-guard' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'helloadmin_guard_monitor_all' );
+		$option = get_option( Settings::OPTION, array() );
+		$option = is_array( $option ) ? $option : array();
+		foreach ( array( 'checksums', 'mu_plugins_watch', 'admin_alert', 'old_plugins', 'file_permissions', 'outgoing', 'ssl_expiry', 'limit_login' ) as $id ) {
+			$option['enabled'][ $id ] = true;
+			unset( $option['skip'][ $id ] );
+		}
+		update_option( Settings::OPTION, $option );
+		Status::forget();
 		wp_safe_redirect( Admin_Page::url( 'monitoring' ) );
 		exit;
 	}
@@ -363,6 +387,19 @@ class Monitor {
 			esc_html__( 'Tiles', 'helloadmin-guard' )
 		);
 		echo '</div>';
+
+		if ( $running * 2 < count( $monitors ) ) {
+			printf(
+				'<form method="post" action="%1$s" class="hag2-cron"><input type="hidden" name="action" value="helloadmin_guard_monitor_all">%2$s%3$s<div><b>%4$s</b> %5$s</div><button type="submit" class="button button-primary">%6$s</button></form>',
+				esc_url( admin_url( 'admin-post.php' ) ),
+				wp_nonce_field( 'helloadmin_guard_monitor_all', '_wpnonce', true, false ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core nonce field markup.
+				Status_Tab::shape( 'mid' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+				/* translators: 1: monitors running, 2: all monitors. */
+				esc_html( sprintf( __( '%1$d of %2$d monitors running.', 'helloadmin-guard' ), $running, count( $monitors ) ) ),
+				esc_html__( 'Turn the others on: they only watch and e-mail, nothing on the site changes.', 'helloadmin-guard' ),
+				esc_html__( 'Turn all on', 'helloadmin-guard' )
+			);
+		}
 
 		$days = array();
 		for ( $i = 29; $i >= 0; $i-- ) {

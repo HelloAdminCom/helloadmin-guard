@@ -149,7 +149,7 @@ class Status_Tab {
 			printf(
 				'<a class="hag2-ring-link" href="%s">%s<span>%s</span></a>',
 				esc_url( Admin_Page::url( 'info' ) . '#hag-group-' . $key ),
-				self::ring( $score->of_group( $key ), 64, 3.5, 20 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG built from numbers.
+				$score->counted( $key ) ? self::ring( $score->of_group( $key ), 64, 3.5, 20 ) : self::ring_empty( 64, 3.5, 20 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG built from numbers.
 				esc_html( $group[0] )
 			);
 		}
@@ -433,6 +433,19 @@ class Status_Tab {
 			'on'     => '<circle cx="7" cy="7" r="6" fill="#0cce6b"/>',
 		);
 		return '<svg class="hag2-shape" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">' . $shapes[ $state ] . '</svg>';
+	}
+
+	/**
+	 * Grey ring with a dash: nothing in the group counts.
+	 *
+	 * @param int   $size   Diameter.
+	 * @param float $stroke Line width.
+	 * @param int   $font   Text size.
+	 * @return string SVG.
+	 */
+	public static function ring_empty( $size, $stroke, $font ) {
+		$r = ( $size - $stroke ) / 2;
+		return sprintf( '<svg class="hag2-ring" width="%1$d" height="%1$d" viewBox="0 0 %1$d %1$d" role="img" aria-label="–"><circle cx="%2$s" cy="%2$s" r="%3$s" fill="none" stroke="#e8eaed" stroke-width="%4$s"/><text x="50%%" y="50%%" dy=".35em" text-anchor="middle" font-size="%5$d" fill="#6c757d">–</text></svg>', (int) $size, esc_attr( (string) ( $size / 2 ) ), esc_attr( (string) round( $r, 2 ) ), esc_attr( (string) $stroke ), (int) $font );
 	}
 
 	/**

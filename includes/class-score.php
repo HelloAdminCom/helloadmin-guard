@@ -204,6 +204,21 @@ class Score {
 	}
 
 	/**
+	 * Whether anything in a group counts (all skipped or alerts that are off: nothing to score).
+	 *
+	 * @param string $group Group key.
+	 * @return bool
+	 */
+	public function counted( $group ) {
+		foreach ( $this->ids( $group ) as $id ) {
+			if ( ! in_array( $this->status->of( $id ), array( 'skipped', 'off' ), true ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * Score of one group (settings of the group plus the ones that also show in it).
 	 *
 	 * @param string $group Group key.

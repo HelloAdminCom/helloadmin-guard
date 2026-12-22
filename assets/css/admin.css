@@ -82,9 +82,9 @@
 	transition: transform 0.15s;
 }
 
-.hag-toggle input:checked + .hag-switch { background: #2271b1; }
+.hag-toggle input:checked + .hag-switch { background: #1a73e8; }
 .hag-toggle input:checked + .hag-switch::after { transform: translateX(18px); }
-.hag-toggle input:focus-visible + .hag-switch { outline: 2px solid #2271b1; outline-offset: 2px; }
+.hag-toggle input:focus-visible + .hag-switch { outline: 2px solid #1a73e8; outline-offset: 2px; }
 
 .hag-title {
 	font-size: 14px;
@@ -125,7 +125,7 @@
 .hag-info-sep { color: #646970; }
 .hag-log-note { font-size: 12px; color: #646970; } /* Log line: when, attempts, visitors. */
 .hag-log-done { font-size: 12px; color: #007017; margin-left: 8px; }
-.hag .hag-keep-open { margin-left: 8px; font-size: 13px; color: #2271b1; text-decoration: underline; cursor: pointer; }
+.hag .hag-keep-open { margin-left: 8px; font-size: 13px; color: #1a73e8; text-decoration: underline; cursor: pointer; }
 
 @media (max-width: 600px) {
 	.hag-explain { grid-template-columns: minmax(0, 1fr); gap: 2px 0; }
@@ -135,7 +135,7 @@
 
 /* Server rules of a card */
 .hag-rules { margin-top: 12px; }
-.hag-rules summary { cursor: pointer; color: #2271b1; }
+.hag-rules summary { cursor: pointer; color: #1a73e8; }
 .hag-rules pre {
 	margin: 8px 0 0;
 	padding: 10px 12px;
@@ -159,7 +159,7 @@
 	padding: 0 20px;
 	background: #fff;
 	border: 1px solid #c3c4c7;
-	border-left: 4px solid #2271b1;
+	border-left: 4px solid #1a73e8;
 	border-radius: 4px;
 }
 .hag-welcome summary {
@@ -172,7 +172,7 @@
 }
 .hag-welcome summary::-webkit-details-marker { display: none; }
 .hag-welcome summary h2 { margin: 0; font-size: 18px; }
-.hag-welcome summary:focus-visible { outline: 2px solid #2271b1; outline-offset: 2px; }
+.hag-welcome summary:focus-visible { outline: 2px solid #1a73e8; outline-offset: 2px; }
 .hag-welcome-arrow {
 	position: absolute;
 	top: 10px;
@@ -183,7 +183,7 @@
 }
 .hag-welcome-arrow::before { content: "\f142"; font: normal 20px/28px dashicons; }
 .hag-welcome:not([open]) .hag-welcome-arrow::before { content: "\f140"; }
-.hag-welcome summary:hover .hag-welcome-arrow { color: #2271b1; }
+.hag-welcome summary:hover .hag-welcome-arrow { color: #1a73e8; }
 .hag-welcome-body { padding-bottom: 4px; }
 .hag-welcome-body p:first-child { margin-top: 0; }
 .hag-welcome h3 { font-size: 14px; margin: 16px 0 6px; }
@@ -194,7 +194,7 @@
 	position: absolute;
 	left: 0;
 	top: -1px;
-	color: #00a32a;
+	color: #018642;
 	font: normal 20px/1 dashicons;
 }
 .hag-welcome-close {
@@ -211,7 +211,7 @@
 	font: normal 24px/28px dashicons;
 }
 .hag-welcome-close:hover,
-.hag-welcome-close:focus { color: #d63638; }
+.hag-welcome-close:focus { color: #ff4e42; }
 
 /* Card head: switch and title on the left, one status label on the right (wraps under the title when narrow). */
 .hag-head {
@@ -260,7 +260,7 @@
 	margin: 8px 0 0;
 	padding: 6px 10px;
 	background: #fcf9e8;
-	border-left: 4px solid #dba617;
+	border-left: 4px solid #ffa400;
 	font-size: 13px; /* Same size as the result lines of the checks (file check, outgoing requests). */
 }
 
@@ -270,7 +270,7 @@
 	margin: 0 0 0 6px;
 	vertical-align: middle;
 }
-.hag-check-failed { flex-basis: 100%; color: #d63638; }
+.hag-check-failed { flex-basis: 100%; color: #ff4e42; }
 
 /* Hide user names: users whose login shows, with a fix button each. */
 .hag-fix { margin: 8px 0 12px; }
@@ -279,13 +279,13 @@
 .hag-fix-table input.regular-text { width: 100%; max-width: 20em; }
 .hag-fix-new { color: #b32d2e; }
 .hag-fix-table .hag-fix-ok { color: #1d2327; }
-.hag-fix-table .hag-fix-ok .hag-fix-check { color: #00a32a; font-weight: 700; margin-right: 4px; }
+.hag-fix-table .hag-fix-ok .hag-fix-check { color: #018642; font-weight: 700; margin-right: 4px; }
 .hag-fix-table .hag-fix-done td:first-child, .hag-fix-table .hag-fix-done td:nth-child(2) { color: #646970; }
 .hag-fix-table p.hag-fix-msg { margin: 8px 0 0; }
 .hag-fix-table p.hag-fix-error { color: #b32d2e; }
 .hag-fix .hag-fix-summary:empty { display: none; }
 .hag-fix .hag-fix-summary { font-weight: 600; }
-.hag-fix .hag-fix-summary.hag-fix-all { color: #00a32a; }
+.hag-fix .hag-fix-summary.hag-fix-all { color: #018642; }
 
 /* Card views (Card_View): the switch sits at the right end of the tab line. */
 .hag .nav-tab-wrapper { position: relative; }
@@ -294,8 +294,8 @@
 .hag .hag-views .hag-view .dashicons { width: 20px; height: 20px; font-size: 20px; line-height: 1; }
 /* Elementor 4 colours every .button .dashicons in the admin ([class*="branch-7"].wp-core-ui .button .dashicons); the icon follows its button. */
 .hag .hag-views .hag-view.button .dashicons { color: inherit; }
-.hag .hag-views .hag-view:hover { color: #2271b1; border-color: #2271b1; }
-.hag .hag-views .hag-view[aria-pressed="true"] { color: #fff; background: #2271b1; border-color: #2271b1; }
+.hag .hag-views .hag-view:hover { color: #1a73e8; border-color: #1a73e8; }
+.hag .hag-views .hag-view[aria-pressed="true"] { color: #fff; background: #1a73e8; border-color: #1a73e8; }
 /* Quick hint under each icon on hover and on keyboard focus (the native title hint shows only after a delay). */
 .hag-view[data-tip]::after { content: attr(data-tip); position: absolute; top: calc(100% + 6px); right: 0; z-index: 10; padding: 4px 8px; border-radius: 3px; background: #1d2327; color: #fff; font-size: 12px; line-height: 1.4; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .1s; }
 .hag-view[data-tip]:hover::after, .hag-view[data-tip]:focus-visible::after { opacity: 1; }
@@ -340,12 +340,12 @@
 	.hag-view-brief, .hag-view-compact { align-items: start; }
 	.hag-view-brief .hag-col, .hag-view-compact .hag-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 }
-.hag-cards .hag-card.hag-open { border-color: #2271b1; box-shadow: 0 2px 8px rgba(0, 0, 0, .08); }
+.hag-cards .hag-card.hag-open { border-color: #1a73e8; box-shadow: 0 2px 8px rgba(0, 0, 0, .08); }
 /* "Hide details" sits at the bottom edge of the opened card, which ends on a row line of the other column. */
 .hag .hag-card.hag-open > .hag-toggle-body { margin-top: auto; padding-top: 12px; }
 .hag-cards .hag-card { min-width: 0; }
 .hag-cards .hag-card pre { max-width: 100%; overflow-x: auto; }
-.hag .hag-card .hag-toggle-body { margin-top: auto; align-self: flex-start !important; padding: 10px 0 0; color: #2271b1; text-decoration: underline; cursor: pointer; }
+.hag .hag-card .hag-toggle-body { margin-top: auto; align-self: flex-start !important; padding: 10px 0 0; color: #1a73e8; text-decoration: underline; cursor: pointer; }
 .hag-toggle-body:hover, .hag-toggle-body:focus { color: #135e96; }
 /* In a card of fixed height the texts give way, never the "Details" link. */
 .hag-view-brief .hag-card:not(.hag-open) > *,
@@ -354,7 +354,7 @@
 .hag-card > .hag-toggle-body { flex-shrink: 0 !important; }
 /* No frame around "Details" after a mouse click; keyboard users still see where they are. */
 .hag .hag-card .hag-toggle-body:focus { box-shadow: none; outline: none; }
-.hag .hag-card .hag-toggle-body:focus-visible { outline: 2px solid #2271b1; outline-offset: 2px; border-radius: 2px; }
+.hag .hag-card .hag-toggle-body:focus-visible { outline: 2px solid #1a73e8; outline-offset: 2px; border-radius: 2px; }
 /* Long paths and code in card texts wrap instead of pushing the page sideways on phones. */
 .hag-card code { overflow-wrap: anywhere; }
 /* Narrow screens: the status label moves under the title, so the title keeps the whole line; closed cards grow by
@@ -403,7 +403,7 @@
 	padding: 0 20px;
 	background: #fff;
 	border: 1px solid #c3c4c7;
-	border-left: 4px solid #2271b1;
+	border-left: 4px solid #1a73e8;
 	border-radius: 4px;
 }
 .hag-tip-group > summary {
@@ -415,20 +415,20 @@
 	list-style: none;
 }
 .hag-tip-group > summary::-webkit-details-marker { display: none; }
-.hag-tip-group > summary:focus-visible { outline: 2px solid #2271b1; outline-offset: 2px; }
+.hag-tip-group > summary:focus-visible { outline: 2px solid #1a73e8; outline-offset: 2px; }
 .hag-tip-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .hag-tip-group-title { font-size: 16px; font-weight: 600; color: #1d2327; }
 .hag-tip-count { font-size: 12px; color: #50575e; }
 .hag-tip-group-text { color: #50575e; }
 .hag-tip-group .hag-welcome-arrow { top: 12px; right: 8px; }
 .hag-tip-group:not([open]) > summary .hag-welcome-arrow::before { content: "\f140"; }
-.hag-tip-group > summary:hover .hag-welcome-arrow { color: #2271b1; }
+.hag-tip-group > summary:hover .hag-welcome-arrow { color: #1a73e8; }
 .hag-tip-list { padding: 0 0 12px; border-top: 1px solid #f0f0f1; }
 .hag-tip { border-bottom: 1px solid #f0f0f1; }
 .hag-tip:last-child { border-bottom: 0; }
 .hag-tip > summary { padding: 10px 0; font-weight: 600; cursor: pointer; }
-.hag-tip > summary:hover { color: #2271b1; }
-.hag-tip > summary:focus-visible { outline: 2px solid #2271b1; outline-offset: 2px; }
+.hag-tip > summary:hover { color: #1a73e8; }
+.hag-tip > summary:focus-visible { outline: 2px solid #1a73e8; outline-offset: 2px; }
 .hag-tip-body { padding: 0 0 8px 18px; }
 .hag-tip-body p { margin: 0 0 8px; }
 .hag-tip-body pre { margin: 0 0 8px; padding: 8px 12px; overflow-x: auto; background: #f6f7f7; border: 1px solid #dcdcde; border-radius: 4px; }
@@ -437,8 +437,8 @@
 .hag-tip-check { margin: 0 0 8px; }
 .hag-tip-check li { position: relative; padding-left: 22px; }
 .hag-tip-check li::before { position: absolute; left: 0; top: -1px; font: normal 18px/1 dashicons; }
-.hag-tip-found::before { content: "\f147"; color: #00a32a; }
-.hag-tip-missing::before { content: "\f534"; color: #d63638; }
+.hag-tip-found::before { content: "\f147"; color: #018642; }
+.hag-tip-missing::before { content: "\f534"; color: #ff4e42; }
 .hag-tip-unknown::before { content: "\f460"; color: #787c82; }
 .hag-tip-check code { overflow-wrap: anywhere; }
 
@@ -513,7 +513,7 @@
 
 
 .hag-is-paused .hag-pause {
-	border-left: 4px solid #dba617;
+	border-left: 4px solid #ffa400;
 }
 
 /* Field help with a "Details" button: the lines after it stay closed until it is pressed (admin.js). */
@@ -522,10 +522,10 @@
 }
 
 /* The help "Details" link looks like the card one: same size and colours, the focus ring only from the keyboard. */
-.hag .hag-help-toggle { font-size: 13px; color: #2271b1; text-decoration: underline; cursor: pointer; }
+.hag .hag-help-toggle { font-size: 13px; color: #1a73e8; text-decoration: underline; cursor: pointer; }
 .hag .hag-help-toggle:hover, .hag .hag-help-toggle:focus { color: #135e96; }
 .hag .hag-help-toggle:focus { box-shadow: none; outline: none; }
-.hag .hag-help-toggle:focus-visible { outline: 2px solid #2271b1; outline-offset: 2px; border-radius: 2px; }
+.hag .hag-help-toggle:focus-visible { outline: 2px solid #1a73e8; outline-offset: 2px; border-radius: 2px; }
 
 /* File check: the result line and the progress bar of "Check now", visible without opening Details. */
 .hag-check-result p { margin: 8px 0; }
@@ -536,8 +536,8 @@
 .hag-checksums-tab > .hag-check-result > .hag-check-progress { margin: 0 0 8px; }
 /* The same room above the button as between the button and the progress bar. */
 .hag-check-result .hag-check-actions { margin-top: 14px; }
-.hag-check-ok { padding: 6px 10px; border-left: 4px solid #00a32a; background: #edfaef; }
-.hag-check-bad { padding: 6px 10px; border-left: 4px solid #d63638; background: #fcf0f1; }
+.hag-check-ok { padding: 6px 10px; border-left: 4px solid #018642; background: #edfaef; }
+.hag-check-bad { padding: 6px 10px; border-left: 4px solid #ff4e42; background: #fcf0f1; }
 /* Under the button, from the left edge of the card. */
 .hag-check-progress { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
 .hag-check-progress[hidden],
@@ -570,13 +570,13 @@
 .hag-rename td:last-child { width: 1%; white-space: nowrap; }
 /* Easy logins: the result of "Rename" in the row. */
 .hag-rename p.hag-fix-error { color: #b32d2e; margin: 4px 0 0; }
-.hag-rename p.hag-fix-ok { color: #00a32a; margin: 4px 0 0; }
+.hag-rename p.hag-fix-ok { color: #018642; margin: 4px 0 0; }
 
 /* Outgoing requests: 3 last connections on the card (not on phones), the full table on its own tab. */
 .hag-outgoing-last { margin: 8px 0; }
 @media (max-width: 782px) { .hag-outgoing-last { display: none; } }
-.hag-conn-ok { color: #00a32a; font-weight: 600; }
-.hag-conn-http { color: #d63638; font-weight: 600; }
+.hag-conn-ok { color: #018642; font-weight: 600; }
+.hag-conn-http { color: #ff4e42; font-weight: 600; }
 .hag-conn-noverify { color: #b26200; font-weight: 600; }
 .hag-outgoing-tab .column-where { line-height: 1.6; }
 .hag-outgoing-tab .tablenav .actions select { max-width: 260px; }
@@ -584,7 +584,7 @@
 /* File check tab: the problem column, colored like the card warnings. */
 .hag-file-modified { color: #b26200; font-weight: 600; }
 .hag-file-missing,
-.hag-file-extra { color: #d63638; font-weight: 600; }
+.hag-file-extra { color: #ff4e42; font-weight: 600; }
 .hag-checksums-tab .column-file { word-break: break-all; }
 .hag-checksums-tab .tablenav select { max-width: 260px; }
 /* Component lines: findings on the left, the reinstall button (or why there is none) on the right. */
@@ -596,7 +596,7 @@
 .hag-checksums-tab .tablenav #hag-checksums-search { margin-left: 12px; width: 220px; }
 
 /* Import, step 1: what the file changes on this site. */
-.hag-import-check { margin: 12px 0 16px; padding: 12px 16px; border-left: 4px solid #2271b1; background: #f6f7f7; }
+.hag-import-check { margin: 12px 0 16px; padding: 12px 16px; border-left: 4px solid #1a73e8; background: #f6f7f7; }
 .hag-import-check h3 { margin: 0 0 8px; font-size: 14px; }
 .hag-import-check p { margin: 8px 0 4px; }
 .hag-import-list { margin: 0 0 8px 20px; list-style: disc; }
@@ -608,7 +608,7 @@
 .hag2 .hag2-top{display:flex;align-items:center;gap:12px;margin:8px 0 16px}
 .hag2 .hag2-top .hag-heading{margin:0;display:flex;align-items:center;gap:8px}
 .hag2 .hag2-ver{font-size:13px;color:#646970;font-weight:400}
-.hag2 .hag2-pause{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid #d63638;color:#d63638;background:#fff;border-radius:4px;padding:6px 12px;font-weight:600;text-decoration:none}
+.hag2 .hag2-pause{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid #ff4e42;color:#ff4e42;background:#fff;border-radius:4px;padding:6px 12px;font-weight:600;text-decoration:none}
 .hag2 .hag2-pause:hover,.hag2 .hag2-pause:focus{background:#fcf0f1;color:#b32d2e}
 .hag2 .hag2-lay{display:flex;gap:20px;align-items:flex-start}
 .hag2 .hag2-nav{flex:0 0 215px;background:#fff;border:1px solid #dcdcde;border-radius:6px;padding:6px 0;position:sticky;top:46px}
@@ -760,7 +760,7 @@
 .hag2 .hag2-live li span{flex:1}
 .hag2 .hag2-danger{display:flex;flex-direction:column;align-items:center;gap:12px;background:#fff5f5;border:1px solid #ffd0cc;border-radius:6px;padding:12px;margin:10px 0}
 .hag2 .hag2-danger label{align-self:stretch;font-size:12.5px}
-.hag2 .hag2-btn-danger{background:#d63638!important;border-color:#d63638!important;color:#fff!important;font-weight:600}
+.hag2 .hag2-btn-danger{background:#ff4e42!important;border-color:#ff4e42!important;color:#fff!important;font-weight:600}
 @media (max-width:960px){.hag2 .hag2-hk{flex-direction:column}.hag2 .hag2-hk-side{width:100%}}
 
 /* ---- Transfer tab (1.0) ---- */
@@ -824,7 +824,7 @@
 .hag2 .hag2-fq p{margin:0 0 8px;color:#6c757d;font-size:12.5px}
 .hag2 .hag2-ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .hag2 .hag2-fix{display:inline-block;background:#ffedeb;color:#cc0000;border-radius:10px;padding:1px 9px;font-weight:600;font-size:12px}
-.hag2 .hag2-cron{display:flex;gap:12px;align-items:center;margin:0 18px 14px;padding:10px 14px;background:#fff8e1;border:1px solid #ffe08a;border-radius:6px;font-size:12.5px}
+.hag2 .hag2-cron{display:flex;gap:12px;align-items:center;margin:0 0 16px;padding:10px 14px;background:#fff8e1;border:1px solid #ffe08a;border-radius:6px;font-size:12.5px}
 .hag2 .hag2-cron .button{margin-left:auto}
 .hag2 .hag2-save{margin:0 0 16px}
 .hag2 .hag2-drill{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:12px 18px;margin-bottom:16px}
@@ -834,3 +834,4 @@
 .hag2 .hag2-warnb{display:flex;gap:12px;align-items:center;margin-top:16px;padding:12px 18px;background:#ffedeb;border:1px solid #ffb4ad;border-left:4px solid #ff4e42;border-radius:8px}
 .hag2 .hag2-warnb .button{margin-left:auto}
 @media (max-width:960px){.hag2 .hag2-freq{grid-template-columns:1fr}}
+.hag2 .hag2-sec .hag2-cron{margin:0 18px 14px}.hag2 .hag2-cron .button{margin-left:auto}

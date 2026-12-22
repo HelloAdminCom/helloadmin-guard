@@ -203,7 +203,7 @@ class Emergency {
 		echo '<div class="hag2-hk"><div class="hag2-hk-main">';
 		printf(
 			'<div class="hag2-card"><h2 class="hag2-hk-h">%1$s %2$s</h2><p>%3$s</p><div class="hag2-prog"><div class="hag2-pb"><i style="width:%4$d%%"></i></div><span>%5$s</span></div></div>',
-			Icons::svg( 'exclamation-octagon', 22, '#d63638' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+			Icons::svg( 'exclamation-octagon', 22, '#ff4e42' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 			esc_html__( 'If you think the site was hacked', 'helloadmin-guard' ),
 			esc_html__( 'No panic – step by step, in this order. Your ticks are saved, you can come back later.', 'helloadmin-guard' ),
 			(int) round( 100 * $count / 5 ),
