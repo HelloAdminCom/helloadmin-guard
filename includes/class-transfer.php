@@ -443,6 +443,23 @@ class Transfer {
 		if ( ! empty( $changes['login'] ) ) {
 			echo '<p><strong>' . esc_html__( 'Login address:', 'helloadmin-guard' ) . '</strong> ' . esc_html( (string) $changes['login'] ) . '</p>';
 		}
+		if ( isset( $pending['settings'] ) && is_array( $pending['settings'] ) ) {
+			$plugin = Plugin::instance();
+			$score  = new Score( new Status( $plugin->settings(), $plugin->features() ), $plugin->features() );
+			$before = $score->total();
+			$after  = $score->after( $pending['settings'] );
+			$arrow  = $after > $before ? '↑' : ( $after < $before ? '↓' : '=' );
+			printf(
+				'<p class="hag2-diff"><strong>%1$s</strong> <b style="color:%2$s">%3$d</b> <b style="color:%4$s;font-size:16px">%5$s</b> <b style="color:%6$s">%7$d</b></p>',
+				esc_html__( 'Score:', 'helloadmin-guard' ),
+				esc_attr( Status_Tab::COLORS[ Score::band( $before ) ][1] ),
+				(int) $before,
+				esc_attr( Status_Tab::COLORS[ Score::band( $after ) ][0] ),
+				esc_html( $arrow ),
+				esc_attr( Status_Tab::COLORS[ Score::band( $after ) ][1] ),
+				(int) $after
+			);
+		}
 		printf( $form, '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts in render_block().
 		echo '<input type="hidden" name="hag_do" value="apply">';
 		echo '<p><label><input type="checkbox" name="hag_confirm" value="1" required> ' . esc_html__( 'I understand that the settings of this site are replaced by the ones in the file.', 'helloadmin-guard' ) . '</label></p>';
@@ -487,7 +504,7 @@ class Transfer {
 			return;
 		}
 		$form = '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"%s><input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '">' . wp_nonce_field( self::ACTION, '_wpnonce', true, false );
-		echo '<div class="hag-card hag-transfer" id="hag-transfer">';
+		echo '<div class="hag2-card hag-transfer" id="hag-transfer">';
 		echo '<h2>' . esc_html__( 'Copy the settings to another site', 'helloadmin-guard' ) . '</h2>';
 		/* translators: keep the ** around the button name: it is shown in bold. */
 		echo '<p>' . self::bold( __( 'The **"Export settings"** function saves the current settings of the plugin to a .json file.', 'helloadmin-guard' ) ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- bold() escapes.

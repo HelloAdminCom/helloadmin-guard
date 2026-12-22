@@ -155,17 +155,18 @@ class Score {
 	/**
 	 * Score of the given settings, or of all of them.
 	 *
-	 * @param string[]|null $ids Setting ids, null for all.
+	 * @param string[]|null         $ids      Setting ids, null for all.
+	 * @param array<string, string> $override Setting id => state to use instead of the stored one.
 	 * @return int 0-100; 100 when nothing counts.
 	 */
-	public function of( $ids = null ) {
+	public function of( $ids = null, array $override = array() ) {
 		$got   = 0;
 		$total = 0;
 		foreach ( null === $ids ? array_keys( $this->features ) : $ids as $id ) {
 			if ( ! isset( $this->features[ $id ] ) ) {
 				continue;
 			}
-			$state = $this->status->of( $id );
+			$state = isset( $override[ $id ] ) ? $override[ $id ] : $this->status->of( $id );
 			// A choice of the admin, or not known yet: left out.
 			if ( in_array( $state, array( 'skipped', 'off', 'unknown' ), true ) ) {
 				continue;
@@ -177,6 +178,28 @@ class Score {
 			}
 		}
 		return $total ? (int) round( 100 * $got / $total ) : 100;
+	}
+
+	/**
+	 * Score after a set of settings is saved: turned on = closed, turned off = open unless something else closes it,
+	 * skipped = left out. Used to show what an import would do.
+	 *
+	 * @param array<string, mixed> $option Settings that would be saved.
+	 * @return int
+	 */
+	public function after( array $option ) {
+		$override = array();
+		foreach ( $this->features as $id => $feature ) {
+			$state = $this->status->of( $id );
+			if ( ! empty( $option['enabled'][ $id ] ) ) {
+				$override[ $id ] = 'on';
+			} elseif ( ! empty( $option['skip'][ $id ] ) ) {
+				$override[ $id ] = 'skipped';
+			} elseif ( 'on' === $state || 'broken' === $state ) {
+				$override[ $id ] = $feature->is_alert() ? 'off' : 'open';
+			}
+		}
+		return $this->of( null, $override );
 	}
 
 	/**

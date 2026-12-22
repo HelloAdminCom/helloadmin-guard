@@ -762,3 +762,13 @@
 .hag2 .hag2-danger label{align-self:stretch;font-size:12.5px}
 .hag2 .hag2-btn-danger{background:#d63638!important;border-color:#d63638!important;color:#fff!important;font-weight:600}
 @media (max-width:960px){.hag2 .hag2-hk{flex-direction:column}.hag2 .hag2-hk-side{width:100%}}
+
+/* ---- Transfer tab (1.0) ---- */
+.hag2 .hag-transfer h2{margin-top:0}
+.hag2 .hag-import-check{border-top:3px solid #1a73e8;margin-top:14px;padding-top:10px}
+.hag2 .hag-import-off,.hag2 .hag-import-off+ul{background:#ffedeb}
+.hag2 .hag-import-on,.hag2 .hag-import-on+ul{background:#e6faf0}
+.hag2 .hag-import-off,.hag2 .hag-import-on{margin:8px 0 0;padding:8px 12px 2px;border-radius:6px 6px 0 0}
+.hag2 .hag-import-off+ul,.hag2 .hag-import-on+ul{margin:0 0 8px;padding:2px 12px 8px 32px;border-radius:0 0 6px 6px}
+.hag2 .hag-import-off strong{color:#cc0000}.hag2 .hag-import-on strong{color:#018642}
+.hag2 .hag2-diff{font-size:14px;background:#f8f9fa;border-radius:6px;padding:8px 12px}
