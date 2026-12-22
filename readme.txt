@@ -4,7 +4,7 @@ Tags: hardening, security-headers, xml-rpc, hide-login, user-enumeration
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.14.0
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,6 +17,7 @@ Most WordPress sites leave the same things open: a login page anyone can hit, pu
 What makes it different:
 
 * Every setting tells you what it does, what may break and how to turn it back, right next to the switch.
+* One security score from 0 to 100 for the whole site, a ring for each group of settings, and a Monitoring tab that shows what the watching settings found.
 * It checks what your site really answers to visitors. Each card shows whether the gap is closed by this plugin, already closed by another plugin or the server, or still open.
 * A hole found in one REST route of a plugin, and no fix yet? Close that one route for visitors until the update is out, the rest of the site keeps working.
 * Something broke? Pause the plugin instead of turning the cards off one by one. The settings stay, and Resume brings everything back. A line in wp-config.php does the same when the admin area is out of reach.
@@ -27,69 +28,110 @@ What makes it different:
 
 = Settings in this version =
 
-The settings are listed from the biggest risk down to the cheap rules. The plugin checks what your site really answers to visitors and shows on every card whether the gap is closed by this plugin, already closed by another plugin or the server, or still open. The number of open gaps shows next to the menu item and in Site Health.
+The Info tab lists every setting in seven groups, the riskiest first inside each group. The plugin checks what your site really answers to visitors and shows on every card whether the gap is closed by this plugin, already closed by another plugin or the server, or still open. Server rules are written into .htaccess on Apache and LiteSpeed; on Nginx the card shows them to copy.
 
-General tab
+Login and accounts
 
-* Turn off or limit XML-RPC. Off: /xmlrpc.php answers 403. Or keep it for Jetpack and the mobile apps and only turn off pingbacks, which bots use to flood other sites.
-* Turn off the file editor. Removes the theme and plugin file editors from wp-admin, without editing wp-config.php.
+* Limit login attempts. Too many failed logins from one IP address lock it out for a while. A strict mode also stops attacks from many addresses: new devices wait, known browsers get in.
+* Log in with the e-mail address only. The login form, XML-RPC and the REST API take the e-mail address, not the login, so a login that shows on the site or in a leak is of no use for guessing. The card lists administrators with a login bots try first (admin, administrator, the site name, the domain) and renames them with one button: WordPress itself cannot change a login.
 * Change the default login address. The login page moves to your own address; /wp-login.php and /wp-admin/ show a 404 page to visitors who are not logged in.
 * Hide user names. Closes /?author=1, the REST API user list, oEmbed author links and the users sitemap for visitors who are not logged in. Lists users whose login shows on the site, with a Fix button; author pages can redirect to the blog or answer 404.
-* Log in with the e-mail address only. The login form, XML-RPC and the REST API take the e-mail address, not the login, so a login that shows on the site or in a leak is of no use for guessing. The card lists administrators with a login bots try first (admin, administrator, the site name, the domain) and renames them with one button: WordPress itself cannot change a login.
+* E-mail me about new administrators. A message when an account becomes an administrator, also when it was written straight into the database or hidden from the Users screen; also when an administrator's e-mail or password changes, the site e-mail changes, or anyone can register with a dangerous role.
+
+API and remote access
+
+* Turn off or limit XML-RPC. Off: /xmlrpc.php answers 403. Or keep it for Jetpack and the mobile apps and only turn off pingbacks, which bots use to flood other sites.
 * Turn off Application Passwords. They stop working for everyone; existing passwords are kept and work again when you turn the setting off.
-* Security headers. X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy. You tick what your site uses (quick payment buttons, visitor location, camera and microphone); the rest is turned off. Boxes for known plugins, like WooCommerce or a store locator, are ticked for you.
-* Limit login attempts. Too many failed logins from one IP address lock it out for a while. A strict mode also stops attacks from many addresses: new devices wait, known browsers get in.
-* Hide the WordPress version. Removes it from the generator tag, feeds and core file links, and removes the X-Powered-By header.
 * Hide the REST API index. /wp-json/ no longer lists installed plugins to visitors, and the card warns about random-looking REST routes.
 * REST API only for logged-in users. Posts, pages, media and the other core routes answer only logged-in users; plugin routes stay open. A second mode closes plugin routes too, except the ones visitors and outside services need. "Open for visitors" keeps a route you need open, "Close for visitors" closes a route in either mode, also one a plugin made public: for the days between a hole found in a plugin route and its fixed version. Before you save the second mode, the card lists the plugins whose routes will all close; once it is on, a log shows the blocked requests (no IP addresses kept) with a "Keep open" button per route.
-* E-mail me about new administrators. A message when an account becomes an administrator, also when it was written straight into the database or hidden from the Users screen; also when an administrator's e-mail or password changes, the site e-mail changes, or anyone can register with a dangerous role.
+
+File leaks (server rules)
+
+* Block hidden files: .git, .env, .htpasswd and everything else that starts with a dot.
+* Block backups and database dumps: .sql, .wpress, .bak, wp-config copies, archives in the site root, Duplicator installer leftovers, backup plugin folders. The card lists the backups and dumps it found on the disk, biggest first.
+* Close forgotten copies of the site: finds another WordPress in a folder of the site root (old/, dev/, staging/, backup/) with its version, date and whether it opens from the internet, and makes the copies you tick answer 404.
+* Block logs and diagnostic pages: debug.log, error_log, WooCommerce logs, phpinfo.php and other test pages.
+* Turn off folder listings.
+* Block developer and build files: composer and npm files, source maps, Docker and deploy files.
+* Close internal WordPress folders: the rules from the WordPress hardening guide.
+
+Site code and files
+
+* Turn off the file editor. Removes the theme and plugin file editors from wp-admin, without editing wp-config.php.
+* Block PHP execution outside code folders: uploads, cache folders, cache plugin settings, upgrade, languages and fonts, each with its own box. Files with a second extension (shell.php.jpg) are closed too; the PHP cache files of Autoptimize are let through by their exact names.
+* Block PHP files of inactive plugins: they answer 404 when opened by address.
+* Check WordPress and plugin files after updates. Compares the WordPress files and the plugins from WordPress.org with the official checksums: changed and missing files, PHP files that are not part of the package, an update stuck halfway. Runs after every update (also automatic ones and WP-CLI), when versions change without an update (deploy, SFTP, host panel), once a day, and by "Check now"; a File check tab lists every file found. Each finding is e-mailed once. "Reinstall this version" puts back a clean copy of a WordPress.org plugin of the same version.
 * E-mail me about changed must-use plugins and site files. A message about new and changed files in wp-content/mu-plugins and its subfolders, drop-ins like db.php, wp-config.php, index.php, .user.ini and php.ini, where malware likes to hide.
 * E-mail me about abandoned and closed plugins. Lists plugins that were not tested with the last 3 major WordPress releases and plugins WordPress.org no longer answers for (closed there, or installed from somewhere else), e-mails you the current list when you turn it on, and then each time a new one shows up. It reads the answer WordPress already gets when it checks for updates, so it makes no requests of its own.
 * E-mail me about unsafe file and folder permissions. Checks wp-config.php, .htaccess, the PHP files in the site root, the main WordPress folders and the folder of every plugin and theme: files and folders anyone on the server may change, and a wp-config.php anyone on the server may read. Each line gives the value to set and the command; when PHP does not run as the owner of the files, it tells you to ask your hosting provider instead. The plugin changes no permissions itself.
-* E-mail me before the SSL certificate expires. Twice a day the site connects to its own address over HTTPS, the way a browser does, and reads its certificate. You get an e-mail 14, 7, 3 and 1 day before it ends, and at once when it has ended, does not cover the site address or is not trusted. Automatic renewal (Let's Encrypt, AutoSSL) fails quietly more often than it seems. No outside service: the site asks itself, and the plugin renews nothing.
 
-* Check WordPress and plugin files after updates. Compares the WordPress files and the plugins from WordPress.org with the official checksums: changed and missing files, PHP files that are not part of the package, an update stuck halfway. Runs after every update (also automatic ones and WP-CLI), when versions change without an update (deploy, SFTP, host panel), once a day, and by "Check now"; a File check tab lists every file found. Each finding is e-mailed once. "Reinstall this version" puts back a clean copy of a WordPress.org plugin of the same version.
+Hide WordPress traces
+
+* Hide the WordPress version. Removes it from the generator tag, feeds and core file links, and removes the X-Powered-By header.
+* Hide files that show versions: readme.html, plugin readme files, install.php and upgrade.php for guests. WordPress loads no plugins on upgrade.php, so while this is on the plugin keeps a small file in wp-content/mu-plugins that closes it for visitors who are not logged in, unless a database update is due.
+
+HTTPS and browser
+
+* Redirect http:// to https://, for every file, before WordPress starts. Safe behind Cloudflare; SSL certificate checks stay on http.
+* HTTPS only (HSTS).
+* Security headers. X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy. You tick what your site uses (quick payment buttons, visitor location, camera and microphone); the rest is turned off. Boxes for known plugins, like WooCommerce or a store locator, are ticked for you.
+* E-mail me before the SSL certificate expires. Twice a day the site connects to its own address over HTTPS, the way a browser does, and reads its certificate. You get an e-mail 14, 7, 3 and 1 day before it ends, and at once when it has ended, does not cover the site address or is not trusted. Automatic renewal (Let's Encrypt, AutoSSL) fails quietly more often than it seems. No outside service: the site asks itself, and the plugin renews nothing.
+* Refuse TRACE and TRACK requests, which security scanners report.
+
+Watching
+
 * Show which outside servers the site contacts. Notes every request your site makes through WordPress to an outside server: which plugin or theme made it, from where (admin pages, background tasks, site pages), how often, how long it took and whether the connection was HTTPS with the certificate checked. Only the server name is kept, never the address path or data. Nothing is blocked; a switch can require verified HTTPS for every outside server. An Outgoing requests tab holds the full list.
 
+= The tabs =
+
+Status
+
+* A security score from 0 to 100 and a ring for each of the seven groups. Risky settings weigh more; a gap another plugin or the server already closes counts as closed, a setting you mark "skip" is left out.
+* Every setting with one switch and an Undo strip. The few that can lock you out or break a page (custom login address, REST API only for logged-in users, security headers, HSTS) are marked "!", and after you turn one on the strip says what may break and stays until you close it.
+* The steps you do by hand, from the Tips tab.
+* Modern view with ranks, achievements and quotes, or Classic view with only the groups and numbers. Each admin picks one.
+
+Monitoring
+
+* Every watching setting in one list or as tiles: its state, when it last checked, a 30-day history. The ones that need attention open a panel with all their findings; a star keeps a panel open.
+* Failed logins per day with a 7-day chart, and the deadlines: end of PHP support, waiting updates.
+
+Notifications
+
+* Up to 5 addresses for every e-mail of the plugin, the administration e-mail by default.
+* A daily or weekly digest at the hour you choose, and a monthly report.
+* A test e-mail ("fire drill"), and a log of the last e-mails. When an e-mail fails to send, the Status tab says so.
+
 The administrator and must-use alerts do not depend on WP-Cron: they check after every login, on admin pages and at least once an hour while the site gets visits. The plugin alert follows WordPress's own update check.
+
+Info
+
+Every setting in one form with its full description, by group, with search and filters. The cards can show the full description, a short one with Details, or only the switches.
+
+Tips
+
+* Steps a plugin cannot take for you, in three groups: ten minutes in the admin area, hosting and DNS, for developers. Two-factor login, updates, backups away from the server, one hosting user per site, SPF and DMARC, DISALLOW_FILE_MODS, system cron and more, strongest first. Each tip says what it does not protect against.
+* What the plugin can see, it checks for you: two-factor login of every administrator, updates, open registration, PHP support, wp-config.php, keys and salts, table prefix. The rest you mark Done or Not for me.
+* "Remind by e-mail" asks an administrator without two-factor login to turn it on, with a link to their profile.
+* A button checks the SPF and DMARC records of your domain.
+
+Transfer settings
+
+* Export saves the switches and their fields to a .json file. Import first shows what the file turns off, turns on and changes, and the score before and after, then applies it with the same checks as a normal save. The custom login URL goes into the file only if you tick it; on import you keep the address of the site or type one.
+
+Something broke?
+
+* Pause the plugin for 1 hour, 24 hours or until you resume it. Nothing of the plugin works while paused (no PHP checks, its block is removed from .htaccess), the settings stay, and Resume brings everything back. An e-mail tells who paused it and from which IP address, and another one when a timed pause ends.
+
+If hacked
+
+* Five steps as a checklist. One button ends every session of every user except yours and deletes all application passwords: changing a password alone does not log out someone who is already in.
+* The live list of administrators and must-use plugins, links to the file check and outgoing requests.
 
 Users screen
 
 * Turn off one user's login without deleting the account: former staff, an agency whose work is done. The posts and data stay; logins, application passwords and open sessions stop working at once. A Login column shows who is turned off, when and by whom; it sorts, and a "Turned off" link lists only them.
 * Logins that bots try first are marked with a yellow sign in the Users list; the profile shows why and has a Rename field.
-
-The cards can show the full description, a short one with Details, or only the switches; each admin picks a view with the buttons next to the tabs.
-
-Advanced tab: server rules (Apache and LiteSpeed write them into .htaccess, Nginx shows them to copy)
-
-* Block hidden files: .git, .env, .htpasswd and everything else that starts with a dot.
-* Block backups and database dumps: .sql, .wpress, .bak, wp-config copies, archives in the site root, Duplicator installer leftovers, backup plugin folders. The card lists the backups and dumps it found on the disk, biggest first.
-* Block PHP execution outside code folders: uploads, cache folders, cache plugin settings, upgrade, languages and fonts, each with its own box. Files with a second extension (shell.php.jpg) are closed too; the PHP cache files of Autoptimize are let through by their exact names.
-* Close forgotten copies of the site: finds another WordPress in a folder of the site root (old/, dev/, staging/, backup/) with its version, date and whether it opens from the internet, and makes the copies you tick answer 404.
-* Block logs and diagnostic pages: debug.log, error_log, WooCommerce logs, phpinfo.php and other test pages.
-* Turn off folder listings.
-* Redirect http:// to https://, for every file, before WordPress starts. Safe behind Cloudflare; SSL certificate checks stay on http.
-* HTTPS only (HSTS).
-* Close internal WordPress folders: the rules from the WordPress hardening guide.
-* Hide files that show versions: readme.html, plugin readme files, install.php and upgrade.php for guests. WordPress loads no plugins on upgrade.php, so while this is on the plugin keeps a small file in wp-content/mu-plugins that closes it for visitors who are not logged in, unless a database update is due.
-* Block developer and build files: composer and npm files, source maps, Docker and deploy files.
-* Block PHP files of inactive plugins: they answer 404 when opened by address.
-* Refuse TRACE and TRACK requests, which security scanners report.
-
-Also on the Advanced tab:
-
-* Copy the settings to another site. Export saves the switches and their fields to a .json file, import first shows what the file turns off, turns on and changes, and then applies it with the same checks as a normal save. The custom login URL goes into the file only if you tick it; on import you keep the address of the site or type one.
-* Something broke? Pause the plugin. Nothing of the plugin works while paused (no PHP checks, its block is removed from .htaccess), the settings stay, and Resume brings everything back. An e-mail tells who paused it and from which IP address.
-
-Tips tab
-
-* Steps a plugin cannot take for you, in three groups: ten minutes in the admin area, hosting and DNS, for developers. Two-factor login, updates, backups away from the server, one hosting user per site, SPF and DMARC, DISALLOW_FILE_MODS, file checksums and more, strongest first. Each tip says what it does not protect against.
-* A button checks the SPF and DMARC records of your domain.
-
-If hacked tab
-
-* One button ends every session of every user except yours and deletes all application passwords. Changing a password alone does not log out someone who is already in.
-* A short checklist of what to do next.
 
 Before writing .htaccess the plugin keeps a copy of it and then opens your home page. If the page answers with a server error or goes round in redirects, the old file is put back and the settings stay off. Its rules sit between "# BEGIN HelloAdmin Guard" and "# END HelloAdmin Guard" and are removed when the plugin is deactivated.
 
@@ -167,7 +209,7 @@ For one user: the public name ("Display name publicly as") becomes the name you 
 
 = Does it work on Nginx? =
 
-The General tab works on any server. Nginx does not read .htaccess, so on the Advanced tab every card shows its rules to copy into the server block of your site.
+The PHP settings work on any server. Nginx does not read .htaccess, so every server rule card shows its rules to copy into the server block of your site.
 
 = Does the plugin send any data? =
 
@@ -175,7 +217,7 @@ No. The only outside server it contacts is WordPress.org, and only while "Check 
 
 = How do I copy the settings to another site? =
 
-Advanced tab, "Copy the settings to another site": Export on one site, Import on the other (or wp helloadmin-guard export > guard.json and wp helloadmin-guard import guard.json). The file holds the switches and their fields, no user data. The custom login URL stays out of the file unless you tick "Add the custom login URL to the export file": handy from a local copy to the live site, but whoever gets the file then knows where the login page is. On import the field "Custom login URL of this site" shows the address of that site; keep it, type another one, or take the one from the file.
+Transfer settings tab: Export on one site, Import on the other (or wp helloadmin-guard export > guard.json and wp helloadmin-guard import guard.json). The file holds the switches and their fields, no user data. The custom login URL stays out of the file unless you tick "Add the custom login URL to the export file": handy from a local copy to the live site, but whoever gets the file then knows where the login page is. On import the field "Custom login URL of this site" shows the address of that site; keep it, type another one, or take the one from the file.
 
 = A plugin has a hole in one of its REST routes and no fix yet. Can I close it? =
 
@@ -187,12 +229,26 @@ I wrote this plugin to close security holes and fix the weak spots in WordPress 
 
 == Screenshots ==
 
-1. General tab: every card says what it does, what may break and how to undo it, and shows whether the gap is closed by this plugin, already closed by something else, or open. The number of open gaps is next to the menu item.
-2. Advanced tab: server rules written into .htaccess, with the exact lines under each card.
-3. Security headers: tick what your site uses, the rest is turned off in Permissions-Policy.
-4. The welcome message on the first visit to the settings page.
+1. Status tab: the security score, a ring for each group and one switch per setting. The dot on the menu icon has the colour of the score.
+2. Monitoring tab: every watching setting with its state, last check and 30-day history; a panel with the findings.
+3. Notifications tab: the addresses, the digest and the report, a test e-mail and the log of sent e-mails.
+4. Info tab: every setting with what it does, what may break and how to undo it, by group, with search and filters.
+5. Tips tab: what the plugin checked for you and the steps you do by hand.
+6. If hacked tab: the five steps as a checklist.
 
 == Changelog ==
+
+= 1.0.0 =
+* A new admin area with vertical tabs: Status, Monitoring, Notifications, Info, Tips, Transfer settings, Something broke?, If hacked and About. The settings and what they do stay the same; old links open the new tabs.
+* Security score from 0 to 100 in seven groups, weighted by risk; the dot on the menu icon has its colour.
+* Status: one switch per setting with Undo, a warning on the risky ones, Modern and Classic views.
+* Monitoring: every watching setting with its state, last check, 30-day history and a panel with the findings; failed logins per day; PHP and update deadlines.
+* Notifications: up to 5 addresses for every e-mail, a daily or weekly digest, a monthly report, a test e-mail and a log of sent e-mails.
+* Tips: the plugin checks two-factor login of every administrator, updates, registration, PHP, wp-config.php, keys and the table prefix; Done and Not for me for the rest; Remind by e-mail.
+* Pause for 1 hour, 24 hours or until resumed; If hacked as a five-step checklist; the import preview shows the score before and after.
+* Achievements, quotes and a Share picture of the score (no site address in it); the Classic view hides them.
+* Locks and "send once" marks are safe with two requests at once.
+* Ukrainian and Russian translations of the new texts.
 
 = 0.14.0 =
 * E-mail me before the SSL certificate expires: the site reads its own certificate twice a day and e-mails 14, 7, 3 and 1 day before the end, and at once when it has ended, does not cover the site address or is not trusted. No outside service.

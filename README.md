@@ -14,16 +14,31 @@ Most hardening plugins give you a list of switches and leave you to guess what e
 
 Everything is off until you turn it on. No paid version, no locked features, no ads, no external requests except WordPress.org file checksums (only while the file check is on) and a DNS check of your own domain that you start on the Tips tab.
 
+## What is inside
+
+| Tab | What it does |
+| --- | --- |
+| Status | Security score from 0 to 100, a ring for each of the seven groups, one switch per setting with Undo; Modern or Classic view |
+| Monitoring | Every watching setting with its state, last check, 30-day history and a panel with the findings; failed logins per day; PHP and update deadlines |
+| Notifications | Up to 5 addresses for every e-mail, daily or weekly digest, monthly report, test e-mail, log of sent e-mails |
+| Info | Every setting with what it does, what may break and how to undo it, by group, with search and filters |
+| Tips | Steps a plugin cannot take for you (two-factor login, backups, one hosting user per site, SPF and DMARC, DISALLOW_FILE_MODS, system cron and more); what the plugin can see, it checks for you |
+| Transfer settings | Export / import JSON, with a preview of the changes and the score before and after |
+| Something broke? | Pause the plugin for 1 hour, 24 hours or until resumed; settings kept |
+| If hacked | Five steps as a checklist; log out everyone else and delete all application passwords with one button (or `wp helloadmin-guard emergency`) |
+| Users screen | Turn off one user's login without deleting the account; easy logins marked, Rename on the profile |
+
 ## Settings
 
-| Tab | Settings, from the biggest risk down |
+| Group | Settings |
 | --- | --- |
-| General | Turn off or limit XML-RPC · Turn off the file editor · Limit login attempts · Log in with the e-mail address only (+ rename easy logins) · Change the default login address · Hide user names · Check WordPress and plugin files after updates · Show which outside servers the site contacts · E-mail me about new administrators · E-mail me about changed must-use plugins and site files · E-mail me about abandoned and closed plugins · E-mail me about unsafe file and folder permissions · E-mail me before the SSL certificate expires · Turn off Application Passwords · Security headers · Hide the REST API index · REST API only for logged-in users · Hide the WordPress version |
-| Advanced (server rules) | Block hidden files (.git, .env) · Block backups and database dumps · Block PHP execution outside code folders · Close forgotten copies of the site · Block logs and diagnostic pages · Turn off folder listings · Redirect http:// to https:// · HTTPS only (HSTS) · Close internal WordPress folders · Hide files that show versions · Block developer and build files · Block PHP files of inactive plugins · Refuse TRACE and TRACK requests |
-| Users screen | Turn off one user's login without deleting the account · easy logins marked, Rename on the profile |
-| Tips | Steps a plugin cannot take for you (two-factor login, backups, one hosting user per site, SPF and DMARC, DISALLOW_FILE_MODS and more), strongest first, each with what it does not protect against |
-| Advanced (tools) | Copy the settings to another site (export / import JSON, with a preview of the changes) · Something broke? Pause the plugin (settings kept, Resume brings everything back) |
-| If hacked | Log out everyone else and delete all application passwords with one button (or `wp helloadmin-guard emergency`), plus a short checklist |
+| Login and accounts | Limit login attempts · Log in with the e-mail address only (+ rename easy logins) · Change the default login address · Hide user names · E-mail me about new administrators |
+| API and remote access | Turn off or limit XML-RPC · Turn off Application Passwords · Hide the REST API index · REST API only for logged-in users |
+| File leaks (server rules) | Block hidden files (.git, .env) · Block backups and database dumps · Close forgotten copies of the site · Block logs and diagnostic pages · Turn off folder listings · Block developer and build files · Close internal WordPress folders |
+| Site code and files | Turn off the file editor · Block PHP execution outside code folders · Block PHP files of inactive plugins · Check WordPress and plugin files after updates · E-mail me about changed must-use plugins and site files · E-mail me about abandoned and closed plugins · E-mail me about unsafe file and folder permissions |
+| Hide WordPress traces | Hide the WordPress version · Hide files that show versions |
+| HTTPS and browser | Redirect http:// to https:// · HTTPS only (HSTS) · Security headers · E-mail me before the SSL certificate expires · Refuse TRACE and TRACK requests |
+| Watching | Show which outside servers the site contacts |
 
 Tested together with each of the 100 most popular security plugins: see [COMPATIBILITY.md](COMPATIBILITY.md).
 
@@ -57,7 +72,7 @@ git clone https://github.com/HelloAdminCom/helloadmin-guard.git
 
 ## If something breaks
 
-Pause the plugin: the button at the bottom of the Advanced tab, `wp helloadmin-guard pause`, or this line in `wp-config.php` when the admin area cannot be reached:
+Pause the plugin: the pause button in the header of every tab (or the Something broke? tab), `wp helloadmin-guard pause`, or this line in `wp-config.php` when the admin area cannot be reached:
 
 ```php
 define( 'HELLOADMIN_GUARD_PAUSE', true );

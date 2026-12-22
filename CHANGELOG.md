@@ -2,6 +2,38 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.0] - 2027-01-01
+
+A new admin area. The settings and what they do stay the same.
+
+### Added
+- Vertical tabs: Status, Monitoring, Notifications, Info, Tips, then Transfer settings, Something broke?, If hacked and About. A pause button in the header of every tab. Old links to the General, Advanced, Outgoing requests and File check tabs open the new ones.
+- Security score from 0 to 100: the settings in seven groups (login and accounts, API and remote access, file leaks, site code and files, hide WordPress traces, HTTPS and browser, watching), weighted by risk. A gap closed by another plugin or the server counts as closed; a setting marked "skip" and an alert that is off are left out; a setting not checked yet counts as open. Red below 50, yellow below 90, green from 90.
+- Menu icon: the plugin head with a dot in the colour of the score, an orange pause sign while paused.
+- Status tab: a ring per group, the score and a rank, a one-click switch per setting with an Undo strip, a "!" mark on the risky ones (login URL, REST API for logged-in users, security headers, HSTS) and a strip with what may break that stays until closed, the hand steps from the tips. Modern and Classic views per user (Classic: no rings, ranks or quotes).
+- Monitoring tab: every watching setting in one list or as tiles, with its state, its last check time, a 30-day history bar and a panel with all findings for the ones that need attention; a star keeps a panel open. Failed logins per day with a 7-day chart, deadlines for PHP support and waiting updates, a "Turn all on" line when fewer than half of the monitors run.
+- Notifications tab (e-mail): up to 5 addresses for every e-mail of the plugin, a daily or weekly digest at a chosen hour and weekday, a monthly report, a test e-mail ("fire drill"), a log of the last 50 e-mails with a warning on Status when one failed to send.
+- Info tab: every setting in one form, by group, with search, a group list and filters by state; the card views (full, short, switches only) stay.
+- Tips tab: what the plugin can see is checked for you (two-factor login of every administrator, updates, administrators, open registration, PHP support, system cron, wp-config.php, keys and salts, table prefix); Done and Not for me for the rest, with progress. "Remind by e-mail" for an administrator without two-factor login. New tip: a system cron instead of WP-Cron.
+- Something broke?: pause for 1 hour, 24 hours or until resumed; a timed pause ends by itself and e-mails the admin.
+- If hacked: five steps as a checklist with saved ticks, the log-out-everyone button inside its step, the live list of administrators and must-use plugins, links to the file check and outgoing requests.
+- Transfer settings: the import preview shows the score before and after the file.
+- Achievements (first shield, fire drill, clean files, invisible, no step back, own hands, citadel) with a gallery on About; quotes at a score of 90 and more; a "Share" picture of the score (no site address, from a score of 50).
+- About tab: free forever, the principles of the plugin, where to get help.
+- Bootstrap Icons (MIT) inside the plugin, no outside requests.
+
+### Changed
+- Every e-mail of the plugin goes to the addresses of the Notifications tab (the administration e-mail by default).
+- Locks and "send once" marks (SSL check, file check, digest, report, administrator and site e-mail alerts) are taken with one database query each, so two requests at once can no longer both win.
+- Security headers: header names read without a PHP 8.1 notice.
+- XML-RPC: the 403 answer is not cached.
+- Nginx rules of the http to https redirect use the site's own host.
+
+### Fixed
+- Rename of an easy login: checks the database write and super admin rights.
+- A file check started again (button, switch-on) can no longer be overwritten by the result of the run before it.
+- Monitoring days follow the site time zone.
+
 ## [0.14.0] - 2026-12-23
 
 ### Added
