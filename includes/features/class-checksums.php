@@ -224,8 +224,8 @@ class Checksums extends Feature {
 	 * @return void
 	 */
 	public function switched_on() {
-		update_option( self::FRESH, 1, false );
-		self::save_list( self::LIST_OPTION, array() );
+		// 'on': the run also forgets the list of mailed findings, under its lock (a finishing run cannot write it back).
+		update_option( self::FRESH, 'on', false );
 		update_option( self::VERSIONS_OPTION, 'first', false );
 		self::soon();
 	}
@@ -516,9 +516,13 @@ class Checksums extends Feature {
 			return $progress;
 		}
 		try {
-			if ( Atomic::read( self::FRESH ) ) {
+			$fresh = Atomic::read( self::FRESH );
+			if ( $fresh ) {
 				delete_option( self::FRESH );
 				delete_option( self::RESULT_OPTION );
+				if ( 'on' === $fresh ) {
+					self::save_list( self::LIST_OPTION, array() );
+				}
 			}
 			return $this->run_locked( $why, $budget, $go_on, $start );
 		} finally {
