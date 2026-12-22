@@ -31,12 +31,19 @@ class Emergency {
 	const RESULT = 'helloadmin_guard_emergency_';
 
 	/**
+	 * Action of the step ticks, and the option that keeps them.
+	 */
+	const STEP  = 'helloadmin_guard_hacked_step';
+	const STEPS = 'helloadmin_guard_hacked_steps';
+
+	/**
 	 * Hooks the form handler.
 	 *
 	 * @return void
 	 */
 	public function register() {
 		add_action( 'admin_post_' . self::ACTION, array( $this, 'handle' ) );
+		add_action( 'admin_post_' . self::STEP, array( __CLASS__, 'mark_step' ) );
 	}
 
 	/**
@@ -191,35 +198,127 @@ class Emergency {
 			);
 		}
 
-		echo '<div class="hag-card hag-emergency">';
-		echo '<h2>' . esc_html__( 'Log out everyone', 'helloadmin-guard' ) . '</h2>';
-		echo '<p>' . esc_html__( 'This button ends every session of every user except yours in this browser, and deletes all application passwords. Everyone else has to log in again, and apps and services connected with an application password stop working until you create new passwords for them. A new password alone is not enough: it does not end sessions that are already open, and application passwords keep working after it. If someone stole a password or a login cookie, they stay in.', 'helloadmin-guard' ) . '</p>';
+		$done  = (array) get_option( self::STEPS, array() );
+		$count = count( array_intersect( array( 1, 2, 3, 4, 5 ), array_map( 'intval', array_keys( array_filter( $done ) ) ) ) );
+		echo '<div class="hag2-hk"><div class="hag2-hk-main">';
+		printf(
+			'<div class="hag2-card"><h2 class="hag2-hk-h">%1$s %2$s</h2><p>%3$s</p><div class="hag2-prog"><div class="hag2-pb"><i style="width:%4$d%%"></i></div><span>%5$s</span></div></div>',
+			Icons::svg( 'exclamation-octagon', 22, '#d63638' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+			esc_html__( 'If you think the site was hacked', 'helloadmin-guard' ),
+			esc_html__( 'No panic – step by step, in this order. Your ticks are saved, you can come back later.', 'helloadmin-guard' ),
+			(int) round( 100 * $count / 5 ),
+			/* translators: 1: steps done, 2: all steps. */
+			esc_html( sprintf( __( '%1$d of %2$d', 'helloadmin-guard' ), $count, 5 ) )
+		);
+		$steps = array(
+			1 => array( __( 'Save a copy before cleaning', 'helloadmin-guard' ), __( 'Files, database and server logs. They show later how the attackers got in.', 'helloadmin-guard' ) ),
+			2 => array( __( 'Change passwords from a computer you trust', 'helloadmin-guard' ), __( 'Hosting panel, SSH or SFTP, database, every administrator, API keys of services like a CDN.', 'helloadmin-guard' ) ),
+			3 => array( __( 'End all sessions', 'helloadmin-guard' ), '' ),
+			4 => array( __( 'Check administrators and mu-plugins', 'helloadmin-guard' ), '' ),
+			5 => array( __( 'Find how the attackers got in before you restore a backup', 'helloadmin-guard' ), __( 'Otherwise they get in again through the same hole.', 'helloadmin-guard' ) ),
+		);
+		foreach ( $steps as $n => $step ) {
+			$is_done = ! empty( $done[ $n ] );
+			printf(
+				'<div class="hag2-st%1$s"><span class="hag2-num%2$s">%3$s</span><div class="hag2-sb"><div class="hag2-sh"><b>%4$s</b>%5$s</div>%6$s',
+				$is_done ? ' hag2-sd' : '',
+				$is_done ? ' hag2-num-done' : '',
+				$is_done ? '✓' : (int) $n,
+				esc_html( $step[0] ),
+				3 === $n ? '' : self::step_button( $n, $is_done ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.
+				'' !== $step[1] ? '<p>' . esc_html( $step[1] ) . '</p>' : ''
+			);
+			if ( 3 === $n ) {
+				self::render_logout();
+			} elseif ( 4 === $n ) {
+				$admins = get_users(
+					array(
+						'role'   => 'administrator',
+						'fields' => array( 'user_login' ),
+					)
+				);
+				$names  = wp_list_pluck( $admins, 'user_login' );
+				echo '<ul class="hag2-live">';
+				printf(
+					'<li><span><b>%1$s</b> %2$s</span><a href="%3$s">%4$s →</a></li>',
+					/* translators: %d: number of administrators. */
+					esc_html( sprintf( _n( '%d administrator:', '%d administrators:', count( $names ), 'helloadmin-guard' ), count( $names ) ) ),
+					esc_html( implode( ', ', $names ) ),
+					esc_url( admin_url( 'users.php?role=administrator' ) ),
+					esc_html__( 'Users', 'helloadmin-guard' )
+				);
+				$mu = get_mu_plugins();
+				printf(
+					'<li><span><b>%1$s</b> %2$s</span><a href="%3$s">%4$s →</a></li>',
+					esc_html__( 'Must-use plugins:', 'helloadmin-guard' ),
+					esc_html( $mu ? implode( ', ', array_keys( $mu ) ) : __( 'none', 'helloadmin-guard' ) ),
+					esc_url( admin_url( 'plugins.php?plugin_status=mustuse' ) ),
+					esc_html__( 'Plugins', 'helloadmin-guard' )
+				);
+				echo '</ul>';
+			} elseif ( 5 === $n ) {
+				echo '<ul class="hag2-live">';
+				printf( '<li><span><b>%1$s</b> %2$s</span><a href="%3$s">%4$s →</a></li>', esc_html__( 'File check:', 'helloadmin-guard' ), esc_html__( 'files that differ from WordPress.org and extra PHP files', 'helloadmin-guard' ), esc_url( Admin_Page::url( 'checksums' ) ), esc_html__( 'View', 'helloadmin-guard' ) );
+				printf( '<li><span><b>%1$s</b> %2$s</span><a href="%3$s">%4$s →</a></li>', esc_html__( 'Outgoing requests:', 'helloadmin-guard' ), esc_html__( 'new outside servers the site talks to', 'helloadmin-guard' ), esc_url( Admin_Page::url( 'outgoing' ) ), esc_html__( 'View', 'helloadmin-guard' ) );
+				echo '</ul><p class="hag2-mut">' . esc_html__( 'These are hints from monitoring, not a verdict. Server logs from the days before the break-in tell more.', 'helloadmin-guard' ) . '</p>';
+			}
+			echo '</div></div>';
+		}
+		echo '</div><aside class="hag2-hk-side">';
+		echo '<div class="hag2-card"><b>' . esc_html__( 'What not to do', 'helloadmin-guard' ) . '</b><p>' . esc_html__( 'Do not restore a backup or delete files before you have saved everything for analysis: the evidence will be gone.', 'helloadmin-guard' ) . '</p></div>';
+		printf( '<div class="hag2-card"><b>%1$s</b><p>%2$s</p><a href="%3$s" target="_blank" rel="noopener">helloadmin.com →</a></div>', esc_html__( 'Need help?', 'helloadmin-guard' ), esc_html__( 'Cleanup, finding the hole and protection after a hack.', 'helloadmin-guard' ), esc_url( 'https://helloadmin.com/#contact' ) );
+		echo '</aside></div>';
+	}
+
+	/**
+	 * Mark / Unmark button of a step.
+	 *
+	 * @param int  $n    Step number.
+	 * @param bool $done Whether it is marked.
+	 * @return string
+	 */
+	private static function step_button( $n, $done ) {
+		return '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="' . esc_attr( self::STEP ) . '"><input type="hidden" name="step" value="' . (int) $n . '"><input type="hidden" name="done" value="' . ( $done ? 0 : 1 ) . '">'
+			. wp_nonce_field( self::STEP, '_wpnonce', true, false )
+			. '<button type="submit" class="hag2-mk' . ( $done ? ' hag2-mk-done' : '' ) . '">' . esc_html( $done ? __( '✓ Done', 'helloadmin-guard' ) : __( 'Mark done', 'helloadmin-guard' ) ) . '</button></form>';
+	}
+
+	/**
+	 * Stores the tick of one step.
+	 *
+	 * @return void
+	 */
+	public static function mark_step() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to do this.', 'helloadmin-guard' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( self::STEP );
+		$n    = isset( $_POST['step'] ) ? absint( $_POST['step'] ) : 0;
+		$done = (array) get_option( self::STEPS, array() );
+		if ( $n >= 1 && $n <= 5 ) {
+			$done[ $n ] = ! empty( $_POST['done'] );
+			update_option( self::STEPS, $done, false );
+		}
+		wp_safe_redirect( Admin_Page::url( 'emergency' ) );
+		exit;
+	}
+
+	/**
+	 * Step 3: the Log out everyone button.
+	 *
+	 * @return void
+	 */
+	private static function render_logout() {
+		echo '<p>' . esc_html__( 'Ends every session of every user except yours in this browser, and deletes all application passwords. Everyone else has to log in again, and apps and services with an application password stop working until you create new ones.', 'helloadmin-guard' ) . '</p>';
+		echo '<p class="hag2-mut">' . esc_html__( 'Even stronger: new secret keys in wp-config.php. Old login cookies stop working, even if the attacker read wp-config.php.', 'helloadmin-guard' ) . ' <a href="' . esc_url( Admin_Page::url( 'tips' ) . '#hag-tip-salts' ) . '">' . esc_html__( 'How to →', 'helloadmin-guard' ) . '</a></p>';
 		if ( self::allowed() ) {
-			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="hag2-danger">';
 			echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '">';
 			wp_nonce_field( self::ACTION );
-			echo '<p><label><input type="checkbox" name="hag_confirm" value="1" required> ' . esc_html__( 'I understand that everyone else is logged out and all application passwords are deleted.', 'helloadmin-guard' ) . '</label></p>';
-			echo '<p><button type="submit" class="button button-primary">' . esc_html__( 'Log out everyone and delete application passwords', 'helloadmin-guard' ) . '</button></p>';
+			echo '<label><input type="checkbox" name="hag_confirm" value="1" required> ' . esc_html__( 'I understand that all other users are logged out and application passwords are deleted', 'helloadmin-guard' ) . '</label>';
+			echo '<button type="submit" class="button hag2-btn-danger">' . esc_html__( 'End sessions and delete application passwords', 'helloadmin-guard' ) . '</button>';
 			echo '</form>';
-		} else {
-			echo '<p><strong>' . esc_html__( 'On a multisite network this button logs out the users of every site, so only a network administrator (super admin) can use it.', 'helloadmin-guard' ) . '</strong></p>';
 		}
-		echo '</div>';
-
-		echo '<div class="hag-card">';
-		echo '<h2>' . esc_html__( 'If you think the site was hacked', 'helloadmin-guard' ) . '</h2>';
-		echo '<ol>';
-		$steps = array(
-			__( 'Before you clean anything, save a copy of the files, the database and the server logs. You will need them to find out how they got in.', 'helloadmin-guard' ),
-			__( 'From a computer you trust, change the passwords of the hosting panel, SSH or SFTP, the database, every administrator and the API keys of services like a CDN.', 'helloadmin-guard' ),
-			__( 'Press the button above, so the old sessions and application passwords stop working.', 'helloadmin-guard' ),
-			__( 'Check the administrators and the must-use plugins: the General tab has e-mail alerts and warnings for both.', 'helloadmin-guard' ),
-			__( 'Find how they got in before you restore a backup, or the same hole lets them in again.', 'helloadmin-guard' ),
-		);
-		foreach ( $steps as $step ) {
-			echo '<li>' . esc_html( $step ) . '</li>';
-		}
-		echo '</ol>';
-		echo '</div>';
+		echo '<p class="hag2-mut">' . esc_html__( 'On a multisite network the button ends sessions on every site, so only a network administrator can press it.', 'helloadmin-guard' ) . '</p>';
 	}
 }
