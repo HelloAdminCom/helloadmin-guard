@@ -240,6 +240,7 @@ class Disable_Xmlrpc extends Feature {
 	public function refuse() {
 		status_header( 403 );
 		header( 'Content-Type: text/plain; charset=utf-8' );
+		header( 'Cache-Control: no-store' ); // A cache in front of the site must not keep the refusal for the next mode.
 		// Not translated: this runs before WordPress loads translations, and the reader is a program.
 		echo 'XML-RPC is turned off on this site.';
 		exit;

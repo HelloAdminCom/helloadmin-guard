@@ -58,7 +58,7 @@ class Welcome {
 		check_admin_referer( self::ACTION );
 		self::save( sanitize_key( wp_unslash( $_GET[ self::ACTION ] ) ) );
 		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
-		wp_safe_redirect( admin_url( 'admin.php?page=' . Admin_Page::SLUG . ( $tab ? '&tab=' . $tab : '' ) ) );
+		wp_safe_redirect( Admin_Page::url( $tab ) );
 		exit;
 	}
 

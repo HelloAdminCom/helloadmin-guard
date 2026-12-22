@@ -382,7 +382,11 @@ class Security_Headers extends Feature {
 		}
 		$present = array();
 		foreach ( headers_list() as $line ) {
-			$present[] = strtolower( trim( strstr( $line, ':', true ) ) );
+			// A line without ":" is not a header line; skipped (strstr() would give false to trim() on PHP 8.1+).
+			$colon = strpos( $line, ':' );
+			if ( false !== $colon ) {
+				$present[] = strtolower( trim( substr( $line, 0, $colon ) ) );
+			}
 		}
 		// The server already sends them from .htaccess (Apache with PHP-FPM would send both copies). Checked per
 		// request, not by "rules written": the rules may have been removed, or mod_headers may be off.

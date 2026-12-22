@@ -172,11 +172,14 @@ class Https_Redirect extends Htaccess_Feature {
 	 * @return string[]
 	 */
 	public function nginx_rules() {
+		// The site's own host, not $host: $host is whatever name the visitor sent, and a catch-all server block
+		// would redirect to it.
+		$host = strtolower( (string) wp_parse_url( (string) get_option( 'home' ), PHP_URL_HOST ) );
+		$host = preg_match( '/^[a-z0-9.-]+$/', $host ) ? $host : '$host';
 		return array(
-			'# A separate server block for plain http (port 80), with server_name listing only your own domains',
-			'# (not a default_server block: $host is the name the visitor sent):',
+			'# A separate server block for plain http (port 80), with server_name listing your own domains:',
 			'location /.well-known/ { try_files $uri =404; }',
-			'location / { return 301 https://$host$request_uri; }',
+			'location / { return 301 https://' . $host . '$request_uri; }',
 		);
 	}
 }
