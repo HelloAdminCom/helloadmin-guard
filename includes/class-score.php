@@ -167,8 +167,9 @@ class Score {
 				continue;
 			}
 			$state = isset( $override[ $id ] ) ? $override[ $id ] : $this->status->of( $id );
-			// A choice of the admin, or not known yet: left out.
-			if ( in_array( $state, array( 'skipped', 'off', 'unknown' ), true ) ) {
+			// A choice of the admin: left out. Not checked yet counts as open, as the Status tab lists it: a score of
+			// 100 next to a list of open gaps would be a lie.
+			if ( in_array( $state, array( 'skipped', 'off' ), true ) ) {
 				continue;
 			}
 			$weight = self::weight( $this->features[ $id ] );

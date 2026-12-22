@@ -813,3 +813,24 @@
 @media (max-width:1200px){.hag2 .hag2-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hag2 .hag2-tile .hag2-chip{align-self:flex-start}
 .hag2 .hag2-when{width:96px;color:#6c757d;font-size:12px;text-align:right;flex:none;white-space:nowrap}.hag2 .hag2-tile .hag2-when{width:auto;text-align:left}
+
+/* ---- Notifications tab (1.0) ---- */
+.hag2 .hag2-pad{padding:12px 18px}
+.hag2 .hag2-mails{display:flex;flex-wrap:wrap;gap:8px}
+.hag2 .hag2-mails input{width:240px}
+.hag2 .hag2-freq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px 18px}
+.hag2 .hag2-fq{border:1px solid #e3e5e8;border-radius:8px;padding:12px 14px}
+.hag2 .hag2-fq b{display:block;margin-bottom:4px}
+.hag2 .hag2-fq p{margin:0 0 8px;color:#6c757d;font-size:12.5px}
+.hag2 .hag2-ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.hag2 .hag2-fix{display:inline-block;background:#ffedeb;color:#cc0000;border-radius:10px;padding:1px 9px;font-weight:600;font-size:12px}
+.hag2 .hag2-cron{display:flex;gap:12px;align-items:center;margin:0 18px 14px;padding:10px 14px;background:#fff8e1;border:1px solid #ffe08a;border-radius:6px;font-size:12.5px}
+.hag2 .hag2-cron .button{margin-left:auto}
+.hag2 .hag2-save{margin:0 0 16px}
+.hag2 .hag2-drill{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:12px 18px;margin-bottom:16px}
+.hag2 .hag2-drill .button{margin-left:auto}
+.hag2 .hag2-log{width:100%;border-collapse:collapse}
+.hag2 .hag2-log td{padding:8px 18px;border-bottom:1px solid #f0f0f1}
+.hag2 .hag2-warnb{display:flex;gap:12px;align-items:center;margin-top:16px;padding:12px 18px;background:#ffedeb;border:1px solid #ffb4ad;border-left:4px solid #ff4e42;border-radius:8px}
+.hag2 .hag2-warnb .button{margin-left:auto}
+@media (max-width:960px){.hag2 .hag2-freq{grid-template-columns:1fr}}

@@ -173,6 +173,7 @@ class Status_Tab {
 			self::shape( 'on' ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 		);
 		echo '</div></div></div>';
+		Notify::render_failed();
 
 		$lists = array(
 			'off'    => array(),

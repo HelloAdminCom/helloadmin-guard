@@ -95,6 +95,7 @@ class Admin_Page {
 		return array(
 			'status'     => array( __( 'Status', 'helloadmin-guard' ), $shield[ $score ] ),
 			'monitoring' => array( __( 'Monitoring', 'helloadmin-guard' ), 'activity' ),
+			'notifications' => array( __( 'Notifications', 'helloadmin-guard' ), 'bell' ),
 			'info'       => array( __( 'Info', 'helloadmin-guard' ), 'info-circle' ),
 			'tips'       => array( __( 'Tips', 'helloadmin-guard' ), 'lightbulb' ),
 			'-'          => null,
@@ -545,6 +546,8 @@ class Admin_Page {
 			Tips::render();
 		} elseif ( 'transfer' === $tab ) {
 			Transfer::render_block();
+		} elseif ( 'notifications' === $tab ) {
+			Notify::render();
 		} elseif ( 'pause' === $tab ) {
 			Pause::render_block();
 		} elseif ( 'monitoring' === $nav ) {

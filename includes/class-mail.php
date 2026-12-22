@@ -31,6 +31,7 @@ class Mail {
 	 * @return bool Whether wp_mail() accepted the message.
 	 */
 	public static function send( array $to, $subject, array $lines, $footer ) {
+		$to   = Notify::recipients( $to );
 		$text = implode( "\n", array_map( array( __CLASS__, 'plain' ), $lines ) ) . "\n\n\n" . self::plain( $footer );
 		$alt  = static function ( $mailer ) use ( $text ) {
 			$mailer->AltBody = $text; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- PHPMailer property.
@@ -39,6 +40,7 @@ class Mail {
 		$site = wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES );
 		$sent = wp_mail( $to, '[' . $site . '] ' . $subject, self::html( $lines, $footer ), array( 'Content-Type: text/html; charset=UTF-8' ) );
 		remove_action( 'phpmailer_init', $alt );
+		Notify::log( $to, $subject, $sent );
 		return $sent;
 	}
 
