@@ -379,7 +379,10 @@ class Checksums extends Feature {
 		$done = is_array( $done ) ? true : $done;
 		if ( true === $done ) {
 			// The row of this plugin shows the reinstalled files at once, not the old findings until the next check.
-			$result = get_option( self::RESULT_OPTION );
+			// Only when no check is running: a running one writes the result itself and would be overwritten.
+			$until  = time() + 60;
+			$locked = Atomic::lock( self::RUN_LOCK, $until );
+			$result = $locked ? get_option( self::RESULT_OPTION ) : null;
 			if ( is_array( $result ) && isset( $result['plugins'][ $file ] ) ) {
 				$res = self::check_plugin( $file, $plugin['slug'], $plugin['version'] );
 				if ( null === $res ) {
@@ -390,6 +393,9 @@ class Checksums extends Feature {
 					$result['plugins'][ $file ] = $res;
 				}
 				update_option( self::RESULT_OPTION, $result, false );
+			}
+			if ( $locked ) {
+				Atomic::release( self::RUN_LOCK, $until );
 			}
 			/* translators: 1: plugin name, 2: version. */
 			add_settings_error( Settings::OPTION, 'helloadmin_guard_reinstall', sprintf( __( '%1$s %2$s was reinstalled from WordPress.org and its files were checked again. A check of the whole site runs in the background in a few minutes.', 'helloadmin-guard' ), $plugin['name'], $plugin['version'] ), 'success' );
@@ -495,7 +501,8 @@ class Checksums extends Feature {
 		// side by side and overwrite each other's results. A lock older than the run budget is a run that died.
 		// The lock holds the moment its own run ends at the latest (its budget, not the caller's), so a short step
 		// never takes over a long run that is still alive.
-		if ( ! Atomic::lock( self::RUN_LOCK, time() + $budget + 30 ) ) {
+		$until = time() + $budget + 30;
+		if ( ! Atomic::lock( self::RUN_LOCK, $until ) ) {
 			$busy             = get_option( self::RESULT_OPTION );
 			$progress         = self::progress( is_array( $busy ) ? $busy : array(), 1 );
 			$progress['done'] = false;
@@ -505,7 +512,7 @@ class Checksums extends Feature {
 		try {
 			return $this->run_locked( $why, $budget, $go_on, $start );
 		} finally {
-			delete_option( self::RUN_LOCK );
+			Atomic::release( self::RUN_LOCK, $until );
 		}
 	}
 

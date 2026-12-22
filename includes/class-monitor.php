@@ -245,7 +245,7 @@ class Monitor {
 			echo '</div><p class="hag2-mut">' . esc_html( $m['line'] ) . '</p>';
 			return;
 		}
-		$found = isset( $this->features[ $id ] ) ? array_values( array_filter( array_map( 'wp_strip_all_tags', (array) $this->features[ $id ]->warnings() ) ) ) : array();
+		$found = isset( $this->features[ $id ] ) ? self::plain_warnings( $this->features[ $id ] ) : array();
 		if ( ! $found ) {
 			echo '<p>' . esc_html( $m['line'] ) . '</p>';
 			return;
@@ -278,6 +278,24 @@ class Monitor {
 		Status::forget();
 		wp_safe_redirect( Admin_Page::url( 'monitoring' ) );
 		exit;
+	}
+
+	/**
+	 * Warnings of a setting as plain text. warnings() returns HTML (some settings escape their text, some add
+	 * markup), so tags are stripped and entities decoded once; the output escapes it again.
+	 *
+	 * @param Feature $feature Setting.
+	 * @return string[]
+	 */
+	private static function plain_warnings( Feature $feature ) {
+		$out = array();
+		foreach ( (array) $feature->warnings() as $html ) {
+			$text = trim( html_entity_decode( wp_strip_all_tags( (string) $html ), ENT_QUOTES, 'UTF-8' ) );
+			if ( '' !== $text ) {
+				$out[] = $text;
+			}
+		}
+		return $out;
 	}
 
 	/**
@@ -316,7 +334,7 @@ class Monitor {
 			}
 			$feature = $this->features[ $id ];
 			$on      = $this->settings->is_enabled( $id );
-			$found   = $on ? array_values( array_filter( array_map( 'wp_strip_all_tags', (array) $feature->warnings() ) ) ) : array();
+			$found   = $on ? self::plain_warnings( $feature ) : array();
 			$line    = $found ? self::short( $found[0] ) : '';
 			if ( 'outgoing' === $id && $on ) {
 				$hosts = array_filter(

@@ -237,7 +237,7 @@ class Tips {
 				return array(
 					'done' => strtotime( $end ) > time(),
 					/* translators: 1: PHP version, 2: date. */
-					'line' => sprintf( __( 'PHP %1$s – security fixes until %2$s', 'helloadmin-guard' ), $version, date_i18n( get_option( 'date_format' ), strtotime( $end ) ) ),
+					'line' => sprintf( __( 'PHP %1$s – security fixes until %2$s', 'helloadmin-guard' ), $version, wp_date( (string) get_option( 'date_format' ), strtotime( $end . ' 12:00:00' ) ) ),
 				);
 			case 'cron':
 				if ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ) {

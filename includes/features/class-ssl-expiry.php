@@ -238,10 +238,20 @@ class Ssl_Expiry extends Feature {
 	 */
 	public function switched_on() {
 		delete_option( self::SENT_OPTION );
-		$result = self::read();
-		update_option( self::RESULT_OPTION, $result, true );
-		$this->send( $result, true );
-		self::mark_sent( $result );
+		// The same lock as the regular check: a check running right now sends what is due, and the two do not
+		// write SENT_OPTION over each other.
+		$until = time() + 2 * MINUTE_IN_SECONDS;
+		if ( ! Atomic::lock( self::LOCK_OPTION, $until ) ) {
+			return;
+		}
+		try {
+			$result = self::read();
+			update_option( self::RESULT_OPTION, $result, true );
+			$this->send( $result, true );
+			self::mark_sent( $result );
+		} finally {
+			Atomic::release( self::LOCK_OPTION, $until );
+		}
 	}
 
 	/**
@@ -255,7 +265,8 @@ class Ssl_Expiry extends Feature {
 			return;
 		}
 		// One check at a time: two requests at the same moment would both connect and send the same e-mail.
-		if ( ! Atomic::lock( self::LOCK_OPTION, time() + 2 * MINUTE_IN_SECONDS ) ) {
+		$until = time() + 2 * MINUTE_IN_SECONDS;
+		if ( ! Atomic::lock( self::LOCK_OPTION, $until ) ) {
 			return;
 		}
 		try {
@@ -268,7 +279,7 @@ class Ssl_Expiry extends Feature {
 				self::mark_sent( $result );
 			}
 		} finally {
-			delete_option( self::LOCK_OPTION );
+			Atomic::release( self::LOCK_OPTION, $until );
 		}
 	}
 

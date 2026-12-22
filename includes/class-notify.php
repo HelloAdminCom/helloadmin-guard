@@ -69,7 +69,7 @@ class Notify {
 	/**
 	 * Stored choices with defaults.
 	 *
-	 * @return array{emails: string[], digest: string, hour: int, weekday: int, report: bool, day: int, sent: array<string, string>}
+	 * @return array{emails: string[], digest: string, hour: int, weekday: int, report: bool, day: int}
 	 */
 	public static function get() {
 		$o = get_option( self::OPTION, array() );
@@ -81,7 +81,6 @@ class Notify {
 			'weekday' => isset( $o['weekday'] ) ? min( 7, max( 1, (int) $o['weekday'] ) ) : 1,
 			'report'  => ! isset( $o['report'] ) || (bool) $o['report'],
 			'day'     => isset( $o['day'] ) ? min( 28, max( 1, (int) $o['day'] ) ) : 1,
-			'sent'    => isset( $o['sent'] ) && is_array( $o['sent'] ) ? $o['sent'] : array(),
 		);
 	}
 
@@ -173,25 +172,9 @@ class Notify {
 	 */
 	private static function claim( $what, $period ) {
 		$done = Atomic::set( 'helloadmin_guard_sent_' . $what, $period );
-		if ( $done ) {
-			self::mark_sent( $what, $period );
-		}
+		// The claim row itself is the record of what went out: nothing else to write (a second write into the
+		// settings option could undo a Save made at the same moment).
 		return $done;
-	}
-
-	/**
-	 * Remembers that a digest or report went out.
-	 *
-	 * @param string $what  digest or report.
-	 * @param string $value Day or month.
-	 * @return void
-	 */
-	private static function mark_sent( $what, $value ) {
-		$o                  = get_option( self::OPTION, array() );
-		$o                  = is_array( $o ) ? $o : array();
-		$o['sent']          = isset( $o['sent'] ) && is_array( $o['sent'] ) ? $o['sent'] : array();
-		$o['sent'][ $what ] = $value;
-		update_option( self::OPTION, $o, false );
 	}
 
 	/**
@@ -271,8 +254,6 @@ class Notify {
 				$emails[] = $email;
 			}
 		}
-		$old = get_option( self::OPTION, array() );
-		$old = is_array( $old ) ? $old : array();
 		update_option(
 			self::OPTION,
 			array(
@@ -282,7 +263,6 @@ class Notify {
 				'weekday' => isset( $_POST['weekday'] ) ? min( 7, max( 1, absint( $_POST['weekday'] ) ) ) : 1,
 				'report'  => ! empty( $_POST['report'] ),
 				'day'     => isset( $_POST['day'] ) ? min( 28, max( 1, absint( $_POST['day'] ) ) ) : 1,
-				'sent'    => isset( $old['sent'] ) ? $old['sent'] : array(),
 			),
 			false
 		);
@@ -368,7 +348,7 @@ class Notify {
 				$i > count( $o['emails'] ) ? ' hidden' : ''
 			);
 		}
-		echo '</div></div></section>';
+		echo '</div><p class="description">' . esc_html__( 'Leave all fields empty to use the administration address from Settings → General.', 'helloadmin-guard' ) . '</p></div></section>';
 
 		$days = array();
 		for ( $d = 1; $d <= 7; $d++ ) {

@@ -75,6 +75,21 @@ class Atomic {
 	}
 
 	/**
+	 * Releases a lock only if it is still this request's (same deadline value): a lock that ran out and was taken
+	 * over by another request stays with that request.
+	 *
+	 * @param string $option Option name.
+	 * @param int    $until  The value this request locked with.
+	 * @return void
+	 */
+	public static function release( $option, $until ) {
+		global $wpdb;
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name = %s AND option_value = %s", $option, (string) $until ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- conditional delete.
+		wp_cache_delete( $option, 'options' );
+		wp_cache_delete( 'notoptions', 'options' );
+	}
+
+	/**
 	 * Takes a lock that holds until a given time; a lock past its time is taken over by one request only.
 	 *
 	 * @param string $option Option name.
