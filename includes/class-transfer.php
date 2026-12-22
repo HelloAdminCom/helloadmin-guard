@@ -304,7 +304,7 @@ class Transfer {
 		$back = add_query_arg(
 			array(
 				'page' => Admin_Page::SLUG,
-				'tab'  => 'advanced',
+				'tab'  => 'transfer',
 			),
 			admin_url( 'admin.php' )
 		) . '#hag-transfer';

@@ -44,6 +44,13 @@ class Admin_Page {
 	private $status;
 
 	/**
+	 * Status tab (score and one-click toggles).
+	 *
+	 * @var Status_Tab
+	 */
+	private $tab;
+
+	/**
 	 * Sets up the page.
 	 *
 	 * @param Settings               $settings Stored settings.
@@ -54,6 +61,7 @@ class Admin_Page {
 		$this->settings = $settings;
 		$this->features = $features;
 		$this->status   = $status;
+		$this->tab      = new Status_Tab( $settings, $features, $status );
 	}
 
 	/**
@@ -63,46 +71,77 @@ class Admin_Page {
 	 */
 	public function register() {
 		add_action( 'admin_menu', array( $this, 'add_menu' ) );
+		$this->tab->register();
 		add_action( 'admin_init', array( $this, 'register_setting' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( HELLOADMIN_GUARD_FILE ), array( $this, 'action_links' ) );
 	}
 
 	/**
-	 * Tabs of the page: slug => label.
+	 * Tabs of the page: slug => array( label, Bootstrap icon ). The line in the list (null) separates the work tabs
+	 * from the tools. Old slugs still open: general and advanced show the Info tab, outgoing and checksums the
+	 * Monitoring tab (see nav_of()).
 	 *
-	 * @return array<string, string>
+	 * @return array<string, array{0: string, 1: string}|null>
 	 */
 	private function tabs() {
-		$tabs = array(
-			'general'  => __( 'General', 'helloadmin-guard' ),
-			'advanced' => __( 'Advanced', 'helloadmin-guard' ),
+		$score  = Score::band( ( new Score( $this->status, $this->features ) )->total() );
+		$shield = array(
+			'low'  => 'shield-x',
+			'mid'  => 'shield-exclamation',
+			'high' => 'shield-check',
 		);
-		// The list of outside servers gets its own tab, only while the Outgoing requests card is on.
-		if ( $this->settings->is_enabled( 'outgoing' ) ) {
-			$tabs['outgoing'] = __( 'Outgoing requests', 'helloadmin-guard' );
-		}
-		// The same for the files the file check found.
-		if ( $this->settings->is_enabled( 'checksums' ) && isset( $this->features['checksums'] ) ) {
-			$tabs['checksums'] = __( 'File check', 'helloadmin-guard' );
-		}
-		return $tabs + array(
-			'tips'      => __( 'Tips', 'helloadmin-guard' ),
-			'emergency' => __( 'If hacked', 'helloadmin-guard' ),
-			'about'     => __( 'About', 'helloadmin-guard' ),
+		return array(
+			'status'     => array( __( 'Status', 'helloadmin-guard' ), $shield[ $score ] ),
+			'monitoring' => array( __( 'Monitoring', 'helloadmin-guard' ), 'activity' ),
+			'info'       => array( __( 'Info', 'helloadmin-guard' ), 'info-circle' ),
+			'tips'       => array( __( 'Tips', 'helloadmin-guard' ), 'lightbulb' ),
+			'-'          => null,
+			'transfer'   => array( __( 'Transfer settings', 'helloadmin-guard' ), 'arrow-left-right' ),
+			'pause'      => array( __( 'Something broke?', 'helloadmin-guard' ), 'pause-circle' ),
+			'emergency'  => array( __( 'If hacked', 'helloadmin-guard' ), 'exclamation-octagon' ),
+			'about'      => array( __( 'About', 'helloadmin-guard' ), 'heart' ),
 		);
 	}
 
+	/**
+	 * Tab of the list a page slug belongs to.
+	 *
+	 * @param string $tab Page slug from the URL.
+	 * @return string
+	 */
+	private static function nav_of( $tab ) {
+		if ( in_array( $tab, array( 'general', 'advanced' ), true ) ) {
+			return 'info';
+		}
+		return in_array( $tab, array( 'outgoing', 'checksums' ), true ) ? 'monitoring' : $tab;
+	}
 
 	/**
-	 * Tab from the URL, or 'general'.
+	 * Page slug from the URL, or 'status'.
 	 *
 	 * @return string
 	 */
 	private function current_tab() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only tab switch, nothing is saved.
-		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'general';
-		return array_key_exists( $tab, $this->tabs() ) ? $tab : 'general';
+		$tab   = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'status';
+		$known = array_merge( array_keys( array_filter( $this->tabs() ) ), array( 'general', 'advanced', 'outgoing', 'checksums' ) );
+		return in_array( $tab, $known, true ) ? $tab : 'status';
+	}
+
+	/**
+	 * URL of the settings page, optionally on a tab and with query arguments.
+	 *
+	 * @param string               $tab  Tab slug or empty.
+	 * @param array<string, mixed> $args More query arguments.
+	 * @return string
+	 */
+	public static function url( $tab = '', array $args = array() ) {
+		$url = admin_url( 'admin.php?page=' . self::SLUG );
+		if ( $tab ) {
+			$args = array( 'tab' => $tab ) + $args;
+		}
+		return $args ? add_query_arg( $args, $url ) : $url;
 	}
 
 	/**
@@ -205,8 +244,7 @@ class Admin_Page {
 	 * @return string
 	 */
 	private function page_url( $tab = '' ) {
-		$url = admin_url( 'admin.php?page=' . self::SLUG );
-		return $tab ? add_query_arg( 'tab', $tab, $url ) : $url;
+		return self::url( $tab );
 	}
 
 	/**
@@ -456,47 +494,117 @@ class Admin_Page {
 			return;
 		}
 		$tab = $this->current_tab();
-		echo '<div class="wrap hag hag-tab-' . esc_attr( $tab ) . ( Pause::active() ? ' hag-is-paused' : '' ) . '">';
+		$nav = self::nav_of( $tab );
+		echo '<div class="wrap hag hag2 hag-tab-' . esc_attr( $tab ) . ( Pause::active() ? ' hag-is-paused' : '' ) . '">';
 		printf(
-			'<h1 class="hag-heading"><img class="hag-logo" src="%s" width="32" height="32" alt="">%s</h1>',
+			'<div class="hag2-top"><h1 class="hag-heading"><img class="hag-logo" src="%1$s" width="32" height="32" alt="">%2$s <span class="hag2-ver">%3$s</span></h1><a class="hag2-pause" href="%4$s">%5$s %6$s</a></div>',
 			esc_url( add_query_arg( 'ver', (string) filemtime( HELLOADMIN_GUARD_DIR . 'assets/img/icon.svg' ), HELLOADMIN_GUARD_URL . 'assets/img/icon.svg' ) ),
-			esc_html__( 'HelloAdmin Guard', 'helloadmin-guard' )
+			esc_html__( 'HelloAdmin Guard', 'helloadmin-guard' ),
+			esc_html( HELLOADMIN_GUARD_VERSION ),
+			esc_url( self::url( 'pause' ) ),
+			Icons::svg( 'pause-circle', 15, '#d63638' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+			esc_html__( 'Something broke? Pause the plugin', 'helloadmin-guard' )
 		);
+		// Notices of other plugins go here (WordPress moves them after this line), not into the header row.
+		echo '<hr class="wp-header-end">';
 		$this->render_notices();
-		// The welcome message says the same in more detail; the short line is for admins who removed it.
-		if ( Welcome::hidden() ) {
-			echo '<p class="hag-intro">' . esc_html__( 'Each setting is off until you turn it on. Read what it does and what may break before you save.', 'helloadmin-guard' ) . '</p>';
-		}
-
 		Welcome::render( $tab );
 
-		echo '<nav class="nav-tab-wrapper">';
-		foreach ( $this->tabs() as $slug => $label ) {
-			$url   = $this->page_url( $slug );
-			$class = 'nav-tab' . ( $slug === $tab ? ' nav-tab-active' : '' );
-			// The emergency tab gets a warning icon, so it is easy to spot wherever it stands.
-			$icon = 'emergency' === $slug ? '<span class="dashicons dashicons-warning hag-tab-icon" aria-hidden="true"></span>' : '';
-			printf( '<a href="%s" class="%s">%s%s</a>', esc_url( $url ), esc_attr( $class ), $icon, esc_html( $label ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $icon is a fixed string.
+		echo '<div class="hag2-lay"><nav class="hag2-nav" aria-label="' . esc_attr__( 'HelloAdmin Guard sections', 'helloadmin-guard' ) . '">';
+		foreach ( $this->tabs() as $slug => $item ) {
+			if ( null === $item ) {
+				echo '<hr>';
+				continue;
+			}
+			$active = $slug === $nav;
+			$color  = '#50575e';
+			if ( 'status' === $slug ) {
+				$band  = Score::band( ( new Score( $this->status, $this->features ) )->total() );
+				$color = Status_Tab::COLORS[ $band ][0];
+			}
+			printf(
+				'<a href="%1$s" class="%2$s"%3$s>%4$s<span>%5$s</span></a>',
+				esc_url( self::url( $slug ) ),
+				$active ? 'hag2-act' : '',
+				$active ? ' aria-current="page"' : '',
+				Icons::svg( $item[1], 18, $active && 'status' !== $slug ? '#1a73e8' : $color ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+				esc_html( $item[0] )
+			);
 		}
-		if ( ! in_array( $tab, array( 'about', 'emergency', 'tips', 'outgoing', 'checksums' ), true ) ) {
-			Card_View::render_switch();
-		}
-		echo '</nav>';
+		echo '</nav><div class="hag2-cont">';
 
-		if ( 'about' === $tab ) {
+		if ( 'status' === $tab ) {
+			$this->tab->render();
+		} elseif ( 'about' === $tab ) {
 			$this->render_about();
 		} elseif ( 'emergency' === $tab ) {
 			Emergency::render();
 		} elseif ( 'tips' === $tab ) {
 			Tips::render();
-		} elseif ( 'outgoing' === $tab ) {
-			Features\Outgoing_Table::render_tab();
-		} elseif ( 'checksums' === $tab && $this->features['checksums'] instanceof Features\Checksums ) {
-			Features\Checksums_Table::render_tab( $this->features['checksums'] );
+		} elseif ( 'transfer' === $tab ) {
+			Transfer::render_block();
+		} elseif ( 'pause' === $tab ) {
+			Pause::render_block();
+		} elseif ( 'monitoring' === $nav ) {
+			$this->render_monitoring( $tab );
 		} else {
-			$this->render_features( $tab );
+			$this->render_info_tab( 'info' === $tab ? 'general' : $tab );
 		}
-		echo '</div>';
+		echo '</div></div></div>';
+	}
+
+	/**
+	 * Info tab: today's cards, General and Advanced, as before.
+	 *
+	 * @param string $sub general or advanced.
+	 * @return void
+	 */
+	private function render_info_tab( $sub ) {
+		echo '<nav class="nav-tab-wrapper hag2-sub">';
+		foreach ( array(
+			'general'  => __( 'General', 'helloadmin-guard' ),
+			'advanced' => __( 'Advanced', 'helloadmin-guard' ),
+		) as $slug => $label ) {
+			printf( '<a href="%s" class="nav-tab%s">%s</a>', esc_url( self::url( $slug ) ), $slug === $sub ? ' nav-tab-active' : '', esc_html( $label ) );
+		}
+		Card_View::render_switch();
+		echo '</nav>';
+		// The same short line the page had before the welcome message, for admins who removed it.
+		if ( Welcome::hidden() ) {
+			echo '<p class="hag-intro">' . esc_html__( 'Each setting is off until you turn it on. Read what it does and what may break before you save.', 'helloadmin-guard' ) . '</p>';
+		}
+		$this->render_features( $sub );
+	}
+
+	/**
+	 * Monitoring tab: outside servers and the file check, while their settings are on.
+	 *
+	 * @param string $tab monitoring, outgoing or checksums.
+	 * @return void
+	 */
+	private function render_monitoring( $tab ) {
+		$subs = array();
+		if ( $this->settings->is_enabled( 'outgoing' ) ) {
+			$subs['outgoing'] = __( 'Outgoing requests', 'helloadmin-guard' );
+		}
+		if ( $this->settings->is_enabled( 'checksums' ) && isset( $this->features['checksums'] ) ) {
+			$subs['checksums'] = __( 'File check', 'helloadmin-guard' );
+		}
+		if ( ! $subs ) {
+			echo '<div class="hag2-card"><p>' . esc_html__( 'Turn on "Show which outside servers the site contacts" or "Check WordPress and plugin files after updates" on the Info tab: their results show here.', 'helloadmin-guard' ) . '</p></div>';
+			return;
+		}
+		$tab = isset( $subs[ $tab ] ) ? $tab : (string) array_key_first( $subs );
+		echo '<nav class="nav-tab-wrapper hag2-sub">';
+		foreach ( $subs as $slug => $label ) {
+			printf( '<a href="%s" class="nav-tab%s">%s</a>', esc_url( self::url( $slug ) ), $slug === $tab ? ' nav-tab-active' : '', esc_html( $label ) );
+		}
+		echo '</nav>';
+		if ( 'outgoing' === $tab ) {
+			Features\Outgoing_Table::render_tab();
+		} elseif ( $this->features['checksums'] instanceof Features\Checksums ) {
+			Features\Checksums_Table::render_tab( $this->features['checksums'] );
+		}
 	}
 
 	/**
@@ -558,12 +666,6 @@ class Admin_Page {
 		}
 		submit_button();
 		echo '</form>';
-		if ( 'advanced' === $tab ) {
-			echo '<div class="hag-tools">';
-			Transfer::render_block();
-			Pause::render_block();
-			echo '</div>';
-		}
 	}
 
 	/**

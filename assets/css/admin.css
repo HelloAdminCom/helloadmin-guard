@@ -603,3 +603,65 @@
 .hag-import-list li { margin: 0 0 2px; }
 .hag-import-off strong { color: #b32d2e; }
 .hag-import-on strong { color: #007017; }
+
+/* ---- 1.0 shell: header, vertical tabs, content (hag2) ---- */
+.hag2 .hag2-top{display:flex;align-items:center;gap:12px;margin:8px 0 16px}
+.hag2 .hag2-top .hag-heading{margin:0;display:flex;align-items:center;gap:8px}
+.hag2 .hag2-ver{font-size:13px;color:#646970;font-weight:400}
+.hag2 .hag2-pause{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid #d63638;color:#d63638;background:#fff;border-radius:4px;padding:6px 12px;font-weight:600;text-decoration:none}
+.hag2 .hag2-pause:hover,.hag2 .hag2-pause:focus{background:#fcf0f1;color:#b32d2e}
+.hag2 .hag2-lay{display:flex;gap:20px;align-items:flex-start}
+.hag2 .hag2-nav{flex:0 0 215px;background:#fff;border:1px solid #dcdcde;border-radius:6px;padding:6px 0;position:sticky;top:46px}
+.hag2 .hag2-nav a{display:flex;align-items:center;gap:8px;padding:9px 16px;color:#2c3338;font-size:14px;text-decoration:none;border-left:3px solid transparent}
+.hag2 .hag2-nav a:hover{background:#f6f7f7;color:#1d2327}
+.hag2 .hag2-nav a.hag2-act{border-left-color:#1a73e8;background:#e8f0fe;color:#1a73e8;font-weight:600}
+.hag2 .hag2-nav hr{border:0;border-top:1px solid #dcdcde;margin:6px 0}
+.hag2 .hag2-nav svg{flex:none}
+.hag2 .hag2-cont{flex:1;min-width:0;max-width:1100px}
+.hag2 .hag2-sub{margin-top:0}
+.hag2 .hag2-card{background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:16px 20px;margin-bottom:16px}
+@media (max-width:960px){.hag2 .hag2-lay{flex-direction:column}.hag2 .hag2-nav{position:static;flex-basis:auto;width:100%}}
+
+/* ---- Status tab ---- */
+.hag2 .hag2-score{padding:0}
+.hag2 .hag2-rings{display:flex;justify-content:space-around;flex-wrap:wrap;padding:18px 10px;gap:6px}
+.hag2 .hag2-ring-link{display:flex;flex-direction:column;align-items:center;gap:6px;width:120px;text-align:center;font-size:12.5px;color:#1d2327;text-decoration:none}
+.hag2 .hag2-ring-link:hover span{text-decoration:underline}
+.hag2 .hag2-hero{display:flex;align-items:center;gap:40px;padding:24px 36px;border-top:1px solid #dcdcde}
+.hag2 .hag2-hero h2{font-size:21px;margin:0 0 6px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hag2 .hag2-rank{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;border-radius:14px;padding:3px 12px}
+.hag2 .hag2-hero p{margin:0 0 10px;color:#50575e;font-size:13.5px;max-width:560px}
+.hag2 .hag2-quote{font-style:italic;color:#3c434a!important}
+.hag2 .hag2-legend{display:flex;gap:18px;font-size:12.5px}
+.hag2 .hag2-legend span{display:inline-flex;align-items:center;gap:6px}
+.hag2 .hag2-sec{margin-top:16px;background:#fff;border:1px solid #dcdcde;border-radius:8px;overflow:hidden}
+.hag2 .hag2-sec>summary{display:flex;align-items:center;gap:10px;padding:12px 18px;cursor:pointer;list-style:none}
+.hag2 .hag2-sec>summary::-webkit-details-marker{display:none}
+.hag2 .hag2-sec[open]>summary{border-bottom:1px solid #dcdcde}
+.hag2 .hag2-sec h3{margin:0;font-size:15px}
+.hag2 .hag2-n{background:#e9ecef;border-radius:10px;padding:0 8px;font-weight:600}
+.hag2 .hag2-row{display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:11px 18px;border-bottom:1px solid #f0f0f1}
+.hag2 .hag2-row:last-child{border-bottom:0}
+.hag2 .hag2-row:nth-child(odd){background:#f8f9fa}
+.hag2 .hag2-row:target{box-shadow:inset 3px 0 0 #1a73e8}
+.hag2 .hag2-shape{flex:none}
+.hag2 .hag2-tx{flex:1;min-width:220px}
+.hag2 .hag2-tx b{font-weight:600}
+.hag2 .hag2-tx small{display:block;color:#6c757d;font-size:12.5px}
+.hag2 .hag2-who{margin-left:8px;font-size:12px;background:#e9ecef;color:#495057;border-radius:10px;padding:1px 8px;font-weight:600}
+.hag2 .hag2-chip{font-size:11.5px;color:#495057;border:1px solid #dee2e6;border-radius:10px;padding:1px 8px;white-space:nowrap}
+.hag2 .hag2-warn{width:20px;height:20px;border-radius:50%;background:#fff4e0;color:#c33300;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:help}
+.hag2 .hag2-warn-0{background:none;cursor:default}
+.hag2 .hag2-toggle-form{margin:0}
+.hag2 .hag2-tg{display:inline-block;width:36px;height:20px;border-radius:10px;background:#8c8f94;position:relative;border:0;padding:0;cursor:pointer;vertical-align:middle}
+.hag2 .hag2-tg i{position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}
+.hag2 .hag2-tg-on{background:#0cce6b}
+.hag2 .hag2-tg-on i{left:19px}
+.hag2 .hag2-tg:focus{outline:2px solid #1a73e8;outline-offset:2px}
+.hag2 .hag2-more{display:inline-flex;width:16px}
+.hag2 .hag2-how{white-space:nowrap}
+.hag2 .hag2-snack{flex-basis:100%;display:flex;align-items:center;gap:8px;margin:2px 0 0 28px;padding:7px 12px;background:#e6faf0;border:1px solid #b7ecd0;border-radius:6px;color:#1d2327;font-size:12.5px}
+.hag2 .hag2-snack form{margin:0 0 0 auto}
+.hag2 .hag2-snack .hag2-ok,.hag2 .hag2-snack b{color:#018642;font-weight:700;white-space:nowrap}
+.hag2 .hag2-undo{color:#1a73e8;font-weight:600;border:1px solid #1a73e8;border-radius:4px;padding:2px 10px;background:#fff;cursor:pointer}
+.hag2 .hag2-x{border:0;background:none;color:#6c757d;cursor:pointer;font-size:14px}

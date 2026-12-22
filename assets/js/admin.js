@@ -793,3 +793,19 @@ function hagScrollToTop( element, done ) {
 		button.replaceWith( note );
 	} );
 }() );
+
+/* Status tab: the strip after a toggle closes with its button; a plain one hides by itself after 10 seconds. */
+( function () {
+	document.querySelectorAll( '.hag2-snack' ).forEach( function ( strip ) {
+		var close = function () {
+			strip.remove();
+		};
+		var x = strip.querySelector( '.hag2-x' );
+		if ( x ) {
+			x.addEventListener( 'click', close );
+		}
+		if ( ! strip.classList.contains( 'hag2-snack-keep' ) ) {
+			setTimeout( close, 10000 );
+		}
+	} );
+}() );

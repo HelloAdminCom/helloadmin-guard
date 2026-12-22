@@ -356,7 +356,7 @@ class Pause {
 		$back = add_query_arg(
 			array(
 				'page' => Admin_Page::SLUG,
-				'tab'  => 'advanced',
+				'tab'  => 'pause',
 			),
 			admin_url( 'admin.php' )
 		) . '#hag-pause';
@@ -409,7 +409,7 @@ class Pause {
 			'',
 			__( 'If this was not you or your team, someone else has administrator access: log in, resume the protection, change your password and check the list of administrators.', 'helloadmin-guard' ),
 			'',
-			Mail::link( __( 'Resume on the Advanced tab', 'helloadmin-guard' ), add_query_arg( array( 'page' => Admin_Page::SLUG, 'tab' => 'advanced' ), admin_url( 'admin.php' ) ) . '#hag-pause' ), // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- short.
+			Mail::link( __( 'Resume on the plugin page', 'helloadmin-guard' ), add_query_arg( array( 'page' => Admin_Page::SLUG, 'tab' => 'pause' ), admin_url( 'admin.php' ) ) . '#hag-pause' ), // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- short.
 		);
 		$to    = is_multisite() ? (string) get_site_option( 'admin_email' ) : (string) get_option( 'admin_email' );
 		$to    = array_values( array_unique( array_merge( array( $to ), Plugin::instance()->alert_addresses() ) ) );
