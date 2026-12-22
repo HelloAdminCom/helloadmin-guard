@@ -38,6 +38,20 @@ class Monitor {
 	const VIEW_META = 'helloadmin_guard_monitor_view';
 
 	/**
+	 * Watching settings => the state they show when they find something. The login attacks row needs
+	 * limit_login, so Turn all on turns that one on too.
+	 */
+	const ALERTS = array(
+		'checksums'        => 'alert',
+		'mu_plugins_watch' => 'alert',
+		'admin_alert'      => 'alert',
+		'old_plugins'      => 'warn',
+		'file_permissions' => 'warn',
+		'outgoing'         => 'warn',
+		'ssl_expiry'       => 'warn',
+	);
+
+	/**
 	 * Pinned monitors of the user (user meta): their panels stay open even when all is fine.
 	 */
 	const PIN_META = 'helloadmin_guard_monitor_pins';
@@ -118,7 +132,7 @@ class Monitor {
 	 * @return void
 	 */
 	public static function count_failed() {
-		$day    = gmdate( 'Y-m-d' );
+		$day    = wp_date( 'Y-m-d' );
 		$counts = (array) get_option( self::FAILED, array() );
 
 		$counts[ $day ] = ( isset( $counts[ $day ] ) ? (int) $counts[ $day ] : 0 ) + 1;
@@ -131,6 +145,9 @@ class Monitor {
 	 * @return void
 	 */
 	public static function switch_view() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to do this.', 'helloadmin-guard' ), '', array( 'response' => 403 ) );
+		}
 		check_admin_referer( 'helloadmin_guard_monitor_view' );
 		$view = isset( $_POST['view'] ) && 'tiles' === $_POST['view'] ? 'tiles' : 'list';
 		update_user_meta( get_current_user_id(), self::VIEW_META, $view );
@@ -144,6 +161,9 @@ class Monitor {
 	 * @return void
 	 */
 	public static function pin() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to do this.', 'helloadmin-guard' ), '', array( 'response' => 403 ) );
+		}
 		check_admin_referer( 'helloadmin_guard_monitor_pin' );
 		$id   = isset( $_POST['monitor'] ) ? sanitize_key( wp_unslash( $_POST['monitor'] ) ) : '';
 		$pins = (array) get_user_meta( get_current_user_id(), self::PIN_META, true );
@@ -169,7 +189,7 @@ class Monitor {
 			$pinned ? ' on' : '',
 			esc_attr( $pinned ? __( 'Unpin', 'helloadmin-guard' ) : __( 'Pin: keep the panel open', 'helloadmin-guard' ) ),
 			$pinned ? 'true' : 'false',
-			$pinned ? '★' : '☆'
+			Icons::svg( $pinned ? 'star-fill' : 'star', 16, $pinned ? '#f5b800' : '#8c8f94' ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 		);
 	}
 
@@ -214,13 +234,13 @@ class Monitor {
 			$days   = array();
 			$max    = 1;
 			for ( $i = 6; $i >= 0; $i-- ) {
-				$day          = gmdate( 'Y-m-d', strtotime( "-{$i} days" ) );
+				$day          = wp_date( 'Y-m-d', time() - $i * DAY_IN_SECONDS );
 				$days[ $day ] = isset( $failed[ $day ] ) ? (int) $failed[ $day ] : 0;
 				$max          = max( $max, $days[ $day ] );
 			}
 			echo '<div class="hag2-chart">';
 			foreach ( $days as $day => $n ) {
-				printf( '<div><span>%1$d</span><i style="height:%2$dpx"></i><small>%3$s</small></div>', (int) $n, (int) round( 70 * $n / $max ) + 2, esc_html( wp_date( 'd.m', strtotime( $day ) ) ) );
+				printf( '<div><span>%1$d</span><i style="height:%2$dpx"></i><small>%3$s</small></div>', (int) $n, (int) round( 70 * $n / $max ) + 2, esc_html( substr( $day, 8, 2 ) . '.' . substr( $day, 5, 2 ) ) );
 			}
 			echo '</div><p class="hag2-mut">' . esc_html( $m['line'] ) . '</p>';
 			return;
@@ -250,7 +270,7 @@ class Monitor {
 		check_admin_referer( 'helloadmin_guard_monitor_all' );
 		$option = get_option( Settings::OPTION, array() );
 		$option = is_array( $option ) ? $option : array();
-		foreach ( array( 'checksums', 'mu_plugins_watch', 'admin_alert', 'old_plugins', 'file_permissions', 'outgoing', 'ssl_expiry', 'limit_login' ) as $id ) {
+		foreach ( array_merge( array_keys( self::ALERTS ), array( 'limit_login' ) ) as $id ) {
 			$option['enabled'][ $id ] = true;
 			unset( $option['skip'][ $id ] );
 		}
@@ -279,16 +299,7 @@ class Monitor {
 	public function monitors() {
 		$groups = Score::groups();
 		$out    = array();
-		$alerts = array(
-			'checksums'        => 'alert',
-			'mu_plugins_watch' => 'alert',
-			'admin_alert'      => 'alert',
-			'old_plugins'      => 'warn',
-			'file_permissions' => 'warn',
-			'outgoing'         => 'warn',
-			'ssl_expiry'       => 'warn',
-		);
-		foreach ( $alerts as $id => $bad ) {
+		foreach ( self::ALERTS as $id => $bad ) {
 			if ( ! isset( $this->features[ $id ] ) ) {
 				continue;
 			}
@@ -320,7 +331,8 @@ class Monitor {
 		$failed = (array) get_option( self::FAILED, array() );
 		$week   = 0;
 		foreach ( $failed as $day => $count ) {
-			$week += strtotime( $day ) >= strtotime( '-7 days' ) ? (int) $count : 0;
+			// Days are compared as site dates (Y-m-d strings sort as dates): today and the six days before.
+			$week += $day >= wp_date( 'Y-m-d', time() - 6 * DAY_IN_SECONDS ) ? (int) $count : 0;
 		}
 		$on_login       = $this->settings->is_enabled( 'limit_login' );
 		$out['attacks'] = array(
@@ -411,7 +423,7 @@ class Monitor {
 	 */
 	public function record( $monitors = null ) {
 		$monitors = null === $monitors ? $this->monitors() : $monitors;
-		$day      = gmdate( 'Y-m-d' );
+		$day      = wp_date( 'Y-m-d' );
 		$history  = (array) get_option( self::HISTORY, array() );
 		$today    = isset( $history[ $day ] ) && is_array( $history[ $day ] ) ? $history[ $day ] : array();
 		$changed  = false;
@@ -514,7 +526,7 @@ class Monitor {
 
 		$days = array();
 		for ( $i = 29; $i >= 0; $i-- ) {
-			$days[] = gmdate( 'Y-m-d', strtotime( "-{$i} days" ) );
+			$days[] = wp_date( 'Y-m-d', time() - $i * DAY_IN_SECONDS );
 		}
 		$on  = array_filter(
 			$monitors,

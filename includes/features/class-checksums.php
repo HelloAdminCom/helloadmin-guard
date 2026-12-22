@@ -492,15 +492,24 @@ class Checksums extends Feature {
 		$start = microtime( true );
 		// One run at a time: the page's steps, a second open tab and WP-Cron would otherwise check the same plugins
 		// side by side and overwrite each other's results. A lock older than the run budget is a run that died.
-		if ( ! add_option( self::RUN_LOCK, time(), '', false ) ) {
-			if ( time() - (int) get_option( self::RUN_LOCK, 0 ) < $budget + 30 ) {
+		// The lock holds the moment its own run ends at the latest (its budget, not the caller's), so a short step
+		// never takes over a long run that is still alive.
+		$until = (string) ( time() + $budget + 30 );
+		if ( ! add_option( self::RUN_LOCK, $until, '', false ) ) {
+			global $wpdb;
+			$held = (string) $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", self::RUN_LOCK ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- lock, must read the database.
+			$took = 0;
+			if ( time() > (int) $held ) {
+				$took = (int) $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND option_value = %s", $until, self::RUN_LOCK, $held ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- compare-and-swap.
+				wp_cache_delete( self::RUN_LOCK, 'options' );
+			}
+			if ( 1 !== $took ) {
 				$busy             = get_option( self::RESULT_OPTION );
 				$progress         = self::progress( is_array( $busy ) ? $busy : array(), 1 );
 				$progress['done'] = false;
 				$progress['busy'] = true;
 				return $progress;
 			}
-			update_option( self::RUN_LOCK, time(), false );
 		}
 		try {
 			return $this->run_locked( $why, $budget, $go_on, $start );

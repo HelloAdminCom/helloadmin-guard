@@ -158,7 +158,7 @@ class Achievements {
 				esc_html( $texts[ $key ][0] ),
 				esc_html( $texts[ $key ][1] ),
 				/* translators: %s: date. */
-				esc_html( $on ? sprintf( __( 'earned %s', 'helloadmin-guard' ), wp_date( wp_date( 'Y' ) === wp_date( 'Y', $got[ $key ] ) ? 'd.m' : 'd.m.Y', $got[ $key ] ) ) : __( '🔒 not yet', 'helloadmin-guard' ) )
+				( $on ? '' : Icons::svg( 'lock', 11, '#8c8f94' ) . ' ' ) . esc_html( $on ? sprintf( __( 'earned %s', 'helloadmin-guard' ), wp_date( wp_date( 'Y' ) === wp_date( 'Y', $got[ $key ] ) ? 'd.m' : 'd.m.Y', $got[ $key ] ) ) : __( 'not yet', 'helloadmin-guard' ) ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 			);
 		}
 		echo '</div></div>';
@@ -173,8 +173,12 @@ class Achievements {
 	public static function render_toast( array $keys ) {
 		$texts = self::texts();
 		foreach ( $keys as $key ) {
-			/* translators: %s: achievement name. */
-			printf( '<div class="hag2-toast">🏅 %s</div>', esc_html( sprintf( __( 'Achievement earned: %s', 'helloadmin-guard' ), $texts[ $key ][0] ) ) );
+			printf(
+				'<div class="hag2-toast" role="status">%1$s %2$s</div>',
+				Icons::svg( 'award', 18, '#ffa400' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+				/* translators: %s: achievement name. */
+				esc_html( sprintf( __( 'Achievement earned: %s', 'helloadmin-guard' ), $texts[ $key ][0] ) )
+			);
 		}
 	}
 }

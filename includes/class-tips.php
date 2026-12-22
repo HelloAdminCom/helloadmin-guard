@@ -142,6 +142,28 @@ class Tips {
 	 * @return array{done: bool, line: string}|null
 	 */
 	public static function check( $key ) {
+		// One answer per tip per request: the Tips tab, the Status rows, Monitoring and the achievements all ask,
+		// and some answers cost queries (administrators, user meta, the Wordfence table).
+		if ( ! array_key_exists( $key, self::$checked ) ) {
+			self::$checked[ $key ] = self::look( $key );
+		}
+		return self::$checked[ $key ];
+	}
+
+	/**
+	 * Answers of check() in this request.
+	 *
+	 * @var array<string, array{done: bool, line: string}|null>
+	 */
+	private static $checked = array();
+
+	/**
+	 * The work of check().
+	 *
+	 * @param string $key Tip key.
+	 * @return array{done: bool, line: string}|null
+	 */
+	private static function look( $key ) {
 		switch ( $key ) {
 			case 'two-factor':
 				$admins = self::two_factor_admins();
@@ -300,6 +322,20 @@ class Tips {
 	 * @return array<string, bool> User login => on.
 	 */
 	public static function two_factor_admins() {
+		static $cache = null;
+		if ( null !== $cache ) {
+			return $cache;
+		}
+		$cache = self::two_factor_read();
+		return $cache;
+	}
+
+	/**
+	 * The work of two_factor_admins().
+	 *
+	 * @return array<string, bool>
+	 */
+	private static function two_factor_read() {
 		global $wpdb;
 		$wordfence = false;
 		$table     = $wpdb->base_prefix . 'wfls_2fa_secrets';

@@ -777,17 +777,17 @@ class Limit_Login extends Feature {
 	 */
 	public static function unlock_all() {
 		global $wpdb;
-		$names     = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( '_transient_hag_login_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- transients cannot be listed through the API.
-		$addresses = array();
+		$names  = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( '_transient_hag_login_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- transients cannot be listed through the API.
+		$hashes = array();
 		foreach ( (array) $names as $name ) {
 			$transient = substr( (string) $name, strlen( '_transient_' ) );
 			if ( self::ALL_COUNTER !== $transient ) {
-				$addresses[ (string) preg_replace( '/^hag_login_(lock|count)_/', '', $transient ) ] = true;
+				$hashes[ (string) preg_replace( '/^hag_login_(lock|count)_/', '', $transient ) ] = true;
 			}
 			delete_transient( $transient );
 		}
 		delete_transient( self::ALL_COUNTER );
 		delete_option( self::ALL_LOCK_OPTION );
-		return count( $addresses );
+		return count( $hashes );
 	}
 }

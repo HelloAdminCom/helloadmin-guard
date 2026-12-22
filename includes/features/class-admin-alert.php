@@ -574,7 +574,9 @@ class Admin_Alert extends Feature {
 		if ( $now === $seen ) {
 			return;
 		}
-		update_option( self::SITE_EMAIL_OPTION, $now, false );
+		if ( ! self::swap( self::SITE_EMAIL_OPTION, $now ) ) {
+			return;
+		}
 		if ( ! is_string( $seen ) || '' === $seen ) {
 			return;
 		}
@@ -619,10 +621,9 @@ class Admin_Alert extends Feature {
 	public function check_registration() {
 		$key  = self::registration_key();
 		$seen = get_option( self::REGISTRATION_OPTION, null );
-		if ( $key === $seen ) {
+		if ( $key === $seen || ! self::swap( self::REGISTRATION_OPTION, $key ) ) {
 			return;
 		}
-		update_option( self::REGISTRATION_OPTION, $key, false );
 		$state = self::registration_state();
 		// The first run after an update only remembers the state, unless it is already dangerous.
 		if ( null === $state || ! $state['open'] || ( null === $seen && ! self::risky_role( $state['role'] ) ) ) {
@@ -944,5 +945,28 @@ class Admin_Alert extends Feature {
 	 */
 	public static function unschedule() {
 		wp_clear_scheduled_hook( self::CRON_HOOK );
+	}
+
+	/**
+	 * Stores a new value only if nobody else changed the option since this request read it (compare and swap), so
+	 * two requests that see the same change send one e-mail, not two.
+	 *
+	 * @param string $option Option name.
+	 * @param string $value  New value.
+	 * @return bool Whether this request stored it.
+	 */
+	private static function swap( $option, $value ) {
+		global $wpdb;
+		$old = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $option ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- compare-and-swap, must read the database.
+		if ( null === $old ) {
+			return add_option( $option, $value, '', false );
+		}
+		if ( (string) $old === (string) $value ) {
+			return false;
+		}
+		$done = (int) $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND option_value = %s", $value, $option, $old ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- compare-and-swap.
+		wp_cache_delete( $option, 'options' );
+		wp_cache_delete( 'alloptions', 'options' );
+		return 1 === $done;
 	}
 }

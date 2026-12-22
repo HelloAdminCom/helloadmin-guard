@@ -218,12 +218,19 @@ class Risky_Logins extends Feature {
 	}
 
 	/**
+	 * Result of found() for this request; cleared after a rename.
+	 *
+	 * @var array<int, array{id: int, login: string, why: string}>|null
+	 */
+	private static $found = null;
+
+	/**
 	 * Administrators and super admins with an easy login.
 	 *
 	 * @return array<int, array{id: int, login: string, why: string}>
 	 */
 	public static function found() {
-		static $cache = null;
+		$cache = self::$found;
 		if ( null !== $cache ) {
 			return $cache;
 		}
@@ -258,7 +265,7 @@ class Risky_Logins extends Feature {
 				);
 			}
 		}
-		$cache = $found;
+		self::$found = $found;
 		return $found;
 	}
 
@@ -361,6 +368,10 @@ class Risky_Logins extends Feature {
 		if ( ! $user ) {
 			return new \WP_Error( 'no_user', __( 'This user no longer exists.', 'helloadmin-guard' ) );
 		}
+		// On a network only a super admin may rename a super admin.
+		if ( is_multisite() && is_super_admin( $id ) && ! is_super_admin() ) {
+			return new \WP_Error( 'not_allowed', __( 'Sorry, you are not allowed to do this.', 'helloadmin-guard' ) );
+		}
 		if ( '' === $login || sanitize_user( $login, true ) !== $login || strlen( $login ) > 60 ) {
 			return new \WP_Error( 'bad_login', __( 'Use 3 to 60 Latin letters, digits and the signs _ . - @ only.', 'helloadmin-guard' ) );
 		}
@@ -386,7 +397,12 @@ class Risky_Logins extends Feature {
 			}
 			$data['user_nicename'] = '' !== $slug ? $try : 'user-' . $id;
 		}
-		$wpdb->update( $wpdb->users, $data, array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- WordPress has no function that changes a login.
+		$done = $wpdb->update( $wpdb->users, $data, array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- WordPress has no function that changes a login.
+		if ( ! $done ) {
+			// Nothing was written: the cookie, the super admin list and the caches stay as they are.
+			return new \WP_Error( 'db', __( 'The login could not be saved in the database. Nothing changed.', 'helloadmin-guard' ) );
+		}
+		self::$found = null;
 		clean_user_cache( $user );
 		\HelloAdmin\Guard\User_Names::forget();
 		if ( is_multisite() && is_super_admin( $id ) ) {

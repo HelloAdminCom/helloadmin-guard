@@ -171,6 +171,18 @@ class Mail {
 	 * @return string
 	 */
 	private static function bold_name( $html ) {
-		return str_replace( array( '<strong>HelloAdmin Guard</strong>', 'HelloAdmin Guard' ), array( 'HelloAdmin Guard', '<strong>HelloAdmin Guard</strong>' ), $html );
+		// Only text between tags is touched, never a tag or an attribute; a name already in bold stays as it is.
+		$parts = preg_split( '/(<[^>]*>)/', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+		$bold  = 0;
+		foreach ( (array) $parts as $i => $part ) {
+			if ( '' !== $part && '<' === $part[0] ) {
+				$bold += 0 === stripos( $part, '<strong' ) ? 1 : ( 0 === stripos( $part, '</strong' ) ? -1 : 0 );
+				continue;
+			}
+			if ( $bold <= 0 ) {
+				$parts[ $i ] = str_replace( 'HelloAdmin Guard', '<strong>HelloAdmin Guard</strong>', $part );
+			}
+		}
+		return implode( '', (array) $parts );
 	}
 }

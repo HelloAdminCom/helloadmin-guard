@@ -157,7 +157,7 @@ class Block_Backups extends Htaccess_Feature {
 			$size  = 0;
 			$time  = 0;
 			$count = 0;
-			$names = scandir( $dir );
+			$names = is_readable( $dir ) ? scandir( $dir ) : false;
 			foreach ( false === $names ? array() : $names as $name ) {
 				$file = $dir . '/' . $name;
 				if ( is_file( $file ) && ! in_array( (string) $name, array( 'index.php', 'index.html', '.htaccess', 'web.config' ), true ) ) {

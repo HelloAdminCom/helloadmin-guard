@@ -140,6 +140,9 @@ class Status_Tab {
 	 * @return void
 	 */
 	public static function switch_view() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to do this.', 'helloadmin-guard' ), '', array( 'response' => 403 ) );
+		}
 		check_admin_referer( 'helloadmin_guard_status_view' );
 		update_user_meta( get_current_user_id(), 'helloadmin_guard_status_view', isset( $_POST['view'] ) && 'classic' === $_POST['view'] ? 'classic' : 'modern' );
 		wp_safe_redirect( Admin_Page::url( 'status' ) );
