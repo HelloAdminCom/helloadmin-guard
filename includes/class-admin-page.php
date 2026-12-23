@@ -514,6 +514,9 @@ class Admin_Page {
 		$tab = $this->current_tab();
 		$nav = self::nav_of( $tab );
 		echo '<div class="wrap hag hag2 hag-tab-' . esc_attr( $tab ) . ( Pause::active() ? ' hag-is-paused' : '' ) . '">';
+		// Notices (other plugins' and ours) go above the plugin header: WordPress moves them after this line.
+		echo '<hr class="wp-header-end">';
+		$this->render_notices();
 		printf(
 			'<div class="hag2-top"><h1 class="hag-heading"><img class="hag-logo" src="%1$s" width="32" height="32" alt="">%2$s <span class="hag2-ver">%3$s</span></h1><a class="hag2-pause" href="%4$s">%5$s %6$s</a></div>',
 			esc_url( add_query_arg( 'ver', (string) filemtime( HELLOADMIN_GUARD_DIR . 'assets/img/icon.svg' ), HELLOADMIN_GUARD_URL . 'assets/img/icon.svg' ) ),
@@ -523,9 +526,6 @@ class Admin_Page {
 			Icons::svg( 'pause-circle', 15, '#ff4e42' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 			esc_html__( 'Something broke? Pause the plugin', 'helloadmin-guard' )
 		);
-		// Notices of other plugins go here (WordPress moves them after this line), not into the header row.
-		echo '<hr class="wp-header-end">';
-		$this->render_notices();
 
 		echo '<div class="hag2-lay"><nav class="hag2-nav" aria-label="' . esc_attr__( 'HelloAdmin Guard sections', 'helloadmin-guard' ) . '">';
 		foreach ( $this->tabs() as $slug => $item ) {
@@ -554,7 +554,9 @@ class Admin_Page {
 			);
 		}
 		echo '</nav><div class="hag2-cont">';
-		Welcome::render( $tab );
+		if ( 'about' === $tab ) {
+			Welcome::render( $tab );
+		}
 
 		if ( 'status' === $tab ) {
 			$this->tab->render();
