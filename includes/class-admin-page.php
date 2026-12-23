@@ -243,7 +243,7 @@ class Admin_Page {
 			'high' => '#0cce6b',
 		);
 		$band = Score::band( ( new Score( $this->status, $this->features ) )->total() );
-		return $sel . '{position:relative}' . $sel . '::after{content:"";position:absolute;left:14px;top:10px;width:7px;height:7px;border-radius:50%;background:' . $dot[ $band ] . ';box-shadow:0 0 0 1.5px #1d2327}';
+		return $sel . '{position:relative}' . $sel . '::after{content:"";position:absolute;left:15px;top:11px;width:5px;height:5px;border-radius:50%;background:' . $dot[ $band ] . ';box-shadow:0 0 0 1.5px #1d2327}';
 	}
 
 
