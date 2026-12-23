@@ -283,6 +283,16 @@ class Status_Tab {
 			);
 		}
 		echo '<p>' . esc_html__( 'Important settings weigh more. "Skipped by you" and "done by hand" do not count in the score.', 'helloadmin-guard' ) . '</p>';
+		// Gaps closed by the server or other plugins count too: without this line a score above zero with every switch
+		// off looks like a mistake.
+		$covered = 0;
+		foreach ( array_keys( $this->features ) as $id ) {
+			$covered += 'covered' === $this->status->of( $id ) ? 1 : 0;
+		}
+		if ( $covered ) {
+			/* translators: %d: number of settings closed by the server or other plugins. */
+			echo '<p>' . esc_html( sprintf( _n( '%d setting is already closed by the server or other plugins: it counts in the score too.', '%d settings are already closed by the server or other plugins: they count in the score too.', $covered, 'helloadmin-guard' ), $covered ) ) . '</p>';
+		}
 		$quotes = Achievements::quotes();
 		$quote  = $total >= 90 ? $quotes[ wp_rand( 0, count( $quotes ) - 1 ) ] : $quotes[0];
 		echo '<p class="hag2-quote">' . esc_html__( '100 – all basic attack vectors are closed. But do not relax.', 'helloadmin-guard' ) . '<br><span class="hag2-q">' . esc_html( $quote ) . '</span></p>';

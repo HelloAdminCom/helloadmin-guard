@@ -1571,6 +1571,14 @@ msgstr "Оценка защищённости моего сайта на WordPre
 msgid "Important settings weigh more. \"Skipped by you\" and \"done by hand\" do not count in the score."
 msgstr "Важные пункты весят больше. «Пропущено вами» и «вручную» в оценку не входят."
 
+#. translators: %d: number of settings closed by the server or other plugins.
+#, php-format
+msgid "%d setting is already closed by the server or other plugins: it counts in the score too."
+msgid_plural "%d settings are already closed by the server or other plugins: they count in the score too."
+msgstr[0] "%d пункт уже закрыт сервером или другими плагинами: он тоже идёт в оценку."
+msgstr[1] "%d пункта уже закрыты сервером или другими плагинами: они тоже идут в оценку."
+msgstr[2] "%d пунктов уже закрыты сервером или другими плагинами: они тоже идут в оценку."
+
 #: includes/class-status-tab.php:292
 msgid "100 – all basic attack vectors are closed. But do not relax."
 msgstr "100 – все базовые векторы атак закрыты. Но расслабляться не стоит."
