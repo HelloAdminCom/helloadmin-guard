@@ -117,7 +117,7 @@ HelloAdmin Guard is tested together with each of the 100 most installed WordPres
 
 ## Tested with settings on (23 December 2026, Guard 1.0.0)
 
-The table above uses each plugin's defaults. Real conflicts show up where two plugins do the same job, so 17 plugins were also tested with their own version of Guard's settings switched on, in both orders: the other plugin set up first and Guard turned on after it, and Guard on first and the other plugin set up after it. Same checks as above, plus what each case needs (login through every login address, three wrong passwords and then the right one, the WooCommerce checkout, a page served from the cache). Before its own settings are on, Guard was also asked what it finds already closed by the other plugin.
+The table above uses each plugin's defaults. Real conflicts show up where two plugins do the same job, so 16 plugins were also tested with their own version of Guard's settings switched on, in both orders: the other plugin set up first and Guard turned on after it, and Guard on first and the other plugin set up after it. Same checks as above, plus what each case needs (login through every login address, three wrong passwords and then the right one, the WooCommerce checkout, a page served from the cache). Before its own settings are on, Guard was also asked what it finds already closed by the other plugin.
 
 | Plugin | Switched on in the plugin | Result |
 |---|---|---|

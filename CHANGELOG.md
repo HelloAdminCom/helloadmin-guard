@@ -30,6 +30,9 @@ A new admin area. The settings and what they do stay the same.
 - Nginx rules of the http to https redirect use the site's own host.
 
 ### Fixed
+- While WordPress installs updates (.maintenance), settings and server rules are not changed (the save says to try again in a minute) and the .htaccess repair waits: before, the 503 of the update made the check put the old file back and remember the rules as breaking the site. WP-CLI turns wp_is_maintenance_mode() off, so the plugin reads the file itself.
+- Custom login URL: a warning on the card, in Monitoring and in WP-CLI when another plugin also moves the login page.
+- Page caches (WP Super Cache, W3 Total Cache, WP Rocket, LiteSpeed Cache, WP Fastest Cache, SiteGround Speed Optimizer, WP-Optimize, Cache Enabler, Breeze, Hummingbird) are cleared when settings change, on pause and on resume, so cached pages do not keep the old output; the hidden WordPress version is checked past the page cache. Hook helloadmin_guard_purge_page_cache for other caches.
 - Rename of an easy login: checks the database write and super admin rights.
 - A file check started again (button, switch-on) can no longer be overwritten by the result of the run before it.
 - Monitoring days follow the site time zone.

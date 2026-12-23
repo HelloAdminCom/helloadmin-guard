@@ -250,6 +250,7 @@ I wrote this plugin to close security holes and fix the weak spots in WordPress 
 * Locks and "send once" marks are safe with two requests at once.
 * While WordPress installs updates, Guard does not change settings or .htaccess, and the repair waits.
 * Custom login URL warns when one of 15 other plugins also moves the login page.
+* Page caches of 10 cache plugins are cleared when settings change, on pause and on resume.
 * Ukrainian and Russian translations of the new texts.
 
 = 0.14.0 =
