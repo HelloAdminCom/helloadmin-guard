@@ -42,7 +42,9 @@ class Page_Cache {
 			$done[] = 'WP Rocket';
 		}
 		if ( defined( 'LSCWP_V' ) ) {
-			do_action( 'litespeed_purge_all' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache hook.
+			// Pages only ('*' = every cached page). 'litespeed_purge_all' also empties the object cache, CSS/JS and
+			// OPcache: the next admin page then compiles every plugin again, about two seconds on a busy site.
+			do_action( 'litespeed_purge', '*' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache hook.
 			$done[] = 'LiteSpeed Cache';
 		}
 		if ( function_exists( 'wpfc_clear_all_cache' ) ) {

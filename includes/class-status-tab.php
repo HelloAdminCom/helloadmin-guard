@@ -120,7 +120,9 @@ class Status_Tab {
 		}
 		// The registered sanitize callback (Admin_Page::sanitize) applies the server rules and adds the messages.
 		update_option( Settings::OPTION, $option );
-		Status::forget();
+		// No Status::forget() here: the save marks only this setting for a new check (Status::changed()), and the
+		// page checks just that one on load (run_pending()). Forgetting everything made the page run every check
+		// again and reload a second time, about two seconds per switch.
 		$errors = get_settings_errors( Settings::OPTION );
 		$args   = array(
 			'done' => $id,
