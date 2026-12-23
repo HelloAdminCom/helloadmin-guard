@@ -248,6 +248,8 @@ I wrote this plugin to close security holes and fix the weak spots in WordPress 
 * Pause for 1 hour, 24 hours or until resumed; If hacked as a five-step checklist; the import preview shows the score before and after.
 * Achievements, quotes and a Share picture of the score (no site address in it); the Classic view hides them.
 * Locks and "send once" marks are safe with two requests at once.
+* While WordPress installs updates, Guard does not change settings or .htaccess, and the repair waits.
+* Custom login URL warns when one of 15 other plugins also moves the login page.
 * Ukrainian and Russian translations of the new texts.
 
 = 0.14.0 =

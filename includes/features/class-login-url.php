@@ -135,7 +135,7 @@ class Login_Url extends Feature {
 		}
 		$solid = get_site_option( 'itsec-storage', array() );
 		if ( ( $on( 'better-wp-security/better-wp-security.php' ) || $on( 'ithemes-security-pro/ithemes-security-pro.php' ) ) && is_array( $solid ) && ! empty( $solid['hide-backend']['enabled'] ) ) {
-			$found[] = 'Solid Security';
+			$found[] = 'Kadence Security (Solid Security)';
 		}
 		$defender = get_site_option( 'wd_masking_login_settings', '' );
 		$defender = is_string( $defender ) ? json_decode( $defender, true ) : $defender;
@@ -145,6 +145,42 @@ class Login_Url extends Feature {
 		$siteguard = get_option( 'siteguard_config', array() );
 		if ( $on( 'siteguard/siteguard.php' ) && is_array( $siteguard ) && isset( $siteguard['renamelogin_enable'] ) && '1' === (string) $siteguard['renamelogin_enable'] ) {
 			$found[] = 'SiteGuard';
+		}
+		// Checked against the free versions of 23.12.2026 (where each keeps its own switch).
+		if ( $on( 'sg-security/sg-security.php' ) && 'custom' === get_option( 'sg_security_login_type', '' ) ) {
+			$found[] = 'Security Optimizer';
+		}
+		$ase = get_option( 'admin_site_enhancements', array() );
+		if ( $on( 'admin-site-enhancements/admin-site-enhancements.php' ) && is_array( $ase ) && ! empty( $ase['change_login_url'] ) && ! empty( $ase['custom_login_slug'] ) ) {
+			$found[] = 'Admin and Site Enhancements';
+		}
+		$cloudsecure = get_option( 'cloudsecurewp_config', array() );
+		if ( $on( 'cloudsecure-wp-security/cloudsecure-wp.php' ) && is_array( $cloudsecure ) && isset( $cloudsecure['rename_login_page'] ) && 't' === $cloudsecure['rename_login_page'] ) {
+			$found[] = 'CloudSecure WP Security';
+		}
+		$hmwp = is_multisite() ? get_blog_option( get_main_site_id(), 'hmwp_options' ) : get_option( 'hmwp_options' );
+		$hmwp = is_string( $hmwp ) ? json_decode( $hmwp, true ) : $hmwp;
+		if ( $on( 'hide-my-wp/index.php' ) && is_array( $hmwp ) && isset( $hmwp['hmwp_mode'] ) && 'default' !== $hmwp['hmwp_mode']
+			&& ! empty( $hmwp['hmwp_login_url'] ) && 'wp-login.php' !== $hmwp['hmwp_login_url'] ) {
+			$found[] = 'Hide My WP Ghost';
+		}
+		$wph = get_option( 'wph_settings', array() );
+		if ( $on( 'wp-hide-security-enhancer/wp-hide.php' ) && is_array( $wph ) && ! empty( $wph['module_settings']['new_wp_login_php'] ) ) {
+			$found[] = 'WP Hide & Security Enhancer';
+		}
+		if ( $on( 'secupress/secupress.php' ) && 'users-login' === get_site_option( 'secupress_active_submodule_move-login', '' ) ) {
+			$found[] = 'SecuPress';
+		}
+		$shield = get_option( 'icwp_wpsf_opts_all', array() );
+		if ( ! is_multisite() && $on( 'wp-simple-firewall/icwp-wpsf.php' ) && is_array( $shield ) && ! empty( $shield['values']['free']['rename_wplogin_path'] ) ) {
+			$found[] = 'Shield Security';
+		}
+		$xo = get_option( 'xo_security_options', array() );
+		if ( $on( 'xo-security/xo-security.php' ) && is_array( $xo ) && ! empty( $xo['login_page'] ) && ! empty( $xo['login_page_name'] ) ) {
+			$found[] = 'XO Security';
+		}
+		if ( $on( 'lockdown-wp-admin/lockdown-wp-admin.php' ) && '' !== (string) get_option( 'ld_login_base', '' ) ) {
+			$found[] = 'Lockdown WP Admin';
 		}
 		return $found;
 	}

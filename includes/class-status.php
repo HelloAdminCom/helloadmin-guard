@@ -25,7 +25,7 @@ class Status {
 	 */
 	const KNOWN = array(
 		'wordfence/wordfence.php'                         => 'Wordfence',
-		'better-wp-security/better-wp-security.php'       => 'Solid Security',
+		'better-wp-security/better-wp-security.php'       => 'Kadence Security (Solid Security)',
 		'ithemes-security-pro/ithemes-security-pro.php'   => 'Solid Security Pro',
 		'all-in-one-wp-security-and-firewall/wp-security.php' => 'All-In-One Security',
 		'really-simple-ssl/rlrsssl-really-simple-ssl.php' => 'Really Simple Security',
