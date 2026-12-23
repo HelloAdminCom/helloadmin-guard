@@ -119,6 +119,7 @@ class Pause {
 			return false;
 		}
 		$result = self::strip();
+		Page_Cache::purge(); // Cached pages would keep the headers and the hidden version of before.
 		self::mail( $info );
 		return is_wp_error( $result ) ? $result : true;
 	}
@@ -139,6 +140,7 @@ class Pause {
 		$result = 'apache' === Htaccess::server() ? Plugin::instance()->sync_htaccess() : true;
 		delete_option( Plugin::HEAL_SEEN );
 		Status::forget();
+		Page_Cache::purge();
 		return is_wp_error( $result ) && 'not_checked' !== $result->get_error_code() ? $result : true;
 	}
 

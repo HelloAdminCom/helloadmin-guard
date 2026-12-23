@@ -196,7 +196,7 @@ msgstr "Настройки"
 msgid "Settings saved."
 msgstr "Настройки сохранены."
 
-#: includes/class-admin-page.php:517 includes/class-pause.php:327
+#: includes/class-admin-page.php:517 includes/class-pause.php:329
 msgid "Something broke? Pause the plugin"
 msgstr "Что-то сломалось? Возьмите паузу"
 
@@ -556,7 +556,7 @@ msgstr "Включить вход"
 msgid "Turn off login"
 msgstr "Отключить вход"
 
-#: includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:293 includes/class-monitor.php:149 includes/class-monitor.php:165 includes/class-monitor.php:268 includes/class-notify.php:246 includes/class-notify.php:280 includes/class-pause.php:395 includes/class-status-tab.php:95 includes/class-status-tab.php:144 includes/class-tips.php:79 includes/class-tips.php:108 includes/class-transfer.php:293 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:274 includes/features/class-checksums.php:352 includes/features/class-outgoing.php:753 includes/features/class-rest-for-users.php:1056 includes/features/class-risky-logins.php:373 includes/features/class-risky-logins.php:433 includes/features/class-risky-logins.php:456
+#: includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:293 includes/class-monitor.php:149 includes/class-monitor.php:165 includes/class-monitor.php:268 includes/class-notify.php:246 includes/class-notify.php:280 includes/class-pause.php:397 includes/class-status-tab.php:95 includes/class-status-tab.php:144 includes/class-tips.php:79 includes/class-tips.php:108 includes/class-transfer.php:293 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:274 includes/features/class-checksums.php:352 includes/features/class-outgoing.php:753 includes/features/class-rest-for-users.php:1056 includes/features/class-risky-logins.php:373 includes/features/class-risky-logins.php:433 includes/features/class-risky-logins.php:456
 msgid "Sorry, you are not allowed to do this."
 msgstr "Извините, вам нельзя это делать."
 
@@ -651,7 +651,7 @@ msgstr "Простой логин – это один из первых логи
 msgid "Easy login – the site name or the domain. Better choose another one; you can still use it."
 msgstr "Простой логин – это название сайта или домен. Лучше выберите другой; этот тоже можно оставить."
 
-#: includes/class-emergency.php:79 includes/class-pause.php:409
+#: includes/class-emergency.php:79 includes/class-pause.php:411
 msgid "Nothing was done: tick the box to confirm first."
 msgstr "Ничего не сделано: сначала поставьте галочку для подтверждения."
 
@@ -684,7 +684,7 @@ msgstr "Если это не вы и не ваша команда, у кого-�
 msgid "Everyone was logged out"
 msgstr "Все сессии завершены"
 
-#: includes/class-emergency.php:179 includes/class-notify.php:205 includes/class-notify.php:236 includes/class-notify.php:290 includes/class-pause.php:459 includes/class-pause.php:478 includes/class-plugin.php:383
+#: includes/class-emergency.php:179 includes/class-notify.php:205 includes/class-notify.php:236 includes/class-notify.php:290 includes/class-pause.php:461 includes/class-pause.php:480 includes/class-plugin.php:383
 msgid "This e-mail was sent by the HelloAdmin Guard plugin."
 msgstr "Данное письмо отправлено плагином HelloAdmin Guard."
 
@@ -1204,177 +1204,177 @@ msgstr "передано почтовому серверу"
 msgid "not sent"
 msgstr "не ушло"
 
-#: includes/class-pause.php:262 includes/class-pause.php:331
+#: includes/class-pause.php:264 includes/class-pause.php:333
 msgid "To resume, remove the line define( 'HELLOADMIN_GUARD_PAUSE', true ); from wp-config.php."
 msgstr "Чтобы снять паузу, удалите строку define( 'HELLOADMIN_GUARD_PAUSE', true ); из wp-config.php."
 
-#: includes/class-pause.php:277
+#: includes/class-pause.php:279
 msgid "HelloAdmin Guard is paused by the line in wp-config.php: no protection works, the settings are kept."
 msgstr "HelloAdmin Guard на паузе из-за строки в wp-config.php: защита не работает, настройки сохранены."
 
 #. translators: 1: date and time the pause ends, 2: user name, 3: IP address or "-".
-#: includes/class-pause.php:284
+#: includes/class-pause.php:286
 msgid "Protection is paused until %1$s. Paused by user %2$s from %3$s. No protection works, the settings are kept."
 msgstr "Защита на паузе до %1$s. Поставил пользователь %2$s с адреса %3$s. Ни одна защита не работает, настройки сохранены."
 
 #. translators: 1: date and time, 2: user name.
-#: includes/class-pause.php:288
+#: includes/class-pause.php:290
 msgid "HelloAdmin Guard is paused since %1$s by %2$s: no protection works, the settings are kept."
 msgstr "HelloAdmin Guard на паузе с %1$s, поставил %2$s: защита не работает, настройки сохранены."
 
 #. translators: %s: date and time.
-#: includes/class-pause.php:291
+#: includes/class-pause.php:293
 #, php-format
 msgid "HelloAdmin Guard is paused since %s: no protection works, the settings are kept."
 msgstr "HelloAdmin Guard на паузе с %s: защита не работает, настройки сохранены."
 
-#: includes/class-pause.php:304
+#: includes/class-pause.php:306
 msgid "Resume protection"
 msgstr "Включить защиту снова"
 
-#: includes/class-pause.php:333
+#: includes/class-pause.php:335
 msgid "Resume turns on again everything that was on, and writes the server rules back into .htaccess."
 msgstr "Кнопка ниже снова включает всё, что было включено, и возвращает серверные правила в .htaccess."
 
-#: includes/class-pause.php:339
+#: includes/class-pause.php:341
 msgid "If something stopped working and it may be this plugin, pause it instead of turning the protection settings off one by one. Works again? Then it is the plugin: after the pause, turn the protection settings on one by one and you will find which one."
 msgstr "Если на сайте что-то перестало работать и похоже, что дело в этом плагине, – поставьте его на паузу, а не выключайте настройки защиты по одной. Заработало – значит, дело в плагине: после паузы включайте настройки защиты по одной и найдёте, в какой."
 
-#: includes/class-pause.php:341
+#: includes/class-pause.php:343
 msgid "Nothing works"
 msgstr "Ничего не работает"
 
-#: includes/class-pause.php:341
+#: includes/class-pause.php:343
 msgid "All protection is off, the rules are removed from .htaccess. Log in at the standard /wp-login.php address."
 msgstr "Все защиты выключены, правила убраны из .htaccess. Входите по стандартному адресу /wp-login.php."
 
-#: includes/class-pause.php:342
+#: includes/class-pause.php:344
 msgid "Settings are kept"
 msgstr "Настройки сохранены"
 
-#: includes/class-pause.php:342
+#: includes/class-pause.php:344
 msgid "\"Resume\" turns on everything that was on"
 msgstr "«Включить защиту снова» включит всё, что было включено"
 
-#: includes/class-pause.php:343
+#: includes/class-pause.php:345
 msgid "An e-mail to the admin"
 msgstr "Письмо администратору"
 
-#: includes/class-pause.php:343
+#: includes/class-pause.php:345
 msgid "Who paused and from which IP – in case it was not you"
 msgstr "Кто поставил паузу и с какого IP – вдруг это не вы"
 
-#: includes/class-pause.php:346
+#: includes/class-pause.php:348
 msgid "Nginx"
 msgstr "Nginx"
 
-#: includes/class-pause.php:346
+#: includes/class-pause.php:348
 msgid "Rules you copied into the server config stay – comment them out yourself"
 msgstr "Правила, которые вы вставили в конфиг сервера, остаются – закомментируйте их сами"
 
-#: includes/class-pause.php:358
+#: includes/class-pause.php:360
 msgid "Pause for"
 msgstr "Пауза на"
 
-#: includes/class-pause.php:360
+#: includes/class-pause.php:362
 msgid "1 hour"
 msgstr "1 час"
 
-#: includes/class-pause.php:361
+#: includes/class-pause.php:363
 msgid "24 hours"
 msgstr "24 часа"
 
-#: includes/class-pause.php:362
+#: includes/class-pause.php:364
 msgid "until I resume"
 msgstr "пока не включу"
 
-#: includes/class-pause.php:366
+#: includes/class-pause.php:368
 msgid "then protection turns on by itself and e-mails you"
 msgstr "потом защита включится сама и пришлёт письмо"
 
-#: includes/class-pause.php:367
+#: includes/class-pause.php:369
 msgid "I understand that this plugin does not protect the site until the pause ends"
 msgstr "Понимаю, что до конца паузы этот плагин сайт не защищает"
 
-#: includes/class-pause.php:368
+#: includes/class-pause.php:370
 msgid "Pause the plugin"
 msgstr "Поставить на паузу"
 
-#: includes/class-pause.php:372
+#: includes/class-pause.php:374
 msgid "No access to the admin area?"
 msgstr "Нет доступа к админке?"
 
-#: includes/class-pause.php:373
+#: includes/class-pause.php:375
 msgid "Add this line to wp-config.php above \"That's all, stop editing!\": on the next page view the server rules are removed and the plugin is paused. To take the plugin off pause, remove the line: the PHP part works again at once, the server rules with the next visit to the admin area or the login page."
 msgstr "Добавьте эту строку в wp-config.php над строкой «That's all, stop editing!»: при следующем открытии любой страницы серверные правила будут удалены и плагин встанет на паузу. Чтобы снять плагин с паузы, удалите строку: PHP-часть заработает сразу, а серверные правила – при следующем заходе в админку или на страницу входа."
 
-#: includes/class-pause.php:375
+#: includes/class-pause.php:377
 msgid "With WP-CLI:"
 msgstr "Через WP-CLI:"
 
-#: includes/class-pause.php:414
+#: includes/class-pause.php:416
 msgid "The plugin is paused, but its block could not be removed from .htaccess. Delete everything between \"# BEGIN HelloAdmin Guard\" and \"# END HelloAdmin Guard\" in .htaccess by hand."
 msgstr "Плагин на паузе, но его блок не удалось убрать из .htaccess. Удалите вручную всё между «# BEGIN HelloAdmin Guard» и «# END HelloAdmin Guard» в .htaccess."
 
-#: includes/class-pause.php:416
+#: includes/class-pause.php:418
 msgid "The plugin is paused. The settings are kept: press Resume to turn them on again."
 msgstr "Плагин на паузе. Настройки сохранены: чтобы снова их включить, нажмите «Включить защиту снова»."
 
-#: includes/class-pause.php:422
+#: includes/class-pause.php:424
 msgid "Protection is on again, but the server rules could not be written into .htaccess. Save the Advanced tab to try again."
 msgstr "Защита снова включена, но серверные правила не удалось записать в .htaccess. Сохраните вкладку «Дополнительно», чтобы попробовать ещё раз."
 
-#: includes/class-pause.php:424
+#: includes/class-pause.php:426
 msgid "Protection is on again: every setting that was on works again."
 msgstr "Защита снова включена: всё, что было включено, снова работает."
 
 #. translators: %s: site name and address.
-#: includes/class-pause.php:440
+#: includes/class-pause.php:442
 #, php-format
 msgid "On the site %s, the HelloAdmin Guard plugin was paused by the line **HELLOADMIN_GUARD_PAUSE** in wp-config.php."
 msgstr "На сайте %s плагин HelloAdmin Guard поставлен на паузу строкой **HELLOADMIN_GUARD_PAUSE** в wp-config.php."
 
 #. translators: 1: site name and address, 2: user name or "no user".
-#: includes/class-pause.php:443
+#: includes/class-pause.php:445
 msgid "On the site %1$s, the HelloAdmin Guard plugin was paused from WP-CLI (user: %2$s)."
 msgstr "На сайте %1$s плагин HelloAdmin Guard поставлен на паузу из WP-CLI (пользователь: %2$s)."
 
 #. translators: 1: site name and address, 2: user name, 3: IP address.
-#: includes/class-pause.php:446
+#: includes/class-pause.php:448
 msgid "On the site %1$s, user %2$s paused the HelloAdmin Guard plugin from the address %3$s."
 msgstr "На сайте %1$s пользователь %2$s поставил плагин HelloAdmin Guard на паузу с адреса %3$s."
 
-#: includes/class-pause.php:451
+#: includes/class-pause.php:453
 msgid "**No protection of the plugin works until it is resumed.** The settings are kept."
 msgstr "**Пока пауза не снята, защита плагина не работает.** Настройки сохранены."
 
-#: includes/class-pause.php:453
+#: includes/class-pause.php:455
 msgid "If this was not you or your team, someone else has administrator access: log in, resume the protection, change your password and check the list of administrators."
 msgstr "Если это не вы и не ваша команда, у кого-то ещё есть доступ администратора – войдите, снимите паузу, смените свой пароль и проверьте список администраторов."
 
-#: includes/class-pause.php:455
+#: includes/class-pause.php:457
 msgid "Resume on the plugin page"
 msgstr "Снять паузу на странице плагина"
 
-#: includes/class-pause.php:459
+#: includes/class-pause.php:461
 msgid "HelloAdmin Guard was paused"
 msgstr "HelloAdmin Guard поставлен на паузу"
 
 #. translators: %s: site name and address.
-#: includes/class-pause.php:470
+#: includes/class-pause.php:472
 #, php-format
 msgid "On the site %s, the pause of the HelloAdmin Guard plugin ran out: protection is on again, every setting that was on works again."
 msgstr "На сайте %s закончилась пауза плагина HelloAdmin Guard: защита снова включена, все включённые настройки снова работают."
 
-#: includes/class-pause.php:472
+#: includes/class-pause.php:474
 msgid "If the problem you paused it for is back, pause it again and turn the protection settings on one by one to find which one causes it."
 msgstr "Если проблема, из-за которой вы ставили паузу, вернулась, поставьте паузу снова и включайте настройки защиты по одной, чтобы найти виновную."
 
-#: includes/class-pause.php:474
+#: includes/class-pause.php:476
 msgid "Open the plugin page"
 msgstr "Открыть страницу плагина"
 
-#: includes/class-pause.php:478
+#: includes/class-pause.php:480
 msgid "HelloAdmin Guard protection is on again"
 msgstr "Защита HelloAdmin Guard снова включена"
 
@@ -3744,8 +3744,8 @@ msgstr "Выключите эту настройку и сохраните. Ес
 #. translators: %s: plugin names, comma-separated.
 #: includes/features/class-login-url.php:105
 #, php-format
-msgid "<strong>%s</strong> also changes the login address. Keep one of them: with both on, only the address set here works, and the address set in the other plugin answers 404. Turn this setting off, or turn off the login address change in the other plugin."
-msgstr "<strong>%s</strong> тоже меняет адрес входа. Оставьте что-то одно: если включены оба, работает только адрес, заданный здесь, а адрес из другого плагина отвечает 404. Выключите эту настройку или выключите смену адреса входа в другом плагине."
+msgid "<strong>%s</strong> also changes the login address. Keep one of them: two plugins that move the login page conflict, and the address set in the other plugin may answer 404. Turn this setting off, or turn off the login address change in the other plugin."
+msgstr "<strong>%s</strong> тоже меняет адрес входа. Оставьте что-то одно: два плагина, которые переносят страницу входа, мешают друг другу, и адрес из другого плагина может отвечать 404. Выключите эту настройку или выключите смену адреса входа в другом плагине."
 
 #: includes/features/class-login-url.php:245
 msgid "Login address"

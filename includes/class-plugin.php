@@ -447,6 +447,14 @@ final class Plugin {
 				$feature->switched_off();
 			}
 		}
+		// Pages cached before the change keep the old output (the version, the headers): clear the page caches.
+		$was = array_keys( array_filter( $before ) );
+		$now = array_keys( array_filter( $after ) );
+		sort( $was );
+		sort( $now );
+		if ( $was !== $now ) {
+			Page_Cache::purge();
+		}
 		// The upgrade.php file follows the setting right away, also for WP-CLI (admin_init catches anything missed).
 		if ( empty( $after[ Upgrade_Helper::SETTING ] ) !== empty( $before[ Upgrade_Helper::SETTING ] ) ) {
 			Upgrade_Helper::sync( ! empty( $after[ Upgrade_Helper::SETTING ] ) );

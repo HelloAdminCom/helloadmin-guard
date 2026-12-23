@@ -87,9 +87,9 @@ class Login_Url extends Feature {
 	}
 
 	/**
-	 * Another plugin that moves the login page too. With both on, only the address set here works (its rule and the
-	 * 404 on wp-login.php come first), so the address set in the other plugin answers 404 and its admin is locked out
-	 * at the address they expect (compatibility test 23.12.2026: WPS Hide Login, AIOS, Solid, Defender).
+	 * Another plugin that moves the login page too. Compatibility test 23.12.2026: with WPS Hide Login, AIOS and Solid
+	 * only the address set here worked and theirs answered 404 (their admin is locked out at the address they
+	 * expect); with Defender both addresses worked.
 	 *
 	 * @return string[]
 	 */
@@ -102,7 +102,7 @@ class Login_Url extends Feature {
 		return array(
 			sprintf(
 				/* translators: %s: plugin names, comma-separated. */
-				__( '<strong>%s</strong> also changes the login address. Keep one of them: with both on, only the address set here works, and the address set in the other plugin answers 404. Turn this setting off, or turn off the login address change in the other plugin.', 'helloadmin-guard' ),
+				__( '<strong>%s</strong> also changes the login address. Keep one of them: two plugins that move the login page conflict, and the address set in the other plugin may answer 404. Turn this setting off, or turn off the login address change in the other plugin.', 'helloadmin-guard' ),
 				$names
 			),
 		);

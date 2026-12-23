@@ -70,7 +70,10 @@ class Hide_Wp_Version extends Feature {
 	 * @return bool|null
 	 */
 	public function probe() {
-		$answer = Probe::request( '/' );
+		// Past the page caches: right after a save they may still serve the copy from before for a while (W3 Total
+		// Cache keeps a purged page up to 30 seconds while it builds the new one), and the setting looked broken.
+		// The caches are cleared on every save (Page_Cache), so the page itself is what this checks.
+		$answer = Probe::request( '/?helloadmin-guard-check=' . time() );
 		if ( null === $answer ) {
 			return null;
 		}
