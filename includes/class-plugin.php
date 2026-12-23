@@ -234,7 +234,7 @@ final class Plugin {
 		// No waiting: if another request is writing the file right now (settings saved, a parallel login page), this
 		// view leaves it alone.
 		$result = $this->sync_htaccess( false, 0 );
-		if ( is_wp_error( $result ) && 'busy' === $result->get_error_code() ) {
+		if ( is_wp_error( $result ) && in_array( $result->get_error_code(), array( 'busy', 'maintenance' ), true ) ) {
 			return;
 		}
 		// No retry on every page view while the file cannot be fixed (each try may load the home page to check it).

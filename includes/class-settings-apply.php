@@ -76,6 +76,10 @@ class Settings_Apply {
 			return $again;
 		}
 
+		if ( Htaccess::maintenance() ) {
+			return $this->refuse_maintenance( $key, (string) $context['source'] );
+		}
+
 		$messages = array();
 		$enabled  = isset( $settings['enabled'] ) && is_array( $settings['enabled'] ) ? $settings['enabled'] : array();
 		$fields   = isset( $settings['fields'] ) && is_array( $settings['fields'] ) ? $settings['fields'] : array();
@@ -119,6 +123,9 @@ class Settings_Apply {
 			return $out;
 		}
 		$result = Htaccess::sync( $rules );
+		if ( is_wp_error( $result ) && 'maintenance' === $result->get_error_code() ) {
+			return $this->refuse_maintenance( $key, (string) $context['source'] ); // Updates started during this save.
+		}
 		if ( is_wp_error( $result ) ) {
 			$code = (string) $result->get_error_code();
 			if ( 'not_checked' !== $code ) {
@@ -150,6 +157,34 @@ class Settings_Apply {
 			'skipped_duplicate' => false,
 		);
 		$this->done[ $key ]  = $out;
+		return $out;
+	}
+
+	/**
+	 * Result when WordPress is installing updates: nothing changes, not even the settings that need no server rules,
+	 * so a save is never half applied. The stored settings are returned for the caller to save back as they are.
+	 *
+	 * @param string $key    Fingerprint of the call.
+	 * @param string $source admin, cli or api.
+	 * @return array{settings: array<string, mixed>, rolled_back: string[], kept: string[], messages: array<int, array{type: string, code: string, text: string, data: array<string, mixed>}>, skipped_duplicate: bool}
+	 */
+	private function refuse_maintenance( $key, $source ) {
+		$stored             = get_option( Settings::OPTION, array() );
+		$out                = array(
+			'settings'          => is_array( $stored ) ? $stored : array(),
+			'rolled_back'       => array(),
+			'kept'              => array(),
+			'messages'          => array(
+				array(
+					'type' => 'error',
+					'code' => 'maintenance',
+					'text' => self::text( 'maintenance', $source ),
+					'data' => array(),
+				),
+			),
+			'skipped_duplicate' => false,
+		);
+		$this->done[ $key ] = $out;
 		return $out;
 	}
 
@@ -194,6 +229,7 @@ class Settings_Apply {
 				'not_checked'    => 'Server rules were written, but the home page could not be opened to check them. Open the site to make sure it works.',
 				'not_apache'     => self::cli_not_apache(),
 				'busy'           => 'Server rules were not written: another request was writing .htaccess for more than 15 seconds. .htaccess is unchanged; run the command again.',
+				'maintenance'    => 'WordPress is installing updates right now (maintenance mode), so nothing was changed. Run the command again in a minute.',
 				'paused'         => 'Saved. The plugin is paused, so nothing of it works now: the settings apply after wp helloadmin-guard resume.',
 			);
 			return isset( $cli[ $code ] ) ? $cli[ $code ] : 'Server rules were not written (' . $code . '). .htaccess is unchanged: new server rule settings stay off.';
@@ -206,6 +242,7 @@ class Settings_Apply {
 			'restore_failed' => __( 'After writing the server rules the home page answered with a server error, and the old .htaccess file could not be written back. Open .htaccess in the site root over FTP or in the hosting file manager and delete everything between "# BEGIN HelloAdmin Guard" and "# END HelloAdmin Guard".', 'helloadmin-guard' ),
 			'not_checked'    => __( 'Server rules were saved, but the plugin could not open your home page to check them (some hosts block such requests). Open the site in a new tab to make sure it works.', 'helloadmin-guard' ),
 			'busy'           => __( 'Server rules were not saved: another request was writing the .htaccess file at the same time, so the file was not changed. The other settings were saved; save again to write the server rules.', 'helloadmin-guard' ),
+			'maintenance'    => __( 'Nothing was changed: WordPress is installing updates right now. Try again in a minute.', 'helloadmin-guard' ),
 			'paused'         => __( 'Settings saved. The plugin is paused, so they start working after Resume (bottom of the Advanced tab).', 'helloadmin-guard' ),
 		);
 		return isset( $admin[ $code ] ) ? $admin[ $code ] : $code;

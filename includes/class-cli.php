@@ -211,6 +211,20 @@ class Cli {
 	}
 
 	/**
+	 * Stops the command when Settings_Apply::apply() refused because WordPress is installing updates: nothing is saved.
+	 *
+	 * @param array<string, mixed> $result Result of apply().
+	 * @return void
+	 */
+	private static function stop_if_maintenance( array $result ) {
+		foreach ( (array) $result['messages'] as $message ) {
+			if ( 'maintenance' === $message['code'] ) {
+				\WP_CLI::error( (string) $message['text'] );
+			}
+		}
+	}
+
+	/**
 	 * Prints the messages of Settings_Apply::apply(). Errors do not stop the command: what could be applied is
 	 * still saved and reported.
 	 *
@@ -289,6 +303,7 @@ class Cli {
 				'on'      => $on,
 			)
 		);
+		self::stop_if_maintenance( $result );
 		self::print_messages( $result );
 		$option = $result['settings'];
 
@@ -363,7 +378,7 @@ class Cli {
 		Status::forget();
 		if ( is_wp_error( $result ) && 'not_checked' !== $result->get_error_code() ) {
 			$code = (string) $result->get_error_code();
-			if ( 'restore_failed' === $code || 'not_apache' === $code ) {
+			if ( in_array( $code, array( 'restore_failed', 'not_apache', 'maintenance' ), true ) ) {
 				\WP_CLI::error( Settings_Apply::text( $code, 'cli' ) );
 			}
 			\WP_CLI::error( 'Server rules were not written (' . $code . '). .htaccess is unchanged.' );
@@ -534,6 +549,7 @@ class Cli {
 		\WP_CLI::confirm( 'Replace the HelloAdmin Guard settings of this site with the ones in ' . $file . '?', $assoc_args );
 		self::take_server( $assoc_args );
 		$result = ( new Settings_Apply( $this->features ) )->apply( $prepared['settings'], array( 'source' => 'cli' ) );
+		self::stop_if_maintenance( $result );
 		self::print_messages( $result );
 		update_option( Settings::OPTION, $result['settings'] );
 		Status::forget();

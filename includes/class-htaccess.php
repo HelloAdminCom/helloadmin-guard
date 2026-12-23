@@ -325,9 +325,15 @@ class Htaccess {
 	 * @param int       $wait     Seconds to wait for another request that is writing the file; 0 = give up at once.
 	 * @return true|\WP_Error Error codes: not_apache, not_writable, write_failed, site_broken (file restored),
 	 *                        not_checked (rules kept, but the home page could not be loaded to check them),
-	 *                        busy (another request was writing the file; nothing changed).
+	 *                        busy (another request was writing the file; nothing changed),
+	 *                        maintenance (WordPress is installing updates; nothing changed).
 	 */
 	public static function sync( array $features, $wait = 15 ) {
+		// While WordPress installs updates every page answers 503: the check after writing would take the new rules
+		// for broken, put the old file back and remember the rules as "breaking the site". Removing needs no check.
+		if ( $features && self::maintenance() ) {
+			return new \WP_Error( 'maintenance' );
+		}
 		$lock = self::lock( $wait );
 		if ( false === $lock ) {
 			return new \WP_Error( 'busy' );
@@ -339,6 +345,24 @@ class Htaccess {
 				self::unlock();
 			}
 		}
+	}
+
+	/**
+	 * Whether WordPress is installing updates right now: the .maintenance file in the site root, younger than 10
+	 * minutes, the same test as wp_is_maintenance_mode(). That core function is not used: WP-CLI makes it answer
+	 * false through the enable_maintenance_mode filter, while the site itself answers 503 to every visitor. The file
+	 * is read, not run: the time comes from its $upgrading line, or from the file time.
+	 *
+	 * @return bool
+	 */
+	public static function maintenance() {
+		$path = ABSPATH . '.maintenance';
+		if ( ! is_file( $path ) || ! is_readable( $path ) ) {
+			return false;
+		}
+		$text = (string) file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a local file of a few bytes.
+		$time = preg_match( '/\$upgrading\s*=\s*(\d+)/', $text, $match ) ? (int) $match[1] : (int) filemtime( $path );
+		return time() - $time < 10 * MINUTE_IN_SECONDS;
 	}
 
 	/**
@@ -437,6 +461,11 @@ class Htaccess {
 			return true;
 		}
 		$check = self::site_responds();
+		if ( false === $check && self::maintenance() ) {
+			// Updates started while the home page was being checked: its 503 says nothing about the rules. The old
+			// file goes back, the rules are not remembered as broken.
+			return $fs->put_contents( $path, $before, $mode ) ? new \WP_Error( 'maintenance' ) : new \WP_Error( 'restore_failed' );
+		}
 		if ( false === $check ) {
 			update_option( self::BROKEN_OPTION, md5( implode( "\n", $lines ) ), false );
 			// If even the old file cannot be written back, say so: the site may be down until it is fixed by hand.
