@@ -291,7 +291,7 @@ class Status_Tab {
 		}
 		if ( $covered ) {
 			/* translators: %d: number of settings closed by the server or other plugins. */
-			echo '<p>' . esc_html( sprintf( _n( '%d setting is already closed by the server or other plugins: it counts in the score too.', '%d settings are already closed by the server or other plugins: they count in the score too.', $covered, 'helloadmin-guard' ), $covered ) ) . '</p>';
+			echo '<p>' . esc_html( sprintf( _n( '%d setting is already closed by the server or other plugins: this one does count in the score.', '%d settings are already closed by the server or other plugins: these do count in the score.', $covered, 'helloadmin-guard' ), $covered ) ) . '</p>';
 		}
 		$quotes = Achievements::quotes();
 		$quote  = $total >= 90 ? $quotes[ wp_rand( 0, count( $quotes ) - 1 ) ] : $quotes[0];

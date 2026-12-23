@@ -1573,11 +1573,11 @@ msgstr "Важные пункты весят больше. «Пропущено 
 
 #. translators: %d: number of settings closed by the server or other plugins.
 #, php-format
-msgid "%d setting is already closed by the server or other plugins: it counts in the score too."
-msgid_plural "%d settings are already closed by the server or other plugins: they count in the score too."
-msgstr[0] "%d пункт уже закрыт сервером или другими плагинами: он тоже идёт в оценку."
-msgstr[1] "%d пункта уже закрыты сервером или другими плагинами: они тоже идут в оценку."
-msgstr[2] "%d пунктов уже закрыты сервером или другими плагинами: они тоже идут в оценку."
+msgid "%d setting is already closed by the server or other plugins: this one does count in the score."
+msgid_plural "%d settings are already closed by the server or other plugins: these do count in the score."
+msgstr[0] "%d пункт уже закрыт сервером или другими плагинами: он в оценку входит."
+msgstr[1] "%d пункта уже закрыты сервером или другими плагинами: они в оценку входят."
+msgstr[2] "%d пунктов уже закрыты сервером или другими плагинами: они в оценку входят."
 
 #: includes/class-status-tab.php:292
 msgid "100 – all basic attack vectors are closed. But do not relax."
