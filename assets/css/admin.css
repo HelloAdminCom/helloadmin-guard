@@ -631,7 +631,7 @@
 .hag2 .hag2-rings{display:flex;justify-content:space-around;flex-wrap:wrap;padding:18px 10px;gap:6px}
 .hag2 .hag2-ring-link{display:flex;flex-direction:column;align-items:center;gap:6px;width:120px;text-align:center;font-size:12.5px;color:#1d2327;text-decoration:none}
 .hag2 .hag2-ring-link:hover span{text-decoration:underline}
-.hag2 .hag2-hero{display:flex;align-items:center;gap:40px;padding:33px 36px;border-top:1px solid #dcdcde}
+.hag2 .hag2-hero{display:flex;align-items:center;gap:40px;padding:36px 36px 35px;border-top:1px solid #dcdcde}
 .hag2 .hag2-hero h2{font-size:21px;margin:0 0 6px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .hag2 .hag2-rank{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;border-radius:14px;padding:3px 12px}
 .hag2 .hag2-hero p{margin:0 0 10px;color:#50575e;font-size:13.5px;max-width:560px}
