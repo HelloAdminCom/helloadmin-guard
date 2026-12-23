@@ -2,13 +2,15 @@
 
 HelloAdmin Guard is tested together with each of the 100 most installed WordPress.org plugins tagged *security* (plus the ones most people search for as security plugins), one at a time.
 
-**Test site:** WordPress 7.2, PHP 8.3, Apache. **Guard:** 0.10.0 with every setting on and a custom login address. **Other plugin:** the free WordPress.org version, default settings, no account connected.
+**Test site:** WordPress 7.2, PHP 8.3, Apache. **Guard:** every setting on and a custom login address. **Other plugin:** the free WordPress.org version, default settings, no account connected.
 
 **Checked for each pair:** the home page; logging in through the custom address with the real password up to the dashboard; wp-login.php, the REST user list, XML-RPC and readme.html closed; security headers sent once; the server rules of both plugins in .htaccess; Guard's pause and resume; deactivating either plugin keeps the other one's rules; PHP fatal errors and warnings.
 
 **Result (11 December 2026):** 94 work as usual, 3 work with a note, 2 conflict, 1 fixed in 0.10.1.
 
 **Rechecked (22 December 2026, Guard 0.13.0 and 0.14.0):** the 25 most installed plugins from the list, the same checks, the same results as with 0.10.1.
+
+**Rechecked in full (23 December 2026, Guard 1.0.0):** all 100, the same checks, the same plugin versions: the same results as with 0.10.1 for all of them.
 
 | # | Plugin | Active installs | Version tested | Result | Note |
 |---|---|---|---|---|---|
@@ -59,7 +61,7 @@ HelloAdmin Guard is tested together with each of the 100 most installed WordPres
 | 45 | [WP Hide & Security Enhancer](https://wordpress.org/plugins/wp-hide-security-enhancer/) | 50,000+ | 2.9.5.4 | Works |  |
 | 46 | [WP Encryption: Free SSL / HTTPS, Security Headers, HTTPS redirect, AI Security](https://wordpress.org/plugins/wp-letsencrypt-ssl/) | 40,000+ | 7.8.8.2 | Works |  |
 | 47 | [Modular DS: Monitor, update, and backup multiple websites](https://wordpress.org/plugins/modular-connector/) | 40,000+ | 3.4.1 | Works |  |
-| 48 | [Companion Auto Update](https://wordpress.org/plugins/companion-auto-update/) | 40,000+ | 3.9.4 | Works |  |
+| 48 | [Companion Auto Update](https://wordpress.org/plugins/companion-auto-update/) | 40,000+ | 3.9.4 | Works | Right after activation it installs every pending plugin update: for about a minute the site answers 503 (WordPress maintenance mode). Guard 1.0 does not change its settings or server rules during that time and asks to try again. |
 | 49 | [Security Plugin & Malware Removal](https://wordpress.org/plugins/security-malware-firewall/) | 40,000+ | 2.194 | Works, note | Both send HSTS, X-Frame-Options and X-Content-Type-Options: turn the headers on in one plugin. Guard 0.10.1 warns about it. |
 | 50 | [SecuPress Free – Simple and Performant Security](https://wordpress.org/plugins/secupress/) | 40,000+ | 2.7.5 | Works |  |
 | 51 | [Simply Static – The Static Site Generator](https://wordpress.org/plugins/simply-static/) | 40,000+ | 3.9.4 | Works |  |
@@ -112,5 +114,31 @@ HelloAdmin Guard is tested together with each of the 100 most installed WordPres
 | 98 | [Booter – Bots & Crawlers Manager](https://wordpress.org/plugins/booter-bots-crawlers-manager/) | 6,000+ | 1.6.2 | Works |  |
 | 99 | [Prevent XSS Vulnerability](https://wordpress.org/plugins/prevent-xss-vulnerability/) | 6,000+ | 2.2.0 | Works |  |
 | 100 | [WP EXtra – One Click Optimize](https://wordpress.org/plugins/wp-extra/) | 6,000+ | 8.7.8 | Works |  |
+
+## Tested with settings on (23 December 2026, Guard 1.0.0)
+
+The table above uses each plugin's defaults. Real conflicts show up where two plugins do the same job, so 17 plugins were also tested with their own version of Guard's settings switched on, in both orders: the other plugin set up first and Guard turned on after it, and Guard on first and the other plugin set up after it. Same checks as above, plus what each case needs (login through every login address, three wrong passwords and then the right one, the WooCommerce checkout, a page served from the cache). Before its own settings are on, Guard was also asked what it finds already closed by the other plugin.
+
+| Plugin | Switched on in the plugin | Result |
+|---|---|---|
+| WPS Hide Login | Login address /wps-door/ | Guard sees the login page as already moved. With both on, only Guard's address works and /wps-door/ answers 404: Guard 1.0 warns about it on the card and in WP-CLI. Keep one of the two. |
+| Limit Login Attempts Reloaded | 2 attempts, 10-minute lockout | Works. Both plugins count failed logins; the stricter one locks first. `wp helloadmin-guard unlock` ends only Guard's lockout. |
+| Wordfence | Brute force protection (3 failures), author scan block, hide version, application passwords off, no PHP in uploads | Works. Guard sees login limiting, user enumeration and the hidden version as already closed. |
+| Solid Security | Hide backend (/solid-door/), brute force, system tweaks (.htaccess rules), XML-RPC off, REST for logged-in users | Works, with the login note: with both on, Solid's address does not log in. Guard warns about it. Solid's own .htaccess rules and Guard's stay side by side. |
+| All-In-One Security | Rename login page, basic firewall, XML-RPC, user enumeration, REST only for logged-in users, login lockdown (3 attempts) | Works, with the login note (AIOS address answers 404, Guard warns). After 3 wrong passwords AIOS locks the address with 503 even for the right password; that is its own lockout. |
+| Sucuri Security | Hardening: no PHP in uploads, wp-includes, XML-RPC | Works. |
+| Really Simple Security | XML-RPC, user enumeration, PHP in uploads, hide version, file editor, application passwords, HTTP methods | Works. Note: its user enumeration block answers `?author=1` with HTTP 500, not 403, so an uptime monitor may take it for a server error. |
+| Defender | Mask login (/def-door/), XML-RPC, user enumeration, file editor | Works. Both login addresses log in. |
+| Shield Security | XML-RPC, REST API for visitors, author discovery, file editor | Works. |
+| Two Factor | E-mail codes for the admin | Works: login through Guard's address stops at the code step; without the code the dashboard stays closed. |
+| WooCommerce | Product, cart, checkout (cash on delivery), My Account | Works with both REST modes of Guard ("core" and "all routes"): Store API products, add to cart, checkout page, a placed order, My Account login with the e-mail address, lost password page. /wc/v3 stays closed to visitors (WooCommerce itself). |
+| WooCommerce + All-In-One Security | AIOS "REST only for logged-in users" | AIOS closes the WooCommerce Store API (403): add to cart and checkout fail. Not Guard: allow the wc/store routes in AIOS or keep REST closing in Guard, which leaves them open. |
+| WP Super Cache | Caching on, Expert mode (mod_rewrite) | Works. Guard clears the page cache when its settings change, so cached pages do not keep the old output. |
+| W3 Total Cache | Page cache, Disk: Enhanced | Works. Same cache clearing; W3TC may serve the old copy up to 30 seconds after a clear, so Guard checks the version past the cache. |
+| LiteSpeed Cache | Cache, browser cache | Works (on Apache only its .htaccess rules apply). |
+| Redirection | A 301 redirect, 404 log | Works. |
+| Jetpack | Guard XML-RPC mode "Keep for Jetpack and apps" | Works: XML-RPC answers, pingback methods are gone. |
+
+Found by these tests and fixed in Guard 1.0.0: the warning about a second plugin that moves the login page; page caches cleared on every settings change, pause and resume; settings and server rules not changed while WordPress installs updates (Companion Auto Update starts them right after activation).
 
 Paid versions and plugins that need an account were tested only in their free, default state. Found a problem with a plugin on this list or one that is missing? Open an issue.
