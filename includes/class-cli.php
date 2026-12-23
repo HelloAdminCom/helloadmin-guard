@@ -306,6 +306,9 @@ class Cli {
 		self::stop_if_maintenance( $result );
 		self::print_messages( $result );
 		$option = $result['settings'];
+		if ( $on && in_array( 'login_url', $ids, true ) && Features\Login_Url::other_movers() ) {
+			\WP_CLI::warning( implode( ', ', Features\Login_Url::other_movers() ) . ' also changes the login address. Keep one of them: with both on, only the address set here works, and the address set in the other plugin answers 404.' );
+		}
 
 		update_option( Settings::OPTION, $option );
 		Status::forget();

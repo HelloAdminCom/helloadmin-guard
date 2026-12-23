@@ -87,6 +87,69 @@ class Login_Url extends Feature {
 	}
 
 	/**
+	 * Another plugin that moves the login page too. With both on, only the address set here works (its rule and the
+	 * 404 on wp-login.php come first), so the address set in the other plugin answers 404 and its admin is locked out
+	 * at the address they expect (compatibility test 23.12.2026: WPS Hide Login, AIOS, Solid, Defender).
+	 *
+	 * @return string[]
+	 */
+	public function warnings() {
+		$others = self::other_movers();
+		if ( ! $others ) {
+			return array();
+		}
+		$names = esc_html( implode( ', ', $others ) );
+		return array(
+			sprintf(
+				/* translators: %s: plugin names, comma-separated. */
+				__( '<strong>%s</strong> also changes the login address. Keep one of them: with both on, only the address set here works, and the address set in the other plugin answers 404. Turn this setting off, or turn off the login address change in the other plugin.', 'helloadmin-guard' ),
+				$names
+			),
+		);
+	}
+
+	/**
+	 * Names of active plugins that move the login page right now (by their own saved switch, where they have one).
+	 *
+	 * @return string[]
+	 */
+	public static function other_movers() {
+		$active = (array) get_option( 'active_plugins', array() );
+		if ( is_multisite() ) {
+			$active = array_merge( $active, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
+		}
+		$on    = static function ( $file ) use ( $active ) {
+			return in_array( $file, $active, true );
+		};
+		$found = array();
+		// Moves the login page whenever it is active (default address /login).
+		if ( $on( 'wps-hide-login/wps-hide-login.php' ) ) {
+			$found[] = 'WPS Hide Login';
+		}
+		if ( $on( 'lws-hide-login/lws-hide-login.php' ) && '' !== (string) get_option( 'lws_aff_new_login', '' ) ) {
+			$found[] = 'LWS Hide Login';
+		}
+		$aios = get_option( 'aio_wp_security_configs', array() );
+		if ( $on( 'all-in-one-wp-security-and-firewall/wp-security.php' ) && is_array( $aios ) && ! empty( $aios['aiowps_enable_rename_login_page'] ) ) {
+			$found[] = 'All-In-One Security';
+		}
+		$solid = get_site_option( 'itsec-storage', array() );
+		if ( ( $on( 'better-wp-security/better-wp-security.php' ) || $on( 'ithemes-security-pro/ithemes-security-pro.php' ) ) && is_array( $solid ) && ! empty( $solid['hide-backend']['enabled'] ) ) {
+			$found[] = 'Solid Security';
+		}
+		$defender = get_site_option( 'wd_masking_login_settings', '' );
+		$defender = is_string( $defender ) ? json_decode( $defender, true ) : $defender;
+		if ( $on( 'defender-security/wp-defender.php' ) && is_array( $defender ) && ! empty( $defender['enabled'] ) ) {
+			$found[] = 'Defender';
+		}
+		$siteguard = get_option( 'siteguard_config', array() );
+		if ( $on( 'siteguard/siteguard.php' ) && is_array( $siteguard ) && isset( $siteguard['renamelogin_enable'] ) && '1' === (string) $siteguard['renamelogin_enable'] ) {
+			$found[] = 'SiteGuard';
+		}
+		return $found;
+	}
+
+	/**
 	 * {@inheritDoc}
 	 */
 	public function group() {

@@ -540,7 +540,7 @@ msgid "Card view"
 msgstr "Вигляд карток"
 
 #. translators: 1: number of sessions, 2: number of users, 3: number of application passwords.
-#: includes/class-cli.php:426
+#: includes/class-cli.php:429
 msgid "Done. Sessions ended: %1$d (users: %2$d). Application passwords deleted: %3$d."
 msgstr "Готово. Завершено сесій: %1$d (користувачів: %2$d). Видалено паролів застосунків: %3$d."
 
@@ -3741,53 +3741,59 @@ msgstr "Закладки та збережені паролі для старо�
 msgid "Turn this off and save. If you forgot the new address and cannot log in, rename the folder wp-content/plugins/helloadmin-guard over FTP or in the hosting file manager, then open .htaccess in the site root and delete everything between \"# BEGIN HelloAdmin Guard\" and \"# END HelloAdmin Guard\": that block also closes the login form on /wp-login.php. After that /wp-login.php works again."
 msgstr "Вимкніть це налаштування і збережіть. Якщо ви забули нову адресу й не можете ввійти, перейменуйте папку wp-content/plugins/helloadmin-guard через FTP або файловий менеджер хостингу, потім відкрийте .htaccess у корені сайту й видаліть усе між \"# BEGIN HelloAdmin Guard\" та \"# END HelloAdmin Guard\": цей блок теж закриває форму входу на /wp-login.php. Після цього /wp-login.php знову запрацює."
 
-#: includes/features/class-login-url.php:182
+#. translators: %s: plugin names, comma-separated.
+#: includes/features/class-login-url.php:105
+#, php-format
+msgid "<strong>%s</strong> also changes the login address. Keep one of them: with both on, only the address set here works, and the address set in the other plugin answers 404. Turn this setting off, or turn off the login address change in the other plugin."
+msgstr "<strong>%s</strong> теж змінює адресу входу. Залиште щось одне: якщо ввімкнено обидва, працює лише адреса, задана тут, а адреса з іншого плагіна відповідає 404. Вимкніть це налаштування або вимкніть зміну адреси входу в іншому плагіні."
+
+#: includes/features/class-login-url.php:245
 msgid "Login address"
 msgstr "Адреса входу"
 
 #. translators: %s: login page URL.
-#: includes/features/class-login-url.php:187
+#: includes/features/class-login-url.php:250
 #, php-format
 msgid "Lowercase letters, numbers, dashes, underscores and dots, at least 4 characters. A dot cannot be the first or the last character, and the address cannot end like a file name (.php, .html, .txt). Letter case matters: type the address exactly as here. Your login page: %s. Bookmark it after saving."
 msgstr "Малі літери, цифри, дефіси, підкреслення та крапки, щонайменше 4 символи. Крапка не може стояти першою чи останньою, а адреса не може закінчуватися як назва файлу (.php, .html, .txt). Регістр має значення – вводьте адресу саме так, як тут. Ваша сторінка входу: %s. Після збереження додайте її в закладки."
 
-#: includes/features/class-login-url.php:216
+#: includes/features/class-login-url.php:279
 msgid "The login address must be at least 4 characters long."
 msgstr "Адреса входу має містити щонайменше 4 символи."
 
-#: includes/features/class-login-url.php:221
+#: includes/features/class-login-url.php:284
 msgid "Use only lowercase letters, numbers, dashes, underscores and dots in the login address."
 msgstr "В адресі входу використовуйте лише малі літери, цифри, дефіси, підкреслення та крапки."
 
-#: includes/features/class-login-url.php:224
+#: includes/features/class-login-url.php:287
 msgid "A dot cannot be the first or the last character of the login address, and two dots cannot stand together."
 msgstr "Крапка не може бути першим чи останнім символом адреси входу, і дві крапки не можуть стояти поруч."
 
 #. translators: %s: file ending, for example ".php".
-#: includes/features/class-login-url.php:230
+#: includes/features/class-login-url.php:293
 #, php-format
 msgid "A login address that ends in %s looks like a file: the server or a CDN may answer it before WordPress does. Choose another ending."
 msgstr "Адреса входу, що закінчується на %s, схожа на файл: сервер або CDN можуть відповісти на неї раніше за WordPress. Виберіть інше закінчення."
 
-#: includes/features/class-login-url.php:235
+#: includes/features/class-login-url.php:298
 msgid "This login address is reserved by WordPress or too easy to guess. Choose another one."
 msgstr "Цю адресу входу зарезервовано WordPress або її надто легко вгадати. Оберіть іншу."
 
 #. translators: %s: name of another setting of this plugin, for example "Block backup files".
-#: includes/features/class-login-url.php:241
+#: includes/features/class-login-url.php:304
 #, php-format
 msgid "The \"%s\" setting of this plugin closes addresses like this one. Choose another one."
 msgstr "Налаштування «%s» цього плагіна закриває такі адреси. Виберіть іншу."
 
-#: includes/features/class-login-url.php:246
+#: includes/features/class-login-url.php:309
 msgid "A file or folder with this name exists in the site folder. Choose another address."
 msgstr "У папці сайту вже є файл або папка з такою назвою. Виберіть іншу адресу."
 
-#: includes/features/class-login-url.php:249
+#: includes/features/class-login-url.php:312
 msgid "A page or post already uses this address. Choose another one."
 msgstr "Ця адреса вже зайнята сторінкою або записом. Оберіть іншу."
 
-#: includes/features/class-login-url.php:511
+#: includes/features/class-login-url.php:574
 msgid "The requested URL was not found on this server."
 msgstr "Запитану адресу на цьому сервері не знайдено."
 
