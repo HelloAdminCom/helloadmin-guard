@@ -631,7 +631,7 @@
 .hag2 .hag2-rings{display:flex;justify-content:space-around;flex-wrap:wrap;padding:18px 10px;gap:6px}
 .hag2 .hag2-ring-link{display:flex;flex-direction:column;align-items:center;gap:6px;width:120px;text-align:center;font-size:12.5px;color:#1d2327;text-decoration:none}
 .hag2 .hag2-ring-link:hover span{text-decoration:underline}
-.hag2 .hag2-hero{display:flex;align-items:center;gap:40px;padding:24px 36px;border-top:1px solid #dcdcde}
+.hag2 .hag2-hero{display:flex;align-items:center;gap:40px;padding:33px 36px;border-top:1px solid #dcdcde}
 .hag2 .hag2-hero h2{font-size:21px;margin:0 0 6px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .hag2 .hag2-rank{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;border-radius:14px;padding:3px 12px}
 .hag2 .hag2-hero p{margin:0 0 10px;color:#50575e;font-size:13.5px;max-width:560px}
@@ -843,6 +843,9 @@
 /* ---- Game layer (1.0) ---- */
 .hag2 .hag2-share{margin-left:auto}
 .hag2 .hag2-share[disabled]{cursor:help}
+/* Own tooltip instead of title: the browser shows a title only after a delay of a second or more. Above the button, so it does not cover the X / LinkedIn links. */
+.hag2 .hag2-share[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);right:0;z-index:10;padding:4px 8px;border-radius:3px;background:#1d2327;color:#fff;font-size:12px;line-height:1.4;font-weight:400;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .1s}
+.hag2 .hag2-share[data-tip]:hover::after,.hag2 .hag2-share[data-tip]:focus-visible::after{opacity:1}
 .hag2 .hag2-toast{position:fixed;right:24px;bottom:24px;z-index:9999;background:#1d2327;color:#fff;border-radius:8px;padding:12px 18px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.2);animation:hag2-toast 6s forwards}
 @keyframes hag2-toast{0%{opacity:0;transform:translateY(10px)}8%,85%{opacity:1;transform:none}100%{opacity:0;visibility:hidden}}
 .hag2 .hag2-ach-h{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}.hag2 .hag2-ach-h h3{margin:0}.hag2 .hag2-ach-h span{color:#6c757d}

@@ -262,7 +262,7 @@ class Status_Tab {
 			esc_html( $rank[0] )
 		);
 		printf(
-			'<button type="button" class="button hag2-share"%1$s data-score="%2$d" data-rank="%3$s" data-color="%4$s" title="%5$s">%6$s</button>',
+			'<button type="button" class="button hag2-share"%1$s data-score="%2$d" data-rank="%3$s" data-color="%4$s" data-tip="%5$s" aria-description="%5$s">%6$s</button>',
 			$total < 50 ? ' disabled' : '',
 			(int) $total,
 			esc_attr( $rank[0] ),
