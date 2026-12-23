@@ -177,11 +177,10 @@ class Status_Tab {
 	private function render_classic( Score $score, $total ) {
 		$groups = Score::groups();
 		printf(
-			'<div class="hag2-card hag2-classic-sum"><b>%1$s</b> <span style="color:%2$s;font-weight:700">%3$d / 100</span>%4$s</div>',
+			'<div class="hag2-card hag2-classic-sum"><b>%1$s</b> <span style="color:%2$s;font-weight:700">%3$d / 100</span></div>',
 			esc_html__( 'Site security', 'helloadmin-guard' ),
 			esc_attr( self::COLORS[ Score::band( $total ) ][1] ),
-			(int) $total,
-			self::view_switch_html( 'classic' ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.
+			(int) $total
 		);
 		Notify::render_failed();
 		echo '<div class="hag2-classic-wrap">';
@@ -219,15 +218,12 @@ class Status_Tab {
 	}
 
 	/**
-	 * Switch as a string.
+	 * Modern / Classic switch for the page header (Admin_Page::render(), Status tab only).
 	 *
-	 * @param string $view Current view.
-	 * @return string
+	 * @return void
 	 */
-	private static function view_switch_html( $view ) {
-		ob_start();
-		self::view_switch( $view );
-		return (string) ob_get_clean();
+	public static function header_switch() {
+		self::view_switch( 'classic' === get_user_meta( get_current_user_id(), 'helloadmin_guard_status_view', true ) ? 'classic' : 'modern' );
 	}
 
 	/**
@@ -244,8 +240,6 @@ class Status_Tab {
 			return;
 		}
 		Achievements::render_toast( Achievements::check( $this->settings, $this->features, $score, $this->status ) );
-		self::view_switch( 'modern' );
-
 		echo '<div class="hag2-card hag2-score">';
 		echo '<div class="hag2-rings">';
 		foreach ( Score::groups() as $key => $group ) {

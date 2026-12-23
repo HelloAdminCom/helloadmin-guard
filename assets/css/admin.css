@@ -619,7 +619,9 @@
 .hag2 .hag2-nav a.hag2-act{border-left-color:#1a73e8;background:#e8f0fe;color:#1a73e8;font-weight:600}
 .hag2 .hag2-nav hr{border:0;border-top:1px solid #dcdcde;margin:6px 0}
 .hag2 .hag2-nav svg{flex:none}
-.hag2 .hag2-cont{flex:1;min-width:0;max-width:1100px}
+/* The page is capped as a whole, so the cards end where the pause button ends. */
+.wrap.hag2{max-width:1600px}
+.hag2 .hag2-cont{flex:1;min-width:0}
 .hag2 .hag2-sub{margin-top:0}
 .hag2 .hag2-card{background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:16px 20px;margin-bottom:16px}
 @media (max-width:960px){.hag2 .hag2-lay{flex-direction:column}.hag2 .hag2-nav{position:static;flex-basis:auto;width:100%}}
@@ -870,9 +872,10 @@
 .hag2 .hag2-chart i{display:block;width:100%;background:#0cce6b;border-radius:3px 3px 0 0}
 .hag2 .hag2-chart span{color:#1d2327;font-weight:600}
 @media (max-width:960px){.hag2 .hag2-panels{grid-template-columns:1fr}}
-.hag2 .hag2-sv{justify-content:flex-end;margin:0 0 10px}
+.hag2 .hag2-top .hag2-sv{margin-left:auto}
+.hag2 .hag2-top .hag2-sv+.hag2-pause{margin-left:0}
+.hag2 .hag2-top .hag2-vs button{padding:6px 12px;line-height:18px}
 .hag2 .hag2-classic-sum{display:flex;align-items:center;gap:12px;font-size:15px}
-.hag2 .hag2-classic-sum .hag2-sv{margin:0 0 0 auto}
 .hag2 details.hag2-sec>summary .hag2-cnt{margin-left:auto;color:#646970}
 .hag2 .hag2-classic-wrap .hag2-chip{display:none}
 .hag2 .hag2-toast{display:flex;align-items:center;gap:8px}.hag2 .hag2-pin{display:inline-flex}.hag2 .hag2-drill .button{display:inline-flex;align-items:center;gap:6px}

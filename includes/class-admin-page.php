@@ -518,10 +518,17 @@ class Admin_Page {
 		echo '<hr class="wp-header-end">';
 		$this->render_notices();
 		printf(
-			'<div class="hag2-top"><h1 class="hag-heading"><img class="hag-logo" src="%1$s" width="32" height="32" alt="">%2$s <span class="hag2-ver">%3$s</span></h1><a class="hag2-pause" href="%4$s">%5$s %6$s</a></div>',
+			'<div class="hag2-top"><h1 class="hag-heading"><img class="hag-logo" src="%1$s" width="32" height="32" alt="">%2$s <span class="hag2-ver">%3$s</span></h1>',
 			esc_url( add_query_arg( 'ver', (string) filemtime( HELLOADMIN_GUARD_DIR . 'assets/img/icon.svg' ), HELLOADMIN_GUARD_URL . 'assets/img/icon.svg' ) ),
 			esc_html__( 'HelloAdmin Guard', 'helloadmin-guard' ),
-			esc_html( HELLOADMIN_GUARD_VERSION ),
+			esc_html( HELLOADMIN_GUARD_VERSION )
+		);
+		// Modern / Classic belongs to the Status tab only; in the header it leaves the first card in line with the menu.
+		if ( 'status' === $tab ) {
+			Status_Tab::header_switch();
+		}
+		printf(
+			'<a class="hag2-pause" href="%1$s">%2$s %3$s</a></div>',
 			esc_url( self::url( 'pause' ) ),
 			Icons::svg( 'pause-circle', 15, '#ff4e42' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 			esc_html__( 'Something broke? Pause the plugin', 'helloadmin-guard' )
