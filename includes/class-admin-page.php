@@ -398,6 +398,13 @@ class Admin_Page {
 			foreach ( $result['messages'] as $message ) {
 				add_settings_error( Settings::OPTION, 'helloadmin_guard_htaccess', $message['text'], in_array( $message['type'], array( 'error', 'warning', 'info', 'success' ), true ) ? $message['type'] : 'warning' );
 			}
+			// The custom login URL is on and another plugin moves the login page too: say it right after the save, not
+			// only on the card (the admin may be locked out at the other plugin's address).
+			if ( ! empty( $result['settings']['enabled']['login_url'] ) && isset( $this->features['login_url'] ) ) {
+				foreach ( $this->features['login_url']->warnings() as $warning ) {
+					add_settings_error( Settings::OPTION, 'helloadmin_guard_login_movers', wp_strip_all_tags( $warning ), 'warning' );
+				}
+			}
 		}
 		return $result['settings'];
 	}
