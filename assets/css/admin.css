@@ -611,6 +611,8 @@
 .hag2 .hag2-pause{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid #ff4e42;color:#ff4e42;background:#fff;border-radius:4px;padding:6px 12px;font-weight:600;text-decoration:none}
 .hag2 .hag2-pause:hover,.hag2 .hag2-pause:focus{background:#fcf0f1;color:#b32d2e}
 .hag2 .hag2-lay{display:flex;gap:20px;align-items:flex-start}
+/* 1.0 layout: the welcome message is as wide as the cards, its top in line with the menu, 16px gap below as between the cards. */
+.hag2 .hag-welcome-wrap{max-width:none;margin:0 0 16px}
 .hag2 .hag2-nav{flex:0 0 215px;background:#fff;border:1px solid #dcdcde;border-radius:6px;padding:6px 0;position:sticky;top:46px}
 .hag2 .hag2-nav a{display:flex;align-items:center;gap:8px;padding:9px 16px;color:#2c3338;font-size:14px;text-decoration:none;border-left:3px solid transparent}
 .hag2 .hag2-nav a:hover{background:#f6f7f7;color:#1d2327}
