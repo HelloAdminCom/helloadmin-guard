@@ -796,17 +796,171 @@ function hagScrollToTop( element, done ) {
 
 /* Status tab: the strip after a toggle closes with its button; a plain one hides by itself after 10 seconds. */
 ( function () {
-	document.querySelectorAll( '.hag2-snack' ).forEach( function ( strip ) {
-		var close = function () {
-			strip.remove();
-		};
-		var x = strip.querySelector( '.hag2-x' );
+	function strip( root ) {
+		root.querySelectorAll( '.hag2-snack:not(.hag2-snack-keep)' ).forEach( function ( line ) {
+			window.setTimeout( function () {
+				line.remove();
+			}, 10000 );
+		} );
+	}
+	strip( document );
+	document.addEventListener( 'click', function ( event ) {
+		var x = event.target.closest( '.hag2-snack .hag2-x' );
 		if ( x ) {
-			x.addEventListener( 'click', close );
+			x.closest( '.hag2-snack' ).remove();
 		}
-		if ( ! strip.classList.contains( 'hag2-snack-keep' ) ) {
-			setTimeout( close, 10000 );
+	} );
+
+	/*
+	 * The switches work without reloading the page. The form goes in the background to the same address as without
+	 * JavaScript; the answer is the fresh tab, and the changed parts are taken from it. The row stays in its place (it
+	 * moves to its list on the next visit), so several settings can be switched one after another. Requests go one by
+	 * one: each save reads the option and writes it back, two at once would lose one of the changes.
+	 */
+	if ( ! window.fetch || ! window.DOMParser || ! document.querySelector( '.hag-tab-status' ) ) {
+		return;
+	}
+	var queue = [];
+	var busy = false;
+	var leaving = false;
+
+	function waits( id ) {
+		return queue.some( function ( job ) {
+			return job.row === id;
+		} );
+	}
+	function swap( fresh, selector ) {
+		var now = document.querySelector( selector );
+		var then = fresh.querySelector( selector );
+		if ( now && then && now.outerHTML !== then.outerHTML ) {
+			now.replaceWith( document.importNode( then, true ) );
 		}
+	}
+	function heading( section ) {
+		var h3 = section.querySelector( 'summary h3' );
+		return h3 ? h3.textContent : '';
+	}
+	function show( fresh, id ) {
+		// Rows: also those that changed along with the switched one. A row that waits for its own request stays.
+		fresh.querySelectorAll( '.hag2-row[id]' ).forEach( function ( then ) {
+			var now = document.getElementById( then.id );
+			if ( ! now || waits( then.id ) || now.outerHTML === then.outerHTML ) {
+				return;
+			}
+			var focused = now.contains( document.activeElement );
+			var row = document.importNode( then, true );
+			now.replaceWith( row );
+			if ( focused ) {
+				row.querySelector( '.hag2-tg' ).focus( { preventScroll: true } );
+			}
+			if ( then.id === id ) {
+				strip( row );
+			}
+		} );
+		// Numbers in the list headings; a list missing from the answer is empty now.
+		var sections = Array.prototype.slice.call( fresh.querySelectorAll( '.hag2-sec' ) );
+		document.querySelectorAll( '.hag2-sec' ).forEach( function ( section ) {
+			var same = sections.filter( function ( other ) {
+				return heading( other ) === heading( section );
+			} )[ 0 ];
+			[ '.hag2-n', '.hag2-cnt' ].forEach( function ( selector ) {
+				var now = section.querySelector( 'summary ' + selector );
+				var then = same && same.querySelector( 'summary ' + selector );
+				if ( now ) {
+					now.textContent = then ? then.textContent : '0';
+				}
+			} );
+		} );
+		// Score, menu of the page, number and dot in the admin menu.
+		[ '.hag2-score', '.hag2-classic-sum', '.hag2-nav', '#toplevel_page_helloadmin-guard .wp-menu-name', '#admin-menu-inline-css' ].forEach( function ( selector ) {
+			swap( fresh, selector );
+		} );
+		document.querySelectorAll( '.hag2-toast' ).forEach( function ( old ) {
+			old.remove();
+		} );
+		fresh.querySelectorAll( '.hag2-toast' ).forEach( function ( toast ) {
+			document.querySelector( '.hag2-cont' ).appendChild( document.importNode( toast, true ) );
+		} );
+		// Messages of the save (server rules, another plugin that does the same).
+		document.querySelectorAll( '.hag-notice' ).forEach( function ( old ) {
+			old.remove();
+		} );
+		var end = document.querySelector( '.hag2 .wp-header-end' );
+		var notices = fresh.querySelectorAll( '.hag-notice' );
+		Array.prototype.slice.call( notices ).reverse().forEach( function ( notice ) {
+			end.after( document.importNode( notice, true ) );
+		} );
+		if ( notices.length && window.jQuery ) {
+			// WordPress adds the close buttons.
+			window.jQuery( document ).trigger( 'wp-updates-notice-added' );
+		}
+	}
+	function next() {
+		if ( busy || ! queue.length ) {
+			return;
+		}
+		var job = queue.shift();
+		busy = true;
+		window.fetch( job.url, { method: 'POST', credentials: 'same-origin', body: job.body } )
+			.then( function ( response ) {
+				if ( ! response.ok ) {
+					throw new Error( 'HTTP ' + response.status );
+				}
+				return response.text().then( function ( html ) {
+					var fresh = new DOMParser().parseFromString( html, 'text/html' );
+					busy = false;
+					if ( fresh.querySelector( '.hag-tab-status' ) ) {
+						show( fresh, job.row );
+						if ( ! queue.length && fresh.querySelector( '.hag-check-now' ) && ! document.querySelector( '.hag-check-now' ) ) {
+							// The check results ran out while the page was open: the reload runs the check.
+							leaving = true;
+							window.location.reload();
+							return;
+						}
+						next();
+					} else if ( fresh.querySelector( '.hag2' ) ) {
+						// The login address needs a slug first: the server sends to its card.
+						leaving = true;
+						window.location.href = response.url.split( '#' )[ 0 ] + '#hag-login-url-card';
+					} else {
+						throw new Error( 'Not the plugin page' );
+					}
+				} );
+			} )
+			.catch( function () {
+				// Signed out, a server error, a page open for too long: the reload shows the real state or the login form.
+				if ( ! leaving ) {
+					leaving = true;
+					window.location.reload();
+				}
+			} );
+	}
+	window.addEventListener( 'beforeunload', function ( event ) {
+		if ( ! leaving && queue.length ) {
+			event.preventDefault();
+			return;
+		}
+		leaving = true;
+	} );
+	document.addEventListener( 'submit', function ( event ) {
+		var form = event.target;
+		var row = form.closest( '.hag2-row' );
+		var action = form.querySelector( 'input[name="action"]' );
+		if ( ! row || ! action || 'helloadmin_guard_toggle' !== action.value ) {
+			return;
+		}
+		event.preventDefault();
+		if ( row.hasAttribute( 'aria-busy' ) ) {
+			return;
+		}
+		row.setAttribute( 'aria-busy', 'true' );
+		// The switch moves at once, the rest follows the answer.
+		var on = '1' === form.querySelector( 'input[name="on"]' ).value;
+		var button = row.querySelector( '.hag2-tg' );
+		button.classList.toggle( 'hag2-tg-on', on );
+		button.setAttribute( 'aria-checked', on ? 'true' : 'false' );
+		queue.push( { row: row.id, url: form.getAttribute( 'action' ), body: new URLSearchParams( new FormData( form ) ) } );
+		next();
 	} );
 }() );
 
@@ -890,11 +1044,12 @@ function hagScrollToTop( element, done ) {
 
 /* Share the result: a picture drawn in the browser (score, rank, plugin name; no site address), downloaded. */
 ( function () {
-	var button = document.querySelector( '.hag2-share' );
-	if ( ! button ) {
-		return;
-	}
-	button.addEventListener( 'click', function () {
+	// On the document: the score card is replaced after a switch.
+	document.addEventListener( 'click', function ( event ) {
+		var button = event.target.closest( '.hag2-share' );
+		if ( ! button ) {
+			return;
+		}
 		var score = parseInt( button.getAttribute( 'data-score' ), 10 );
 		var color = button.getAttribute( 'data-color' );
 		var c = document.createElement( 'canvas' );

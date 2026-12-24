@@ -566,6 +566,11 @@ class Admin_Page {
 		}
 
 		if ( 'status' === $tab ) {
+			// No check results (first visit, update, a day has passed): the line starts the check and the page reloads. Without
+			// it the score stays too low, as gaps closed by others are not known yet.
+			if ( null === Status::cached() ) {
+				$this->render_check_line();
+			}
 			$this->tab->render();
 		} elseif ( 'about' === $tab ) {
 			$this->render_about();
