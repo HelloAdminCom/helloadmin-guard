@@ -246,7 +246,7 @@ I wrote this plugin to close security holes and fix the weak spots in WordPress 
 * Notifications: up to 5 addresses for every e-mail, a daily or weekly digest, a monthly report, a test e-mail and a log of sent e-mails.
 * Tips: the plugin checks two-factor login of every administrator, updates, registration, PHP, wp-config.php, keys and the table prefix; Done and Not for me for the rest; Remind by e-mail.
 * Pause for 1 hour, 24 hours or until resumed; If hacked as a five-step checklist; the import preview shows the score before and after.
-* Achievements, quotes and a Share picture of the score (no site address in it); the Classic view hides them.
+* Achievements and quotes; the Classic view hides them.
 * Locks and "send once" marks are safe with two requests at once.
 * While WordPress installs updates, Guard does not change settings or .htaccess, and the repair waits.
 * Custom login URL warns when one of 15 other plugins also moves the login page.

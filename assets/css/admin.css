@@ -614,7 +614,7 @@
 .hag2 .hag2-lay{display:flex;gap:20px;align-items:flex-start}
 /* 1.0 layout: the welcome message is as wide as the cards, its top in line with the menu, 16px gap below as between the cards. */
 .hag2 .hag-welcome-wrap{max-width:none;margin:0 0 16px}
-.hag2 .hag2-nav{flex:0 0 215px;background:#fff;border:1px solid #dcdcde;border-radius:6px;padding:6px 0;position:sticky;top:46px}
+.hag2 .hag2-nav{box-sizing:border-box;min-height:366px;flex:0 0 215px;background:#fff;border:1px solid #dcdcde;border-radius:6px;padding:6px 0;position:sticky;top:46px}
 .hag2 .hag2-nav a{display:flex;align-items:center;gap:8px;padding:9px 16px;color:#2c3338;font-size:14px;text-decoration:none;border-left:3px solid transparent}
 .hag2 .hag2-nav a:hover{background:#f6f7f7;color:#1d2327}
 .hag2 .hag2-nav a.hag2-act{border-left-color:#1a73e8;background:#e8f0fe;color:#1a73e8;font-weight:600}
@@ -630,12 +630,14 @@
 @media (max-width:960px){.hag2 .hag2-lay{flex-direction:column}.hag2 .hag2-nav{position:static;flex-basis:auto;width:100%}}
 
 /* ---- Status tab ---- */
-.hag2 .hag2-score{padding:0}
+/* At least as high as the menu next to it (366px), so both end on one line, also without the line about settings closed
+   by others or with one-line ring labels. */
+.hag2 .hag2-score{padding:0;display:flex;flex-direction:column;box-sizing:border-box;min-height:366px}
 /* Same side edges as the hero below (36px): first and last ring at the edges, the rest evenly between. */
 .hag2 .hag2-rings{display:flex;justify-content:space-between;flex-wrap:wrap;padding:18px 36px;gap:6px}
-.hag2 .hag2-ring-link{display:flex;flex-direction:column;align-items:center;gap:6px;width:120px;text-align:center;font-size:12.5px;color:#1d2327;text-decoration:none}
+.hag2 .hag2-ring-link{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1 1 104px;max-width:120px;text-align:center;font-size:12.5px;color:#1d2327;text-decoration:none}
 .hag2 .hag2-ring-link:hover span{text-decoration:underline}
-.hag2 .hag2-hero{display:flex;align-items:center;gap:40px;padding:36px 36px 35px;border-top:1px solid #dcdcde}
+.hag2 .hag2-hero{display:flex;align-items:center;gap:40px;padding:20px 36px;border-top:1px solid #dcdcde;flex:1}
 .hag2 .hag2-hero h2{font-size:21px;margin:0 0 6px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .hag2 .hag2-rank{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;border-radius:14px;padding:3px 12px}
 .hag2 .hag2-hero p{margin:0 0 10px;color:#50575e;font-size:13.5px;max-width:560px}
@@ -661,8 +663,9 @@
 .hag2 .hag2-tx small{display:block;color:#6c757d;font-size:12.5px}
 .hag2 .hag2-who{margin-left:8px;font-size:12px;background:#e9ecef;color:#495057;border-radius:10px;padding:1px 8px;font-weight:600}
 .hag2 .hag2-chip{font-size:11.5px;color:#495057;border:1px solid #dee2e6;border-radius:10px;padding:1px 8px;white-space:nowrap}
-.hag2 .hag2-warn{width:20px;height:20px;border-radius:50%;background:#fff4e0;color:#c33300;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:help}
+.hag2 .hag2-warn{width:20px;height:20px;border-radius:50%;background:#ffc107;color:#000;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:help}
 .hag2 .hag2-warn-0{background:none;cursor:default}
+.hag2 .hag2-snack>svg{flex:none}
 .hag2 .hag2-toggle-form{margin:0}
 .hag2 .hag2-tg{display:inline-block;width:36px;height:20px;border-radius:10px;background:#8c8f94;position:relative;border:0;padding:0;cursor:pointer;vertical-align:middle;transition:background-color .25s ease}
 .hag2 .hag2-tg i{position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .25s ease}
@@ -862,11 +865,16 @@
 .hag2 .hag2-sec .hag2-cron{margin:0 18px 14px}.hag2 .hag2-cron .button{margin-left:auto}
 
 /* ---- Game layer (1.0) ---- */
-.hag2 .hag2-share{margin-left:auto}
-.hag2 .hag2-share[disabled]{cursor:help}
-/* Own tooltip instead of title: the browser shows a title only after a delay of a second or more. Above the button, so it does not cover the X / LinkedIn links. */
-.hag2 .hag2-share[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);right:0;z-index:10;padding:4px 8px;border-radius:3px;background:#1d2327;color:#fff;font-size:12px;line-height:1.4;font-weight:400;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .1s}
-.hag2 .hag2-share[data-tip]:hover::after,.hag2 .hag2-share[data-tip]:focus-visible::after{opacity:1}
+/* Own tooltip instead of title: the browser shows a title only after a delay of a second or more. */
+.hag2 .hag2-warn[data-tip]{position:relative}
+.hag2 .hag2-warn[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);right:0;z-index:10;padding:4px 8px;border-radius:3px;background:#1d2327;color:#fff;font-size:12px;line-height:1.4;font-weight:400;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .1s}
+/* The hint of the first row may stand above its list: not cut there, the last row keeps the round corners. */
+.hag2.hag-tab-status .hag2-sec{overflow:visible}
+.hag2.hag-tab-status .hag2-sec>.hag2-row:last-child{border-radius:0 0 8px 8px}
+/* The text may take several lines. */
+.hag2 .hag2-warn[data-tip]::after{white-space:normal;width:max-content;max-width:320px;text-align:left}
+/* Shows after 0.2 s, so a pointer passing by does not make it flash. */
+.hag2 .hag2-warn[data-tip]:hover::after,.hag2 .hag2-warn[data-tip]:focus-visible::after{opacity:1;transition-delay:.2s}
 .hag2 .hag2-toast{position:fixed;right:24px;bottom:24px;z-index:9999;background:#1d2327;color:#fff;border-radius:8px;padding:12px 18px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.2);animation:hag2-toast 6s forwards}
 @keyframes hag2-toast{0%{opacity:0;transform:translateY(10px)}8%,85%{opacity:1;transform:none}100%{opacity:0;visibility:hidden}}
 .hag2 .hag2-ach-h{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}.hag2 .hag2-ach-h h3{margin:0}.hag2 .hag2-ach-h span{color:#6c757d}
@@ -877,8 +885,8 @@
 .hag2 .hag2-ach span{font-size:11.5px;color:#6c757d}.hag2 .hag2-ach.on span{color:#1967d2;font-weight:600}
 .hag2 .hag2-ach:not(.on) b{color:#8c8f94}
 @media (max-width:960px){.hag2 .hag2-achs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.hag2 .hag2-hero-text{position:relative;flex:1}.hag2 .hag2-hero-text .hag2-share{position:absolute;top:0;right:0}.hag2 .hag2-hero-text h2{padding-right:180px}
-.hag2 .hag2-inline{display:inline;margin-left:8px}.hag2 .hag2-share-links{position:absolute;top:40px;right:0;font-size:12px}.hag2 .hag2-share-links a{margin-left:8px}
+.hag2 .hag2-hero-text{flex:1}
+.hag2 .hag2-inline{display:inline;margin-left:8px}
 .hag2 .hag2-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
 .hag2 .hag2-panel{background:#fff;border:1px solid #dcdcde;border-top:3px solid;border-radius:8px;display:flex;flex-direction:column}
 .hag2 .hag2-panel header{display:flex;align-items:center;gap:10px;padding:12px 16px 4px}

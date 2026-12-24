@@ -87,7 +87,7 @@ msgstr "«Любители взламывают системы, професси
 
 #: includes/class-achievements.php:138
 msgid "\"There are two kinds of companies: those that have been hacked, and those that do not know it yet.\" – John Chambers"
-msgstr "«Есть два типа компаний: те, которые взломали, и те, которые об этом ещё не знают» – Джон Чемберс"
+msgstr "«Есть два типа компаний: те, которых взломали, и те, которые об этом ещё не знают» – Джон Чемберс"
 
 #: includes/class-achievements.php:139
 msgid "\"There is no patch for human stupidity.\" – Kevin Mitnick"
@@ -1540,23 +1540,6 @@ msgstr "Классический"
 #: includes/class-status-tab.php:181 includes/class-status-tab.php:264
 msgid "Site security"
 msgstr "Защищённость сайта"
-
-#: includes/class-status-tab.php:276
-msgid "Nothing to boast about yet?"
-msgstr "А чем хвастаться будем?"
-
-#: includes/class-status-tab.php:276
-msgid "A picture with the score and the rank, without the site address"
-msgstr "Картинка с оценкой и рангом, без адреса сайта"
-
-#: includes/class-status-tab.php:277
-msgid "Share the result"
-msgstr "Поделиться результатом"
-
-#. translators: 1: score, 2: rank name.
-#: includes/class-status-tab.php:281
-msgid "My WordPress site security score: %1$d/100, %2$s. Checked with HelloAdmin Guard."
-msgstr "Оценка защищённости моего сайта на WordPress: %1$d/100, %2$s. Проверено HelloAdmin Guard."
 
 #: includes/class-status-tab.php:289
 msgid "Important settings weigh more. \"Skipped by you\" and \"done by hand\" do not count in the score."

@@ -263,25 +263,6 @@ class Status_Tab {
 			Icons::svg( $rank[1], 18, self::COLORS[ $band ][0] ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 			esc_html( $rank[0] )
 		);
-		printf(
-			'<button type="button" class="button hag2-share"%1$s data-score="%2$d" data-rank="%3$s" data-color="%4$s" data-tip="%5$s" aria-description="%5$s">%6$s</button>',
-			$total < 50 ? ' disabled' : '',
-			(int) $total,
-			esc_attr( $rank[0] ),
-			esc_attr( self::COLORS[ $band ][0] ),
-			esc_attr( $total < 50 ? __( 'Nothing to boast about yet?', 'helloadmin-guard' ) : __( 'A picture with the score and the rank, without the site address', 'helloadmin-guard' ) ),
-			esc_html__( 'Share the result', 'helloadmin-guard' )
-		);
-		if ( $total >= 50 ) {
-			/* translators: 1: score, 2: rank name. */
-			$text = sprintf( __( 'My WordPress site security score: %1$d/100, %2$s. Checked with HelloAdmin Guard.', 'helloadmin-guard' ), $total, $rank[0] );
-			$page = 'https://wordpress.org/plugins/helloadmin-guard/';
-			printf(
-				'<span class="hag2-share-links"><a href="%1$s" target="_blank" rel="noopener">X</a> <a href="%2$s" target="_blank" rel="noopener">LinkedIn</a></span>',
-				esc_url( 'https://x.com/intent/post?text=' . rawurlencode( $text ) . '&url=' . rawurlencode( $page ) ),
-				esc_url( 'https://www.linkedin.com/sharing/share-offsite/?url=' . rawurlencode( $page ) )
-			);
-		}
 		echo '<p>' . esc_html__( 'Important settings weigh more. "Skipped by you" and "done by hand" do not count in the score.', 'helloadmin-guard' ) . '</p>';
 		// Gaps closed by the server or other plugins count too: without this line a score above zero with every switch
 		// off looks like a mistake.
@@ -393,7 +374,7 @@ class Status_Tab {
 		);
 		printf( '<span class="hag2-chip">%s</span>', esc_html( $groups[ Score::group_of( $id ) ][0] ) );
 		if ( $risky ) {
-			printf( '<span class="hag2-warn" title="%s">!</span>', esc_attr( self::first_sentence( $feature->may_break() ) ) );
+			printf( '<span class="hag2-warn" role="img" tabindex="0" data-tip="%1$s" aria-label="%1$s">!</span>', esc_attr( self::first_sentence( $feature->may_break() ) ) );
 		} else {
 			echo '<span class="hag2-warn hag2-warn-0"></span>';
 		}
@@ -439,7 +420,7 @@ class Status_Tab {
 			$risky ? ' hag2-snack-keep' : '',
 			$on ? '✓' : '○',
 			esc_html( $on ? __( 'Turned on.', 'helloadmin-guard' ) : __( 'Turned off.', 'helloadmin-guard' ) ),
-			'' !== $text ? '<span class="hag2-warn">!</span><span>' . esc_html( $text ) . '</span>' : '',
+			'' !== $text ? Icons::svg( 'exclamation-triangle-fill', 18, '#ffc107' ) . '<span>' . esc_html( $text ) . '</span>' : '', // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG and escaped text.
 			esc_url( admin_url( 'admin-post.php' ) ),
 			esc_attr( self::ACTION ),
 			esc_attr( $id ),

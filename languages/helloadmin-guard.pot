@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-24 14:48+0000\n"
+"POT-Creation-Date: 2026-12-24 15:58+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -68,7 +68,7 @@ msgstr ""
 msgid "All tips done except \"not for me\""
 msgstr ""
 
-#: includes/class-achievements.php:49 includes/class-status-tab.php:548
+#: includes/class-achievements.php:49 includes/class-status-tab.php:529
 msgid "Citadel"
 msgstr ""
 
@@ -223,7 +223,7 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: includes/class-admin-page.php:631 includes/class-status-tab.php:330
+#: includes/class-admin-page.php:631 includes/class-status-tab.php:311
 msgid "Not protected"
 msgstr ""
 
@@ -326,7 +326,7 @@ msgstr ""
 msgid "low risk"
 msgstr ""
 
-#: includes/class-admin-page.php:1231 includes/class-status-tab.php:333
+#: includes/class-admin-page.php:1231 includes/class-status-tab.php:314
 msgid "Closed by this plugin"
 msgstr ""
 
@@ -808,7 +808,7 @@ msgstr ""
 msgid "Even stronger: new secret keys in wp-config.php. Old login cookies stop working, even if the attacker read wp-config.php."
 msgstr ""
 
-#: includes/class-emergency.php:313 includes/class-status-tab.php:477
+#: includes/class-emergency.php:313 includes/class-status-tab.php:458
 msgid "How to →"
 msgstr ""
 
@@ -1428,19 +1428,19 @@ msgid "So foreign code does not appear or run"
 msgstr ""
 
 #: includes/class-score.php:110
-msgid "Hide WordPress traces"
-msgstr ""
-
-#: includes/class-score.php:110
-msgid "The less is visible from outside, the fewer targeted attacks"
-msgstr ""
-
-#: includes/class-score.php:111
 msgid "HTTPS and browser"
 msgstr ""
 
-#: includes/class-score.php:111
+#: includes/class-score.php:110
 msgid "Secure connection and browser rules"
+msgstr ""
+
+#: includes/class-score.php:111
+msgid "Hide WordPress traces"
+msgstr ""
+
+#: includes/class-score.php:111
+msgid "The less is visible from outside, the fewer targeted attacks"
 msgstr ""
 
 #: includes/class-score.php:112
@@ -1535,232 +1535,215 @@ msgstr ""
 msgid "Site security"
 msgstr ""
 
-#: includes/class-status-tab.php:272
-msgid "Nothing to boast about yet?"
-msgstr ""
-
-#: includes/class-status-tab.php:272
-msgid "A picture with the score and the rank, without the site address"
-msgstr ""
-
-#: includes/class-status-tab.php:273
-msgid "Share the result"
-msgstr ""
-
-#. translators: 1: score, 2: rank name.
-#: includes/class-status-tab.php:277
-msgid "My WordPress site security score: %1$d/100, %2$s. Checked with HelloAdmin Guard."
-msgstr ""
-
-#: includes/class-status-tab.php:285
+#: includes/class-status-tab.php:266
 msgid "Important settings weigh more. \"Skipped by you\" and \"done by hand\" do not count in the score."
 msgstr ""
 
 #. translators: %d: number of settings closed by the server or other plugins.
-#: includes/class-status-tab.php:294
+#: includes/class-status-tab.php:275
 #, php-format
 msgid "%d setting is already closed by the server or other plugins: this one does count in the score."
 msgid_plural "%d settings are already closed by the server or other plugins: these do count in the score."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-status-tab.php:298
+#: includes/class-status-tab.php:279
 msgid "100 – all basic attack vectors are closed. But do not relax."
 msgstr ""
 
-#: includes/class-status-tab.php:331
+#: includes/class-status-tab.php:312
 msgid "Done by hand"
 msgstr ""
 
-#: includes/class-status-tab.php:332
+#: includes/class-status-tab.php:313
 msgid "Skipped or closed by another"
 msgstr ""
 
-#: includes/class-status-tab.php:374
+#: includes/class-status-tab.php:355
 msgid "Closed by another"
 msgstr ""
 
-#: includes/class-status-tab.php:376
+#: includes/class-status-tab.php:357
 msgid "Skipped by you"
 msgstr ""
 
-#: includes/class-status-tab.php:378
+#: includes/class-status-tab.php:359
 msgid "Alert off"
 msgstr ""
 
-#: includes/class-status-tab.php:380
+#: includes/class-status-tab.php:361
 msgid "On, but the gap is still open"
 msgstr ""
 
-#: includes/class-status-tab.php:414
+#: includes/class-status-tab.php:395
 msgid "Settings and details"
 msgstr ""
 
-#: includes/class-status-tab.php:441
+#: includes/class-status-tab.php:422
 msgid "Turned on."
 msgstr ""
 
-#: includes/class-status-tab.php:441
+#: includes/class-status-tab.php:422
 msgid "Turned off."
 msgstr ""
 
-#: includes/class-status-tab.php:448 includes/class-tips.php:513
+#: includes/class-status-tab.php:429 includes/class-tips.php:513
 msgid "Undo"
 msgstr ""
 
-#: includes/class-status-tab.php:449
+#: includes/class-status-tab.php:430
 msgid "Close"
 msgstr ""
 
-#: includes/class-status-tab.php:461
+#: includes/class-status-tab.php:442
 msgid "Two-factor login for every admin"
 msgstr ""
 
-#: includes/class-status-tab.php:461
+#: includes/class-status-tab.php:442
 msgid "This plugin does not do it, it is a separate step"
 msgstr ""
 
-#: includes/class-status-tab.php:462 includes/class-tips.php:649
+#: includes/class-status-tab.php:443 includes/class-tips.php:649
 msgid "A PHP version that still gets security fixes"
 msgstr ""
 
-#: includes/class-status-tab.php:462
+#: includes/class-status-tab.php:443
 msgid "Changed in the hosting panel"
 msgstr ""
 
-#: includes/class-status-tab.php:489
+#: includes/class-status-tab.php:470
 msgid "Password guessing stops after a few failures"
 msgstr ""
 
-#: includes/class-status-tab.php:490
+#: includes/class-status-tab.php:471
 msgid "The user name admin no longer works for login"
 msgstr ""
 
-#: includes/class-status-tab.php:491
+#: includes/class-status-tab.php:472
 msgid "Bots do not find /wp-login.php"
 msgstr ""
 
-#: includes/class-status-tab.php:492
+#: includes/class-status-tab.php:473
 msgid "Names are not shown via /?author=1 and REST"
 msgstr ""
 
-#: includes/class-status-tab.php:493
+#: includes/class-status-tab.php:474
 msgid "An e-mail when a new admin appears"
 msgstr ""
 
-#: includes/class-status-tab.php:494
+#: includes/class-status-tab.php:475
 msgid "Old login for apps, a favourite target of guessing"
 msgstr ""
 
-#: includes/class-status-tab.php:495
+#: includes/class-status-tab.php:476
 msgid "Second passwords people often forget"
 msgstr ""
 
-#: includes/class-status-tab.php:496
+#: includes/class-status-tab.php:477
 msgid "Strangers do not see the list of all site routes"
 msgstr ""
 
-#: includes/class-status-tab.php:497
+#: includes/class-status-tab.php:478
 msgid "Guests get only what the site needs"
 msgstr ""
 
-#: includes/class-status-tab.php:498
+#: includes/class-status-tab.php:479
 msgid "Passwords and source code cannot be downloaded"
 msgstr ""
 
-#: includes/class-status-tab.php:499
+#: includes/class-status-tab.php:480
 msgid "Archives and .sql are not served by link"
 msgstr ""
 
-#: includes/class-status-tab.php:500
+#: includes/class-status-tab.php:481
 msgid "Folders /old/, /backup/, /test/ are closed"
 msgstr ""
 
-#: includes/class-status-tab.php:501
+#: includes/class-status-tab.php:482
 msgid "debug.log and phpinfo are not visible"
 msgstr ""
 
-#: includes/class-status-tab.php:502
+#: includes/class-status-tab.php:483
 msgid "No file list instead of a page"
 msgstr ""
 
-#: includes/class-status-tab.php:503
+#: includes/class-status-tab.php:484
 msgid "composer.json, package.json and the like"
 msgstr ""
 
-#: includes/class-status-tab.php:504
+#: includes/class-status-tab.php:485
 msgid "wp-includes and service files"
 msgstr ""
 
-#: includes/class-status-tab.php:505
+#: includes/class-status-tab.php:486
 msgid "A hacked admin cannot add code from the admin area"
 msgstr ""
 
-#: includes/class-status-tab.php:506
+#: includes/class-status-tab.php:487
 msgid "An uploaded virus will not run"
 msgstr ""
 
-#: includes/class-status-tab.php:507
+#: includes/class-status-tab.php:488
 msgid "Old code cannot be called directly"
 msgstr ""
 
-#: includes/class-status-tab.php:508
+#: includes/class-status-tab.php:489
 msgid "Compared with the originals on WordPress.org"
 msgstr ""
 
-#: includes/class-status-tab.php:509
+#: includes/class-status-tab.php:490
 msgid "Quiet changes do not go unnoticed"
 msgstr ""
 
-#: includes/class-status-tab.php:510
+#: includes/class-status-tab.php:491
 msgid "Plugins nobody fixes any more"
 msgstr ""
 
-#: includes/class-status-tab.php:511
+#: includes/class-status-tab.php:492
 msgid "777 and a readable wp-config.php"
 msgstr ""
 
-#: includes/class-status-tab.php:512
+#: includes/class-status-tab.php:493
 msgid "The version is not in the page code"
 msgstr ""
 
-#: includes/class-status-tab.php:513
+#: includes/class-status-tab.php:494
 msgid "readme.html, license.txt and the like"
 msgstr ""
 
-#: includes/class-status-tab.php:514
+#: includes/class-status-tab.php:495
 msgid "Every page only over the secure address"
 msgstr ""
 
-#: includes/class-status-tab.php:515
+#: includes/class-status-tab.php:496
 msgid "The browser itself will not use http://"
 msgstr ""
 
-#: includes/class-status-tab.php:516
+#: includes/class-status-tab.php:497
 msgid "No embedding in other sites, and more"
 msgstr ""
 
-#: includes/class-status-tab.php:517
+#: includes/class-status-tab.php:498
 msgid "An e-mail before the certificate expires"
 msgstr ""
 
-#: includes/class-status-tab.php:518
+#: includes/class-status-tab.php:499
 msgid "Old debugging requests"
 msgstr ""
 
-#: includes/class-status-tab.php:519
+#: includes/class-status-tab.php:500
 msgid "Server list on the Monitoring tab"
 msgstr ""
 
-#: includes/class-status-tab.php:543
+#: includes/class-status-tab.php:524
 msgid "Open door"
 msgstr ""
 
-#: includes/class-status-tab.php:546
+#: includes/class-status-tab.php:527
 msgid "Under lock"
 msgstr ""
 
-#: includes/class-status-tab.php:548
+#: includes/class-status-tab.php:529
 msgid "Fortress"
 msgstr ""
 

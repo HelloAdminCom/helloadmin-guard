@@ -18,7 +18,7 @@ A new admin area. The settings and what they do stay the same.
 - Something broke?: pause for 1 hour, 24 hours or until resumed; a timed pause ends by itself and e-mails the admin.
 - If hacked: five steps as a checklist with saved ticks, the log-out-everyone button inside its step, the live list of administrators and must-use plugins, links to the file check and outgoing requests.
 - Transfer settings: the import preview shows the score before and after the file.
-- Achievements (first shield, fire drill, clean files, invisible, no step back, own hands, citadel) with a gallery on About; quotes at a score of 90 and more; a "Share" picture of the score (no site address, from a score of 50).
+- Achievements (first shield, fire drill, clean files, invisible, no step back, own hands, citadel) with a gallery on About; quotes at a score of 90 and more.
 - About tab: free forever, the principles of the plugin, where to get help.
 - Bootstrap Icons (MIT) inside the plugin, no outside requests.
 
