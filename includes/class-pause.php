@@ -421,7 +421,7 @@ class Pause {
 		} elseif ( 'resume' === $do ) {
 			$result = self::resume();
 			if ( is_wp_error( $result ) ) {
-				set_transient( $key, array( 'warning', __( 'Protection is on again, but the server rules could not be written into .htaccess. Save the Advanced tab to try again.', 'helloadmin-guard' ) ), 5 * MINUTE_IN_SECONDS );
+				set_transient( $key, array( 'warning', __( 'Protection is on again, but the server rules could not be written into .htaccess. Save the Info tab to try again.', 'helloadmin-guard' ) ), 5 * MINUTE_IN_SECONDS );
 			} else {
 				set_transient( $key, array( 'success', __( 'Protection is on again: every setting that was on works again.', 'helloadmin-guard' ) ), 5 * MINUTE_IN_SECONDS );
 			}

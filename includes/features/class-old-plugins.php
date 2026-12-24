@@ -386,7 +386,7 @@ class Old_Plugins extends Feature {
 		$when = \HelloAdmin\Guard\Mail::time();
 		if ( $first ) {
 			/* translators: 1: site name and address, 2: tab and setting name, 3: date and time. */
-			$lines = array( sprintf( __( 'On the site %1$s, the setting "**%2$s**" in the HelloAdmin Guard plugin was turned on (%3$s).', 'helloadmin-guard' ), $site, __( 'General', 'helloadmin-guard' ) . ' → ' . $this->title(), $when ), '' );
+			$lines = array( sprintf( __( 'On the site %1$s, the setting "**%2$s**" in the HelloAdmin Guard plugin was turned on (%3$s).', 'helloadmin-guard' ), $site, __( 'Info', 'helloadmin-guard' ) . ' → ' . $this->title(), $when ), '' );
 		} else {
 			/* translators: 1: site name and address, 2: date and time. */
 			$lines = array( sprintf( __( 'On the site %1$s, WordPress checked for plugin updates (%2$s).', 'helloadmin-guard' ), $site, $when ), '' );

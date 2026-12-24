@@ -205,7 +205,7 @@ class No_Php_In_Uploads extends Htaccess_Feature {
 	 * @return int
 	 */
 	public function priority() {
-		return 30;
+		return 22;
 	}
 
 	/**

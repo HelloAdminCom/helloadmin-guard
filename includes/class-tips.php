@@ -584,7 +584,7 @@ class Tips {
 						'title' => __( 'Keep plugins and themes updated, delete the ones you do not use', 'helloadmin-guard' ),
 						'text'  => array(
 							__( 'Most break-ins go through a known hole in an old plugin or theme. Turn on auto-updates for plugins you trust (the Auto-updates column on the Plugins screen); minor WordPress releases update themselves by default.', 'helloadmin-guard' ),
-							__( 'Delete plugins and themes you have switched off: their files stay on the server and can still be opened directly. Until you delete them, the <strong>Block PHP files of inactive plugins</strong> setting on the Advanced tab keeps them shut.', 'helloadmin-guard' ),
+							__( 'Delete plugins and themes you have switched off: their files stay on the server and can still be opened directly. Until you delete them, the <strong>Block PHP files of inactive plugins</strong> setting on the Info tab keeps them shut.', 'helloadmin-guard' ),
 							__( 'Never install "nulled" copies of paid plugins from unofficial sites. Many of them come with a backdoor already inside.', 'helloadmin-guard' ),
 						),
 						'limit' => __( 'a site that is already hacked: an update replaces the plugin files, but not the backdoors an attacker left elsewhere.', 'helloadmin-guard' ),
@@ -607,7 +607,7 @@ class Tips {
 						'title' => __( 'Keep registration closed unless you need it', 'helloadmin-guard' ),
 						'text'  => array(
 							__( 'In Settings → General, leave "Anyone can register" off unless the site needs accounts, and keep "New User Default Role" at Subscriber or Customer. A role with more rights there gives it to everyone who signs up.', 'helloadmin-guard' ),
-							__( 'The <strong>E-mail me about new administrators</strong> setting on the General tab also e-mails you when registration opens with a risky role.', 'helloadmin-guard' ),
+							__( 'The <strong>E-mail me about new administrators</strong> setting on the Info tab also e-mails you when registration opens with a risky role.', 'helloadmin-guard' ),
 						),
 					),
 				),

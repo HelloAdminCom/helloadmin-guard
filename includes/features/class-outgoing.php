@@ -622,7 +622,7 @@ class Outgoing extends Feature {
 	}
 
 	/**
-	 * When the list started and who started it: "On 15.12.2026 at 20:16 admin switched on General → <card>."
+	 * When the list started and who started it: "On 15.12.2026 at 20:16 admin switched on Info → <card>."
 	 *
 	 * @param array<string, mixed> $stored Stored option.
 	 * @return string Empty for lists from before 0.11 (no user stored).
@@ -643,7 +643,7 @@ class Outgoing extends Feature {
 			return sprintf( esc_html__( '%1$s %2$s cleared the list.', 'helloadmin-guard' ), $when, $who );
 		}
 		/* translators: 1: date and time, 2: who ("user admin"), 3: setting name in quotes, 4: tab name in quotes. */
-		return sprintf( esc_html__( '%1$s %2$s turned on the setting %3$s on the %4$s tab.', 'helloadmin-guard' ), $when, $who, '<strong>' . esc_html( self::quoted( ( new self() )->title() ) ) . '</strong>', '<strong>' . esc_html( self::quoted( __( 'General', 'helloadmin-guard' ) ) ) . '</strong>' );
+		return sprintf( esc_html__( '%1$s %2$s turned on the setting %3$s on the %4$s tab.', 'helloadmin-guard' ), $when, $who, '<strong>' . esc_html( self::quoted( ( new self() )->title() ) ) . '</strong>', '<strong>' . esc_html( self::quoted( __( 'Info', 'helloadmin-guard' ) ) ) . '</strong>' );
 	}
 
 	/**

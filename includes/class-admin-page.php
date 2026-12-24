@@ -1318,7 +1318,7 @@ class Admin_Page {
 	}
 
 	/**
-	 * Server type and .htaccess state above the Advanced tab settings.
+	 * Server type and .htaccess state above the settings on the Info tab.
 	 *
 	 * @return void
 	 */

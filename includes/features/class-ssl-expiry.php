@@ -655,7 +655,7 @@ class Ssl_Expiry extends Feature {
 		$problem = self::problem_text( $result );
 		if ( $first ) {
 			/* translators: 1: site name and address, 2: tab and setting name, 3: date and time. */
-			$lines = array( sprintf( __( 'On the site %1$s, the setting "**%2$s**" in the HelloAdmin Guard plugin was turned on (%3$s).', 'helloadmin-guard' ), $site, __( 'General', 'helloadmin-guard' ) . ' → ' . $this->title(), $when ), '' );
+			$lines = array( sprintf( __( 'On the site %1$s, the setting "**%2$s**" in the HelloAdmin Guard plugin was turned on (%3$s).', 'helloadmin-guard' ), $site, __( 'Info', 'helloadmin-guard' ) . ' → ' . $this->title(), $when ), '' );
 		} else {
 			/* translators: 1: site name and address, 2: date and time. */
 			$lines = array( sprintf( __( 'The SSL certificate of the site %1$s needs attention (%2$s).', 'helloadmin-guard' ), $site, $when ), '' );

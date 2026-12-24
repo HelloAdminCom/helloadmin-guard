@@ -666,6 +666,9 @@
 .hag2 .hag2-tg i{position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}
 .hag2 .hag2-tg-on{background:#0cce6b}
 .hag2 .hag2-tg-on i{left:19px}
+/* The server takes longer than a second: the switch pulses until the answer comes. */
+.hag2 .hag2-row[aria-busy] .hag2-tg{animation:hag-pulse 1s ease-in-out 1s infinite}
+@media (prefers-reduced-motion:reduce){.hag2 .hag2-row[aria-busy] .hag2-tg{animation:none;opacity:.6}}
 .hag2 .hag2-tg:focus{outline:2px solid #1a73e8;outline-offset:2px}
 .hag2 .hag2-more{display:inline-flex;width:16px}
 .hag2 .hag2-how{white-space:nowrap}

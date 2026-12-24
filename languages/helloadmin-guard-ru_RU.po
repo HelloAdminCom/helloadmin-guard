@@ -873,15 +873,6 @@ msgstr "**Если нет:** это сделал кто-то с учётной �
 msgid "HelloAdmin Guard was deactivated"
 msgstr "HelloAdmin Guard деактивирован"
 
-#: includes/class-feature.php:551
-msgid "Advanced"
-msgstr "Дополнительно"
-
-#. translators: 1: site name and address, 2: tab and setting name, 3: date and time.
-#: includes/class-feature.php:551 includes/features/class-checksums.php:1130 includes/features/class-file-permissions.php:508 includes/features/class-old-plugins.php:389 includes/features/class-outgoing.php:646 includes/features/class-ssl-expiry.php:658
-msgid "General"
-msgstr "Общие"
-
 #. translators: %s: tab and title of the setting, for example "General → E-mail me about new administrators".
 #: includes/class-feature.php:553
 #, php-format
@@ -1321,8 +1312,8 @@ msgid "The plugin is paused. The settings are kept: press Resume to turn them on
 msgstr "Плагин на паузе. Настройки сохранены: чтобы снова их включить, нажмите «Включить защиту снова»."
 
 #: includes/class-pause.php:424
-msgid "Protection is on again, but the server rules could not be written into .htaccess. Save the Advanced tab to try again."
-msgstr "Защита снова включена, но серверные правила не удалось записать в .htaccess. Сохраните вкладку «Дополнительно», чтобы попробовать ещё раз."
+msgid "Protection is on again, but the server rules could not be written into .htaccess. Save the Info tab to try again."
+msgstr "Защита снова включена, но серверные правила не удалось записать в .htaccess. Сохраните вкладку «Инфо», чтобы попробовать ещё раз."
 
 #: includes/class-pause.php:426
 msgid "Protection is on again: every setting that was on works again."
@@ -1498,8 +1489,8 @@ msgid "Nothing was changed: WordPress is installing updates right now. Try again
 msgstr "Ничего не изменено: WordPress сейчас устанавливает обновления. Попробуйте ещё раз через минуту."
 
 #: includes/class-settings-apply.php:246
-msgid "Settings saved. The plugin is paused, so they start working after Resume (bottom of the Advanced tab)."
-msgstr "Настройки сохранены. Плагин на паузе, поэтому они заработают после снятия паузы (внизу вкладки «Дополнительно»)."
+msgid "Settings saved. The plugin is paused, so they start working after Resume (the \"Something broke?\" tab)."
+msgstr "Настройки сохранены. Плагин на паузе, поэтому они заработают после снятия паузы (вкладка «Что-то сломалось?»)."
 
 #: includes/class-site-health.php:67
 msgid "Open HelloAdmin Guard"
@@ -2036,8 +2027,8 @@ msgid "Most break-ins go through a known hole in an old plugin or theme. Turn on
 msgstr "Большинство взломов идёт через известную дыру в старом плагине или теме. Включите автообновления для плагинов, которым доверяете (столбец «Автообновления» на странице «Плагины»); мелкие релизы WordPress и так обновляются сами."
 
 #: includes/class-tips.php:587
-msgid "Delete plugins and themes you have switched off: their files stay on the server and can still be opened directly. Until you delete them, the <strong>Block PHP files of inactive plugins</strong> setting on the Advanced tab keeps them shut."
-msgstr "Удаляйте выключенные плагины и темы: их файлы остаются на сервере, и их по-прежнему можно открыть напрямую. Пока вы их не удалили, настройка <strong>Закрыть PHP-файлы неактивных плагинов</strong> на вкладке «Дополнительно» держит их закрытыми."
+msgid "Delete plugins and themes you have switched off: their files stay on the server and can still be opened directly. Until you delete them, the <strong>Block PHP files of inactive plugins</strong> setting on the Info tab keeps them shut."
+msgstr "Удаляйте выключенные плагины и темы: их файлы остаются на сервере, и их по-прежнему можно открыть напрямую. Пока вы их не удалили, настройка <strong>Закрыть PHP-файлы неактивных плагинов</strong> на вкладке «Инфо» держит их закрытыми."
 
 #: includes/class-tips.php:588
 msgid "Never install \"nulled\" copies of paid plugins from unofficial sites. Many of them come with a backdoor already inside."
@@ -2080,8 +2071,8 @@ msgid "In Settings → General, leave \"Anyone can register\" off unless the sit
 msgstr "В «Настройки → Общие» не включайте «Любой может зарегистрироваться», если сайту не нужны учётные записи, а «Роль нового пользователя по умолчанию» оставляйте «Подписчик» или «Клиент». Роль с большими правами там получит каждый, кто зарегистрируется."
 
 #: includes/class-tips.php:610
-msgid "The <strong>E-mail me about new administrators</strong> setting on the General tab also e-mails you when registration opens with a risky role."
-msgstr "Настройка <strong>Сообщать на почту о новых администраторах</strong> на вкладке «Общие» также присылает письмо, когда регистрацию открывают с рискованной ролью."
+msgid "The <strong>E-mail me about new administrators</strong> setting on the Info tab also e-mails you when registration opens with a risky role."
+msgstr "Настройка <strong>Сообщать на почту о новых администраторах</strong> на вкладке «Инфо» также присылает письмо, когда регистрацию открывают с рискованной ролью."
 
 #: includes/class-tips.php:616
 msgid "Hosting and DNS"
@@ -2344,8 +2335,8 @@ msgid "Settings imported."
 msgstr "Настройки импортированы."
 
 #: includes/class-transfer.php:402
-msgid "The file has \"Change the default login address\" on, but the login address field was empty, so it stays off. Turn it on on the General tab with an address for this site."
-msgstr "В файле включена настройка «Изменить стандартный адрес входа в админку», но поле адреса входа было пустым, поэтому настройка остаётся выключенной. Включите её на вкладке «Общие» с адресом для этого сайта."
+msgid "The file has \"Change the default login address\" on, but the login address field was empty, so it stays off. Turn it on on the Info tab with an address for this site."
+msgstr "В файле включена настройка «Изменить стандартный адрес входа в админку», но поле адреса входа было пустым, поэтому настройка остаётся выключенной. Включите её на вкладке «Инфо» с адресом для этого сайта."
 
 #. translators: %s: login page URL.
 #: includes/class-transfer.php:405
@@ -2832,8 +2823,8 @@ msgid "Account created: %s"
 msgstr "Учётная запись создана: %s"
 
 #: includes/features/class-admin-alert.php:931
-msgid "Its public name or author page address is the login, so the login shows under its posts and comments. \"**General → Hide user names**\" in the settings of the HelloAdmin Guard plugin can change that."
-msgstr "Его публичное имя или адрес страницы автора совпадает с логином, поэтому логин виден под его записями и комментариями. Это можно изменить в настройках плагина HelloAdmin Guard, карточка «**Общие → Скрыть имена пользователей**»."
+msgid "Its public name or author page address is the login, so the login shows under its posts and comments. \"**Info → Hide user names**\" in the settings of the HelloAdmin Guard plugin can change that."
+msgstr "Его публичное имя или адрес страницы автора совпадает с логином, поэтому логин виден под его записями и комментариями. Это можно изменить в настройках плагина HelloAdmin Guard, карточка «**Инфо → Скрыть имена пользователей**»."
 
 #: includes/features/class-admin-alert.php:934
 msgid "If you or your team added this account, nothing to do."

@@ -107,8 +107,8 @@ class Score {
 			'api'   => array( __( 'API and remote access', 'helloadmin-guard' ), __( 'Doors for apps and bots', 'helloadmin-guard' ) ),
 			'leaks' => array( __( 'File leaks', 'helloadmin-guard' ), __( 'What can be downloaded by a direct link', 'helloadmin-guard' ) ),
 			'code'  => array( __( 'Site code and files', 'helloadmin-guard' ), __( 'So foreign code does not appear or run', 'helloadmin-guard' ) ),
-			'mask'  => array( __( 'Hide WordPress traces', 'helloadmin-guard' ), __( 'The less is visible from outside, the fewer targeted attacks', 'helloadmin-guard' ) ),
 			'https' => array( __( 'HTTPS and browser', 'helloadmin-guard' ), __( 'Secure connection and browser rules', 'helloadmin-guard' ) ),
+			'mask'  => array( __( 'Hide WordPress traces', 'helloadmin-guard' ), __( 'The less is visible from outside, the fewer targeted attacks', 'helloadmin-guard' ) ),
 			'watch' => array( __( 'Watching', 'helloadmin-guard' ), __( 'What the site does by itself', 'helloadmin-guard' ) ),
 		);
 	}

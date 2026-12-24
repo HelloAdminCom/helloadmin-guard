@@ -548,9 +548,8 @@ abstract class Feature {
 				$to[] = $address;
 			}
 		}
-		$tab = 'advanced' === $this->tab() ? __( 'Advanced', 'helloadmin-guard' ) : __( 'General', 'helloadmin-guard' );
-		/* translators: %s: tab and title of the setting, for example "General → E-mail me about new administrators". */
-		$footer = sprintf( __( 'This e-mail was sent by the HelloAdmin Guard plugin. To stop these e-mails, turn off "**%s**" in the settings of the HelloAdmin Guard plugin.', 'helloadmin-guard' ), $tab . ' → ' . $this->title() );
+		/* translators: %s: tab and title of the setting, for example "Info → E-mail me about new administrators". */
+		$footer = sprintf( __( 'This e-mail was sent by the HelloAdmin Guard plugin. To stop these e-mails, turn off "**%s**" in the settings of the HelloAdmin Guard plugin.', 'helloadmin-guard' ), __( 'Info', 'helloadmin-guard' ) . ' → ' . $this->title() );
 		return Mail::send( $to, $subject, $lines, $footer );
 	}
 

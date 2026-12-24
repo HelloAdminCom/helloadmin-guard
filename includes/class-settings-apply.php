@@ -209,9 +209,9 @@ class Settings_Apply {
 			return 'Server rules were not written: WP-CLI cannot tell which web server runs this site, and an existing .htaccess file does not prove it is Apache. Open the plugin settings page in the browser once (it remembers the server), or add --server=apache (Apache or LiteSpeed) or --server=nginx.' . $off;
 		}
 		if ( 'nginx' === $server ) {
-			return 'Server rules were not written: this site runs on Nginx, which ignores .htaccess. Copy the Nginx rules from the Advanced tab into the server config.' . $off;
+			return 'Server rules were not written: this site runs on Nginx, which ignores .htaccess. Copy the Nginx rules from the Info tab into the server config.' . $off;
 		}
-		return 'Server rules were not written: this web server does not read .htaccess. Add the rules from the Advanced tab to the server config.' . $off;
+		return 'Server rules were not written: this web server does not read .htaccess. Add the rules from the Info tab to the server config.' . $off;
 	}
 
 	/**
@@ -243,7 +243,7 @@ class Settings_Apply {
 			'not_checked'    => __( 'Server rules were saved, but the plugin could not open your home page to check them (some hosts block such requests). Open the site in a new tab to make sure it works.', 'helloadmin-guard' ),
 			'busy'           => __( 'Server rules were not saved: another request was writing the .htaccess file at the same time, so the file was not changed. The other settings were saved; save again to write the server rules.', 'helloadmin-guard' ),
 			'maintenance'    => __( 'Nothing was changed: WordPress is installing updates right now. Try again in a minute.', 'helloadmin-guard' ),
-			'paused'         => __( 'Settings saved. The plugin is paused, so they start working after Resume (bottom of the Advanced tab).', 'helloadmin-guard' ),
+			'paused'         => __( 'Settings saved. The plugin is paused, so they start working after Resume (the "Something broke?" tab).', 'helloadmin-guard' ),
 		);
 		return isset( $admin[ $code ] ) ? $admin[ $code ] : $code;
 	}

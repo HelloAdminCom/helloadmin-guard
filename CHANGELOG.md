@@ -8,7 +8,7 @@ A new admin area. The settings and what they do stay the same.
 
 ### Added
 - Vertical tabs: Status, Monitoring, Notifications, Info, Tips, then Transfer settings, Something broke?, If hacked and About. A pause button in the header of every tab. Old links to the General, Advanced, Outgoing requests and File check tabs open the new ones.
-- Security score from 0 to 100: the settings in seven groups (login and accounts, API and remote access, file leaks, site code and files, hide WordPress traces, HTTPS and browser, watching), weighted by risk. A gap closed by another plugin or the server counts as closed; a setting marked "skip" and an alert that is off are left out; a setting not checked yet counts as open. Red below 50, yellow below 90, green from 90.
+- Security score from 0 to 100: the settings in seven groups (login and accounts, API and remote access, file leaks, site code and files, HTTPS and browser, hide WordPress traces, watching), weighted by risk. A gap closed by another plugin or the server counts as closed; a setting marked "skip" and an alert that is off are left out; a setting not checked yet counts as open. Red below 50, yellow below 90, green from 90.
 - Menu icon: the plugin head with a dot in the colour of the score, an orange pause sign while paused.
 - Status tab: a ring per group, the score and a rank, a one-click switch per setting that works without a page reload, with an Undo strip, a "!" mark on the risky ones (login URL, REST API for logged-in users, security headers, HSTS) and a strip with what may break that stays until closed, the hand steps from the tips. Modern and Classic views per user (Classic: no rings, ranks or quotes).
 - Monitoring tab: every watching setting in one list or as tiles, with its state, its last check time, a 30-day history bar and a panel with all findings for the ones that need attention; a star keeps a panel open. Failed logins per day with a 7-day chart, deadlines for PHP support and waiting updates, a "Turn all on" line when fewer than half of the monitors run.
@@ -23,6 +23,8 @@ A new admin area. The settings and what they do stay the same.
 - Bootstrap Icons (MIT) inside the plugin, no outside requests.
 
 ### Changed
+- Score weights: running PHP outside the code folders now weighs 3 of 3 (was 2), the http to https redirect 2 (was 1); both stand higher in the lists.
+- E-mails, tips and messages name the Info tab instead of the old General and Advanced tabs.
 - Every e-mail of the plugin goes to the addresses of the Notifications tab (the administration e-mail by default).
 - Locks and "send once" marks (SSL check, file check, digest, report, administrator and site e-mail alerts) are taken with one database query each, so two requests at once can no longer both win.
 - Security headers: header names read without a PHP 8.1 notice.

@@ -137,7 +137,7 @@ class Https_Redirect extends Htaccess_Feature {
 	 * @return int
 	 */
 	public function priority() {
-		return 52;
+		return 42;
 	}
 
 	/**
