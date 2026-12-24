@@ -605,9 +605,10 @@
 .hag-import-on strong { color: #007017; }
 
 /* ---- 1.0 shell: header, vertical tabs, content (hag2) ---- */
-.hag2 .hag2-top{display:flex;align-items:center;gap:12px;margin:8px 0 16px}
-.hag2 .hag2-top .hag-heading{margin:0;display:flex;align-items:center;gap:8px}
-.hag2 .hag2-ver{font-size:13px;color:#646970;font-weight:400}
+/* No core h1 padding (9px top, 4px bottom): logo and name share the middle line of the buttons; the version stands on the baseline of the name. */
+.hag2 .hag2-top{display:flex;align-items:center;gap:12px;min-height:45px;margin:8px 0 16px}
+.hag2 .hag2-top .hag-heading{margin:0;padding:0;line-height:32px;display:flex;align-items:baseline;gap:8px}
+.hag2 .hag2-ver{font-size:13px;line-height:1;color:#646970;font-weight:400}
 .hag2 .hag2-pause{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid #ff4e42;color:#ff4e42;background:#fff;border-radius:4px;padding:6px 12px;font-weight:600;text-decoration:none}
 .hag2 .hag2-pause:hover,.hag2 .hag2-pause:focus{background:#fcf0f1;color:#b32d2e}
 .hag2 .hag2-lay{display:flex;gap:20px;align-items:flex-start}
@@ -648,7 +649,7 @@
 .hag2 .hag2-row{display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:11px 18px;border-bottom:1px solid #f0f0f1}
 .hag2 .hag2-row:last-child{border-bottom:0}
 .hag2 .hag2-row:nth-child(odd){background:#f8f9fa}
-.hag2 .hag2-row:target{box-shadow:inset 3px 0 0 #1a73e8}
+.hag2 .hag2-row:target{box-shadow:inset 3px 0 0 #8c8f94}
 .hag2 .hag2-shape{flex:none}
 .hag2 .hag2-tx{flex:1;min-width:220px}
 .hag2 .hag2-tx b{font-weight:600}
