@@ -45,6 +45,26 @@ function hagScrollToTop( element, done ) {
 	window.requestAnimationFrame( step );
 }
 
+/* One-time messages (a switch, saved, test e-mail, reminder) come from the page address. Once shown, they leave the
+   address, so a reload does not show them again. After the load event: the browser scrolls to the anchor first. */
+window.addEventListener( 'load', function () {
+	if ( ! window.URL || ! window.history.replaceState || ! document.querySelector( '.hag2' ) ) {
+		return;
+	}
+	window.setTimeout( function () {
+		var url = new URL( window.location.href );
+		[ 'done', 'on', 'settings-updated', 'saved', 'drill', 'reminded' ].forEach( function ( name ) {
+			url.searchParams.delete( name );
+		} );
+		if ( 0 === url.hash.indexOf( '#hag-row-' ) ) {
+			url.hash = '';
+		}
+		if ( url.href !== window.location.href ) {
+			window.history.replaceState( window.history.state, '', url.href );
+		}
+	}, 0 );
+} );
+
 /* HelloAdmin Guard settings page: remembers whether the welcome message is folded. */
 ( function () {
 	var box = document.querySelector( '.hag-welcome' );

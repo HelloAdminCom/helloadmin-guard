@@ -624,6 +624,8 @@
 .wrap.hag2{max-width:1600px}
 .hag2 .hag2-cont{flex:1;min-width:0}
 .hag2 .hag2-sub{margin-top:0}
+/* The note about server rules is as wide as the cards. */
+.hag2 .hag-intro{max-width:none}
 .hag2 .hag2-card{background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:16px 20px;margin-bottom:16px}
 @media (max-width:960px){.hag2 .hag2-lay{flex-direction:column}.hag2 .hag2-nav{position:static;flex-basis:auto;width:100%}}
 
@@ -649,7 +651,8 @@
 .hag2 .hag2-row{display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:11px 18px;border-bottom:1px solid #f0f0f1}
 .hag2 .hag2-row:last-child{border-bottom:0}
 .hag2 .hag2-row:nth-child(odd){background:#f8f9fa}
-.hag2 .hag2-row:target{box-shadow:inset 3px 0 0 #8c8f94}
+/* The mark lives as long as the strip of the switched row (:target would stay until the page is reloaded). */
+.hag2 .hag2-row:has(.hag2-snack){box-shadow:inset 3px 0 0 #8c8f94}
 .hag2 .hag2-shape{flex:none}
 .hag2 .hag2-tx{flex:1;min-width:220px}
 .hag2 .hag2-tx b{font-weight:600}
