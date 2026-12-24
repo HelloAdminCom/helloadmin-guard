@@ -273,7 +273,8 @@ window.addEventListener( 'load', function () {
 /* Card views: the icon buttons switch the view at once and save it for this user; "Details" opens one card. */
 ( function () {
 	var data = window.helloadminGuard;
-	var cards = document.querySelector( '.hag-cards' );
+	// The whole form: every group of the Info tab has its own list of cards.
+	var cards = document.querySelector( '.hag2-info-form' );
 	var buttons = document.querySelectorAll( '.hag-view' );
 	if ( ! data || ! cards ) {
 		return;
@@ -281,7 +282,9 @@ window.addEventListener( 'load', function () {
 	Array.prototype.forEach.call( buttons, function ( button ) {
 		button.addEventListener( 'click', function () {
 			var view = button.getAttribute( 'data-view' );
-			cards.className = cards.className.replace( /\bhag-view-\w+/, 'hag-view-' + view );
+			Array.prototype.forEach.call( cards.querySelectorAll( '.hag-cards' ), function ( list ) {
+				list.className = list.className.replace( /\bhag-view-\w+/, 'hag-view-' + view );
+			} );
 			Array.prototype.forEach.call( buttons, function ( other ) {
 				other.setAttribute( 'aria-pressed', other === button ? 'true' : 'false' );
 			} );
