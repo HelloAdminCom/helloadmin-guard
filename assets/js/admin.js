@@ -819,18 +819,30 @@ window.addEventListener( 'load', function () {
 
 /* Status tab: the strip after a toggle closes with its button; a plain one hides by itself after 10 seconds. */
 ( function () {
+	function fold( line ) {
+		line.style.setProperty( '--hag-h', line.offsetHeight + 'px' );
+		line.classList.add( 'hag2-snack-out' );
+		// A little longer than the animation in the CSS.
+		window.setTimeout( function () {
+			line.remove();
+		}, 230 );
+	}
 	function strip( root ) {
-		root.querySelectorAll( '.hag2-snack:not(.hag2-snack-keep)' ).forEach( function ( line ) {
-			window.setTimeout( function () {
-				line.remove();
-			}, 10000 );
+		root.querySelectorAll( '.hag2-snack' ).forEach( function ( line ) {
+			// The real height, measured without the animation, which starts from zero.
+			line.style.animation = 'none';
+			line.style.setProperty( '--hag-h', line.offsetHeight + 'px' );
+			line.style.animation = '';
+			if ( ! line.classList.contains( 'hag2-snack-keep' ) ) {
+				window.setTimeout( fold, 10000, line );
+			}
 		} );
 	}
 	strip( document );
 	document.addEventListener( 'click', function ( event ) {
 		var x = event.target.closest( '.hag2-snack .hag2-x' );
 		if ( x ) {
-			x.closest( '.hag2-snack' ).remove();
+			fold( x.closest( '.hag2-snack' ) );
 		}
 	} );
 
@@ -872,7 +884,17 @@ window.addEventListener( 'load', function () {
 			}
 			var focused = now.contains( document.activeElement );
 			var row = document.importNode( then, true );
+			var old = now.querySelector( '.hag2-snack' );
+			var line = row.querySelector( '.hag2-snack' );
 			now.replaceWith( row );
+			if ( old && line ) {
+				// The same row again: the open strip only changes its text, the rows below do not move.
+				line.classList.add( 'hag2-snack-still' );
+			} else if ( old ) {
+				// Another row was switched: the strip of this one folds instead of vanishing.
+				row.appendChild( old );
+				fold( old );
+			}
 			if ( focused ) {
 				row.querySelector( '.hag2-tg' ).focus( { preventScroll: true } );
 			}
@@ -894,9 +916,15 @@ window.addEventListener( 'load', function () {
 				}
 			} );
 		} );
+		var scores = Array.prototype.map.call( document.querySelectorAll( '.hag2-score .hag2-ring text' ), function ( text ) {
+			return parseInt( text.textContent, 10 ) || 0;
+		} );
 		// Score, menu of the page, number and dot in the admin menu.
 		[ '.hag2-score', '.hag2-classic-sum', '.hag2-nav', '#toplevel_page_helloadmin-guard .wp-menu-name', '#admin-menu-inline-css' ].forEach( function ( selector ) {
 			swap( fresh, selector );
+		} );
+		document.querySelectorAll( '.hag2-score .hag2-ring' ).forEach( function ( svg, i ) {
+			hagRing( svg, scores[ i ] || 0 );
 		} );
 		document.querySelectorAll( '.hag2-toast' ).forEach( function ( old ) {
 			old.remove();
@@ -1032,38 +1060,37 @@ window.addEventListener( 'load', function () {
 	} );
 }() );
 
-/* Status tab: rings fill and numbers count up once on load (skipped when the visitor asks for less motion). */
-( function () {
-	var rings = document.querySelectorAll( '.hag2 .hag2-ring' );
-	if ( ! rings.length || ( window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) ) {
+/* A score ring moves from one number to its own and the number counts along; at once when the visitor asks for less
+   motion. */
+function hagRing( svg, from ) {
+	var arc = svg.querySelector( '.hag2-arc' );
+	var text = svg.querySelector( 'text' );
+	var end = parseInt( text ? text.textContent : '', 10 );
+	if ( ! arc || isNaN( end ) || from === end || ( window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) ) {
 		return;
 	}
-	rings.forEach( function ( svg ) {
-		var arc = svg.querySelector( '.hag2-arc' );
-		var text = svg.querySelector( 'text' );
-		var end = parseInt( text ? text.textContent : '', 10 );
-		if ( ! arc || isNaN( end ) ) {
-			return;
+	var circ = parseFloat( arc.getAttribute( 'stroke-dasharray' ).split( ' ' )[ 1 ] );
+	var start = null;
+	var draw = function ( value ) {
+		arc.setAttribute( 'stroke-dasharray', ( circ * value / 100 ).toFixed( 1 ) + ' ' + circ );
+		text.textContent = Math.round( value );
+	};
+	var step = function ( now ) {
+		start = start || now;
+		var t = Math.min( 1, ( now - start ) / 900 );
+		draw( from + ( end - from ) * ( 1 - Math.pow( 1 - t, 3 ) ) );
+		if ( t < 1 ) {
+			window.requestAnimationFrame( step );
 		}
-		var dash = arc.getAttribute( 'stroke-dasharray' ).split( ' ' );
-		var full = parseFloat( dash[ 0 ] );
-		var circ = parseFloat( dash[ 1 ] );
-		var start = null;
-		var step = function ( now ) {
-			start = start || now;
-			var t = Math.min( 1, ( now - start ) / 900 );
-			var e = 1 - Math.pow( 1 - t, 3 );
-			arc.setAttribute( 'stroke-dasharray', ( full * e ).toFixed( 1 ) + ' ' + circ );
-			text.textContent = Math.round( end * e );
-			if ( t < 1 ) {
-				window.requestAnimationFrame( step );
-			}
-		};
-		arc.setAttribute( 'stroke-dasharray', '0 ' + circ );
-		text.textContent = '0';
-		window.requestAnimationFrame( step );
-	} );
-}() );
+	};
+	draw( from );
+	window.requestAnimationFrame( step );
+}
+
+/* Status and Info tabs: rings fill once on load. */
+document.querySelectorAll( '.hag2 .hag2-ring' ).forEach( function ( svg ) {
+	hagRing( svg, 0 );
+} );
 
 /* Share the result: a picture drawn in the browser (score, rank, plugin name; no site address), downloaded. */
 ( function () {
