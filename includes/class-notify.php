@@ -213,8 +213,12 @@ class Notify {
 	 */
 	public static function send_report( Plugin $plugin ) {
 		$status = new Status( $plugin->settings(), $plugin->features() );
-		$score  = ( new Score( $status, $plugin->features() ) )->total();
-		$open   = array();
+		// Without fresh results the score would be too low and the open gaps would be missing.
+		if ( null === Status::cached() ) {
+			$status->run();
+		}
+		$score = ( new Score( $status, $plugin->features() ) )->total();
+		$open  = array();
 		foreach ( $plugin->features() as $id => $feature ) {
 			if ( in_array( $status->of( $id ), array( 'open', 'broken' ), true ) ) {
 				$open[] = '- ' . $feature->title();

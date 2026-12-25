@@ -158,7 +158,7 @@ class Status {
 	/**
 	 * Stored results, or null when there are none or they are older than a day.
 	 *
-	 * @return array{time: int, closed: array<string, bool|null>, seen?: array<string, string>, pending?: string[]}|null
+	 * @return array{time: int, closed: array<string, bool|null>, seen?: array<string, string>, plugins?: string, pending?: string[]}|null
 	 */
 	public static function cached() {
 		if ( false !== self::$memo ) {
@@ -171,11 +171,15 @@ class Status {
 	/**
 	 * Reads the stored results (see cached()).
 	 *
-	 * @return array{time: int, closed: array<string, bool|null>, seen?: array<string, string>, pending?: string[]}|null
+	 * @return array{time: int, closed: array<string, bool|null>, seen?: array<string, string>, plugins?: string, pending?: string[]}|null
 	 */
 	private static function read_cache() {
 		$data = get_transient( self::CACHE );
 		if ( ! is_array( $data ) || ! isset( $data['time'], $data['closed'] ) || ! is_array( $data['closed'] ) ) {
+			return null;
+		}
+		// Another plugin was switched on or off since the check: it may have closed or opened a gap.
+		if ( ! isset( $data['plugins'] ) || self::plugins_mark() !== $data['plugins'] ) {
 			return null;
 		}
 		// Settings changed without a save on the settings page (database import, SQL, code): results taken with the
@@ -197,9 +201,24 @@ class Status {
 	}
 
 	/**
+	 * Mark of the set of active plugins (of the site and of the network), whatever their order. Compared on reading
+	 * instead of hooks on activation: those do not run for a silent switch or a change in the database.
+	 *
+	 * @return string
+	 */
+	private static function plugins_mark() {
+		$active = array_values( (array) get_option( 'active_plugins', array() ) );
+		if ( is_multisite() ) {
+			$active = array_merge( $active, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
+		}
+		sort( $active );
+		return md5( (string) wp_json_encode( $active ) );
+	}
+
+	/**
 	 * Runs every check and stores the results.
 	 *
-	 * @return array{time: int, closed: array<string, bool|null>, seen: array<string, string>}
+	 * @return array{time: int, closed: array<string, bool|null>, seen: array<string, string>, plugins: string}
 	 */
 	public function run() {
 		$closed = array();
@@ -213,9 +232,10 @@ class Status {
 			Probe::cleanup();
 		}
 		$data = array(
-			'time'   => time(),
-			'closed' => $closed,
-			'seen'   => $seen,
+			'time'    => time(),
+			'closed'  => $closed,
+			'seen'    => $seen,
+			'plugins' => self::plugins_mark(),
 		);
 		set_transient( self::CACHE, $data, self::TTL );
 		self::$memo = false;

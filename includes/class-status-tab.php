@@ -460,44 +460,44 @@ class Status_Tab {
 	}
 
 	/**
-	 * Short line under the title: why the setting matters, in a few words.
+	 * Line under the title: why the setting matters, in one or two plain sentences.
 	 *
 	 * @param Feature $feature Setting.
 	 * @return string
 	 */
 	private static function short( Feature $feature ) {
 		$lines = array(
-			'limit_login'            => __( 'Password guessing stops after a few failures', 'helloadmin-guard' ),
-			'risky_logins'           => __( 'The user name admin no longer works for login', 'helloadmin-guard' ),
-			'login_url'              => __( 'Bots do not find /wp-login.php', 'helloadmin-guard' ),
-			'user_enumeration'       => __( 'Names are not shown via /?author=1 and REST', 'helloadmin-guard' ),
-			'admin_alert'            => __( 'An e-mail when a new admin appears', 'helloadmin-guard' ),
-			'disable_xmlrpc'         => __( 'Old login for apps, a favourite target of guessing', 'helloadmin-guard' ),
-			'disable_app_passwords'  => __( 'Second passwords people often forget', 'helloadmin-guard' ),
-			'hide_rest_index'        => __( 'Strangers do not see the list of all site routes', 'helloadmin-guard' ),
-			'rest_for_users'         => __( 'Guests get only what the site needs', 'helloadmin-guard' ),
-			'block_hidden_files'     => __( 'Passwords and source code cannot be downloaded', 'helloadmin-guard' ),
-			'block_backups'          => __( 'Archives and .sql are not served by link', 'helloadmin-guard' ),
-			'forgotten_copies'       => __( 'Folders /old/, /backup/, /test/ are closed', 'helloadmin-guard' ),
-			'block_logs'             => __( 'debug.log and phpinfo are not visible', 'helloadmin-guard' ),
-			'disable_listing'        => __( 'No file list instead of a page', 'helloadmin-guard' ),
-			'block_dev_files'        => __( 'composer.json, package.json and the like', 'helloadmin-guard' ),
-			'block_core_internals'   => __( 'wp-includes and service files', 'helloadmin-guard' ),
-			'disable_file_editor'    => __( 'A hacked admin cannot add code from the admin area', 'helloadmin-guard' ),
-			'no_php_in_uploads'      => __( 'An uploaded virus will not run', 'helloadmin-guard' ),
-			'block_inactive_plugins' => __( 'Old code cannot be called directly', 'helloadmin-guard' ),
-			'checksums'              => __( 'Compared with the originals on WordPress.org', 'helloadmin-guard' ),
-			'mu_plugins_watch'       => __( 'Quiet changes do not go unnoticed', 'helloadmin-guard' ),
-			'old_plugins'            => __( 'Plugins nobody fixes any more', 'helloadmin-guard' ),
-			'file_permissions'       => __( '777 and a readable wp-config.php', 'helloadmin-guard' ),
-			'hide_wp_version'        => __( 'The version is not in the page code', 'helloadmin-guard' ),
-			'hide_version_files'     => __( 'readme.html, license.txt and the like', 'helloadmin-guard' ),
-			'https_redirect'         => __( 'Every page only over the secure address', 'helloadmin-guard' ),
-			'hsts'                   => __( 'The browser itself will not use http://', 'helloadmin-guard' ),
-			'security_headers'       => __( 'No embedding in other sites, and more', 'helloadmin-guard' ),
-			'ssl_expiry'             => __( 'An e-mail before the certificate expires', 'helloadmin-guard' ),
-			'block_trace'            => __( 'Old debugging requests', 'helloadmin-guard' ),
-			'outgoing'               => __( 'Server list on the Monitoring tab', 'helloadmin-guard' ),
+			'limit_login'            => __( 'After several wrong passwords, login from that IP address is closed for a while.', 'helloadmin-guard' ),
+			'risky_logins'           => __( 'Bots start guessing with the most common user names, for example admin. Logging in with a user name no longer works.', 'helloadmin-guard' ),
+			'login_url'              => __( 'Bots look for the login form at /wp-login.php and will not find it there. You still need a strong password.', 'helloadmin-guard' ),
+			'user_enumeration'       => __( 'Unless this setting is on, user names are easy to find out, and a bot only has to guess the password.', 'helloadmin-guard' ),
+			'admin_alert'            => __( 'An extra administrator is a common sign of a hack. You also get an e-mail when the e-mail or password of an administrator changes.', 'helloadmin-guard' ),
+			'disable_xmlrpc'         => __( 'An old way of remote access that bots use to guess passwords. Do not turn it off if you use Jetpack or the WordPress app.', 'helloadmin-guard' ),
+			'disable_app_passwords'  => __( 'With application passwords someone can log in to the site past the standard login page and working two-factor login. Turn them off if you do not use them.', 'helloadmin-guard' ),
+			'hide_rest_index'        => __( 'The list of API routes makes it easy to see which plugins are installed. When it is hidden, the API itself keeps working.', 'helloadmin-guard' ),
+			'rest_for_users'         => __( 'Strangers cannot get the lists of posts and of all uploaded files. In the first mode forms and the shop keep working.', 'helloadmin-guard' ),
+			'block_hidden_files'     => __( 'They may hold passwords, keys and the whole code of the site. Nobody can open them by a direct link.', 'helloadmin-guard' ),
+			'block_backups'          => __( 'One forgotten copy of the site or a database dump gives away all the code and data of the site. They can no longer be downloaded by a direct link.', 'helloadmin-guard' ),
+			'forgotten_copies'       => __( 'Nobody updates old copies in folders like /old/ and /test/, and the main site gets hacked through them.', 'helloadmin-guard' ),
+			'block_logs'             => __( 'debug.log and phpinfo show paths, versions and errors of the server. Strangers do not need them.', 'helloadmin-guard' ),
+			'disable_listing'        => __( 'Without this, the server may show a list of all uploaded files.', 'helloadmin-guard' ),
+			'block_dev_files'        => __( 'composer.json and similar files list the libraries of the site with exact versions.', 'helloadmin-guard' ),
+			'block_core_internals'   => __( 'Service PHP files cannot be opened directly to read server paths in their errors.', 'helloadmin-guard' ),
+			'disable_file_editor'    => __( 'Removes code editing from the admin area. It is harder for someone with a stolen admin password to add their own code.', 'helloadmin-guard' ),
+			'no_php_in_uploads'      => __( 'If someone uploads a malicious file through a hole in a plugin, it cannot be run from the uploads folder.', 'helloadmin-guard' ),
+			'block_inactive_plugins' => __( 'A plugin that is off can still be attacked by a direct link. Closes access to its PHP files.', 'helloadmin-guard' ),
+			'checksums'              => __( 'Compares files with the originals on WordPress.org and finds changed or incomplete ones.', 'helloadmin-guard' ),
+			'mu_plugins_watch'       => __( 'These files run on every page but are not in the usual plugin list. Malicious code likes to hide there.', 'helloadmin-guard' ),
+			'old_plugins'            => __( 'If nobody maintains a plugin, its holes will not be fixed. Time to replace it.', 'helloadmin-guard' ),
+			'file_permissions'       => __( 'Finds files that others on the same server can change and tells the right permissions.', 'helloadmin-guard' ),
+			'hide_wp_version'        => __( 'Removes the WordPress version number from the page code. This only slows bots down, you still need to install updates.', 'helloadmin-guard' ),
+			'hide_version_files'     => __( 'The files readme.html and readme.txt let bots find sites with known holes.', 'helloadmin-guard' ),
+			'https_redirect'         => __( 'Every visitor gets the secure version of the site, even when they use old links.', 'helloadmin-guard' ),
+			'hsts'                   => __( 'After the first visit the browser opens the site only over HTTPS for a year, even on public Wi-Fi.', 'helloadmin-guard' ),
+			'security_headers'       => __( 'The browser will not let another site embed your pages. When a visitor follows a link to another site, that site sees only your domain, not the full address of the page.', 'helloadmin-guard' ),
+			'ssl_expiry'             => __( 'E-mails 14, 7, 3 and 1 day before the end, so visitors do not see a browser warning.', 'helloadmin-guard' ),
+			'block_trace'            => __( 'Debugging requests the site does not need. Security scanners often point them out.', 'helloadmin-guard' ),
+			'outgoing'               => __( 'Shows which plugin contacts which server and how often. Blocks nothing.', 'helloadmin-guard' ),
 		);
 		return isset( $lines[ $feature->id() ] ) ? $lines[ $feature->id() ] : self::first_sentence( $feature->what() );
 	}

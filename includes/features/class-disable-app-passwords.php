@@ -67,7 +67,7 @@ class Disable_App_Passwords extends Feature {
 	 * @return string
 	 */
 	public function covered_by() {
-		return wp_is_application_passwords_supported() ? '' : __( 'WordPress itself (Application Passwords need HTTPS)', 'helloadmin-guard' );
+		return self::supported() ? '' : __( 'WordPress itself (Application Passwords need HTTPS)', 'helloadmin-guard' );
 	}
 
 	/**
@@ -76,7 +76,18 @@ class Disable_App_Passwords extends Feature {
 	 * @return bool|null
 	 */
 	public function probe() {
-		return ! wp_is_application_passwords_available();
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- A WordPress core filter, asked the way wp_is_application_passwords_available() asks it.
+		return ! apply_filters( 'wp_is_application_passwords_available', self::supported() );
+	}
+
+	/**
+	 * Does WordPress offer application passwords on this site? Its own function looks at the current request, and a
+	 * request from the command line (server cron, WP-CLI) never has HTTPS: the gap would look closed on an HTTPS site.
+	 *
+	 * @return bool
+	 */
+	private static function supported() {
+		return wp_is_application_passwords_supported() || 'https' === wp_parse_url( site_url(), PHP_URL_SCHEME ) || 'https' === wp_parse_url( home_url(), PHP_URL_SCHEME );
 	}
 
 	/**

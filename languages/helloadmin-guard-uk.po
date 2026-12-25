@@ -1618,128 +1618,128 @@ msgid "Changed in the hosting panel"
 msgstr "Змінюється в панелі хостингу"
 
 #: includes/class-status-tab.php:483
-msgid "Password guessing stops after a few failures"
-msgstr "Підбір паролів зупиняється після кількох помилок"
+msgid "After several wrong passwords, login from that IP address is closed for a while."
+msgstr "Після кількох неправильних паролів вхід із цієї IP-адреси тимчасово закривається."
 
 #: includes/class-status-tab.php:484
-msgid "The user name admin no longer works for login"
-msgstr "Логін admin більше не підходить для входу"
+msgid "Bots start guessing with the most common user names, for example admin. Logging in with a user name no longer works."
+msgstr "Боти починають підбір із найпоширеніших логінів, наприклад admin. Вхід за логіном більше не спрацює."
 
 #: includes/class-status-tab.php:485
-msgid "Bots do not find /wp-login.php"
-msgstr "Боти не знаходять /wp-login.php"
+msgid "Bots look for the login form at /wp-login.php and will not find it there. You still need a strong password."
+msgstr "Боти шукають форму входу на /wp-login.php і більше її там не знайдуть. Надійний пароль усе одно потрібен."
 
 #: includes/class-status-tab.php:486
-msgid "Names are not shown via /?author=1 and REST"
-msgstr "Імена не видно через /?author=1 і REST"
+msgid "Unless this setting is on, user names are easy to find out, and a bot only has to guess the password."
+msgstr "Без увімкнення цього налаштування логіни користувачів легко дізнатися, а боту залишається лише підібрати пароль."
 
 #: includes/class-status-tab.php:487
-msgid "An e-mail when a new admin appears"
-msgstr "Лист, якщо з’явився новий адмін"
+msgid "An extra administrator is a common sign of a hack. You also get an e-mail when the e-mail or password of an administrator changes."
+msgstr "Зайвий адміністратор – часта ознака зламу. Лист прийде й у разі зміни пошти або пароля адміністратора."
 
 #: includes/class-status-tab.php:488
-msgid "Old login for apps, a favourite target of guessing"
-msgstr "Старий вхід для застосунків, улюблена ціль підбору"
+msgid "An old way of remote access that bots use to guess passwords. Do not turn it off if you use Jetpack or the WordPress app."
+msgstr "Старий спосіб віддаленого доступу, через який боти підбирають паролі. Не вимикайте, якщо користуєтеся Jetpack або застосунком WordPress."
 
 #: includes/class-status-tab.php:489
-msgid "Second passwords people often forget"
-msgstr "Другі паролі, про які часто забувають"
+msgid "With application passwords someone can log in to the site past the standard login page and working two-factor login. Turn them off if you do not use them."
+msgstr "З паролями застосунків можна увійти на сайт в обхід стандартної сторінки входу та увімкненого двофакторного захисту. Вимкніть, якщо ними не користуєтеся."
 
 #: includes/class-status-tab.php:490
-msgid "Strangers do not see the list of all site routes"
-msgstr "Список усіх маршрутів сайту не видно чужим"
+msgid "The list of API routes makes it easy to see which plugins are installed. When it is hidden, the API itself keeps working."
+msgstr "За списком маршрутів API легко дізнатися, які плагіни встановлено. Після приховування сам API працює далі."
 
 #: includes/class-status-tab.php:491
-msgid "Guests get only what the site needs"
-msgstr "Гості отримують лише те, що потрібно сайту"
+msgid "Strangers cannot get the lists of posts and of all uploaded files. In the first mode forms and the shop keep working."
+msgstr "Сторонні не зможуть отримати списки записів і всіх завантажених файлів. У першому режимі форми та магазин працюють далі."
 
 #: includes/class-status-tab.php:492
-msgid "Passwords and source code cannot be downloaded"
-msgstr "Паролі й вихідний код не завантажити"
+msgid "They may hold passwords, keys and the whole code of the site. Nobody can open them by a direct link."
+msgstr "У них бувають паролі, ключі та весь код сайту. За прямим посиланням їх ніхто не відкриє."
 
 #: includes/class-status-tab.php:493
-msgid "Archives and .sql are not served by link"
-msgstr "Архіви та .sql не віддаються за посиланням"
+msgid "One forgotten copy of the site or a database dump gives away all the code and data of the site. They can no longer be downloaded by a direct link."
+msgstr "Одна забута копія сайту або дамп бази даних віддає весь код і дані сайту. Завантажити їх за прямим посиланням буде неможливо."
 
 #: includes/class-status-tab.php:494
-msgid "Folders /old/, /backup/, /test/ are closed"
-msgstr "Теки /old/, /backup/, /test/ закрито"
+msgid "Nobody updates old copies in folders like /old/ and /test/, and the main site gets hacked through them."
+msgstr "Старі копії в папках на кшталт /old/ і /test/ ніхто не оновлює, і через них зламують основний сайт."
 
 #: includes/class-status-tab.php:495
-msgid "debug.log and phpinfo are not visible"
-msgstr "debug.log і phpinfo не видно"
+msgid "debug.log and phpinfo show paths, versions and errors of the server. Strangers do not need them."
+msgstr "У debug.log і phpinfo видно шляхи, версії та помилки сервера. Стороннім вони не потрібні."
 
 #: includes/class-status-tab.php:496
-msgid "No file list instead of a page"
-msgstr "Немає списку файлів замість сторінки"
+msgid "Without this, the server may show a list of all uploaded files."
+msgstr "Без цього налаштування сервер може показати список усіх завантажених файлів."
 
 #: includes/class-status-tab.php:497
-msgid "composer.json, package.json and the like"
-msgstr "composer.json, package.json тощо"
+msgid "composer.json and similar files list the libraries of the site with exact versions."
+msgstr "composer.json і схожі файли перелічують бібліотеки сайту з точними версіями."
 
 #: includes/class-status-tab.php:498
-msgid "wp-includes and service files"
-msgstr "wp-includes і службові файли"
+msgid "Service PHP files cannot be opened directly to read server paths in their errors."
+msgstr "Службові PHP-файли не можна відкрити напряму й побачити в помилках шляхи сервера."
 
 #: includes/class-status-tab.php:499
-msgid "A hacked admin cannot add code from the admin area"
-msgstr "Зламаний адмін не впише код з адмінки"
+msgid "Removes code editing from the admin area. It is harder for someone with a stolen admin password to add their own code."
+msgstr "Прибирає редагування коду з адмінки. Зламнику з паролем адміністратора буде складніше вписати свій код."
 
 #: includes/class-status-tab.php:500
-msgid "An uploaded virus will not run"
-msgstr "Завантажений вірус не запуститься"
+msgid "If someone uploads a malicious file through a hole in a plugin, it cannot be run from the uploads folder."
+msgstr "Якщо через діру в плагіні завантажать шкідливий файл, запустити його з папки завантажень не вийде."
 
 #: includes/class-status-tab.php:501
-msgid "Old code cannot be called directly"
-msgstr "Старий код не викликати напряму"
+msgid "A plugin that is off can still be attacked by a direct link. Closes access to its PHP files."
+msgstr "Вимкнений плагін усе ще можна атакувати за прямим посиланням. Закриває доступ до його PHP-файлів."
 
 #: includes/class-status-tab.php:502
-msgid "Compared with the originals on WordPress.org"
-msgstr "Порівняння з оригіналами на WordPress.org"
+msgid "Compares files with the originals on WordPress.org and finds changed or incomplete ones."
+msgstr "Порівнює файли з оригіналами на WordPress.org і знаходить підмінені або недозавантажені."
 
 #: includes/class-status-tab.php:503
-msgid "Quiet changes do not go unnoticed"
-msgstr "Тихі зміни не пройдуть непомітно"
+msgid "These files run on every page but are not in the usual plugin list. Malicious code likes to hide there."
+msgstr "Ці файли працюють на кожній сторінці, але їх не видно у звичайному списку плагінів. Там люблять ховати шкідливий код."
 
 #: includes/class-status-tab.php:504
-msgid "Plugins nobody fixes any more"
-msgstr "Плагіни, які більше не виправляють"
+msgid "If nobody maintains a plugin, its holes will not be fixed. Time to replace it."
+msgstr "Якщо плагін ніхто не підтримує, діри в ньому не виправлять. Його час замінити."
 
 #: includes/class-status-tab.php:505
-msgid "777 and a readable wp-config.php"
-msgstr "777 і відкритий wp-config.php"
+msgid "Finds files that others on the same server can change and tells the right permissions."
+msgstr "Знаходить файли, які можуть змінити сторонні на тому ж сервері, і підказує правильні права."
 
 #: includes/class-status-tab.php:506
-msgid "The version is not in the page code"
-msgstr "Версію не видно в коді сторінок"
+msgid "Removes the WordPress version number from the page code. This only slows bots down, you still need to install updates."
+msgstr "Прибирає номер версії WordPress з коду сторінок. Ботів це лише сповільнить, оновлення все одно необхідно встановлювати."
 
 #: includes/class-status-tab.php:507
-msgid "readme.html, license.txt and the like"
-msgstr "readme.html, license.txt тощо"
+msgid "The files readme.html and readme.txt let bots find sites with known holes."
+msgstr "Файли readme.html і readme.txt дають ботам змогу знаходити сайти з відомими дірами."
 
 #: includes/class-status-tab.php:508
-msgid "Every page only over the secure address"
-msgstr "Усі сторінки лише за захищеною адресою"
+msgid "Every visitor gets the secure version of the site, even when they use old links."
+msgstr "Усі відвідувачі потрапляють на захищену версію сайту, навіть користуючись старими посиланнями."
 
 #: includes/class-status-tab.php:509
-msgid "The browser itself will not use http://"
-msgstr "Браузер сам не піде по http://"
+msgid "After the first visit the browser opens the site only over HTTPS for a year, even on public Wi-Fi."
+msgstr "Після першого візиту браузер рік відкриває сайт лише через HTTPS, навіть у чужому Wi-Fi."
 
 #: includes/class-status-tab.php:510
-msgid "No embedding in other sites, and more"
-msgstr "Заборона вбудовування в чужі сайти тощо"
+msgid "The browser will not let another site embed your pages. When a visitor follows a link to another site, that site sees only your domain, not the full address of the page."
+msgstr "Браузер не дасть вбудувати сторінки вашого сайту в чужий. Під час переходу за посиланням на інший сайт той побачить лише ваш домен, а не повну адресу сторінки."
 
 #: includes/class-status-tab.php:511
-msgid "An e-mail before the certificate expires"
-msgstr "Лист до закінчення сертифіката"
+msgid "E-mails 14, 7, 3 and 1 day before the end, so visitors do not see a browser warning."
+msgstr "Листи за 14, 7, 3 та 1 день, щоб відвідувачі не побачили попередження браузера."
 
 #: includes/class-status-tab.php:512
-msgid "Old debugging requests"
-msgstr "Старі налагоджувальні запити"
+msgid "Debugging requests the site does not need. Security scanners often point them out."
+msgstr "Налагоджувальні запити, які сайту не потрібні. На них зазвичай вказують сканери безпеки."
 
 #: includes/class-status-tab.php:513
-msgid "Server list on the Monitoring tab"
-msgstr "Список серверів на вкладці «Моніторинг»"
+msgid "Shows which plugin contacts which server and how often. Blocks nothing."
+msgstr "Показує, який плагін куди і як часто звертається. Нічого не блокує."
 
 #: includes/class-status-tab.php:537
 msgid "Open door"
