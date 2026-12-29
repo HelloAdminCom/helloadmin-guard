@@ -183,17 +183,23 @@ class Score {
 
 	/**
 	 * Score after a set of settings is saved: turned on = closed, turned off = open unless something else closes it,
-	 * skipped = left out. Used to show what an import would do.
+	 * skipped = left out. A setting that is on but does not work stays that way, and server rules that this server
+	 * cannot take do not turn on. Used to show what an import would do.
 	 *
 	 * @param array<string, mixed> $option Settings that would be saved.
 	 * @return int
 	 */
 	public function after( array $option ) {
 		$override = array();
+		$no_file  = in_array( Htaccess::server(), array( 'nginx', 'other' ), true ) || ! Htaccess::writable();
 		foreach ( $this->features as $id => $feature ) {
 			$state = $this->status->of( $id );
 			if ( ! empty( $option['enabled'][ $id ] ) ) {
-				$override[ $id ] = 'on';
+				if ( 'broken' !== $state && ! ( $no_file && $feature instanceof Htaccess_Feature && 'on' !== $state ) ) {
+					$override[ $id ] = 'on';
+				} elseif ( 'skipped' === $state ) {
+					$override[ $id ] = 'open'; // The file takes the "skip" mark away.
+				}
 			} elseif ( ! empty( $option['skip'][ $id ] ) ) {
 				$override[ $id ] = 'skipped';
 			} elseif ( 'on' === $state || 'broken' === $state ) {

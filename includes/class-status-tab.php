@@ -124,10 +124,16 @@ class Status_Tab {
 		// page checks just that one on load (run_pending()). Forgetting everything made the page run every check
 		// again and reload a second time, about two seconds per switch.
 		$errors = get_settings_errors( Settings::OPTION );
-		$args   = array(
-			'done' => $id,
-			'on'   => $on ? 1 : 0,
-		);
+		$args   = array();
+		// "Turned on" / "Turned off" only when the switch really moved: updates in progress or a .htaccess that could
+		// not be written leave it as it was, and the error message says so.
+		$saved = get_option( Settings::OPTION, array() );
+		if ( ! empty( $saved['enabled'][ $id ] ) === $on ) {
+			$args = array(
+				'done' => $id,
+				'on'   => $on ? 1 : 0,
+			);
+		}
 		if ( $errors ) {
 			set_transient( 'settings_errors', $errors, 30 );
 			$args['settings-updated'] = 'true';
@@ -237,11 +243,12 @@ class Status_Tab {
 		$score = new Score( $this->status, $this->features );
 		$total = $score->total();
 		$band  = Score::band( $total );
+		$new   = Achievements::check( $this->settings, $this->features, $score, $this->status );
 		if ( 'classic' === get_user_meta( get_current_user_id(), 'helloadmin_guard_status_view', true ) ) {
-			$this->render_classic( $score, $total );
+			$this->render_classic( $score, $total ); // Earned achievements show on the About tab, without a message here.
 			return;
 		}
-		Achievements::render_toast( Achievements::check( $this->settings, $this->features, $score, $this->status ) );
+		Achievements::render_toast( $new );
 		echo '<div class="hag2-card hag2-score">';
 		echo '<div class="hag2-rings">';
 		foreach ( Score::groups() as $key => $group ) {

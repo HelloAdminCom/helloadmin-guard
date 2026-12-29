@@ -33,6 +33,11 @@ class Notify {
 	const FAILED = 'helloadmin_guard_mail_failed';
 
 	/**
+	 * Option with the problems the last digest reported (keys of Monitor::problems()).
+	 */
+	const REPORTED = 'helloadmin_guard_digest_reported';
+
+	/**
 	 * Hourly WP-Cron hook: sends the digest and the report when their time comes.
 	 */
 	const CRON = 'helloadmin_guard_digest';
@@ -99,7 +104,21 @@ class Notify {
 				return strtolower( (string) $email ) !== $admin;
 			}
 		);
-		return array_values( array_unique( array_merge( self::get()['emails'], $rest ) ) );
+		return self::unique( array_merge( self::get()['emails'], $rest ) );
+	}
+
+	/**
+	 * Addresses without repeats, in any letter case (the first spelling stays).
+	 *
+	 * @param string[] $emails Addresses.
+	 * @return string[]
+	 */
+	private static function unique( array $emails ) {
+		$out = array();
+		foreach ( $emails as $email ) {
+			$out += array( strtolower( (string) $email ) => (string) $email );
+		}
+		return array_values( $out );
 	}
 
 	/**
@@ -154,45 +173,88 @@ class Notify {
 		}
 		$today  = wp_date( 'Y-m-d' );
 		$plugin = Plugin::instance();
-		if ( ( 'daily' === $o['digest'] || (int) wp_date( 'N' ) === $o['weekday'] ) && self::claim( 'digest', $today ) ) {
-			self::send_digest( $plugin );
+		if ( ( 'daily' === $o['digest'] || (int) wp_date( 'N' ) === $o['weekday'] ) && self::claim( 'digest', $today ) && ! self::send_digest( $plugin ) ) {
+			self::failed( 'digest', $today );
 		}
-		if ( $o['report'] && (int) wp_date( 'j' ) >= $o['day'] && self::claim( 'report', wp_date( 'Y-m' ) ) ) {
-			self::send_report( $plugin );
+		if ( $o['report'] && (int) wp_date( 'j' ) >= $o['day'] && self::claim( 'report', wp_date( 'Y-m' ) ) && ! self::send_report( $plugin ) ) {
+			self::failed( 'report', wp_date( 'Y-m' ) );
 		}
 	}
 
 	/**
-	 * Claims the send of a digest or report for a day or month: Atomic::set() lets one of two cron
-	 * runs at the same moment have it.
+	 * How many times a day an e-mail that WordPress could not send is tried (once an hour).
+	 */
+	const TRIES = 3;
+
+	/**
+	 * Claims the send of a digest or report for a day or month: the row changes for one of two cron runs at the same
+	 * moment only. The row itself is the record: the period = sent (or being sent); "period|day|tries" = not sent,
+	 * see failed(). It is a row of its own: a write into the settings option could undo a Save made at the same moment.
 	 *
 	 * @param string $what   digest or report.
 	 * @param string $period Day or month.
 	 * @return bool Whether this run sends it.
 	 */
 	private static function claim( $what, $period ) {
-		$done = Atomic::set( 'helloadmin_guard_sent_' . $what, $period );
-		// The claim row itself is the record of what went out: nothing else to write (a second write into the
-		// settings option could undo a Save made at the same moment).
-		return $done;
+		$option = 'helloadmin_guard_sent_' . $what;
+		$old    = Atomic::read( $option );
+		if ( null === $old ) {
+			return Atomic::insert( $option, $period );
+		}
+		if ( $old === $period ) {
+			return false;
+		}
+		$failed = explode( '|', $old );
+		if ( 3 === count( $failed ) && $period === $failed[0] && wp_date( 'Y-m-d' ) === $failed[1] && (int) $failed[2] >= self::TRIES ) {
+			return false; // Enough for today: the report tries again tomorrow.
+		}
+		// Counted as sent before the send, with the failed tries kept aside: a run that dies on the way does not
+		// repeat the e-mail.
+		self::$tries[ $what ] = 3 === count( $failed ) && $period === $failed[0] && wp_date( 'Y-m-d' ) === $failed[1] ? (int) $failed[2] : 0;
+		return Atomic::swap( $option, $old, $period );
 	}
 
 	/**
-	 * Digest: the monitors that need attention. Nothing to say, nothing is sent. Addressed to the admin address:
+	 * Failed tries of today before this run, by digest or report.
+	 *
+	 * @var array<string, int>
+	 */
+	private static $tries = array();
+
+	/**
+	 * WordPress could not send it: the claim is given back, so the next hourly run tries again.
+	 *
+	 * @param string $what   digest or report.
+	 * @param string $period Day or month it was claimed for.
+	 * @return void
+	 */
+	private static function failed( $what, $period ) {
+		$tries = ( isset( self::$tries[ $what ] ) ? self::$tries[ $what ] : 0 ) + 1;
+		Atomic::swap( 'helloadmin_guard_sent_' . $what, $period, $period . '|' . wp_date( 'Y-m-d' ) . '|' . $tries );
+	}
+
+	/**
+	 * Digest: the monitors that need attention. Sent only when there is a problem the last digest did not have: the
+	 * same open list does not come every day. A fixed problem is forgotten, so it is reported again if it comes back.
+	 * Addressed to the admin address:
 	 * Mail::send() replaces it with the list of this tab (recipients()), so every address gets it.
 	 *
 	 * @param Plugin $plugin Plugin.
-	 * @return bool
+	 * @return bool False only when there was something to send and WordPress could not send it.
 	 */
 	public static function send_digest( Plugin $plugin ) {
-		$lines = array();
-		foreach ( ( new Monitor( $plugin->settings(), $plugin->features() ) )->monitors() as $m ) {
+		$lines    = array();
+		$monitor  = new Monitor( $plugin->settings(), $plugin->features() );
+		$monitors = $monitor->monitors();
+		$problems = $monitor->problems( $monitors );
+		if ( ! array_diff( $problems, (array) get_option( self::REPORTED, array() ) ) ) {
+			update_option( self::REPORTED, $problems, false );
+			return true;
+		}
+		foreach ( $monitors as $m ) {
 			if ( in_array( $m['state'], array( 'alert', 'warn' ), true ) ) {
 				$lines[] = '- ' . Mail::b( $m['name'] ) . ': ' . $m['line'];
 			}
-		}
-		if ( ! $lines ) {
-			return false;
 		}
 		array_unshift(
 			$lines,
@@ -202,11 +264,15 @@ class Notify {
 		);
 		$lines[] = '';
 		$lines[] = Mail::link( __( 'Open Monitoring', 'helloadmin-guard' ), Admin_Page::url( 'monitoring' ) );
-		return Mail::send( array( (string) get_option( 'admin_email' ) ), __( 'HelloAdmin Guard digest', 'helloadmin-guard' ), $lines, __( 'This e-mail was sent by the HelloAdmin Guard plugin.', 'helloadmin-guard' ) );
+		$sent    = Mail::send( array( (string) get_option( 'admin_email' ) ), __( 'HelloAdmin Guard digest', 'helloadmin-guard' ), $lines, __( 'This e-mail was sent by the HelloAdmin Guard plugin.', 'helloadmin-guard' ) );
+		if ( $sent ) {
+			update_option( self::REPORTED, $problems, false );
+		}
+		return $sent;
 	}
 
 	/**
-	 * Monthly report: score, what is open.
+	 * Monthly report: score, what is open, what happened in the last 30 days.
 	 *
 	 * @param Plugin $plugin Plugin.
 	 * @return bool
@@ -235,6 +301,12 @@ class Notify {
 		} else {
 			$lines[] = __( 'Every setting is closed. Keep it that way.', 'helloadmin-guard' );
 		}
+		$month   = ( new Monitor( $plugin->settings(), $plugin->features() ) )->month();
+		$lines[] = '';
+		$lines[] = __( 'In the last 30 days:', 'helloadmin-guard' );
+		foreach ( $month ? $month : array( __( 'Nothing found', 'helloadmin-guard' ) ) as $line ) {
+			$lines[] = '- ' . $line;
+		}
 		$lines[] = '';
 		$lines[] = Mail::link( __( 'Open the Status tab', 'helloadmin-guard' ), Admin_Page::url( 'status' ) );
 		return Mail::send( array( (string) get_option( 'admin_email' ) ), __( 'HelloAdmin Guard monthly report', 'helloadmin-guard' ), $lines, __( 'This e-mail was sent by the HelloAdmin Guard plugin.', 'helloadmin-guard' ) );
@@ -261,7 +333,7 @@ class Notify {
 		update_option(
 			self::OPTION,
 			array(
-				'emails'  => array_values( array_unique( $emails ) ),
+				'emails'  => self::unique( $emails ),
 				'digest'  => isset( $_POST['digest'] ) && 'weekly' === $_POST['digest'] ? 'weekly' : 'daily',
 				'hour'    => isset( $_POST['hour'] ) ? min( 23, absint( $_POST['hour'] ) ) : 9,
 				'weekday' => isset( $_POST['weekday'] ) ? min( 7, max( 1, absint( $_POST['weekday'] ) ) ) : 1,
@@ -354,9 +426,10 @@ class Notify {
 		}
 		echo '</div><p class="description">' . esc_html__( 'Leave all fields empty to use the administration address from Settings → General.', 'helloadmin-guard' ) . '</p></div></section>';
 
+		global $wp_locale;
 		$days = array();
 		for ( $d = 1; $d <= 7; $d++ ) {
-			$days[ $d ] = wp_date( 'l', strtotime( "monday this week +{$d} days -1 day" ) );
+			$days[ $d ] = $wp_locale->get_weekday( $d % 7 ); // WordPress counts from 0 = Sunday.
 		}
 		printf( '<section class="hag2-sec"><header><h3>%1$s</h3><span class="hag2-hint">%2$s</span></header><div class="hag2-freq">', esc_html__( 'How often', 'helloadmin-guard' ), esc_html__( 'one message per problem – no repeats until you fix it', 'helloadmin-guard' ) );
 		printf( '<div class="hag2-fq"><b>%1$s</b><p>%2$s</p><span class="hag2-fix">%3$s</span></div>', esc_html__( 'Important', 'helloadmin-guard' ), esc_html__( 'Admin, foreign file, attack, SSL', 'helloadmin-guard' ), esc_html__( 'at once, always', 'helloadmin-guard' ) );

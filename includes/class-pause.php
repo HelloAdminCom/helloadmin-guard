@@ -131,10 +131,15 @@ class Pause {
 	 *                        a WP_Error from writing .htaccess (the PHP part runs again on the next request anyway).
 	 */
 	public static function resume() {
-		if ( self::by_constant() || ! is_array( get_option( self::OPTION, null ) ) ) {
+		if ( self::by_constant() ) {
 			return false;
 		}
-		update_option( self::OPTION, '', true );
+		// Read and emptied straight in the database, like claim(): of two requests at once (the pause ran out, a
+		// double click) only one resumes and e-mails.
+		$stored = Atomic::read( self::OPTION );
+		if ( null === $stored || ! is_array( maybe_unserialize( $stored ) ) || ! Atomic::swap( self::OPTION, $stored, '' ) ) {
+			return false;
+		}
 		$settings = new Settings();
 		Upgrade_Helper::sync( $settings->is_enabled( Upgrade_Helper::SETTING ) );
 		$result = 'apache' === Htaccess::server() ? Plugin::instance()->sync_htaccess() : true;
@@ -208,12 +213,16 @@ class Pause {
 	public static function on_paused_request() {
 		$info = self::info();
 		if ( ! self::by_constant() && $info && $info['until'] > 0 && time() >= $info['until'] ) {
+			if ( Htaccess::maintenance() ) {
+				return; // WordPress installs updates: the server rules cannot be written now, the next request resumes.
+			}
 			// The pause ran out: protection comes back by itself, and the admin hears about it.
-			if ( true === self::resume() || ! self::active() ) {
+			$result = self::resume();
+			if ( false !== $result ) {
 				add_action(
 					'shutdown',
-					static function () {
-						self::mail_resumed();
+					static function () use ( $result ) {
+						self::mail_resumed( true === $result );
 					}
 				);
 			}
@@ -464,12 +473,16 @@ class Pause {
 	/**
 	 * The e-mail when a timed pause ran out and protection came back by itself.
 	 *
+	 * @param bool $rules Whether the server rules are back too.
 	 * @return bool
 	 */
-	public static function mail_resumed() {
+	public static function mail_resumed( $rules = true ) {
 		$lines = array(
-			/* translators: %s: site name and address. */
-			sprintf( __( 'On the site %s, the pause of the HelloAdmin Guard plugin ran out: protection is on again, every setting that was on works again.', 'helloadmin-guard' ), Mail::site() ),
+			$rules
+				/* translators: %s: site name and address. */
+				? sprintf( __( 'On the site %s, the pause of the HelloAdmin Guard plugin ran out: protection is on again, every setting that was on works again.', 'helloadmin-guard' ), Mail::site() )
+				/* translators: %s: site name and address. */
+				: sprintf( __( 'On the site %s, the pause of the HelloAdmin Guard plugin ran out. **Only a part of the protection is on again: the server rules could not be written into .htaccess.** Save the Info tab to try again.', 'helloadmin-guard' ), Mail::site() ),
 			'',
 			__( 'If the problem you paused it for is back, pause it again and turn the protection settings on one by one to find which one causes it.', 'helloadmin-guard' ),
 			'',

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-24 17:05+0000\n"
+"POT-Creation-Date: 2026-12-29 16:40+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -28,7 +28,7 @@ msgstr ""
 msgid "Turned on the first protection"
 msgstr ""
 
-#: includes/class-achievements.php:44 includes/class-notify.php:401
+#: includes/class-achievements.php:44 includes/class-notify.php:474
 msgid "Fire drill"
 msgstr ""
 
@@ -68,7 +68,7 @@ msgstr ""
 msgid "All tips done except \"not for me\""
 msgstr ""
 
-#: includes/class-achievements.php:49 includes/class-status-tab.php:529
+#: includes/class-achievements.php:49 includes/class-status-tab.php:536
 msgid "Citadel"
 msgstr ""
 
@@ -76,53 +76,53 @@ msgstr ""
 msgid "100 of 100 and nothing skipped"
 msgstr ""
 
-#: includes/class-achievements.php:135
+#: includes/class-achievements.php:136
 msgid "\"Security is a process, not a product.\" – Bruce Schneier"
 msgstr ""
 
-#: includes/class-achievements.php:136 includes/class-admin-page.php:1350
+#: includes/class-achievements.php:137 includes/class-admin-page.php:1350
 msgid "\"Complexity is the worst enemy of security.\" – Bruce Schneier"
 msgstr ""
 
-#: includes/class-achievements.php:137
+#: includes/class-achievements.php:138
 msgid "\"Amateurs hack systems, professionals hack people.\" – Bruce Schneier"
 msgstr ""
 
-#: includes/class-achievements.php:138
+#: includes/class-achievements.php:139
 msgid "\"There are two kinds of companies: those that have been hacked, and those that do not know it yet.\" – John Chambers"
 msgstr ""
 
-#: includes/class-achievements.php:139
+#: includes/class-achievements.php:140
 msgid "\"There is no patch for human stupidity.\" – Kevin Mitnick"
 msgstr ""
 
-#: includes/class-achievements.php:140
+#: includes/class-achievements.php:141
 msgid "\"The weakest link sits in the chair.\" – as admins say"
 msgstr ""
 
 #. translators: 1: earned, 2: all achievements.
-#: includes/class-achievements.php:153
+#: includes/class-achievements.php:154
 msgid "Achievements"
 msgstr ""
 
 #. translators: 1: earned, 2: all achievements.
-#: includes/class-achievements.php:153 includes/class-emergency.php:211 includes/class-tips.php:433
+#: includes/class-achievements.php:154 includes/class-emergency.php:211 includes/class-tips.php:497
 msgid "%1$d of %2$d"
 msgstr ""
 
 #. translators: %s: date.
-#: includes/class-achievements.php:163
+#: includes/class-achievements.php:164
 #, php-format
 msgid "earned %s"
 msgstr ""
 
 #. translators: %s: date.
-#: includes/class-achievements.php:163
+#: includes/class-achievements.php:164
 msgid "not yet"
 msgstr ""
 
 #. translators: %s: achievement name.
-#: includes/class-achievements.php:182
+#: includes/class-achievements.php:183
 #, php-format
 msgid "Achievement earned: %s"
 msgstr ""
@@ -140,7 +140,7 @@ msgid "Notifications"
 msgstr ""
 
 #. translators: %s: tab and title of the setting, for example "Info → E-mail me about new administrators".
-#: includes/class-admin-page.php:99 includes/class-feature.php:552 includes/features/class-checksums.php:1130 includes/features/class-file-permissions.php:508 includes/features/class-old-plugins.php:389 includes/features/class-outgoing.php:646 includes/features/class-ssl-expiry.php:658
+#: includes/class-admin-page.php:99 includes/class-feature.php:552 includes/features/class-checksums.php:1130 includes/features/class-file-permissions.php:508 includes/features/class-old-plugins.php:389 includes/features/class-outgoing.php:637 includes/features/class-ssl-expiry.php:658
 msgid "Info"
 msgstr ""
 
@@ -195,11 +195,11 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/class-admin-page.php:482 includes/class-notify.php:333
+#: includes/class-admin-page.php:482 includes/class-notify.php:405
 msgid "Settings saved."
 msgstr ""
 
-#: includes/class-admin-page.php:534 includes/class-pause.php:329
+#: includes/class-admin-page.php:534 includes/class-pause.php:338
 msgid "Something broke? Pause the plugin"
 msgstr ""
 
@@ -223,7 +223,7 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: includes/class-admin-page.php:631 includes/class-status-tab.php:311
+#: includes/class-admin-page.php:631 includes/class-status-tab.php:318
 msgid "Not protected"
 msgstr ""
 
@@ -259,7 +259,7 @@ msgstr ""
 msgid "File check"
 msgstr ""
 
-#: includes/class-admin-page.php:720 includes/class-monitor.php:570
+#: includes/class-admin-page.php:720 includes/class-monitor.php:672
 msgid "All monitors"
 msgstr ""
 
@@ -326,7 +326,7 @@ msgstr ""
 msgid "low risk"
 msgstr ""
 
-#: includes/class-admin-page.php:1231 includes/class-status-tab.php:314
+#: includes/class-admin-page.php:1231 includes/class-status-tab.php:321
 msgid "Closed by this plugin"
 msgstr ""
 
@@ -556,7 +556,7 @@ msgstr ""
 msgid "Turn off login"
 msgstr ""
 
-#: includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:293 includes/class-monitor.php:149 includes/class-monitor.php:165 includes/class-monitor.php:268 includes/class-notify.php:250 includes/class-notify.php:284 includes/class-pause.php:397 includes/class-status-tab.php:95 includes/class-status-tab.php:146 includes/class-tips.php:79 includes/class-tips.php:108 includes/class-transfer.php:293 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:274 includes/features/class-checksums.php:352 includes/features/class-outgoing.php:753 includes/features/class-rest-for-users.php:1056 includes/features/class-risky-logins.php:373 includes/features/class-risky-logins.php:433 includes/features/class-risky-logins.php:456
+#: includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:290 includes/class-monitor.php:156 includes/class-monitor.php:172 includes/class-monitor.php:275 includes/class-notify.php:322 includes/class-notify.php:356 includes/class-pause.php:406 includes/class-status-tab.php:95 includes/class-status-tab.php:152 includes/class-tips.php:79 includes/class-tips.php:108 includes/class-transfer.php:293 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:274 includes/features/class-checksums.php:352 includes/features/class-outgoing.php:773 includes/features/class-rest-for-users.php:1056 includes/features/class-risky-logins.php:373 includes/features/class-risky-logins.php:433 includes/features/class-risky-logins.php:456
 msgid "Sorry, you are not allowed to do this."
 msgstr ""
 
@@ -651,7 +651,7 @@ msgstr ""
 msgid "Easy login – the site name or the domain. Better choose another one; you can still use it."
 msgstr ""
 
-#: includes/class-emergency.php:79 includes/class-pause.php:411
+#: includes/class-emergency.php:79 includes/class-pause.php:420
 msgid "Nothing was done: tick the box to confirm first."
 msgstr ""
 
@@ -684,7 +684,7 @@ msgstr ""
 msgid "Everyone was logged out"
 msgstr ""
 
-#: includes/class-emergency.php:179 includes/class-notify.php:205 includes/class-notify.php:240 includes/class-notify.php:294 includes/class-pause.php:461 includes/class-pause.php:480 includes/class-plugin.php:383
+#: includes/class-emergency.php:179 includes/class-notify.php:267 includes/class-notify.php:312 includes/class-notify.php:366 includes/class-pause.php:470 includes/class-pause.php:493 includes/class-plugin.php:383
 msgid "This e-mail was sent by the HelloAdmin Guard plugin."
 msgstr ""
 
@@ -729,98 +729,98 @@ msgid "Otherwise they get in again through the same hole."
 msgstr ""
 
 #. translators: %d: number of administrators.
-#: includes/class-emergency.php:245
+#: includes/class-emergency.php:242
 #, php-format
 msgid "%d administrator:"
 msgid_plural "%d administrators:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-emergency.php:248
+#: includes/class-emergency.php:245
 msgid "Users"
 msgstr ""
 
-#: includes/class-emergency.php:253
+#: includes/class-emergency.php:250
 msgid "Must-use plugins:"
 msgstr ""
 
-#: includes/class-emergency.php:254
+#: includes/class-emergency.php:251
 msgid "none"
 msgstr ""
 
-#: includes/class-emergency.php:256 includes/class-feature.php:330
+#: includes/class-emergency.php:253 includes/class-feature.php:330
 msgid "Plugins"
 msgstr ""
 
-#: includes/class-emergency.php:261
+#: includes/class-emergency.php:258
 msgid "File check:"
 msgstr ""
 
-#: includes/class-emergency.php:261
+#: includes/class-emergency.php:258
 msgid "files that differ from WordPress.org and extra PHP files"
 msgstr ""
 
-#: includes/class-emergency.php:261 includes/class-emergency.php:262
+#: includes/class-emergency.php:258 includes/class-emergency.php:259
 msgid "View"
 msgstr ""
 
-#: includes/class-emergency.php:262
+#: includes/class-emergency.php:259
 msgid "Outgoing requests:"
 msgstr ""
 
-#: includes/class-emergency.php:262
+#: includes/class-emergency.php:259
 msgid "new outside servers the site talks to"
 msgstr ""
 
-#: includes/class-emergency.php:263
+#: includes/class-emergency.php:260
 msgid "These are hints from monitoring, not a verdict. Server logs from the days before the break-in tell more."
 msgstr ""
 
-#: includes/class-emergency.php:268
+#: includes/class-emergency.php:265
 msgid "What not to do"
 msgstr ""
 
-#: includes/class-emergency.php:268
+#: includes/class-emergency.php:265
 msgid "Do not restore a backup or delete files before you have saved everything for analysis: the evidence will be gone."
 msgstr ""
 
-#: includes/class-emergency.php:269
+#: includes/class-emergency.php:266
 msgid "Need help?"
 msgstr ""
 
-#: includes/class-emergency.php:269
+#: includes/class-emergency.php:266
 msgid "Cleanup, finding the hole and protection after a hack."
 msgstr ""
 
-#: includes/class-emergency.php:283 includes/class-tips.php:509
+#: includes/class-emergency.php:280 includes/class-tips.php:573
 msgid "✓ Done"
 msgstr ""
 
-#: includes/class-emergency.php:283
+#: includes/class-emergency.php:280
 msgid "Mark done"
 msgstr ""
 
-#: includes/class-emergency.php:312
+#: includes/class-emergency.php:309
 msgid "Ends every session of every user except yours in this browser, and deletes all application passwords. Everyone else has to log in again, and apps and services with an application password stop working until you create new ones."
 msgstr ""
 
-#: includes/class-emergency.php:313
+#: includes/class-emergency.php:310
 msgid "Even stronger: new secret keys in wp-config.php. Old login cookies stop working, even if the attacker read wp-config.php."
 msgstr ""
 
-#: includes/class-emergency.php:313 includes/class-status-tab.php:458
+#: includes/class-emergency.php:310 includes/class-status-tab.php:465
 msgid "How to →"
 msgstr ""
 
-#: includes/class-emergency.php:318
+#: includes/class-emergency.php:315
 msgid "I understand that all other users are logged out and application passwords are deleted"
 msgstr ""
 
-#: includes/class-emergency.php:319
+#: includes/class-emergency.php:316
 msgid "End sessions and delete application passwords"
 msgstr ""
 
-#: includes/class-emergency.php:322
+#: includes/class-emergency.php:319
 msgid "On a multisite network the button ends sessions on every site, so only a network administrator can press it."
 msgstr ""
 
@@ -833,7 +833,7 @@ msgid "More e-mail addresses besides the administration e-mail in Settings → G
 msgstr ""
 
 #. translators: %s: user name.
-#: includes/class-feature.php:313 includes/features/class-admin-alert.php:754 includes/features/class-admin-alert.php:905 includes/features/class-outgoing.php:636
+#: includes/class-feature.php:313 includes/features/class-admin-alert.php:754 includes/features/class-admin-alert.php:905 includes/features/class-outgoing.php:627
 #, php-format
 msgid "user %s"
 msgstr ""
@@ -882,485 +882,509 @@ msgstr ""
 msgid "Turn this setting off and save the changes: the plugin puts everything back by itself. If the site suddenly stopped opening, go to your hosting account (through the file manager or FTP), open the .htaccess file and delete the block of code between the lines # BEGIN HelloAdmin Guard and # END HelloAdmin Guard."
 msgstr ""
 
-#: includes/class-monitor.php:190
+#: includes/class-monitor.php:197
 msgid "Unpin"
 msgstr ""
 
-#: includes/class-monitor.php:190
+#: includes/class-monitor.php:197
 msgid "Pin: keep the panel open"
 msgstr ""
 
-#: includes/class-monitor.php:219
+#: includes/class-monitor.php:226
 msgid "Open →"
 msgstr ""
 
 #. translators: %d: number of outside servers.
-#: includes/class-monitor.php:347
+#: includes/class-monitor.php:373
 #, php-format
 msgid "%d server outside WordPress.org"
 msgid_plural "%d servers outside WordPress.org"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-monitor.php:355
+#. translators: %d: number of servers.
+#: includes/class-monitor.php:377 includes/features/class-outgoing.php:609
+#, php-format
+msgid "%d of them without verified HTTPS."
+msgid_plural "%d of them without verified HTTPS."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-monitor.php:385 includes/class-notify.php:307
 msgid "Nothing found"
 msgstr ""
 
-#: includes/class-monitor.php:369
+#: includes/class-monitor.php:399
 msgid "Login attacks"
 msgstr ""
 
 #. translators: %d: failed logins in the last 7 days.
-#: includes/class-monitor.php:373
+#: includes/class-monitor.php:403
 #, php-format
 msgid "%d failed login in 7 days"
 msgid_plural "%d failed logins in 7 days"
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %d: plugin updates waiting.
-#: includes/class-monitor.php:385
+#: includes/class-monitor.php:413
 msgid "no updates waiting"
 msgstr ""
 
-#. translators: %d: plugin updates waiting.
-#: includes/class-monitor.php:385 includes/class-tips.php:192
-#, php-format
-msgid "%d plugin update waiting"
-msgid_plural "%d plugin updates waiting"
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/class-monitor.php:388
+#: includes/class-monitor.php:416
 msgid "Deadlines: PHP and updates"
 msgstr ""
 
 #. translators: %s: time of day.
-#: includes/class-monitor.php:438
+#: includes/class-monitor.php:468
 #, php-format
 msgid "today %s"
 msgstr ""
 
 #. translators: %s: time of day.
-#: includes/class-monitor.php:442
+#: includes/class-monitor.php:472
 #, php-format
 msgid "yesterday %s"
 msgstr ""
 
-#: includes/class-monitor.php:517
+#. translators: %d: number of failed logins.
+#: includes/class-monitor.php:563
+#, php-format
+msgid "%d failed login"
+msgid_plural "%d failed logins"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: monitor name, 2: number of days.
+#: includes/class-monitor.php:577
+msgid "%1$s: needed attention on %2$d day"
+msgid_plural "%1$s: needed attention on %2$d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-monitor.php:619
 msgid "Needs action"
 msgstr ""
 
-#: includes/class-monitor.php:518
+#: includes/class-monitor.php:620
 msgid "Attention"
 msgstr ""
 
-#: includes/class-monitor.php:519
+#: includes/class-monitor.php:621
 msgid "Fine"
 msgstr ""
 
-#: includes/class-monitor.php:520
+#: includes/class-monitor.php:622
 msgid "Off"
 msgstr ""
 
 #. translators: %d: number of monitors that run.
-#: includes/class-monitor.php:526
+#: includes/class-monitor.php:628
 #, php-format
 msgid "%d monitor running"
 msgid_plural "%d monitors running"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-monitor.php:537
+#: includes/class-monitor.php:639
 msgid "List"
 msgstr ""
 
-#: includes/class-monitor.php:539
+#: includes/class-monitor.php:641
 msgid "Tiles"
 msgstr ""
 
 #. translators: 1: monitors running, 2: all monitors.
-#: includes/class-monitor.php:552
+#: includes/class-monitor.php:654
 msgid "%1$d of %2$d monitors running."
 msgstr ""
 
 #. translators: 1: monitors running, 2: all monitors.
-#: includes/class-monitor.php:553
+#: includes/class-monitor.php:655
 msgid "Turn the others on: they only watch and e-mail, nothing on the site changes."
 msgstr ""
 
-#: includes/class-monitor.php:554
+#: includes/class-monitor.php:656
 msgid "Turn all on"
 msgstr ""
 
-#: includes/class-monitor.php:570
+#: includes/class-monitor.php:672
 msgid "bars = last 30 days · what needs attention first"
 msgstr ""
 
-#: includes/class-monitor.php:599
+#: includes/class-monitor.php:701
 msgid "Can be turned on"
 msgstr ""
 
-#: includes/class-monitor.php:599
+#: includes/class-monitor.php:701
 msgid "new monitors arrive with plugin updates"
 msgstr ""
 
-#: includes/class-monitor.php:607
+#: includes/class-monitor.php:709
 msgid "Turn on"
 msgstr ""
 
 #. translators: %s: site name and address.
-#: includes/class-notify.php:200
+#: includes/class-notify.php:262
 #, php-format
 msgid "What needs attention on the site %s:"
 msgstr ""
 
-#: includes/class-notify.php:204
+#: includes/class-notify.php:266
 msgid "Open Monitoring"
 msgstr ""
 
-#: includes/class-notify.php:205
+#: includes/class-notify.php:267
 msgid "HelloAdmin Guard digest"
 msgstr ""
 
 #. translators: 1: site name and address, 2: score 0-100.
-#: includes/class-notify.php:229
+#: includes/class-notify.php:295
 msgid "The site %1$s: security score %2$s of 100."
 msgstr ""
 
-#: includes/class-notify.php:233
+#: includes/class-notify.php:299
 msgid "Not protected yet:"
 msgstr ""
 
-#: includes/class-notify.php:236
+#: includes/class-notify.php:302
 msgid "Every setting is closed. Keep it that way."
 msgstr ""
 
-#: includes/class-notify.php:239
+#: includes/class-notify.php:306
+msgid "In the last 30 days:"
+msgstr ""
+
+#: includes/class-notify.php:311
 msgid "Open the Status tab"
 msgstr ""
 
-#: includes/class-notify.php:240
+#: includes/class-notify.php:312
 msgid "HelloAdmin Guard monthly report"
 msgstr ""
 
-#: includes/class-notify.php:289
+#: includes/class-notify.php:361
 msgid "Fire drill: a test message"
 msgstr ""
 
 #. translators: %s: site name and address.
-#: includes/class-notify.php:292
+#: includes/class-notify.php:364
 #, php-format
 msgid "This is a test message from HelloAdmin Guard on the site %s. If you read it, alerts reach you."
 msgstr ""
 
-#: includes/class-notify.php:316
+#: includes/class-notify.php:388
 msgid "Notifications do not reach your e-mail."
 msgstr ""
 
 #. translators: %s: date and time.
-#: includes/class-notify.php:318
+#: includes/class-notify.php:390
 #, php-format
 msgid "The e-mail of %s could not be sent. Until e-mail works, you may miss a problem."
 msgstr ""
 
-#: includes/class-notify.php:320
+#: includes/class-notify.php:392
 msgid "Check e-mail →"
 msgstr ""
 
-#: includes/class-notify.php:337
+#: includes/class-notify.php:409
 msgid "Fire drill sent. Check the inbox (and the spam folder) of every address."
 msgstr ""
 
-#: includes/class-notify.php:337
+#: includes/class-notify.php:409
 msgid "The test e-mail could not be sent: the site cannot send e-mail. Set up SMTP or ask your hosting provider."
 msgstr ""
 
-#: includes/class-notify.php:345
+#: includes/class-notify.php:417
 msgid "Where to notify"
 msgstr ""
 
-#: includes/class-notify.php:345
+#: includes/class-notify.php:417
 msgid "e-mail, up to 5 addresses; messengers come later"
 msgstr ""
 
-#: includes/class-notify.php:351
+#: includes/class-notify.php:423
 msgid "+ add an address"
 msgstr ""
 
-#: includes/class-notify.php:355
+#: includes/class-notify.php:427
 msgid "Leave all fields empty to use the administration address from Settings → General."
 msgstr ""
 
-#: includes/class-notify.php:361
+#: includes/class-notify.php:434
 msgid "How often"
 msgstr ""
 
-#: includes/class-notify.php:361
+#: includes/class-notify.php:434
 msgid "one message per problem – no repeats until you fix it"
 msgstr ""
 
-#: includes/class-notify.php:362
+#: includes/class-notify.php:435
 msgid "Important"
 msgstr ""
 
-#: includes/class-notify.php:362
+#: includes/class-notify.php:435
 msgid "Admin, foreign file, attack, SSL"
 msgstr ""
 
-#: includes/class-notify.php:362
+#: includes/class-notify.php:435
 msgid "at once, always"
 msgstr ""
 
-#: includes/class-notify.php:363
+#: includes/class-notify.php:436
 msgid "Digest"
 msgstr ""
 
-#: includes/class-notify.php:363
+#: includes/class-notify.php:436
 msgid "Everything else in one message"
 msgstr ""
 
-#: includes/class-notify.php:364
+#: includes/class-notify.php:437
 msgid "daily"
 msgstr ""
 
-#: includes/class-notify.php:364
+#: includes/class-notify.php:437
 msgid "weekly"
 msgstr ""
 
-#: includes/class-notify.php:374
+#: includes/class-notify.php:447
 msgid "Monthly report"
 msgstr ""
 
-#: includes/class-notify.php:374
+#: includes/class-notify.php:447
 msgid "Score, what is open, what happened"
 msgstr ""
 
-#: includes/class-notify.php:375
+#: includes/class-notify.php:448
 msgid "send"
 msgstr ""
 
 #. translators: %d: day of the month.
-#: includes/class-notify.php:379
+#: includes/class-notify.php:452
 #, php-format
 msgid "day %d"
 msgstr ""
 
-#: includes/class-notify.php:386 includes/class-tips.php:247
+#: includes/class-notify.php:459 includes/class-tips.php:235
 msgid "System cron: working"
 msgstr ""
 
-#: includes/class-notify.php:386
+#: includes/class-notify.php:459
 msgid "The time is not exact: WP-Cron runs only when someone visits the site."
 msgstr ""
 
-#: includes/class-notify.php:387
+#: includes/class-notify.php:460
 msgid "On a quiet site the digest may come hours late. A system cron fixes it."
 msgstr ""
 
-#: includes/class-notify.php:389
+#: includes/class-notify.php:462
 msgid "How to set it up →"
 msgstr ""
 
-#: includes/class-notify.php:392
+#: includes/class-notify.php:465
 msgid "Save"
 msgstr ""
 
-#: includes/class-notify.php:400
+#: includes/class-notify.php:473
 msgid "Check that alerts reach you: a test e-mail to every address."
 msgstr ""
 
-#: includes/class-notify.php:405
+#: includes/class-notify.php:478
 msgid "Recent notifications"
 msgstr ""
 
-#: includes/class-notify.php:405
+#: includes/class-notify.php:478
 msgid "kept 90 days"
 msgstr ""
 
-#: includes/class-notify.php:407
+#: includes/class-notify.php:480
 msgid "No e-mails yet."
 msgstr ""
 
-#: includes/class-notify.php:417
+#: includes/class-notify.php:490
 msgid "delivered to the mail server"
 msgstr ""
 
-#: includes/class-notify.php:417
+#: includes/class-notify.php:490
 msgid "not sent"
 msgstr ""
 
-#: includes/class-pause.php:264 includes/class-pause.php:333
+#: includes/class-pause.php:273 includes/class-pause.php:342
 msgid "To resume, remove the line define( 'HELLOADMIN_GUARD_PAUSE', true ); from wp-config.php."
 msgstr ""
 
-#: includes/class-pause.php:279
+#: includes/class-pause.php:288
 msgid "HelloAdmin Guard is paused by the line in wp-config.php: no protection works, the settings are kept."
 msgstr ""
 
 #. translators: 1: date and time the pause ends, 2: user name, 3: IP address or "-".
-#: includes/class-pause.php:286
+#: includes/class-pause.php:295
 msgid "Protection is paused until %1$s. Paused by user %2$s from %3$s. No protection works, the settings are kept."
 msgstr ""
 
 #. translators: 1: date and time, 2: user name.
-#: includes/class-pause.php:290
+#: includes/class-pause.php:299
 msgid "HelloAdmin Guard is paused since %1$s by %2$s: no protection works, the settings are kept."
 msgstr ""
 
 #. translators: %s: date and time.
-#: includes/class-pause.php:293
+#: includes/class-pause.php:302
 #, php-format
 msgid "HelloAdmin Guard is paused since %s: no protection works, the settings are kept."
 msgstr ""
 
-#: includes/class-pause.php:306
+#: includes/class-pause.php:315
 msgid "Resume protection"
 msgstr ""
 
-#: includes/class-pause.php:335
+#: includes/class-pause.php:344
 msgid "Resume turns on again everything that was on, and writes the server rules back into .htaccess."
 msgstr ""
 
-#: includes/class-pause.php:341
+#: includes/class-pause.php:350
 msgid "If something stopped working and it may be this plugin, pause it instead of turning the protection settings off one by one. Works again? Then it is the plugin: after the pause, turn the protection settings on one by one and you will find which one."
 msgstr ""
 
-#: includes/class-pause.php:343
+#: includes/class-pause.php:352
 msgid "Nothing works"
 msgstr ""
 
-#: includes/class-pause.php:343
+#: includes/class-pause.php:352
 msgid "All protection is off, the rules are removed from .htaccess. Log in at the standard /wp-login.php address."
 msgstr ""
 
-#: includes/class-pause.php:344
+#: includes/class-pause.php:353
 msgid "Settings are kept"
 msgstr ""
 
-#: includes/class-pause.php:344
+#: includes/class-pause.php:353
 msgid "\"Resume\" turns on everything that was on"
 msgstr ""
 
-#: includes/class-pause.php:345
+#: includes/class-pause.php:354
 msgid "An e-mail to the admin"
 msgstr ""
 
-#: includes/class-pause.php:345
+#: includes/class-pause.php:354
 msgid "Who paused and from which IP – in case it was not you"
 msgstr ""
 
-#: includes/class-pause.php:348
+#: includes/class-pause.php:357
 msgid "Nginx"
 msgstr ""
 
-#: includes/class-pause.php:348
+#: includes/class-pause.php:357
 msgid "Rules you copied into the server config stay – comment them out yourself"
 msgstr ""
 
-#: includes/class-pause.php:360
+#: includes/class-pause.php:369
 msgid "Pause for"
 msgstr ""
 
-#: includes/class-pause.php:362
+#: includes/class-pause.php:371
 msgid "1 hour"
 msgstr ""
 
-#: includes/class-pause.php:363
+#: includes/class-pause.php:372
 msgid "24 hours"
 msgstr ""
 
-#: includes/class-pause.php:364
+#: includes/class-pause.php:373
 msgid "until I resume"
 msgstr ""
 
-#: includes/class-pause.php:368
+#: includes/class-pause.php:377
 msgid "then protection turns on by itself and e-mails you"
 msgstr ""
 
-#: includes/class-pause.php:369
+#: includes/class-pause.php:378
 msgid "I understand that this plugin does not protect the site until the pause ends"
 msgstr ""
 
-#: includes/class-pause.php:370
+#: includes/class-pause.php:379
 msgid "Pause the plugin"
 msgstr ""
 
-#: includes/class-pause.php:374
+#: includes/class-pause.php:383
 msgid "No access to the admin area?"
 msgstr ""
 
-#: includes/class-pause.php:375
+#: includes/class-pause.php:384
 msgid "Add this line to wp-config.php above \"That's all, stop editing!\": on the next page view the server rules are removed and the plugin is paused. To take the plugin off pause, remove the line: the PHP part works again at once, the server rules with the next visit to the admin area or the login page."
 msgstr ""
 
-#: includes/class-pause.php:377
+#: includes/class-pause.php:386
 msgid "With WP-CLI:"
 msgstr ""
 
-#: includes/class-pause.php:416
+#: includes/class-pause.php:425
 msgid "The plugin is paused, but its block could not be removed from .htaccess. Delete everything between \"# BEGIN HelloAdmin Guard\" and \"# END HelloAdmin Guard\" in .htaccess by hand."
 msgstr ""
 
-#: includes/class-pause.php:418
+#: includes/class-pause.php:427
 msgid "The plugin is paused. The settings are kept: press Resume to turn them on again."
 msgstr ""
 
-#: includes/class-pause.php:424
+#: includes/class-pause.php:433
 msgid "Protection is on again, but the server rules could not be written into .htaccess. Save the Info tab to try again."
 msgstr ""
 
-#: includes/class-pause.php:426
+#: includes/class-pause.php:435
 msgid "Protection is on again: every setting that was on works again."
 msgstr ""
 
 #. translators: %s: site name and address.
-#: includes/class-pause.php:442
+#: includes/class-pause.php:451
 #, php-format
 msgid "On the site %s, the HelloAdmin Guard plugin was paused by the line **HELLOADMIN_GUARD_PAUSE** in wp-config.php."
 msgstr ""
 
 #. translators: 1: site name and address, 2: user name or "no user".
-#: includes/class-pause.php:445
+#: includes/class-pause.php:454
 msgid "On the site %1$s, the HelloAdmin Guard plugin was paused from WP-CLI (user: %2$s)."
 msgstr ""
 
 #. translators: 1: site name and address, 2: user name, 3: IP address.
-#: includes/class-pause.php:448
+#: includes/class-pause.php:457
 msgid "On the site %1$s, user %2$s paused the HelloAdmin Guard plugin from the address %3$s."
 msgstr ""
 
-#: includes/class-pause.php:453
+#: includes/class-pause.php:462
 msgid "**No protection of the plugin works until it is resumed.** The settings are kept."
 msgstr ""
 
-#: includes/class-pause.php:455
+#: includes/class-pause.php:464
 msgid "If this was not you or your team, someone else has administrator access: log in, resume the protection, change your password and check the list of administrators."
 msgstr ""
 
-#: includes/class-pause.php:457
+#: includes/class-pause.php:466
 msgid "Resume on the plugin page"
 msgstr ""
 
-#: includes/class-pause.php:461
+#: includes/class-pause.php:470
 msgid "HelloAdmin Guard was paused"
 msgstr ""
 
 #. translators: %s: site name and address.
-#: includes/class-pause.php:472
+#: includes/class-pause.php:483
 #, php-format
 msgid "On the site %s, the pause of the HelloAdmin Guard plugin ran out: protection is on again, every setting that was on works again."
 msgstr ""
 
-#: includes/class-pause.php:474
+#. translators: %s: site name and address.
+#: includes/class-pause.php:485
+#, php-format
+msgid "On the site %s, the pause of the HelloAdmin Guard plugin ran out. **Only a part of the protection is on again: the server rules could not be written into .htaccess.** Save the Info tab to try again."
+msgstr ""
+
+#: includes/class-pause.php:487
 msgid "If the problem you paused it for is back, pause it again and turn the protection settings on one by one to find which one causes it."
 msgstr ""
 
-#: includes/class-pause.php:476
+#: includes/class-pause.php:489
 msgid "Open the plugin page"
 msgstr ""
 
-#: includes/class-pause.php:480
+#: includes/class-pause.php:493
 msgid "HelloAdmin Guard protection is on again"
 msgstr ""
 
@@ -1523,227 +1547,227 @@ msgstr[1] ""
 msgid "Some things bots look for are still open on this site. Every switch on the settings page explains what it closes, what may break and how to undo it."
 msgstr ""
 
-#: includes/class-status-tab.php:166
+#: includes/class-status-tab.php:172
 msgid "Modern"
 msgstr ""
 
-#: includes/class-status-tab.php:168
+#: includes/class-status-tab.php:174
 msgid "Classic"
 msgstr ""
 
-#: includes/class-status-tab.php:183 includes/class-status-tab.php:260
+#: includes/class-status-tab.php:189 includes/class-status-tab.php:267
 msgid "Site security"
 msgstr ""
 
-#: includes/class-status-tab.php:266
+#: includes/class-status-tab.php:273
 msgid "Important settings weigh more. \"Skipped by you\" and \"done by hand\" do not count in the score."
 msgstr ""
 
 #. translators: %d: number of settings closed by the server or other plugins.
-#: includes/class-status-tab.php:275
+#: includes/class-status-tab.php:282
 #, php-format
 msgid "%d setting is already closed by the server or other plugins: this one does count in the score."
 msgid_plural "%d settings are already closed by the server or other plugins: these do count in the score."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-status-tab.php:279
+#: includes/class-status-tab.php:286
 msgid "100 – all basic attack vectors are closed. But do not relax."
 msgstr ""
 
-#: includes/class-status-tab.php:312
+#: includes/class-status-tab.php:319
 msgid "Done by hand"
 msgstr ""
 
-#: includes/class-status-tab.php:313
+#: includes/class-status-tab.php:320
 msgid "Skipped or closed by another"
 msgstr ""
 
-#: includes/class-status-tab.php:355
+#: includes/class-status-tab.php:362
 msgid "Closed by another"
 msgstr ""
 
-#: includes/class-status-tab.php:357
+#: includes/class-status-tab.php:364
 msgid "Skipped by you"
 msgstr ""
 
-#: includes/class-status-tab.php:359
+#: includes/class-status-tab.php:366
 msgid "Alert off"
 msgstr ""
 
-#: includes/class-status-tab.php:361
+#: includes/class-status-tab.php:368
 msgid "On, but the gap is still open"
 msgstr ""
 
-#: includes/class-status-tab.php:395
+#: includes/class-status-tab.php:402
 msgid "Settings and details"
 msgstr ""
 
-#: includes/class-status-tab.php:422
+#: includes/class-status-tab.php:429
 msgid "Turned on."
 msgstr ""
 
-#: includes/class-status-tab.php:422
+#: includes/class-status-tab.php:429
 msgid "Turned off."
 msgstr ""
 
-#: includes/class-status-tab.php:429 includes/class-tips.php:513
+#: includes/class-status-tab.php:436 includes/class-tips.php:577
 msgid "Undo"
 msgstr ""
 
-#: includes/class-status-tab.php:430
+#: includes/class-status-tab.php:437
 msgid "Close"
 msgstr ""
 
-#: includes/class-status-tab.php:442
+#: includes/class-status-tab.php:449
 msgid "Two-factor login for every admin"
 msgstr ""
 
-#: includes/class-status-tab.php:442
+#: includes/class-status-tab.php:449
 msgid "This plugin does not do it, it is a separate step"
 msgstr ""
 
-#: includes/class-status-tab.php:443 includes/class-tips.php:649
+#: includes/class-status-tab.php:450 includes/class-tips.php:713
 msgid "A PHP version that still gets security fixes"
 msgstr ""
 
-#: includes/class-status-tab.php:443
+#: includes/class-status-tab.php:450
 msgid "Changed in the hosting panel"
 msgstr ""
 
-#: includes/class-status-tab.php:470
+#: includes/class-status-tab.php:477
 msgid "After several wrong passwords, login from that IP address is closed for a while."
 msgstr ""
 
-#: includes/class-status-tab.php:471
+#: includes/class-status-tab.php:478
 msgid "Bots start guessing with the most common user names, for example admin. Logging in with a user name no longer works."
 msgstr ""
 
-#: includes/class-status-tab.php:472
+#: includes/class-status-tab.php:479
 msgid "Bots look for the login form at /wp-login.php and will not find it there. You still need a strong password."
 msgstr ""
 
-#: includes/class-status-tab.php:473
+#: includes/class-status-tab.php:480
 msgid "Unless this setting is on, user names are easy to find out, and a bot only has to guess the password."
 msgstr ""
 
-#: includes/class-status-tab.php:474
+#: includes/class-status-tab.php:481
 msgid "An extra administrator is a common sign of a hack. You also get an e-mail when the e-mail or password of an administrator changes."
 msgstr ""
 
-#: includes/class-status-tab.php:475
+#: includes/class-status-tab.php:482
 msgid "An old way of remote access that bots use to guess passwords. Do not turn it off if you use Jetpack or the WordPress app."
 msgstr ""
 
-#: includes/class-status-tab.php:476
+#: includes/class-status-tab.php:483
 msgid "With application passwords someone can log in to the site past the standard login page and working two-factor login. Turn them off if you do not use them."
 msgstr ""
 
-#: includes/class-status-tab.php:477
+#: includes/class-status-tab.php:484
 msgid "The list of API routes makes it easy to see which plugins are installed. When it is hidden, the API itself keeps working."
 msgstr ""
 
-#: includes/class-status-tab.php:478
+#: includes/class-status-tab.php:485
 msgid "Strangers cannot get the lists of posts and of all uploaded files. In the first mode forms and the shop keep working."
 msgstr ""
 
-#: includes/class-status-tab.php:479
+#: includes/class-status-tab.php:486
 msgid "They may hold passwords, keys and the whole code of the site. Nobody can open them by a direct link."
 msgstr ""
 
-#: includes/class-status-tab.php:480
+#: includes/class-status-tab.php:487
 msgid "One forgotten copy of the site or a database dump gives away all the code and data of the site. They can no longer be downloaded by a direct link."
 msgstr ""
 
-#: includes/class-status-tab.php:481
+#: includes/class-status-tab.php:488
 msgid "Nobody updates old copies in folders like /old/ and /test/, and the main site gets hacked through them."
 msgstr ""
 
-#: includes/class-status-tab.php:482
+#: includes/class-status-tab.php:489
 msgid "debug.log and phpinfo show paths, versions and errors of the server. Strangers do not need them."
 msgstr ""
 
-#: includes/class-status-tab.php:483
+#: includes/class-status-tab.php:490
 msgid "Without this, the server may show a list of all uploaded files."
 msgstr ""
 
-#: includes/class-status-tab.php:484
+#: includes/class-status-tab.php:491
 msgid "composer.json and similar files list the libraries of the site with exact versions."
 msgstr ""
 
-#: includes/class-status-tab.php:485
+#: includes/class-status-tab.php:492
 msgid "Service PHP files cannot be opened directly to read server paths in their errors."
 msgstr ""
 
-#: includes/class-status-tab.php:486
+#: includes/class-status-tab.php:493
 msgid "Removes code editing from the admin area. It is harder for someone with a stolen admin password to add their own code."
 msgstr ""
 
-#: includes/class-status-tab.php:487
+#: includes/class-status-tab.php:494
 msgid "If someone uploads a malicious file through a hole in a plugin, it cannot be run from the uploads folder."
 msgstr ""
 
-#: includes/class-status-tab.php:488
+#: includes/class-status-tab.php:495
 msgid "A plugin that is off can still be attacked by a direct link. Closes access to its PHP files."
 msgstr ""
 
-#: includes/class-status-tab.php:489
+#: includes/class-status-tab.php:496
 msgid "Compares files with the originals on WordPress.org and finds changed or incomplete ones."
 msgstr ""
 
-#: includes/class-status-tab.php:490
+#: includes/class-status-tab.php:497
 msgid "These files run on every page but are not in the usual plugin list. Malicious code likes to hide there."
 msgstr ""
 
-#: includes/class-status-tab.php:491
+#: includes/class-status-tab.php:498
 msgid "If nobody maintains a plugin, its holes will not be fixed. Time to replace it."
 msgstr ""
 
-#: includes/class-status-tab.php:492
+#: includes/class-status-tab.php:499
 msgid "Finds files that others on the same server can change and tells the right permissions."
 msgstr ""
 
-#: includes/class-status-tab.php:493
+#: includes/class-status-tab.php:500
 msgid "Removes the WordPress version number from the page code. This only slows bots down, you still need to install updates."
 msgstr ""
 
-#: includes/class-status-tab.php:494
+#: includes/class-status-tab.php:501
 msgid "The files readme.html and readme.txt let bots find sites with known holes."
 msgstr ""
 
-#: includes/class-status-tab.php:495
+#: includes/class-status-tab.php:502
 msgid "Every visitor gets the secure version of the site, even when they use old links."
 msgstr ""
 
-#: includes/class-status-tab.php:496
+#: includes/class-status-tab.php:503
 msgid "After the first visit the browser opens the site only over HTTPS for a year, even on public Wi-Fi."
 msgstr ""
 
-#: includes/class-status-tab.php:497
+#: includes/class-status-tab.php:504
 msgid "The browser will not let another site embed your pages. When a visitor follows a link to another site, that site sees only your domain, not the full address of the page."
 msgstr ""
 
-#: includes/class-status-tab.php:498
+#: includes/class-status-tab.php:505
 msgid "E-mails 14, 7, 3 and 1 day before the end, so visitors do not see a browser warning."
 msgstr ""
 
-#: includes/class-status-tab.php:499
+#: includes/class-status-tab.php:506
 msgid "Debugging requests the site does not need. Security scanners often point them out."
 msgstr ""
 
-#: includes/class-status-tab.php:500
+#: includes/class-status-tab.php:507
 msgid "Shows which plugin contacts which server and how often. Blocks nothing."
 msgstr ""
 
-#: includes/class-status-tab.php:524
+#: includes/class-status-tab.php:531
 msgid "Open door"
 msgstr ""
 
-#: includes/class-status-tab.php:527
+#: includes/class-status-tab.php:534
 msgid "Under lock"
 msgstr ""
 
-#: includes/class-status-tab.php:529
+#: includes/class-status-tab.php:536
 msgid "Fortress"
 msgstr ""
 
@@ -1798,105 +1822,127 @@ msgid "On for %1$d of %2$d admins"
 msgstr ""
 
 #. translators: 1: inactive plugins, 2: inactive themes.
-#: includes/class-tips.php:196
+#: includes/class-tips.php:191
 msgid "%1$d inactive plugins and %2$d inactive themes are still on the server"
 msgstr ""
 
-#: includes/class-tips.php:200
+#: includes/class-tips.php:195
 msgid "Everything updated, nothing inactive"
 msgstr ""
 
 #. translators: %d: number of administrators.
-#: includes/class-tips.php:214
+#: includes/class-tips.php:202
 #, php-format
 msgid "%d administrator"
 msgid_plural "%d administrators"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-tips.php:220
+#: includes/class-tips.php:208
 msgid "Anyone can register"
 msgstr ""
 
-#: includes/class-tips.php:220
+#: includes/class-tips.php:208
 msgid "Registration is off"
 msgstr ""
 
-#: includes/class-tips.php:227
+#: includes/class-tips.php:215
 msgid "Cloudflare found"
 msgstr ""
 
-#: includes/class-tips.php:227
+#: includes/class-tips.php:215
 msgid "Sucuri found"
 msgstr ""
 
 #. translators: 1: PHP version, 2: date.
-#: includes/class-tips.php:240
+#: includes/class-tips.php:228
 msgid "PHP %1$s – security fixes until %2$s"
 msgstr ""
 
-#: includes/class-tips.php:247
+#: includes/class-tips.php:235
 msgid "WP-Cron is off, but tasks are late: check the system cron"
 msgstr ""
 
-#: includes/class-tips.php:252
+#: includes/class-tips.php:240
 msgid "WP-Cron runs only when someone visits the site"
 msgstr ""
 
-#: includes/class-tips.php:258
+#: includes/class-tips.php:246
 msgid "DISALLOW_FILE_MODS is set"
 msgstr ""
 
-#: includes/class-tips.php:258
+#: includes/class-tips.php:246
 msgid "DISALLOW_FILE_MODS is not set"
 msgstr ""
 
-#: includes/class-tips.php:264
+#: includes/class-tips.php:252
 msgid "This plugin does it every night"
 msgstr ""
 
-#: includes/class-tips.php:264
+#: includes/class-tips.php:252
 msgid "Turn on the file check on the Info tab"
 msgstr ""
 
 #. translators: %s: file permissions, like 600.
-#: includes/class-tips.php:275
+#: includes/class-tips.php:263
 #, php-format
 msgid "Permissions %s"
 msgstr ""
 
-#: includes/class-tips.php:282
+#: includes/class-tips.php:270
 msgid "Some secret keys are missing or default"
 msgstr ""
 
-#: includes/class-tips.php:288
+#: includes/class-tips.php:276
 msgid "Keys are unique"
 msgstr ""
 
 #. translators: %s: database table prefix.
-#: includes/class-tips.php:295
+#: includes/class-tips.php:283
 #, php-format
 msgid "Prefix %s"
 msgstr ""
 
-#: includes/class-tips.php:386
+#. translators: %s: WordPress version.
+#: includes/class-tips.php:300
+#, php-format
+msgid "WordPress %s is waiting"
+msgstr ""
+
+#. translators: %d: number of plugin updates waiting.
+#: includes/class-tips.php:305
+#, php-format
+msgid "%d plugin update waiting"
+msgid_plural "%d plugin updates waiting"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of theme updates waiting.
+#: includes/class-tips.php:310
+#, php-format
+msgid "%d theme update waiting"
+msgid_plural "%d theme updates waiting"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-tips.php:450
 msgid "Reminder sent."
 msgstr ""
 
-#: includes/class-tips.php:386
+#: includes/class-tips.php:450
 msgid "The reminder could not be sent."
 msgstr ""
 
-#: includes/class-tips.php:405
+#: includes/class-tips.php:469
 msgid "What to do by hand"
 msgstr ""
 
-#: includes/class-tips.php:406
+#: includes/class-tips.php:470
 msgid "Some protection cannot be a switch in a plugin: it lives in your hosting, your DNS or your habits. What the site can see, the plugin checks; tick the rest yourself. Each tip says what it protects against and what it does not."
 msgstr ""
 
 #. translators: %d: number of tips done.
-#: includes/class-tips.php:412
+#: includes/class-tips.php:476
 #, php-format
 msgid "%d done"
 msgid_plural "%d done"
@@ -1904,7 +1950,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of tips to do.
-#: includes/class-tips.php:415
+#: includes/class-tips.php:479
 #, php-format
 msgid "%d to do"
 msgid_plural "%d to do"
@@ -1912,342 +1958,342 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of tips marked not for me.
-#: includes/class-tips.php:418
+#: includes/class-tips.php:482
 #, php-format
 msgid "%d not for me"
 msgid_plural "%d not for me"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-tips.php:460
+#: includes/class-tips.php:524
 msgid "Done"
 msgstr ""
 
-#: includes/class-tips.php:461
+#: includes/class-tips.php:525
 msgid "To do"
 msgstr ""
 
-#: includes/class-tips.php:462 includes/class-tips.php:511
+#: includes/class-tips.php:526 includes/class-tips.php:575
 msgid "Not for me"
 msgstr ""
 
-#: includes/class-tips.php:464
+#: includes/class-tips.php:528
 msgid "The plugin cannot see this – tick it yourself"
 msgstr ""
 
-#: includes/class-tips.php:472
+#: includes/class-tips.php:536
 msgid "checked by the plugin"
 msgstr ""
 
-#: includes/class-tips.php:472
+#: includes/class-tips.php:536
 msgid "tick it yourself"
 msgstr ""
 
-#: includes/class-tips.php:489
+#: includes/class-tips.php:553
 msgid "Does not help against:"
 msgstr ""
 
-#: includes/class-tips.php:538
+#: includes/class-tips.php:602
 msgid "No two-factor plugin found that this plugin can read (Two Factor, WP 2FA, Wordfence Login Security). With another one, tick the tip yourself."
 msgstr ""
 
-#: includes/class-tips.php:541
+#: includes/class-tips.php:605
 msgid "Which admins turned it on"
 msgstr ""
 
-#: includes/class-tips.php:550
+#: includes/class-tips.php:614
 msgid "Remind by e-mail"
 msgstr ""
 
-#: includes/class-tips.php:557
+#: includes/class-tips.php:621
 msgid "✓ on"
 msgstr ""
 
-#: includes/class-tips.php:557
+#: includes/class-tips.php:621
 msgid "▲ not on"
 msgstr ""
 
-#: includes/class-tips.php:572
+#: includes/class-tips.php:636
 msgid "Ten minutes in the admin area"
 msgstr ""
 
-#: includes/class-tips.php:573
+#: includes/class-tips.php:637
 msgid "Things any admin can do today, without hosting access."
 msgstr ""
 
-#: includes/class-tips.php:576
+#: includes/class-tips.php:640
 msgid "Turn on two-factor login for every admin"
 msgstr ""
 
-#: includes/class-tips.php:578
+#: includes/class-tips.php:642
 msgid "A second step at login, a code from an app on your phone, stops someone who guessed, bought or phished an admin password. Stolen and reused passwords are one of the most common ways into a WordPress site."
 msgstr ""
 
-#: includes/class-tips.php:579
+#: includes/class-tips.php:643
 msgid "Free options: the Two Factor plugin, made by WordPress core contributors, or the login security part of a security plugin you already use."
 msgstr ""
 
-#: includes/class-tips.php:581
+#: includes/class-tips.php:645
 msgid "holes in plugins and themes: they let an attacker in without logging in at all."
 msgstr ""
 
-#: includes/class-tips.php:584
+#: includes/class-tips.php:648
 msgid "Keep plugins and themes updated, delete the ones you do not use"
 msgstr ""
 
-#: includes/class-tips.php:586
+#: includes/class-tips.php:650
 msgid "Most break-ins go through a known hole in an old plugin or theme. Turn on auto-updates for plugins you trust (the Auto-updates column on the Plugins screen); minor WordPress releases update themselves by default."
 msgstr ""
 
-#: includes/class-tips.php:587
+#: includes/class-tips.php:651
 msgid "Delete plugins and themes you have switched off: their files stay on the server and can still be opened directly. Until you delete them, the <strong>Block PHP files of inactive plugins</strong> setting on the Info tab keeps them shut."
 msgstr ""
 
-#: includes/class-tips.php:588
+#: includes/class-tips.php:652
 msgid "Never install \"nulled\" copies of paid plugins from unofficial sites. Many of them come with a backdoor already inside."
 msgstr ""
 
-#: includes/class-tips.php:590
+#: includes/class-tips.php:654
 msgid "a site that is already hacked: an update replaces the plugin files, but not the backdoors an attacker left elsewhere."
 msgstr ""
 
-#: includes/class-tips.php:593
+#: includes/class-tips.php:657
 msgid "Keep the number of admins small"
 msgstr ""
 
-#: includes/class-tips.php:595
+#: includes/class-tips.php:659
 msgid "Every admin account is a full key to the site. Give people the lowest role that does the job: Editor for content, Shop manager for orders. Remove the accounts of people and agencies who no longer work on the site."
 msgstr ""
 
-#: includes/class-tips.php:597
+#: includes/class-tips.php:661
 msgid "plugin holes that run code without a login."
 msgstr ""
 
-#: includes/class-tips.php:600
+#: includes/class-tips.php:664
 msgid "A different password for each admin, kept in a password manager"
 msgstr ""
 
-#: includes/class-tips.php:602
+#: includes/class-tips.php:666
 msgid "Passwords leaked from other sites are tried on WordPress logins every day. A password manager makes a long unique password as easy to use as a short one."
 msgstr ""
 
-#: includes/class-tips.php:604
+#: includes/class-tips.php:668
 msgid "phishing pages and malware on your own computer. Two-factor login covers part of that."
 msgstr ""
 
-#: includes/class-tips.php:607
+#: includes/class-tips.php:671
 msgid "Keep registration closed unless you need it"
 msgstr ""
 
-#: includes/class-tips.php:609
+#: includes/class-tips.php:673
 msgid "In Settings → General, leave \"Anyone can register\" off unless the site needs accounts, and keep \"New User Default Role\" at Subscriber or Customer. A role with more rights there gives it to everyone who signs up."
 msgstr ""
 
-#: includes/class-tips.php:610
+#: includes/class-tips.php:674
 msgid "The <strong>E-mail me about new administrators</strong> setting on the Info tab also e-mails you when registration opens with a risky role."
 msgstr ""
 
-#: includes/class-tips.php:616
+#: includes/class-tips.php:680
 msgid "Hosting and DNS"
 msgstr ""
 
-#: includes/class-tips.php:617
+#: includes/class-tips.php:681
 msgid "Done once, in the hosting panel or at the domain registrar."
 msgstr ""
 
-#: includes/class-tips.php:620
+#: includes/class-tips.php:684
 msgid "Backups kept away from the server, and one test restore"
 msgstr ""
 
-#: includes/class-tips.php:622
+#: includes/class-tips.php:686
 msgid "A backup that lives on the same server can be deleted or encrypted together with the site. Keep copies somewhere else, for example in your host's backup service or in cloud storage, for at least a few weeks: an infection is often found weeks after it started."
 msgstr ""
 
-#: includes/class-tips.php:623
+#: includes/class-tips.php:687
 msgid "Restore a backup to a test copy once, so you know it works before you need it."
 msgstr ""
 
-#: includes/class-tips.php:625
+#: includes/class-tips.php:689
 msgid "the hole that let the attacker in. After a restore, close it, or the site gets hacked again."
 msgstr ""
 
-#: includes/class-tips.php:628
+#: includes/class-tips.php:692
 msgid "Two-factor login for the hosting panel, SFTP or SSH instead of FTP"
 msgstr ""
 
-#: includes/class-tips.php:630
+#: includes/class-tips.php:694
 msgid "Whoever gets into the hosting panel or FTP gets every file and the database, and no WordPress setting can stop them. Turn on two-factor login in the hosting panel and at your domain registrar."
 msgstr ""
 
-#: includes/class-tips.php:631
+#: includes/class-tips.php:695
 msgid "Plain FTP sends the password unencrypted. Use SFTP or SSH, with a key instead of a password if your host allows it."
 msgstr ""
 
-#: includes/class-tips.php:635
+#: includes/class-tips.php:699
 msgid "One site, one hosting user"
 msgstr ""
 
-#: includes/class-tips.php:637
+#: includes/class-tips.php:701
 msgid "When several sites run under one hosting user, a hole in one of them lets the attacker change the files of all the others. Cleaning one site and leaving the rest infected is a common reason a site gets hacked again a week later."
 msgstr ""
 
-#: includes/class-tips.php:638
+#: includes/class-tips.php:702
 msgid "Ask your host for a separate user, or at least a separate PHP pool, for each site."
 msgstr ""
 
-#: includes/class-tips.php:642
+#: includes/class-tips.php:706
 msgid "A firewall in front of the site"
 msgstr ""
 
-#: includes/class-tips.php:644
+#: includes/class-tips.php:708
 msgid "A web application firewall at your host or a service like Cloudflare stops much of the bot traffic and known attacks before they reach WordPress, and takes load off the server."
 msgstr ""
 
-#: includes/class-tips.php:646
+#: includes/class-tips.php:710
 msgid "an outdated plugin. New or unusual attacks still get through, so updates still matter."
 msgstr ""
 
 #. translators: %s: PHP version of this site.
-#: includes/class-tips.php:652
+#: includes/class-tips.php:716
 #, php-format
 msgid "This site runs PHP %s. Versions past their end of life get no security fixes; Tools → Site Health warns about them. Your host can switch the version in the panel. Try the new one on a copy first: very old plugins can break."
 msgstr ""
 
-#: includes/class-tips.php:656
+#: includes/class-tips.php:720
 msgid "A system cron instead of WP-Cron"
 msgstr ""
 
-#: includes/class-tips.php:658
+#: includes/class-tips.php:722
 msgid "WP-Cron runs only when someone opens the site. On a quiet site the night file check may run in the morning, and e-mails of this plugin come late. A system cron runs the tasks on the clock, with no visitors."
 msgstr ""
 
-#: includes/class-tips.php:659
+#: includes/class-tips.php:723
 msgid "In cPanel: open <strong>Cron Jobs</strong>, choose <strong>Once Per Five Minutes</strong> and paste the command below with your address. Other panels (Plesk, DirectAdmin, ISPmanager) usually call it Scheduled Tasks. Then add the second line to wp-config.php, above \"That's all, stop editing!\"."
 msgstr ""
 
-#: includes/class-tips.php:662
+#: includes/class-tips.php:726
 msgid "a site that is down: cron does not run there either."
 msgstr ""
 
-#: includes/class-tips.php:665
+#: includes/class-tips.php:729
 msgid "SPF, DKIM and DMARC records for your domain"
 msgstr ""
 
-#: includes/class-tips.php:667
+#: includes/class-tips.php:731
 msgid "These DNS records tell mail servers which servers may send mail for your domain. Without them, password reset e-mails and this plugin's alerts often land in spam, and anyone can send mail that looks like it comes from your domain."
 msgstr ""
 
-#: includes/class-tips.php:668
+#: includes/class-tips.php:732
 msgid "Your host or mail provider gives you the exact values; you add them at your DNS provider."
 msgstr ""
 
-#: includes/class-tips.php:670
+#: includes/class-tips.php:734
 msgid "look-alike domains. DMARC stops fake mail from your exact domain only."
 msgstr ""
 
-#: includes/class-tips.php:675
+#: includes/class-tips.php:739
 msgid "For developers"
 msgstr ""
 
-#: includes/class-tips.php:676
+#: includes/class-tips.php:740
 msgid "Server and code settings for sites you deploy and look after."
 msgstr ""
 
-#: includes/class-tips.php:679
+#: includes/class-tips.php:743
 msgid "Lock file changes on sites deployed with Git"
 msgstr ""
 
-#: includes/class-tips.php:681
+#: includes/class-tips.php:745
 msgid "When code reaches the site only through your deploy, turn off installing, updating and editing from the admin area. Then a stolen admin password alone cannot upload a plugin with a backdoor. Updates then come only through your deploy too. Add this line to wp-config.php:"
 msgstr ""
 
-#: includes/class-tips.php:684
+#: includes/class-tips.php:748
 msgid "holes in the plugins that are already installed."
 msgstr ""
 
-#: includes/class-tips.php:687
+#: includes/class-tips.php:751
 msgid "Compare files with the originals on WordPress.org"
 msgstr ""
 
-#: includes/class-tips.php:689
+#: includes/class-tips.php:753
 msgid "WP-CLI checks WordPress and plugin files against the copies on WordPress.org and lists every changed or extra file. On sites deployed with Git, git status does the same for your own code. Run it from cron and send yourself the output."
 msgstr ""
 
-#: includes/class-tips.php:692
+#: includes/class-tips.php:756
 msgid "premium plugins and themes: they are not on WordPress.org, so there is nothing to compare them with."
 msgstr ""
 
-#: includes/class-tips.php:695
+#: includes/class-tips.php:759
 msgid "Protect wp-config.php"
 msgstr ""
 
-#: includes/class-tips.php:697
+#: includes/class-tips.php:761
 msgid "It holds the database password and the secret keys. Set its permissions to 400 or 440, so only the owner can read it, or move it one folder above the site root: WordPress finds it there by itself."
 msgstr ""
 
-#: includes/class-tips.php:702
+#: includes/class-tips.php:766
 msgid "New secret keys after a break-in"
 msgstr ""
 
-#: includes/class-tips.php:704
+#: includes/class-tips.php:768
 msgid "New keys and salts in wp-config.php log everyone out, and login cookies made with the old keys stop working, even if the attacker read wp-config.php. The <strong>Log out everyone</strong> button on the If hacked tab ends all sessions and deletes application passwords, but keeps the keys. Do both, and give every admin a new password."
 msgstr ""
 
-#: includes/class-tips.php:709
+#: includes/class-tips.php:773
 msgid "Limit the login page by IP address or a second password"
 msgstr ""
 
-#: includes/class-tips.php:711
+#: includes/class-tips.php:775
 msgid "An IP allow list or HTTP Basic Auth on wp-login.php and wp-admin stops password guessing before WordPress even starts. Leave wp-admin/admin-ajax.php open: forms and plugins on the public pages use it."
 msgstr ""
 
-#: includes/class-tips.php:713
+#: includes/class-tips.php:777
 msgid "plugin holes reached through admin-ajax.php or the REST API, which stay open to everyone."
 msgstr ""
 
-#: includes/class-tips.php:716
+#: includes/class-tips.php:780
 msgid "A database user with only the rights WordPress needs"
 msgstr ""
 
-#: includes/class-tips.php:718
+#: includes/class-tips.php:782
 msgid "A separate database user for each site keeps one hacked site out of the others' databases. Taking away more rights helps less than it seems: updates and plugin activation need CREATE and ALTER, and without them updates fail quietly."
 msgstr ""
 
-#: includes/class-tips.php:722
+#: includes/class-tips.php:786
 msgid "A table prefix other than wp_"
 msgstr ""
 
-#: includes/class-tips.php:724
+#: includes/class-tips.php:788
 msgid "Last on the list for a reason. An SQL injection that can read your data can read the table names too, so a different prefix stops only the most basic automated attacks. Choose one when you install a new site; on a live site, change it only with a fresh backup and a tested script."
 msgstr ""
 
 #. translators: %s: domain name.
-#: includes/class-tips.php:800
+#: includes/class-tips.php:864
 #, php-format
 msgid "Check the records of %s"
 msgstr ""
 
 #. translators: %s: domain name.
-#: includes/class-tips.php:806
+#: includes/class-tips.php:870
 #, php-format
 msgid "DNS records of %s:"
 msgstr ""
 
 #. translators: %s: record type, SPF or DMARC.
-#: includes/class-tips.php:815
+#: includes/class-tips.php:879
 #, php-format
 msgid "%s: not found."
 msgstr ""
 
-#: includes/class-tips.php:818
+#: includes/class-tips.php:882
 msgid "DKIM: not checked here, because its address depends on your mail provider. Ask them, or send a test e-mail to a checker such as mail-tester.com."
 msgstr ""
 
-#: includes/class-tips.php:821
+#: includes/class-tips.php:885
 msgid "The server could not ask DNS for some of the records, so \"not found\" may be wrong. Check them with your DNS provider."
 msgstr ""
 
-#: includes/class-tips.php:824
+#: includes/class-tips.php:888
 msgid "DMARC is in watch mode (p=none): it reports fake mail but does not stop it. Once the reports look clean, move to p=quarantine."
 msgstr ""
 
@@ -3990,11 +4036,11 @@ msgid_plural "%d plugins to check"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/features/class-outgoing-table.php:51 includes/features/class-outgoing.php:730
+#: includes/features/class-outgoing-table.php:51 includes/features/class-outgoing.php:750
 msgid "Server"
 msgstr ""
 
-#: includes/features/class-outgoing-table.php:52 includes/features/class-outgoing.php:730
+#: includes/features/class-outgoing-table.php:52 includes/features/class-outgoing.php:750
 msgid "Plugin"
 msgstr ""
 
@@ -4011,15 +4057,15 @@ msgstr ""
 msgid "Average / longest"
 msgstr ""
 
-#: includes/features/class-outgoing-table.php:56 includes/features/class-outgoing.php:730
+#: includes/features/class-outgoing-table.php:56 includes/features/class-outgoing.php:750
 msgid "Connection"
 msgstr ""
 
-#: includes/features/class-outgoing-table.php:57 includes/features/class-outgoing.php:730
+#: includes/features/class-outgoing-table.php:57 includes/features/class-outgoing.php:750
 msgid "Last"
 msgstr ""
 
-#: includes/features/class-outgoing-table.php:161 includes/features/class-outgoing.php:685
+#: includes/features/class-outgoing-table.php:161 includes/features/class-outgoing.php:705
 msgid "No outside requests noted yet. Open a few admin pages and come back."
 msgstr ""
 
@@ -4155,7 +4201,7 @@ msgid "%1$s: %2$d"
 msgstr ""
 
 #. translators: %s: number of servers.
-#: includes/features/class-outgoing.php:610
+#: includes/features/class-outgoing.php:601
 #, php-format
 msgid "From that moment until now the site contacted %s server outside WordPress.org."
 msgid_plural "From that moment until now the site contacted %s servers outside WordPress.org."
@@ -4163,51 +4209,43 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: date and time, 2: number of servers.
-#: includes/features/class-outgoing.php:614
+#: includes/features/class-outgoing.php:605
 msgid "Since %1$s the site contacted %2$s server outside WordPress.org."
 msgid_plural "Since %1$s the site contacted %2$s servers outside WordPress.org."
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %d: number of servers.
-#: includes/features/class-outgoing.php:618
-#, php-format
-msgid "%d of them without verified HTTPS."
-msgid_plural "%d of them without verified HTTPS."
-msgstr[0] ""
-msgstr[1] ""
-
 #. translators: %s: login in bold.
-#: includes/features/class-outgoing.php:636
+#: includes/features/class-outgoing.php:627
 msgid "WP-CLI or a script"
 msgstr ""
 
 #. translators: 1: date, 2: time.
-#: includes/features/class-outgoing.php:640 includes/features/class-rest-for-users.php:392
+#: includes/features/class-outgoing.php:631 includes/features/class-rest-for-users.php:392
 msgid "%1$s at %2$s"
 msgstr ""
 
 #. translators: 1: date and time, 2: who ("user admin").
-#: includes/features/class-outgoing.php:643
+#: includes/features/class-outgoing.php:634
 msgid "%1$s %2$s cleared the list."
 msgstr ""
 
 #. translators: 1: date and time, 2: who ("user admin"), 3: setting name in quotes, 4: tab name in quotes.
-#: includes/features/class-outgoing.php:646
+#: includes/features/class-outgoing.php:637
 msgid "%1$s %2$s turned on the setting %3$s on the %4$s tab."
 msgstr ""
 
 #. translators: %s: a name; use the quotes of your language.
-#: includes/features/class-outgoing.php:657
+#: includes/features/class-outgoing.php:648
 #, php-format
 msgid "\"%s\""
 msgstr ""
 
-#: includes/features/class-outgoing.php:693
+#: includes/features/class-outgoing.php:713
 msgid "Open the call log"
 msgstr ""
 
-#: includes/features/class-outgoing.php:728
+#: includes/features/class-outgoing.php:748
 msgid "Last connections"
 msgstr ""
 

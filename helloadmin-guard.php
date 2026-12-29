@@ -72,5 +72,8 @@ register_deactivation_hook(
 		Features\Admin_Alert::unschedule();
 		Features\Mu_Plugins_Watch::unschedule();
 		Features\Ssl_Expiry::unschedule();
+		foreach ( array( Features\Checksums::HOOK, Monitor::CRON, Notify::CRON ) as $hook ) {
+			wp_clear_scheduled_hook( $hook );
+		}
 	}
 );

@@ -231,12 +231,9 @@ class Emergency {
 			if ( 3 === $n ) {
 				self::render_logout();
 			} elseif ( 4 === $n ) {
-				$admins = get_users(
-					array(
-						'role'   => 'administrator',
-						'fields' => array( 'user_login' ),
-					)
-				);
+				// Straight from the database: also super admins, other roles with administrator rights and accounts
+				// that malware hides from the Users screen.
+				$admins = array_filter( array_map( 'get_userdata', Features\Admin_Alert::admin_ids() ) );
 				$names  = wp_list_pluck( $admins, 'user_login' );
 				echo '<ul class="hag2-live">';
 				printf(

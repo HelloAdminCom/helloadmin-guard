@@ -180,17 +180,12 @@ class Tips {
 					'line' => sprintf( __( 'On for %1$d of %2$d admins', 'helloadmin-guard' ), $on, count( $admins ) ),
 				);
 			case 'updates':
-				$inactive_plugins = count( array_diff( array_keys( get_plugins() ), (array) get_option( 'active_plugins', array() ) ) );
+				$active           = array_merge( (array) get_option( 'active_plugins', array() ), is_multisite() ? array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) : array() );
+				$inactive_plugins = count( array_diff( array_keys( get_plugins() ), $active ) );
 				$themes           = wp_get_themes();
 				$used             = array_unique( array( get_stylesheet(), get_template() ) );
 				$inactive_themes  = max( 0, count( $themes ) - count( $used ) );
-				$updates          = get_site_transient( 'update_plugins' );
-				$waiting          = is_object( $updates ) && ! empty( $updates->response ) ? count( (array) $updates->response ) : 0;
-				$parts            = array();
-				if ( $waiting ) {
-					/* translators: %d: number of plugin updates waiting. */
-					$parts[] = sprintf( _n( '%d plugin update waiting', '%d plugin updates waiting', $waiting, 'helloadmin-guard' ), $waiting );
-				}
+				$parts            = self::updates_waiting();
 				if ( $inactive_plugins || $inactive_themes ) {
 					/* translators: 1: inactive plugins, 2: inactive themes. */
 					$parts[] = sprintf( __( '%1$d inactive plugins and %2$d inactive themes are still on the server', 'helloadmin-guard' ), $inactive_plugins, $inactive_themes );
@@ -200,14 +195,7 @@ class Tips {
 					'line' => $parts ? implode( '; ', $parts ) : __( 'Everything updated, nothing inactive', 'helloadmin-guard' ),
 				);
 			case 'roles':
-				$count = count(
-					get_users(
-						array(
-							'role'   => 'administrator',
-							'fields' => 'ID',
-						)
-					)
-				);
+				$count = count( Features\Admin_Alert::admin_ids() );
 				return array(
 					'done' => $count <= 3,
 					/* translators: %d: number of administrators. */
@@ -265,8 +253,8 @@ class Tips {
 				);
 			case 'config':
 				$file = file_exists( ABSPATH . 'wp-config.php' ) ? ABSPATH . 'wp-config.php' : dirname( ABSPATH ) . '/wp-config.php';
-				if ( ! file_exists( $file ) ) {
-					return null;
+				if ( ! file_exists( $file ) || 'Windows' === PHP_OS_FAMILY ) {
+					return null; // Windows has no such permissions: PHP reports the same number for every file.
 				}
 				$perms = fileperms( $file ) & 0777;
 				return array(
@@ -296,6 +284,79 @@ class Tips {
 				);
 		}
 		return null;
+	}
+
+	/**
+	 * Updates WordPress knows about and has not installed: WordPress itself, plugins, themes. Read from what the last
+	 * update check stored, so it works in WP-Cron too (wp_get_update_data() answers only a user who may update).
+	 *
+	 * @return string[] One line per kind, empty when nothing waits.
+	 */
+	public static function updates_waiting() {
+		$out  = array();
+		$core = self::core_update();
+		if ( '' !== $core ) {
+			/* translators: %s: WordPress version. */
+			$out[] = sprintf( __( 'WordPress %s is waiting', 'helloadmin-guard' ), $core );
+		}
+		$plugins = self::update_count( 'update_plugins' );
+		if ( $plugins ) {
+			/* translators: %d: number of plugin updates waiting. */
+			$out[] = sprintf( _n( '%d plugin update waiting', '%d plugin updates waiting', $plugins, 'helloadmin-guard' ), $plugins );
+		}
+		$themes = self::update_count( 'update_themes' );
+		if ( $themes ) {
+			/* translators: %d: number of theme updates waiting. */
+			$out[] = sprintf( _n( '%d theme update waiting', '%d theme updates waiting', $themes, 'helloadmin-guard' ), $themes );
+		}
+		return $out;
+	}
+
+	/**
+	 * Updates in a stored WordPress update check.
+	 *
+	 * @param string $name update_plugins or update_themes.
+	 * @return int
+	 */
+	private static function update_count( $name ) {
+		return count( self::update_names( $name ) );
+	}
+
+	/**
+	 * Plugin files or theme folders that have an update waiting.
+	 *
+	 * @param string $name update_plugins or update_themes.
+	 * @return string[]
+	 */
+	private static function update_names( $name ) {
+		$updates = get_site_transient( $name );
+		return is_object( $updates ) && ! empty( $updates->response ) ? array_map( 'strval', array_keys( (array) $updates->response ) ) : array();
+	}
+
+	/**
+	 * Newer WordPress version the last update check found, '' when there is none.
+	 *
+	 * @return string
+	 */
+	private static function core_update() {
+		$core = get_site_transient( 'update_core' );
+		foreach ( is_object( $core ) && ! empty( $core->updates ) ? (array) $core->updates : array() as $offer ) {
+			if ( isset( $offer->response, $offer->current ) && 'upgrade' === $offer->response && version_compare( (string) $offer->current, (string) get_bloginfo( 'version' ), '>' ) ) {
+				return (string) $offer->current;
+			}
+		}
+		return '';
+	}
+
+	/**
+	 * What waits for an update, by name without the version: a still newer version of the same plugin is not a new
+	 * problem.
+	 *
+	 * @return string[]
+	 */
+	public static function updates_keys() {
+		$keys = '' !== self::core_update() ? array( 'core' ) : array();
+		return array_merge( $keys, self::update_names( 'update_plugins' ), self::update_names( 'update_themes' ) );
 	}
 
 	/**
@@ -350,7 +411,10 @@ class Tips {
 			return array();
 		}
 		$out = array();
-		foreach ( get_users( array( 'role' => 'administrator' ) ) as $user ) {
+		// Super admins and custom roles with administrator rights too.
+		$ids   = Features\Admin_Alert::admin_ids();
+		$users = array_filter( array_map( 'get_userdata', $ids ) );
+		foreach ( $users as $user ) {
 			$two = get_user_meta( $user->ID, '_two_factor_enabled_providers', true );
 			$wp2 = get_user_meta( $user->ID, 'wp_2fa_enabled_methods', true );
 

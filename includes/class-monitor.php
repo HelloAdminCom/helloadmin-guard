@@ -117,12 +117,19 @@ class Monitor {
 	}
 
 	/**
-	 * Daily run: stores today's states.
+	 * Daily run: stores today's states. Old or missing check results are renewed first, so the score of the day is
+	 * the real one.
 	 *
 	 * @return void
 	 */
 	public static function daily() {
 		$plugin = Plugin::instance();
+		$status = new Status( $plugin->settings(), $plugin->features() );
+		if ( null === Status::cached() ) {
+			$status->run();
+		} else {
+			$status->run_pending();
+		}
 		( new self( $plugin->settings(), $plugin->features() ) )->record();
 	}
 
@@ -245,7 +252,7 @@ class Monitor {
 			echo '</div><p class="hag2-mut">' . esc_html( $m['line'] ) . '</p>';
 			return;
 		}
-		$found = isset( $this->features[ $id ] ) ? self::plain_warnings( $this->features[ $id ] ) : array();
+		$found = isset( $this->features[ $id ] ) ? $this->findings( $id ) : array();
 		if ( ! $found ) {
 			echo '<p>' . esc_html( $m['line'] ) . '</p>';
 			return;
@@ -270,13 +277,20 @@ class Monitor {
 		check_admin_referer( 'helloadmin_guard_monitor_all' );
 		$option = get_option( Settings::OPTION, array() );
 		$option = is_array( $option ) ? $option : array();
+		foreach ( array( 'enabled', 'skip' ) as $key ) {
+			$option[ $key ] = isset( $option[ $key ] ) && is_array( $option[ $key ] ) ? $option[ $key ] : array();
+		}
 		foreach ( array_merge( array_keys( self::ALERTS ), array( 'limit_login' ) ) as $id ) {
 			$option['enabled'][ $id ] = true;
 			unset( $option['skip'][ $id ] );
 		}
+		// The save marks only the switched settings for a new check (Status::changed()).
 		update_option( Settings::OPTION, $option );
-		Status::forget();
-		wp_safe_redirect( Admin_Page::url( 'monitoring' ) );
+		$errors = get_settings_errors( Settings::OPTION );
+		if ( $errors ) {
+			set_transient( 'settings_errors', $errors, 30 );
+		}
+		wp_safe_redirect( Admin_Page::url( 'monitoring', $errors ? array( 'settings-updated' => 'true' ) : array() ) );
 		exit;
 	}
 
@@ -294,6 +308,23 @@ class Monitor {
 			if ( '' !== $text ) {
 				$out[] = $text;
 			}
+		}
+		return $out;
+	}
+
+	/**
+	 * What a watching setting found, one line per finding.
+	 *
+	 * @param string $id Setting id.
+	 * @return string[]
+	 */
+	private function findings( $id ) {
+		if ( 'outgoing' !== $id ) {
+			return self::plain_warnings( $this->features[ $id ] );
+		}
+		$out = array();
+		foreach ( Features\Outgoing::unsafe() as $entry ) {
+			$out[] = $entry['host'] . ' (' . Features\Outgoing::who_name( $entry['who'] ) . '): ' . implode( ' ', Features\Outgoing::connection( $entry ) );
 		}
 		return $out;
 	}
@@ -334,18 +365,17 @@ class Monitor {
 			}
 			$feature = $this->features[ $id ];
 			$on      = $this->settings->is_enabled( $id );
-			$found   = $on ? self::plain_warnings( $feature ) : array();
+			$found   = $on ? $this->findings( $id ) : array();
 			$line    = $found ? self::short( $found[0] ) : '';
 			if ( 'outgoing' === $id && $on ) {
-				$hosts = array_filter(
-					array_keys( Features\Outgoing::stored() ),
-					static function ( $host ) {
-						return ! Features\Outgoing::is_wordpress_org( $host );
-					}
-				);
+				$hosts = count( Features\Outgoing::outside_hosts() );
 				/* translators: %d: number of outside servers. */
-				$line  = sprintf( _n( '%d server outside WordPress.org', '%d servers outside WordPress.org', count( $hosts ), 'helloadmin-guard' ), count( $hosts ) );
-				$found = array();
+				$line = sprintf( _n( '%d server outside WordPress.org', '%d servers outside WordPress.org', $hosts, 'helloadmin-guard' ), $hosts );
+				if ( $found ) {
+					$unsafe = count( array_unique( array_column( Features\Outgoing::unsafe(), 'host' ) ) );
+					/* translators: %d: number of servers. */
+					$line .= '. ' . sprintf( _n( '%d of them without verified HTTPS.', '%d of them without verified HTTPS.', $unsafe, 'helloadmin-guard' ), $unsafe );
+				}
 			}
 			$out[ $id ] = array(
 				'time'  => $on ? self::checked( $id ) : 0,
@@ -368,28 +398,26 @@ class Monitor {
 			'time'  => $on_login ? time() : 0,
 			'name'  => __( 'Login attacks', 'helloadmin-guard' ),
 			'group' => $groups['login'][0],
-			'state' => ! $on_login ? 'off' : ( get_option( Features\Limit_Login::ALL_LOCK_OPTION ) ? 'warn' : 'ok' ),
+			'state' => ! $on_login ? 'off' : ( (int) get_option( Features\Limit_Login::ALL_LOCK_OPTION, 0 ) > time() ? 'warn' : 'ok' ),
 			/* translators: %d: failed logins in the last 7 days. */
 			'line'  => sprintf( _n( '%d failed login in 7 days', '%d failed logins in 7 days', $week, 'helloadmin-guard' ), $week ),
 			'link'  => Admin_Page::url( 'info' ) . '#hag-limit-login-card',
 		);
 
 		$php     = Tips::check( 'php' );
-		$updates = get_site_transient( 'update_plugins' );
-		$waiting = is_object( $updates ) && ! empty( $updates->response ) ? count( (array) $updates->response ) : 0;
+		$waiting = Tips::updates_waiting();
 		$parts   = array();
 		if ( $php ) {
 			$parts[] = $php['line'];
 		}
-		/* translators: %d: plugin updates waiting. */
-		$parts[]          = $waiting ? sprintf( _n( '%d plugin update waiting', '%d plugin updates waiting', $waiting, 'helloadmin-guard' ), $waiting ) : __( 'no updates waiting', 'helloadmin-guard' );
+		$parts            = array_merge( $parts, $waiting ? $waiting : array( __( 'no updates waiting', 'helloadmin-guard' ) ) );
 		$out['deadlines'] = array(
 			'time'  => time(),
 			'name'  => __( 'Deadlines: PHP and updates', 'helloadmin-guard' ),
 			'group' => $groups['code'][0],
 			'state' => ( $php && ! $php['done'] ) ? 'alert' : ( $waiting ? 'warn' : 'ok' ),
 			'line'  => implode( ' · ', $parts ),
-			'link'  => Admin_Page::url( 'tips' ) . '#hag-tip-php',
+			'link'  => Admin_Page::url( 'tips' ) . ( $waiting && ( ! $php || $php['done'] ) ? '#hag-tip-updates' : '#hag-tip-php' ),
 		);
 		return $out;
 	}
@@ -418,7 +446,9 @@ class Monitor {
 			$value = get_option( $stored[ $id ] );
 			return is_array( $value ) && isset( $value['checked'] ) ? (int) $value['checked'] : 0;
 		}
-		return 'outgoing' === $id ? time() : 0;
+		// The list grows with every request the site makes: the last one is the last time it was looked at.
+		$last = 'outgoing' === $id ? array_column( Features\Outgoing::stored(), 'last' ) : array();
+		return $last ? (int) max( $last ) : 0;
 	}
 
 	/**
@@ -463,11 +493,14 @@ class Monitor {
 				$changed      = true;
 			}
 		}
-		$status = new Status( $this->settings, $this->features );
-		$score  = ( new Score( $status, $this->features ) )->total();
-		if ( ! isset( $today['_score'] ) || $score < (int) $today['_score'] ) {
-			$today['_score'] = $score;
-			$changed         = true;
+		// Settings not checked yet count as open: a score without fresh results would look like a bad day.
+		$checked = Status::cached();
+		if ( null !== $checked && empty( $checked['pending'] ) ) {
+			$score = ( new Score( new Status( $this->settings, $this->features ), $this->features ) )->total();
+			if ( ! isset( $today['_score'] ) || $score < (int) $today['_score'] ) {
+				$today['_score'] = $score;
+				$changed         = true;
+			}
 		}
 		if ( $changed ) {
 			$history[ $day ] = $today;
@@ -475,6 +508,75 @@ class Monitor {
 			update_option( self::HISTORY, $history, false );
 		}
 		return $history;
+	}
+
+	/**
+	 * What needs attention now, one key per problem, so the digest can tell a new problem from one it already
+	 * reported. Numbers that change by themselves (days left, years without an update) are not part of a key.
+	 *
+	 * @param array<string, array{time: int, name: string, group: string, state: string, line: string, link: string}> $monitors Monitors.
+	 * @return string[]
+	 */
+	public function problems( array $monitors ) {
+		$keys = array();
+		foreach ( $monitors as $id => $m ) {
+			if ( ! in_array( $m['state'], array( 'alert', 'warn' ), true ) ) {
+				continue;
+			}
+			if ( 'deadlines' === $id ) {
+				$found = Tips::updates_keys();
+				$php   = Tips::check( 'php' );
+				if ( $php && ! $php['done'] ) {
+					$found[] = 'php';
+				}
+			} elseif ( 'outgoing' === $id ) {
+				$found = array_keys( Features\Outgoing::unsafe() );
+			} elseif ( 'ssl_expiry' === $id ) {
+				$ssl   = get_option( 'helloadmin_guard_ssl_result' );
+				$found = array( is_array( $ssl ) && isset( $ssl['state'] ) ? (string) $ssl['state'] : '' );
+			} else {
+				$found = isset( $this->features[ $id ] ) ? $this->findings( $id ) : array( $m['state'] );
+				$found = 'old_plugins' === $id ? preg_replace( '/\d+/', '', $found ) : $found;
+			}
+			foreach ( (array) $found as $text ) {
+				$keys[] = md5( $id . '|' . $text );
+			}
+		}
+		return array_values( array_unique( $keys ) );
+	}
+
+	/**
+	 * The last 30 days in lines for the monthly report: failed logins, and on how many days a monitor needed
+	 * attention.
+	 *
+	 * @return string[]
+	 */
+	public function month() {
+		$lines  = array();
+		$from   = self::day( 29 );
+		$failed = 0;
+		foreach ( (array) get_option( self::FAILED, array() ) as $day => $count ) {
+			$failed += $day >= $from ? (int) $count : 0;
+		}
+		if ( $failed ) {
+			/* translators: %d: number of failed logins. */
+			$lines[] = sprintf( _n( '%d failed login', '%d failed logins', $failed, 'helloadmin-guard' ), $failed );
+		}
+		$days = array();
+		foreach ( (array) get_option( self::HISTORY, array() ) as $day => $states ) {
+			foreach ( $day >= $from ? (array) $states : array() as $id => $state ) {
+				if ( in_array( $state, array( 'alert', 'warn' ), true ) ) {
+					$days[ $id ] = ( isset( $days[ $id ] ) ? $days[ $id ] : 0 ) + 1;
+				}
+			}
+		}
+		arsort( $days );
+		$monitors = $days ? $this->monitors() : array();
+		foreach ( array_intersect_key( $days, $monitors ) as $id => $n ) {
+			/* translators: 1: monitor name, 2: number of days. */
+			$lines[] = sprintf( _n( '%1$s: needed attention on %2$d day', '%1$s: needed attention on %2$d days', $n, 'helloadmin-guard' ), $monitors[ $id ]['name'], $n );
+		}
+		return $lines;
 	}
 
 	/**

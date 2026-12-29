@@ -12,7 +12,7 @@ A new admin area. The settings and what they do stay the same.
 - Menu icon: the plugin head with a dot in the colour of the score, an orange pause sign while paused.
 - Status tab: a ring per group, the score and a rank, a one-click switch per setting that works without a page reload, with an Undo strip, a "!" mark on the risky ones (login URL, REST API for logged-in users, security headers, HSTS) and a strip with what may break that stays until closed, the hand steps from the tips. Modern and Classic views per user (Classic: no rings, ranks or quotes).
 - Monitoring tab: every watching setting in one list or as tiles, with its state, its last check time, a 30-day history bar and a panel with all findings for the ones that need attention; a star keeps a panel open. Failed logins per day with a 7-day chart, deadlines for PHP support and waiting updates, a "Turn all on" line when fewer than half of the monitors run.
-- Notifications tab (e-mail): up to 5 addresses for every e-mail of the plugin, a daily or weekly digest at a chosen hour and weekday, a monthly report, a test e-mail ("fire drill"), a log of the last 50 e-mails with a warning on Status when one failed to send.
+- Notifications tab (e-mail): up to 5 addresses for every e-mail of the plugin, a daily or weekly digest at a chosen hour and weekday, a monthly report (score, what is open, what happened in the last 30 days), a test e-mail ("fire drill"), a log of the last 50 e-mails with a warning on Status when one failed to send.
 - Info tab: every setting in one form, by group, with search, a group list and filters by state; the card views (full, short, switches only) stay.
 - Tips tab: what the plugin can see is checked for you (two-factor login of every administrator, updates, administrators, open registration, PHP support, system cron, wp-config.php, keys and salts, table prefix); Done and Not for me for the rest, with progress. "Remind by e-mail" for an administrator without two-factor login. New tip: a system cron instead of WP-Cron.
 - Something broke?: pause for 1 hour, 24 hours or until resumed; a timed pause ends by itself and e-mails the admin.
@@ -40,6 +40,14 @@ A new admin area. The settings and what they do stay the same.
 - Rename of an easy login: checks the database write and super admin rights.
 - A file check started again (button, switch-on) can no longer be overwritten by the result of the run before it.
 - Monitoring days follow the site time zone.
+- Monitoring, outgoing requests: "Attention" when a server was contacted without verified HTTPS (the panel lists them); WordPress.org, this site and local addresses are not counted as outside servers; the time is that of the last request. With "Require verified HTTPS" on, old entries no longer turn the card red or raise "Attention".
+- A timed pause that ran out is ended by one request only (one e-mail), waits while WordPress installs updates, and the e-mail says so when the server rules could not be written back.
+- The digest is sent only when there is a new problem, not every day with the same list; a fixed problem that comes back is reported again. Login attacks: "Attention" ends with the lock.
+- A digest or monthly report that could not be sent is tried again, up to 3 times a day; the report also on the next days.
+- The score history skips days without fresh check results instead of storing a score that is too low; the daily run checks the site first.
+- "Turned on" / "Turned off" shows only when the switch really moved; "Turn all on" shows the error when nothing could be saved.
+- Administrators in Tips and If hacked: super admins and other roles with administrator rights are counted too. Waiting updates include WordPress itself and themes.
+- The scheduled tasks of the file check, the digest and the history are removed on deactivation.
 
 ## [0.14.0] - 2026-12-23
 

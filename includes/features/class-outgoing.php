@@ -592,19 +592,10 @@ class Outgoing extends Feature {
 		if ( ! $list ) {
 			return '';
 		}
-		$hosts  = array();
-		$unsafe = array();
-		foreach ( $list as $entry ) {
-			if ( self::is_wordpress_org( $entry['host'] ) || self::is_this_site( $entry['host'] ) ) {
-				continue;
-			}
-			$hosts[ $entry['host'] ] = true;
-			if ( ( ! empty( $entry['http'] ) || ! empty( $entry['noverify'] ) ) && ! self::is_local( $entry['host'] ) ) {
-				$unsafe[ $entry['host'] ] = true;
-			}
-		}
-		$since = is_array( $stored ) && isset( $stored['since'] ) ? (int) $stored['since'] : time();
-		$start = $long ? self::start_text( is_array( $stored ) ? $stored : array() ) : '';
+		$hosts  = self::outside_hosts();
+		$unsafe = array_unique( array_column( self::unsafe(), 'host' ) );
+		$since  = is_array( $stored ) && isset( $stored['since'] ) ? (int) $stored['since'] : time();
+		$start  = $long ? self::start_text( is_array( $stored ) ? $stored : array() ) : '';
 		if ( '' !== $start ) {
 			/* translators: %s: number of servers. */
 			$text = $start . ' ' . sprintf( esc_html( _n( 'From that moment until now the site contacted %s server outside WordPress.org.', 'From that moment until now the site contacted %s servers outside WordPress.org.', count( $hosts ), 'helloadmin-guard' ) ), '<strong>' . (int) count( $hosts ) . '</strong>' );
@@ -663,12 +654,41 @@ class Outgoing extends Feature {
 	 * @return bool
 	 */
 	private static function has_unsafe() {
+		return (bool) self::unsafe();
+	}
+
+	/**
+	 * List entries of outside servers contacted without verified HTTPS. None while verified HTTPS is required: the
+	 * counts in the list are from before that (the call log keeps them).
+	 *
+	 * @return array<string, array{host: string, who: string, where: array<string, int>, count: int, ms: int, max: int, errors: int, last: int, http?: int, noverify?: int}>
+	 */
+	public static function unsafe() {
+		if ( '1' === (string) \HelloAdmin\Guard\Plugin::instance()->settings()->field( 'outgoing', 'strict_tls' ) ) {
+			return array();
+		}
+		return array_filter(
+			self::stored(),
+			static function ( $entry ) {
+				return ( ! empty( $entry['http'] ) || ! empty( $entry['noverify'] ) ) && ! self::is_local( $entry['host'] );
+			}
+		);
+	}
+
+	/**
+	 * Servers outside WordPress.org, without this site and local addresses (one server may have several entries, one
+	 * per plugin that contacts it).
+	 *
+	 * @return string[]
+	 */
+	public static function outside_hosts() {
+		$hosts = array();
 		foreach ( self::stored() as $entry ) {
-			if ( ( ! empty( $entry['http'] ) || ! empty( $entry['noverify'] ) ) && ! self::is_local( $entry['host'] ) && ! self::is_this_site( $entry['host'] ) ) {
-				return true;
+			if ( ! self::is_wordpress_org( $entry['host'] ) && ! self::is_local( $entry['host'] ) ) {
+				$hosts[ $entry['host'] ] = true;
 			}
 		}
-		return false;
+		return array_map( 'strval', array_keys( $hosts ) );
 	}
 
 	/**
