@@ -129,7 +129,7 @@ class Mu_Plugins_Watch extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function undo() {
-		return __( 'Turn this off and save. No files are changed or deleted.', 'helloadmin-guard' );
+		return __( 'Turn this off. No files are changed or deleted.', 'helloadmin-guard' );
 	}
 
 	/**

@@ -98,7 +98,7 @@ class Ssl_Expiry extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function undo() {
-		return __( 'Turn this off and save.', 'helloadmin-guard' );
+		return __( 'Turn this off.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -158,7 +158,7 @@ class Ssl_Expiry extends Feature {
 				'type'  => 'info',
 				'rows'  => $rows,
 				'empty' => $result
-					? __( 'No certificate was read: see the line at the top of this card.', 'helloadmin-guard' )
+					? __( 'No certificate was read: see the line above.', 'helloadmin-guard' )
 					: __( 'Not checked yet: the first check runs when you save this setting turned on.', 'helloadmin-guard' ),
 			),
 		) + self::email_field();

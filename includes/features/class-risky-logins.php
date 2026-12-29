@@ -9,6 +9,7 @@ namespace HelloAdmin\Guard\Features;
 
 use HelloAdmin\Guard\Admin_Page;
 use HelloAdmin\Guard\Feature;
+use HelloAdmin\Guard\Setting_Panel;
 use HelloAdmin\Guard\Settings;
 
 defined( 'ABSPATH' ) || exit;
@@ -74,7 +75,7 @@ class Risky_Logins extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function undo() {
-		return __( 'Turn this off and save: logins work again. A renamed login stays renamed.', 'helloadmin-guard' );
+		return __( 'Turn this off: logins work again. A renamed login stays renamed.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -460,7 +461,7 @@ class Risky_Logins extends Feature {
 		$result = self::rename( $id, $login );
 		add_settings_error( Settings::OPTION, 'hag_rename', is_wp_error( $result ) ? $result->get_error_message() : $result, is_wp_error( $result ) ? 'error' : 'success' );
 		set_transient( 'settings_errors', get_settings_errors(), 30 );
-		wp_safe_redirect( add_query_arg( array( 'page' => Admin_Page::SLUG, 'settings-updated' => 'true' ), admin_url( 'admin.php' ) ) . '#hag-risky-logins' ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- short.
+		wp_safe_redirect( Setting_Panel::url( 'risky_logins', array( 'settings-updated' => 'true' ) ) );
 		exit;
 	}
 

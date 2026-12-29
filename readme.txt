@@ -18,9 +18,9 @@ What makes it different:
 
 * Every setting tells you what it does, what may break and how to turn it back, right next to the switch.
 * One security score from 0 to 100 for the whole site, a ring for each group of settings, and a Monitoring tab that shows what the watching settings found.
-* It checks what your site really answers to visitors. Each card shows whether the gap is closed by this plugin, already closed by another plugin or the server, or still open.
+* It checks what your site really answers to visitors. Each setting shows whether the gap is closed by this plugin, already closed by another plugin or the server, or still open.
 * A hole found in one REST route of a plugin, and no fix yet? Close that one route for visitors until the update is out, the rest of the site keeps working.
-* Something broke? Pause the plugin instead of turning the cards off one by one. The settings stay, and Resume brings everything back. A line in wp-config.php does the same when the admin area is out of reach.
+* Something broke? Pause the plugin instead of turning the settings off one by one. The settings stay, and Resume brings everything back. A line in wp-config.php does the same when the admin area is out of reach.
 * Copy the settings to another site with an export file.
 * Tested together with each of the 100 most popular security plugins on WordPress 7.2: logins, server rules and the pause keep working with almost all of them (the full table is on GitHub).
 * Everything is off until you turn it on. Nothing changes on activation.
@@ -28,12 +28,12 @@ What makes it different:
 
 = Settings in this version =
 
-The Info tab lists every setting in seven groups, the riskiest first inside each group. The plugin checks what your site really answers to visitors and shows on every card whether the gap is closed by this plugin, already closed by another plugin or the server, or still open. Server rules are written into .htaccess on Apache and LiteSpeed; on Nginx the card shows them to copy.
+The Status tab lists every setting, the riskiest first. The arrow opens a setting under its row: fields, what it does, what may break, how to undo it. The Info tab tells how each attack works, how to notice it and what stops it. The plugin checks what your site really answers to visitors and shows for every setting whether the gap is closed by this plugin, already closed by another plugin or the server, or still open. Server rules are written into .htaccess on Apache and LiteSpeed; on Nginx the setting shows them to copy.
 
 Login and accounts
 
 * Limit login attempts. Too many failed logins from one IP address lock it out for a while. A strict mode also stops attacks from many addresses: new devices wait, known browsers get in.
-* Log in with the e-mail address only. The login form, XML-RPC and the REST API take the e-mail address, not the login, so a login that shows on the site or in a leak is of no use for guessing. The card lists administrators with a login bots try first (admin, administrator, the site name, the domain) and renames them with one button: WordPress itself cannot change a login.
+* Log in with the e-mail address only. The login form, XML-RPC and the REST API take the e-mail address, not the login, so a login that shows on the site or in a leak is of no use for guessing. The setting lists administrators with a login bots try first (admin, administrator, the site name, the domain) and renames them with one button: WordPress itself cannot change a login.
 * Change the default login address. The login page moves to your own address; /wp-login.php and /wp-admin/ show a 404 page to visitors who are not logged in.
 * Hide user names. Closes /?author=1, the REST API user list, oEmbed author links and the users sitemap for visitors who are not logged in. Lists users whose login shows on the site, with a Fix button; author pages can redirect to the blog or answer 404.
 * E-mail me about new administrators. A message when an account becomes an administrator, also when it was written straight into the database or hidden from the Users screen; also when an administrator's e-mail or password changes, the site e-mail changes, or anyone can register with a dangerous role.
@@ -42,13 +42,13 @@ API and remote access
 
 * Turn off or limit XML-RPC. Off: /xmlrpc.php answers 403. Or keep it for Jetpack and the mobile apps and only turn off pingbacks, which bots use to flood other sites.
 * Turn off Application Passwords. They stop working for everyone; existing passwords are kept and work again when you turn the setting off.
-* Hide the REST API index. /wp-json/ no longer lists installed plugins to visitors, and the card warns about random-looking REST routes.
+* Hide the REST API index. /wp-json/ no longer lists installed plugins to visitors, and the setting warns about random-looking REST routes.
 * REST API only for logged-in users. Posts, pages, media and the other core routes answer only logged-in users; plugin routes stay open. A second mode closes plugin routes too, except the ones visitors and outside services need. "Open for visitors" keeps a route you need open, "Close for visitors" closes a route in either mode, also one a plugin made public: for the days between a hole found in a plugin route and its fixed version. Before you save the second mode, the card lists the plugins whose routes will all close; once it is on, a log shows the blocked requests (no IP addresses kept) with a "Keep open" button per route.
 
 File leaks (server rules)
 
 * Block hidden files: .git, .env, .htpasswd and everything else that starts with a dot.
-* Block backups and database dumps: .sql, .wpress, .bak, wp-config copies, archives in the site root, Duplicator installer leftovers, backup plugin folders. The card lists the backups and dumps it found on the disk, biggest first.
+* Block backups and database dumps: .sql, .wpress, .bak, wp-config copies, archives in the site root, Duplicator installer leftovers, backup plugin folders. The setting lists the backups and dumps it found on the disk, biggest first.
 * Close forgotten copies of the site: finds another WordPress in a folder of the site root (old/, dev/, staging/, backup/) with its version, date and whether it opens from the internet, and makes the copies you tick answer 404.
 * Block logs and diagnostic pages: debug.log, error_log, WooCommerce logs, phpinfo.php and other test pages.
 * Turn off folder listings.
@@ -106,7 +106,7 @@ The administrator and must-use alerts do not depend on WP-Cron: they check after
 
 Info
 
-Every setting in one form with its full description, by group, with search and filters. The cards can show the full description, a short one with Details, or only the switches.
+A short article for every setting: how the attack works, how to notice it, what stops it and what it does not stop. By group, with search and filters.
 
 Tips
 
@@ -157,7 +157,7 @@ Without access to wp-config.php: rename the folder wp-content/plugins/helloadmin
 
 = Does it work together with other security plugins? =
 
-Yes. The plugin checks what the site answers, so when Wordfence, Solid Security or your host already closes a gap, the card says so and you can leave that switch off. Do not turn on the same login URL change in two plugins: they will get in each other's way.
+Yes. The plugin checks what the site answers, so when Wordfence, Solid Security or your host already closes a gap, the setting says so and you can leave that switch off. Do not turn on the same login URL change in two plugins: they will get in each other's way.
 
 Every release is tested on WordPress 7.2 together with each of the 100 most popular security plugins, one at a time: logging in through the custom address, the server rules of both plugins, security headers and the pause. The results, plugin by plugin, are in the [compatibility table](https://github.com/HelloAdminCom/helloadmin-guard/blob/main/COMPATIBILITY.md).
 
@@ -199,7 +199,7 @@ PHP sees the address of whatever connected to it. Behind a proxy that does not p
 
 In the first mode (the default): the core namespaces wp/v2 (posts, pages, media, categories, search, users), wp-site-health/v1, wp-block-editor/v1 and wp-abilities/v1, for visitors who are not logged in, also inside batch calls. oEmbed and the routes of plugins (forms, shops, statistics) stay open. If a theme or a headless front end reads posts through the API without logging in, add its route to the "Open for visitors" field, for example /wp/v2/posts.
 
-In the second mode: every route, except the plugin namespaces ticked on the card and the single routes a plugin made public. The card ticks the namespaces that visitors or outside services are known to use: Contact Form 7, the WooCommerce cart and checkout, WooPay, PayPal Payments, Jetpack, LiteSpeed (QUIC.cloud), Wordfence Central, OptinMonster, Cookie Notice, FluentSMTP (Outlook), Hostinger Reach, SiteGround AI Studio, The Events Calendar and oEmbed. The admin APIs of SEO, analytics, redirect and shop plugins stop answering visitors. After switching, try your forms, cart and checkout as a visitor. WP-CLI: wp helloadmin-guard enable rest_for_users --mode=all.
+In the second mode: every route, except the plugin namespaces ticked in the setting and the single routes a plugin made public. The setting ticks the namespaces that visitors or outside services are known to use: Contact Form 7, the WooCommerce cart and checkout, WooPay, PayPal Payments, Jetpack, LiteSpeed (QUIC.cloud), Wordfence Central, OptinMonster, Cookie Notice, FluentSMTP (Outlook), Hostinger Reach, SiteGround AI Studio, The Events Calendar and oEmbed. The admin APIs of SEO, analytics, redirect and shop plugins stop answering visitors. After switching, try your forms, cart and checkout as a visitor. WP-CLI: wp helloadmin-guard enable rest_for_users --mode=all.
 
 The list of known namespaces was checked against the 100 most popular plugins on WordPress.org, including the PayPal and WooPay payment notifications. Paid plugins from other stores are not on that list: if one of them gets webhooks (payment or form notifications) or returns from a sign-in (Google, Microsoft and similar) through the REST API, add its route to the "Open for visitors" field.
 
@@ -209,7 +209,7 @@ For one user: the public name ("Display name publicly as") becomes the name you 
 
 = Does it work on Nginx? =
 
-The PHP settings work on any server. Nginx does not read .htaccess, so every server rule card shows its rules to copy into the server block of your site.
+The PHP settings work on any server. Nginx does not read .htaccess, so every setting with server rules shows them to copy into the server block of your site.
 
 = Does the plugin send any data? =
 
@@ -221,7 +221,7 @@ Transfer settings tab: Export on one site, Import on the other (or wp helloadmin
 
 = A plugin has a hole in one of its REST routes and no fix yet. Can I close it? =
 
-Yes. Put the route into "Close for visitors" on the REST API card, for example /yoast/v1/get_head. It answers 401 to visitors in both modes, also when the plugin made it public. When the fixed version is out, update the plugin and remove the route from the field.
+Yes. Put the route into "Close for visitors" in the REST API setting, for example /yoast/v1/get_head. It answers 401 to visitors in both modes, also when the plugin made it public. When the fixed version is out, update the plugin and remove the route from the field.
 
 = Found a bug or a security hole? =
 
@@ -229,10 +229,10 @@ I wrote this plugin to close security holes and fix the weak spots in WordPress 
 
 == Screenshots ==
 
-1. Status tab: the security score, a ring for each group and one switch per setting. The dot on the menu icon has the colour of the score.
+1. Status tab: the security score, a ring for each group, one switch per setting; the arrow opens the setting under its row. The dot on the menu icon has the colour of the score.
 2. Monitoring tab: every watching setting with its state, last check and 30-day history; a panel with the findings.
 3. Notifications tab: the addresses, the digest and the report, a test e-mail and the log of sent e-mails.
-4. Info tab: every setting with what it does, what may break and how to undo it, by group, with search and filters.
+4. Info tab: how each attack works, how to notice it and what stops it, by group, with search and filters.
 5. Tips tab: what the plugin checked for you and the steps you do by hand.
 6. If hacked tab: the five steps as a checklist.
 
@@ -240,6 +240,7 @@ I wrote this plugin to close security holes and fix the weak spots in WordPress 
 
 = 1.0.0 =
 * A new admin area with vertical tabs: Status, Monitoring, Notifications, Info, Tips, Transfer settings, Something broke?, If hacked and About. The settings and what they do stay the same; old links open the new tabs.
+* Every setting opens under its row on the Status tab. The Info tab is a reference now: how each attack works, how to notice it and what stops it.
 * Security score from 0 to 100 in seven groups, weighted by risk; the dot on the menu icon has its colour.
 * Status: one switch per setting with Undo, a warning on the risky ones, Modern and Classic views.
 * Monitoring: every watching setting with its state, last check, 30-day history and a panel with the findings; failed logins per day; PHP and update deadlines.

@@ -11,6 +11,7 @@ use HelloAdmin\Guard\Admin_Page;
 use HelloAdmin\Guard\Atomic;
 use HelloAdmin\Guard\Feature;
 use HelloAdmin\Guard\Mail;
+use HelloAdmin\Guard\Setting_Panel;
 use HelloAdmin\Guard\Settings;
 
 defined( 'ABSPATH' ) || exit;
@@ -121,7 +122,7 @@ class Checksums extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function what() {
-		return __( 'An update that stops halfway leaves old and new files mixed, and the site shows a white screen or errors; a file changed by an attacker looks the same from outside. After every update (from the admin area, the automatic updates at night, WP-CLI, or files copied by your host or a deploy) and once a day, this setting compares the WordPress files and the plugins from WordPress.org with the official checksums from WordPress.org. The result is on this card; the administration address (Settings → General) gets an e-mail when a file differs, is missing, or a PHP file that is not part of WordPress shows up in the site root, wp-admin or wp-includes. Plugins from other places are not checked: WordPress.org has no checksums for them.', 'helloadmin-guard' );
+		return __( 'An update that stops halfway leaves old and new files mixed, and the site shows a white screen or errors; a file changed by an attacker looks the same from outside. After every update (from the admin area, the automatic updates at night, WP-CLI, or files copied by your host or a deploy) and once a day, this setting compares the WordPress files and the plugins from WordPress.org with the official checksums from WordPress.org. The result is shown here; the administration address (Settings → General) gets an e-mail when a file differs, is missing, or a PHP file that is not part of WordPress shows up in the site root, wp-admin or wp-includes. Plugins from other places are not checked: WordPress.org has no checksums for them.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -135,7 +136,7 @@ class Checksums extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function undo() {
-		return __( 'Turn this off and save. No files are changed.', 'helloadmin-guard' );
+		return __( 'Turn this off. No files are changed.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -277,7 +278,7 @@ class Checksums extends Feature {
 		update_option( self::FRESH, 1, false );
 		$this->run( 'button' );
 		$back = wp_get_referer();
-		wp_safe_redirect( $back && false !== strpos( $back, 'tab=checksums' ) ? $back : add_query_arg( array( 'page' => Admin_Page::SLUG ), admin_url( 'admin.php' ) ) . '#hag-checksums' );
+		wp_safe_redirect( $back && false !== strpos( $back, 'tab=checksums' ) ? $back : Setting_Panel::url( 'checksums' ) );
 		exit;
 	}
 
@@ -1172,7 +1173,7 @@ class Checksums extends Feature {
 			$lines[] = '';
 		}
 		/* translators: %s: address of the plugin settings page. */
-		$lines[] = sprintf( __( 'The result and the "Check now" button: %s', 'helloadmin-guard' ), add_query_arg( array( 'page' => Admin_Page::SLUG ), admin_url( 'admin.php' ) ) . '#hag-checksums' );
+		$lines[] = sprintf( __( 'The result and the "Check now" button: %s', 'helloadmin-guard' ), Setting_Panel::url( 'checksums' ) );
 
 		if ( $first && ! $found ) {
 			$subject = __( 'File check is on: all files match', 'helloadmin-guard' );

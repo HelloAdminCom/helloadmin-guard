@@ -51,7 +51,7 @@ class Disable_App_Passwords extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function undo() {
-		return __( 'Turn this off and save. The existing application passwords work again; nobody needs to create new ones.', 'helloadmin-guard' );
+		return __( 'Turn this off. The existing application passwords work again; nobody needs to create new ones.', 'helloadmin-guard' );
 	}
 
 	/**

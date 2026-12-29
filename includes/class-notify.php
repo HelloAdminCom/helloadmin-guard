@@ -342,6 +342,13 @@ class Notify {
 			),
 			false
 		);
+		$option = get_option( Settings::OPTION, array() );
+		$option = is_array( $option ) ? $option : array();
+		$count  = ! empty( $_POST['menu_count'] );
+		if ( Plugin::instance()->settings()->menu_count() !== $count ) {
+			$option['prefs'] = array( 'menu_count' => $count );
+			update_option( Settings::OPTION, $option );
+		}
 		wp_safe_redirect( Admin_Page::url( 'notifications', array( 'saved' => 1 ) ) );
 		exit;
 	}
@@ -462,6 +469,7 @@ class Notify {
 			esc_html__( 'How to set it up →', 'helloadmin-guard' )
 		);
 		echo '</section>';
+		printf( '<section class="hag2-sec"><header><h3>%1$s</h3></header><div class="hag2-pad"><label><input type="checkbox" name="menu_count" value="1"%2$s> %3$s</label></div></section>', esc_html__( 'In the admin menu', 'helloadmin-guard' ), checked( Plugin::instance()->settings()->menu_count(), true, false ), esc_html__( 'Show the number of open gaps next to HeAd Guard', 'helloadmin-guard' ) );
 		echo '<p class="hag2-save"><button type="submit" class="button button-primary">' . esc_html__( 'Save', 'helloadmin-guard' ) . '</button></p>';
 		echo '</form>';
 

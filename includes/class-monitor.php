@@ -383,7 +383,7 @@ class Monitor {
 				'group' => $groups[ Score::group_of( $id ) ][0],
 				'state' => ! $on ? 'off' : ( $found ? $bad : 'ok' ),
 				'line'  => ! $on ? self::short( wp_strip_all_tags( $feature->what() ) ) : ( '' !== $line ? $line : __( 'Nothing found', 'helloadmin-guard' ) ),
-				'link'  => 'outgoing' === $id ? Admin_Page::url( 'outgoing' ) : ( 'checksums' === $id ? Admin_Page::url( 'checksums' ) : Admin_Page::url( 'info' ) . '#hag-' . str_replace( '_', '-', $id ) . '-card' ),
+				'link'  => 'outgoing' === $id ? Admin_Page::url( 'outgoing' ) : ( 'checksums' === $id ? Admin_Page::url( 'checksums' ) : Setting_Panel::url( $id ) ),
 			);
 		}
 
@@ -401,7 +401,7 @@ class Monitor {
 			'state' => ! $on_login ? 'off' : ( (int) get_option( Features\Limit_Login::ALL_LOCK_OPTION, 0 ) > time() ? 'warn' : 'ok' ),
 			/* translators: %d: failed logins in the last 7 days. */
 			'line'  => sprintf( _n( '%d failed login in 7 days', '%d failed logins in 7 days', $week, 'helloadmin-guard' ), $week ),
-			'link'  => Admin_Page::url( 'info' ) . '#hag-limit-login-card',
+			'link'  => Setting_Panel::url( 'limit_login' ),
 		);
 
 		$php     = Tips::check( 'php' );

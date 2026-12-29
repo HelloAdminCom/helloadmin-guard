@@ -1,0 +1,424 @@
+<?php
+/**
+ * Fields of a setting: how each type looks in the panel under its row.
+ *
+ * @package HelloAdmin\Guard
+ */
+
+namespace HelloAdmin\Guard;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Draws the fields described by Feature::fields() and the server rules of a setting. Saving is in Setting_Panel.
+ */
+class Setting_Fields {
+
+	/**
+	 * All fields of a setting.
+	 *
+	 * @param Feature  $feature  Setting.
+	 * @param Settings $settings Stored settings.
+	 * @return void
+	 */
+	public static function render( Feature $feature, Settings $settings ) {
+		$id       = $feature->id();
+		$html     = 'hag-' . str_replace( '_', '-', $id );
+		$in_group = false;
+		foreach ( $feature->fields() as $field => $args ) {
+			$type     = isset( $args['type'] ) ? $args['type'] : 'text';
+			$field_id = $html . '-' . str_replace( '_', '-', $field );
+			if ( 'checkbox' === $type && ! empty( $args['group'] ) ) {
+				$in_group = true;
+				self::render_checkbox_group( $feature, $field, $html, $settings );
+				continue;
+			}
+			if ( 'checkbox' === $type && $in_group ) {
+				continue; // Drawn with its group.
+			}
+			$in_group = false;
+			if ( 'info' === $type ) {
+				self::render_info( $args, $field_id, self::when( $id, $args ) );
+				continue;
+			}
+			self::render_field( $id, $field, $args, $field_id, $settings );
+		}
+	}
+
+	/**
+	 * Attributes of a field that shows only while an option of another field is chosen: 'show_when' => array( field =>
+	 * value ). admin.js hides and shows it; without JavaScript it stays visible.
+	 *
+	 * @param string               $id   Setting id.
+	 * @param array<string, mixed> $args Field.
+	 * @return string Escaped attributes, or ''.
+	 */
+	private static function when( $id, array $args ) {
+		if ( empty( $args['show_when'] ) || ! is_array( $args['show_when'] ) ) {
+			return '';
+		}
+		return sprintf(
+			' data-hag-when-name="%s" data-hag-when-value="%s"',
+			esc_attr( Settings::OPTION . '[fields][' . $id . '][' . (string) key( $args['show_when'] ) . ']' ),
+			esc_attr( (string) current( $args['show_when'] ) )
+		);
+	}
+
+	/**
+	 * A checkbox of its own, a choice of one option or a text field.
+	 *
+	 * @param string               $id       Setting id.
+	 * @param string               $field    Field name.
+	 * @param array<string, mixed> $args     Field.
+	 * @param string               $field_id HTML id of the field.
+	 * @param Settings             $settings Stored settings.
+	 * @return void
+	 */
+	private static function render_field( $id, $field, array $args, $field_id, Settings $settings ) {
+		$name    = Settings::OPTION . '[fields][' . $id . '][' . $field . ']';
+		$default = isset( $args['default'] ) ? (string) $args['default'] : '';
+		$value   = $settings->field( $id, $field, $default );
+		$when    = self::when( $id, $args );
+		$hint    = isset( $args['description'] ) ? $args['description'] : '';
+		$help    = $hint ? ' aria-describedby="' . esc_attr( $field_id . '-help' ) . '"' : '';
+		$small   = is_string( $hint ) && '' !== $hint ? '<small id="' . esc_attr( $field_id . '-help' ) . '">' . esc_html( $hint ) . '</small>' : '';
+		$type    = isset( $args['type'] ) ? $args['type'] : 'text';
+		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- $when, $help and $small are escaped above.
+		if ( 'checkbox' === $type ) {
+			// The hidden "0" goes along with an unticked box, so it is saved as unticked and not replaced by its default.
+			printf(
+				'<div class="hag2-fld hag2-fld-c"%1$s><input type="hidden" name="%2$s" value="0"><label for="%3$s"><input type="checkbox" id="%3$s" name="%2$s" value="1"%4$s%5$s> <b>%6$s</b></label>%7$s</div>',
+				$when,
+				esc_attr( $name ),
+				esc_attr( $field_id ),
+				checked( '1', $value, false ),
+				$help,
+				esc_html( (string) $args['label'] ),
+				$small
+			);
+			return;
+		}
+		if ( 'radio' === $type ) {
+			printf( '<div class="hag2-fld"%1$s><b class="hag2-fld-l" id="%2$s-label">%3$s</b><fieldset class="hag-radios" aria-labelledby="%2$s-label"%4$s>', $when, esc_attr( $field_id ), esc_html( (string) $args['label'] ), $help );
+			foreach ( isset( $args['options'] ) ? (array) $args['options'] : array() as $option => $label ) {
+				printf( '<label class="hag-radio"><input type="radio" name="%1$s" value="%2$s"%3$s> %4$s</label>', esc_attr( $name ), esc_attr( (string) $option ), checked( $value, (string) $option, false ), esc_html( (string) $label ) );
+			}
+			echo '</fieldset>' . $small . '</div>';
+			return;
+		}
+		$number = is_numeric( $default );
+		printf(
+			'<div class="hag2-fld"%1$s><label for="%2$s"><b>%3$s</b></label><input type="text"%4$s id="%2$s" name="%5$s" value="%6$s"%7$s>%8$s',
+			$when,
+			esc_attr( $field_id ),
+			esc_html( (string) $args['label'] ),
+			$number ? ' inputmode="numeric" class="hag2-digits"' : '',
+			esc_attr( $name ),
+			esc_attr( $value ),
+			$help,
+			$small
+		);
+		// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
+		if ( is_array( $hint ) ) {
+			self::render_lines( $hint, $field_id, isset( $args['description_more'] ) ? max( 1, (int) $args['description_more'] ) : 0 );
+		}
+		echo '</div>';
+	}
+
+	/**
+	 * Help of several lines, each its own paragraph. A line given as array( label, text ) starts with the label in bold;
+	 * **word** inside a line is bold too.
+	 *
+	 * @param array<int|string, mixed> $lines    Lines.
+	 * @param string                   $field_id HTML id of the field.
+	 * @param int                      $shown    Only this many lines show, "Details" opens the rest; 0 for all.
+	 * @return void
+	 */
+	private static function render_lines( array $lines, $field_id, $shown ) {
+		$lines = array_values( $lines );
+		$fold  = $shown && count( $lines ) > $shown;
+		printf( '<div class="hag-help" id="%s">', esc_attr( $field_id . '-help' ) );
+		foreach ( $lines as $n => $line ) {
+			if ( $fold && $shown === $n ) {
+				printf( '<div class="hag-help-more" id="%s">', esc_attr( $field_id . '-more' ) );
+			}
+			$tail = '';
+			if ( $fold && $shown - 1 === $n ) {
+				$tail = sprintf( ' <button type="button" class="button-link hag-help-toggle hide-if-no-js" aria-expanded="false" aria-controls="%s">%s</button>', esc_attr( $field_id . '-more' ), esc_html__( 'Details', 'helloadmin-guard' ) );
+			}
+			if ( is_array( $line ) && 2 === count( $line ) ) {
+				printf( '<p class="description"><strong>%s</strong> %s%s</p>', esc_html( (string) reset( $line ) ), esc_html( (string) end( $line ) ), $tail ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
+			} else {
+				$text = (string) preg_replace( '/\*\*(.+?)\*\*/u', '<strong>$1</strong>', esc_html( is_scalar( $line ) ? (string) $line : '' ) );
+				printf( '<p class="description">%s%s</p>', $text, $tail ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above, only <strong> added.
+			}
+		}
+		echo $fold ? '</div></div>' : '</div>';
+	}
+
+	/**
+	 * A field that only shows text: the label, hint lines and a numbered list under it.
+	 * 'rows' => list of array( 'strong' => name in bold, 'label' => text in brackets after it, 'note' => short note
+	 * after the row, 'more' => true for another row of the name above: it goes into the same list item).
+	 * 'empty' => line shown when there are no rows. 'rows_more' => N: only the first N list items show; a "Full list"
+	 * link under the list opens the rest. The link is printed only when something is hidden.
+	 * A row may also have 'note_class' (CSS class of the note, red 'hag-closes' by default), 'action' => array(
+	 * 'route' => route, 'target' => name of a text field): a "Keep open" button that adds the route to that field
+	 * (admin.js), and 'done' => short text shown instead of the button. 'links' => list of array( 'url', 'text',
+	 * 'confirm' ): links on the line under the list, asking 'confirm' first.
+	 *
+	 * @param array<string, mixed> $args     Field arguments.
+	 * @param string               $field_id HTML id of the field.
+	 * @param string               $when     Escaped show_when attributes, or ''.
+	 * @return void
+	 */
+	private static function render_info( array $args, $field_id, $when ) {
+		printf(
+			'<div class="hag2-fld"%3$s><b class="hag2-fld-l" id="%1$s-label">%2$s</b><div class="hag-info" role="group" aria-labelledby="%1$s-label">',
+			esc_attr( $field_id ),
+			esc_html( (string) $args['label'] ),
+			$when // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped by the caller.
+		);
+		foreach ( ! empty( $args['group_hint'] ) ? (array) $args['group_hint'] : array() as $line ) {
+			if ( is_array( $line ) && 2 === count( $line ) ) {
+				printf( '<p class="description"><strong>%s</strong> %s</p>', esc_html( (string) reset( $line ) ), esc_html( (string) end( $line ) ) );
+			} else {
+				printf( '<p class="description">%s</p>', esc_html( is_scalar( $line ) ? (string) $line : '' ) );
+			}
+		}
+		// One list item per name: the rows marked 'more' join the item above. Each row has the markup of a checkbox
+		// row without the box (name line, the note on the line under it), so both lists look the same.
+		$items = array();
+		foreach ( ! empty( $args['rows'] ) ? (array) $args['rows'] : array() as $row ) {
+			$row   = (array) $row;
+			$label = esc_html( isset( $row['label'] ) ? (string) $row['label'] : '' );
+			if ( ! empty( $row['strong'] ) ) {
+				$label = '<strong>' . esc_html( (string) $row['strong'] ) . '</strong> (' . $label . ')';
+			}
+			$more = ! empty( $row['more'] ) && $items;
+			$tail = '';
+			if ( ! empty( $row['action']['route'] ) && ! empty( $row['action']['target'] ) ) {
+				$tail = sprintf(
+					' <button type="button" class="button-link hag-keep-open" data-hag-route="%1$s" data-hag-target="%2$s" data-hag-added="%3$s">%4$s</button>',
+					esc_attr( (string) $row['action']['route'] ),
+					esc_attr( (string) $row['action']['target'] ),
+					/* translators: %s: a route, for example /fluentform/v1/submit. */
+					esc_attr( sprintf( __( '%s is added to "Open for visitors": press Save', 'helloadmin-guard' ), (string) $row['action']['route'] ) ),
+					esc_html__( 'Keep open', 'helloadmin-guard' )
+				);
+			} elseif ( ! empty( $row['done'] ) ) {
+				$tail = ' <span class="hag-log-done">' . esc_html( (string) $row['done'] ) . '</span>';
+			}
+			$line = sprintf(
+				'<p class="%s"><span class="hag-info-name">%s%s</span>%s</p>',
+				$more ? 'hag-check-field hag-check-more' : 'hag-check-field',
+				$label,
+				$tail,
+				! empty( $row['note'] ) ? ' <span class="' . esc_attr( ! empty( $row['note_class'] ) ? (string) $row['note_class'] : 'hag-closes' ) . '">' . esc_html( (string) $row['note'] ) . '</span>' : ''
+			);
+			if ( $more ) {
+				$items[ count( $items ) - 1 ] .= $line;
+			} else {
+				$items[] = $line;
+			}
+		}
+		if ( ! $items ) {
+			if ( ! empty( $args['empty'] ) ) {
+				printf( '<p class="description">%s</p>', esc_html( (string) $args['empty'] ) );
+			}
+			echo '</div></div>';
+			return;
+		}
+		$shown = isset( $args['rows_more'] ) ? max( 1, (int) $args['rows_more'] ) : count( $items );
+		$parts = array( array_slice( $items, 0, $shown ), array_slice( $items, $shown ) );
+		echo '<ol class="hag-info-list">';
+		foreach ( $parts[0] as $item ) {
+			echo '<li>' . $item . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
+		}
+		echo '</ol>';
+		if ( $parts[1] ) {
+			// Without JavaScript the rest shows and the link is hidden.
+			printf( '<div class="hag-help-more" id="%s"><ol class="hag-info-list" start="%d">', esc_attr( $field_id . '-more' ), (int) $shown + 1 );
+			foreach ( $parts[1] as $item ) {
+				echo '<li>' . $item . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
+			}
+			echo '</ol></div>';
+		}
+		// The line under the list: "Full list" (only when something is hidden) and the links of the field.
+		$controls = array();
+		if ( $parts[1] ) {
+			$controls[] = self::full_list_button( $field_id . '-more' );
+		}
+		foreach ( ! empty( $args['links'] ) ? (array) $args['links'] : array() as $link ) {
+			$link       = (array) $link;
+			$controls[] = sprintf(
+				'<a class="hag-confirm" href="%s" data-hag-confirm="%s">%s</a>',
+				esc_url( isset( $link['url'] ) ? (string) $link['url'] : '' ),
+				esc_attr( isset( $link['confirm'] ) ? (string) $link['confirm'] : '' ),
+				esc_html( isset( $link['text'] ) ? (string) $link['text'] : '' )
+			);
+		}
+		if ( $controls ) {
+			echo '<p class="hag-info-toggle">' . implode( '<span class="hag-info-sep" aria-hidden="true"> · </span>', $controls ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
+		}
+		echo '</div></div>';
+	}
+
+	/**
+	 * A row of checkboxes that starts at $first and goes on while the fields are checkboxes without their own group:
+	 * the 'group' text, then the boxes. A hidden "0" goes before each box, so an unticked box is
+	 * saved as unticked and not replaced by its default.
+	 *
+	 * @param Feature  $feature  Feature.
+	 * @param string   $first    Field name with the 'group' text.
+	 * @param string   $html     HTML id prefix.
+	 * @param Settings $settings Stored settings.
+	 * @return void
+	 */
+	private static function render_checkbox_group( Feature $feature, $first, $html, Settings $settings ) {
+		$id      = $feature->id();
+		$fields  = $feature->fields();
+		$started = false;
+		// 'rows_more' => N on the first field: only the first N names show (rows marked 'more' belong to the name
+		// above), a "Full list" link under the group opens the rest. Printed only when something is hidden.
+		$fold_at = 0;
+		$names   = 0;
+		$folded  = false;
+		$more_id = $html . '-' . str_replace( '_', '-', $first ) . '-more';
+		foreach ( $fields as $field => $args ) {
+			if ( $field === $first ) {
+				$started = true;
+				$fold_at = isset( $args['rows_more'] ) ? max( 1, (int) $args['rows_more'] ) : 0;
+				$when    = self::when( $id, $args );
+				printf(
+					'<div class="hag2-fld"%3$s><b class="hag2-fld-l" id="%1$s-label">%2$s</b><fieldset class="hag-checks" aria-labelledby="%1$s-label">',
+					esc_attr( $html . '-' . str_replace( '_', '-', $field ) ),
+					esc_html( $args['group'] ),
+					$when // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped above.
+				);
+				// A hint can be one text or a list of lines, each on its own line. A line given as array( label, text )
+				// starts with the label in bold.
+				foreach ( ! empty( $args['group_hint'] ) ? (array) $args['group_hint'] : array() as $line ) {
+					if ( is_array( $line ) && 2 === count( $line ) ) {
+						printf( '<p class="description"><strong>%s</strong> %s</p>', esc_html( (string) reset( $line ) ), esc_html( (string) end( $line ) ) );
+					} else {
+						printf( '<p class="description">%s</p>', esc_html( is_scalar( $line ) ? (string) $line : '' ) );
+					}
+				}
+			} elseif ( ! $started ) {
+				continue;
+			} elseif ( ! isset( $args['type'] ) || 'checkbox' !== $args['type'] || ! empty( $args['group'] ) ) {
+				break;
+			}
+			if ( empty( $args['more'] ) ) {
+				++$names;
+				if ( $fold_at && $names === $fold_at + 1 ) {
+					$folded = true;
+					printf( '<div class="hag-help-more" id="%s">', esc_attr( $more_id ) );
+				}
+			}
+			$name     = Settings::OPTION . '[fields][' . $id . '][' . $field . ']';
+			$field_id = $html . '-' . str_replace( '_', '-', $field );
+			$has_hint = ! empty( $args['description'] );
+			$is_on    = '1' === $settings->field( $id, $field, $args['default'] );
+			$label    = esc_html( $args['label'] );
+			if ( ! empty( $args['label_strong'] ) ) {
+				$label = '<strong>' . esc_html( (string) $args['label_strong'] ) . '</strong> (' . $label . ')';
+			}
+			printf(
+				'<p class="%6$s"><input type="hidden" name="%1$s" value="0"><label for="%2$s"><input type="checkbox" id="%2$s" name="%1$s" value="1"%3$s%4$s> %5$s</label>',
+				esc_attr( $name ),
+				esc_attr( $field_id ),
+				checked( $is_on, true, false ),
+				$has_hint ? ' aria-describedby="' . esc_attr( $field_id . '-help' ) . '"' : '',
+				$label, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- both parts escaped above.
+				empty( $args['more'] ) ? 'hag-check-field' : 'hag-check-field hag-check-more' // 'more': another namespace of the plugin above.
+			);
+			if ( $has_hint ) {
+				// 'description_checked': the note for the ticked box; admin.js swaps the two notes on a click.
+				$swap = '';
+				if ( isset( $args['description_checked'] ) ) {
+					$swap = sprintf( ' data-hag-on="%s" data-hag-off="%s"', esc_attr( (string) $args['description_checked'] ), esc_attr( (string) $args['description'] ) );
+				}
+				printf(
+					' <span class="hag-found" id="%s"%s>%s</span>',
+					esc_attr( $field_id . '-help' ),
+					$swap, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped above.
+					esc_html( $is_on && isset( $args['description_checked'] ) ? (string) $args['description_checked'] : (string) $args['description'] )
+				);
+			}
+			echo '</p>';
+		}
+		if ( $folded ) {
+			// Without JavaScript the rest shows and the link is hidden.
+			echo '</div>';
+			self::print_full_list_link( $more_id );
+		}
+		echo '</fieldset></div>';
+	}
+
+	/**
+	 * The "Full list" / "Collapse the list" link under a folded list (admin.js swaps the texts).
+	 *
+	 * @param string $target HTML id of the folded part.
+	 * @return void
+	 */
+	public static function print_full_list_link( $target ) {
+		echo '<p class="hag-info-toggle hide-if-no-js">' . self::full_list_button( $target ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in full_list_button().
+	}
+
+	/**
+	 * The "Full list" button itself (hidden without JavaScript, then the whole list shows).
+	 *
+	 * @param string $target HTML id of the folded part.
+	 * @return string
+	 */
+	private static function full_list_button( $target ) {
+		return sprintf(
+			'<button type="button" class="button-link hag-help-toggle hide-if-no-js" aria-expanded="false" aria-controls="%1$s" data-hag-show="%2$s" data-hag-hide="%3$s">%2$s</button>',
+			esc_attr( $target ),
+			esc_attr__( 'Full list', 'helloadmin-guard' ),
+			esc_attr__( 'Collapse the list', 'helloadmin-guard' )
+		);
+	}
+
+	/**
+	 * The exact server rules of a setting: folded for Apache (the plugin writes them), open on other servers (copy them).
+	 *
+	 * @param Feature $feature Feature.
+	 * @param bool    $manual  True if the admin has to add the rules by hand.
+	 * @return void
+	 */
+	public static function render_rules( Feature $feature, $manual ) {
+		// Such settings work in PHP; their server rules only do the same earlier (and for static files).
+		$extra   = ! $feature instanceof Htaccess_Feature;
+		$server  = Htaccess::server();
+		$written = 'apache' === $server && ! $extra && ! $manual;
+		if ( 'nginx' === $server ) {
+			$label = $extra ? __( 'Optional: the same for Nginx, to add to the server block', 'helloadmin-guard' ) : __( 'Rules to add to the server block, above the PHP location', 'helloadmin-guard' );
+			$lines = $feature->nginx_rules();
+		} elseif ( 'apache' === $server ) {
+			if ( $extra ) {
+				$label = Htaccess::writable() ? __( 'Also added to .htaccess, so the server answers before PHP starts', 'helloadmin-guard' ) : __( 'Optional: the same in .htaccess, to add by hand', 'helloadmin-guard' );
+			} else {
+				$label = $manual ? __( 'Rules to add to .htaccess by hand', 'helloadmin-guard' ) : __( 'Rules the plugin adds to .htaccess', 'helloadmin-guard' );
+			}
+			$lines = $feature->apache_rules();
+		} else {
+			if ( ! $extra ) {
+				echo '<p class="description">' . esc_html__( 'This setting needs Apache, LiteSpeed or Nginx.', 'helloadmin-guard' ) . '</p>';
+			}
+			return;
+		}
+		if ( ! $lines ) {
+			return;
+		}
+		printf(
+			'<details class="hag-rules"%s><summary>%s</summary>%s<pre><code>%s</code></pre></details>',
+			$manual && ! $extra ? ' open' : '',
+			esc_html( $label ),
+			$written ? '<p class="description">' . esc_html__( 'Before every change the plugin keeps a copy of the file and then opens your home page; if the page answers with a server error, the old file is put back.', 'helloadmin-guard' ) . '</p>' : '',
+			esc_html( implode( "\n", $lines ) )
+		);
+	}
+}

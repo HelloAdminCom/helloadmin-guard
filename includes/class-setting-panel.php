@@ -1,0 +1,405 @@
+<?php
+/**
+ * A setting opened in place on the Status tab, and its reference article on the Info tab.
+ *
+ * @package HelloAdmin\Guard
+ */
+
+namespace HelloAdmin\Guard;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * The arrow of a row on the Status tab opens the whole setting under the row: fields, tools, downsides, how to undo and
+ * the server rules. The Info card tells how the attack works.
+ */
+class Setting_Panel {
+
+	/**
+	 * Form action.
+	 */
+	const SAVE = 'helloadmin_guard_panel_save';
+
+	/**
+	 * Warnings shown at once; "Full list" opens the rest.
+	 */
+	const WARNINGS_SHOWN = 5;
+
+	/**
+	 * Hooks.
+	 *
+	 * @return void
+	 */
+	public static function register() {
+		add_action( 'admin_post_' . self::SAVE, array( __CLASS__, 'save' ) );
+	}
+
+	/**
+	 * Address of an opened setting.
+	 *
+	 * @param string               $id   Setting id.
+	 * @param array<string, mixed> $args More query arguments.
+	 * @return string
+	 */
+	public static function url( $id, array $args = array() ) {
+		return Admin_Page::url( 'status', array( 'open' => $id ) + $args ) . '#hag-row-' . str_replace( '_', '-', $id );
+	}
+
+	/**
+	 * Setting to show open: just saved, or a link leads to it.
+	 *
+	 * @return string Setting id, '' for none.
+	 */
+	public static function opened() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only opens a panel.
+		return isset( $_GET['open'] ) && is_string( $_GET['open'] ) ? sanitize_key( wp_unslash( $_GET['open'] ) ) : '';
+	}
+
+	/**
+	 * Whether the plugin cannot write the server rules of a setting here: the admin copies them by hand.
+	 *
+	 * @param Feature $feature Setting.
+	 * @return bool
+	 */
+	public static function manual( Feature $feature ) {
+		return $feature instanceof Htaccess_Feature && ( 'apache' !== Htaccess::server() || ! Htaccess::writable() );
+	}
+
+	/**
+	 * Saves the fields of one setting; the other settings stay as they are.
+	 *
+	 * @return void
+	 */
+	public static function save() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to do this.', 'helloadmin-guard' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( self::SAVE );
+		$id       = isset( $_POST['id'] ) ? sanitize_key( wp_unslash( $_POST['id'] ) ) : '';
+		$features = Plugin::instance()->features();
+		if ( ! isset( $features[ $id ] ) ) {
+			wp_safe_redirect( Admin_Page::url( 'status' ) );
+			exit;
+		}
+		$input  = isset( $_POST[ Settings::OPTION ] ) ? (array) wp_unslash( $_POST[ Settings::OPTION ] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each field is cleaned by the registered sanitize callback of the option.
+		$fields = isset( $input['fields'][ $id ] ) && is_array( $input['fields'][ $id ] ) ? array_filter( $input['fields'][ $id ], 'is_scalar' ) : array();
+		$option = get_option( Settings::OPTION, array() );
+		$option = is_array( $option ) ? $option : array();
+		foreach ( array( 'enabled', 'skip', 'fields' ) as $key ) {
+			$option[ $key ] = isset( $option[ $key ] ) && is_array( $option[ $key ] ) ? $option[ $key ] : array();
+		}
+		$fields = array_intersect_key( $fields, $features[ $id ]->fields() );
+		if ( $fields ) {
+			$before                  = isset( $option['fields'][ $id ] ) && is_array( $option['fields'][ $id ] ) ? $option['fields'][ $id ] : array();
+			$option['fields'][ $id ] = array_merge( $before, $fields );
+		}
+		if ( ! empty( $_POST['turn_on'] ) ) {
+			$option['enabled'][ $id ] = true; // The login address: saved and turned on together.
+			unset( $option['skip'][ $id ] );
+		} elseif ( empty( $option['enabled'][ $id ] ) ) {
+			if ( empty( $input['skip'][ $id ] ) ) {
+				unset( $option['skip'][ $id ] );
+			} else {
+				$option['skip'][ $id ] = true;
+			}
+		}
+		update_option( Settings::OPTION, $option );
+		self::report_emails( array( 'fields' => array( $id => $fields ) ), array( $id => $features[ $id ] ) );
+		$errors = get_settings_errors( Settings::OPTION );
+		$args   = array();
+		if ( $errors ) {
+			set_transient( 'settings_errors', $errors, 30 );
+			$args['settings-updated'] = 'true';
+		} else {
+			$args['saved'] = 1;
+		}
+		wp_safe_redirect( self::url( $id, $args ) );
+		exit;
+	}
+
+	/**
+	 * Says which "Also send to" addresses of the panel were not saved, so a field does not lose them in silence.
+	 *
+	 * @param array<string, mixed>   $input    Raw form data.
+	 * @param array<string, Feature> $features The saved setting.
+	 * @return void
+	 */
+	private static function report_emails( array $input, array $features ) {
+		if ( ! function_exists( 'add_settings_error' ) ) {
+			return;
+		}
+		foreach ( $features as $id => $feature ) {
+			if ( ! isset( $feature->fields()['email'], $input['fields'][ $id ]['email'] ) ) {
+				continue;
+			}
+			$split = Feature::split_emails( $input['fields'][ $id ]['email'] );
+			if ( $split['bad'] ) {
+				add_settings_error(
+					Settings::OPTION,
+					'helloadmin_guard_email_' . $id,
+					/* translators: 1: setting title, 2: what was entered and refused, comma-separated. */
+					sprintf( __( 'Settings saved, but in "%1$s" these are not e-mail addresses and were not saved: %2$s. Separate the addresses with commas.', 'helloadmin-guard' ), $feature->title(), implode( ', ', $split['bad'] ) ),
+					'warning'
+				);
+			}
+			if ( $split['over'] ) {
+				add_settings_error(
+					Settings::OPTION,
+					'helloadmin_guard_email_over_' . $id,
+					/* translators: 1: setting title, 2: the most addresses, 3: addresses not saved, comma-separated. */
+					sprintf( __( 'Settings saved, but "%1$s" keeps up to %2$d addresses. Not saved: %3$s.', 'helloadmin-guard' ), $feature->title(), Feature::MAX_EMAILS, implode( ', ', $split['over'] ) ),
+					'warning'
+				);
+			}
+		}
+	}
+
+	/**
+	 * The arrow of the row.
+	 *
+	 * @param Feature $feature Setting.
+	 * @return void
+	 */
+	public static function arrow( Feature $feature ) {
+		printf(
+			'<a class="hag2-more hag2-open" href="%1$s" role="button" aria-expanded="%2$s" aria-controls="hag-set-%3$s" aria-label="%4$s">%5$s</a>',
+			esc_url( self::url( $feature->id() ) ),
+			self::opened() === $feature->id() ? 'true' : 'false',
+			esc_attr( str_replace( '_', '-', $feature->id() ) ),
+			/* translators: %s: setting title. */
+			esc_attr( sprintf( __( 'Settings and details: %s', 'helloadmin-guard' ), $feature->title() ) ),
+			Icons::svg( 'chevron-right', 16, '#6c757d' ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+		);
+	}
+
+	/**
+	 * The panel under the row.
+	 *
+	 * @param Feature  $feature  Setting.
+	 * @param Settings $settings Stored settings.
+	 * @param Status   $status   Status of the settings.
+	 * @return void
+	 */
+	public static function render( Feature $feature, Settings $settings, Status $status ) {
+		$id     = $feature->id();
+		$fields = (bool) $feature->fields();
+		printf( '<div class="hag2-set%1$s" id="hag-set-%2$s"%3$s>', $fields ? '' : ' hag2-set-0', esc_attr( str_replace( '_', '-', $id ) ), self::opened() === $id ? '' : ' hidden' );
+		self::render_top( $feature, $status );
+		$what  = sprintf( '<h4>%1$s</h4><p>%2$s</p>', esc_html__( 'Description', 'helloadmin-guard' ), esc_html( $feature->what() ) );
+		$info  = sprintf( '<p class="hag2-set-info"><a href="%1$s">%2$s</a></p>', esc_url( Articles::url( $id ) ), esc_html( Articles::link_text( $id ) ) );
+		$rest  = sprintf( '<h4>%1$s</h4><p>%2$s</p>', esc_html__( 'Downsides', 'helloadmin-guard' ), esc_html( $feature->may_break() ) );
+		$rest .= sprintf( '<h4>%1$s</h4><p>%2$s</p>', esc_html__( 'How to undo', 'helloadmin-guard' ), esc_html( $feature->undo() ) );
+		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
+		if ( $fields ) {
+			self::render_form( $feature, $settings );
+			echo '<div class="hag2-set-t">' . $what . $rest . $info . '</div>';
+		} else {
+			echo '<div class="hag2-set-t">' . $what . $info . '</div><div class="hag2-set-t">' . $rest . '</div>';
+			self::render_form( $feature, $settings );
+		}
+		// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
+		if ( $feature->apache_rules() ) {
+			echo '<div class="hag2-set-w">';
+			Setting_Fields::render_rules( $feature, self::manual( $feature ) );
+			echo '</div>';
+		}
+		echo '</div>';
+	}
+
+	/**
+	 * Above the fields: messages of the save, what the check found, warnings, the tools of the setting (rename a login,
+	 * check the files now).
+	 *
+	 * @param Feature $feature Setting.
+	 * @param Status  $status  Status of the settings.
+	 * @return void
+	 */
+	private static function render_top( Feature $feature, Status $status ) {
+		ob_start();
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows the result of a checked form.
+		if ( self::opened() === $feature->id() && isset( $_GET['settings-updated'] ) ) {
+			foreach ( get_settings_errors( Settings::OPTION ) as $notice ) {
+				printf( '<p class="%1$s hag2-set-msg" role="alert">%2$s</p>', in_array( $notice['type'], array( 'success', 'updated' ), true ) ? 'hag-check-ok' : 'hag-warning', esc_html( $notice['message'] ) );
+			}
+		}
+		$told = '' !== (string) ob_get_contents();
+		$note = self::state( $feature, $status )[2];
+		if ( '' !== $note ) {
+			printf( '<p class="hag-note">%s</p>', esc_html( $note ) );
+		}
+		if ( ! $told && self::manual( $feature ) ) {
+			printf( '<p class="hag-warning">%s</p>', esc_html( self::manual_text() ) );
+		}
+		$feature->render_head();
+		$warnings = array_values( $feature->warnings() );
+		$more     = 'hag-' . str_replace( '_', '-', $feature->id() ) . '-warnings';
+		foreach ( $warnings as $n => $warning ) {
+			if ( self::WARNINGS_SHOWN === $n ) {
+				printf( '<div class="hag-help-more" id="%s">', esc_attr( $more ) );
+			}
+			// Warnings may put names in bold, commands in code and break lines; any other markup is removed.
+			$tags = array(
+				'strong' => array(),
+				'code'   => array(),
+				'br'     => array(),
+			);
+			printf( '<p class="hag-warning">%s</p>', wp_kses( $warning, $tags ) );
+		}
+		if ( count( $warnings ) > self::WARNINGS_SHOWN ) {
+			echo '</div>';
+			Setting_Fields::print_full_list_link( $more );
+		}
+		$top = (string) ob_get_clean();
+		if ( '' !== $top ) {
+			echo '<div class="hag2-set-w">' . $top . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+		}
+		ob_start();
+		$feature->render_extra();
+		$tools = (string) ob_get_clean();
+		if ( '' !== $tools ) {
+			// The buttons of the tools carry their own addresses and nonces. The first button is off, so Enter in a field
+			// does not press the button of the first row.
+			echo '<form method="post" class="hag2-set-w hag2-set-x"><button type="submit" disabled hidden></button>' . $tools . '</form>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in render_extra().
+		}
+	}
+
+	/**
+	 * The form: fields, "I do not need this" and Save.
+	 *
+	 * @param Feature  $feature  Setting.
+	 * @param Settings $settings Stored settings.
+	 * @return void
+	 */
+	private static function render_form( Feature $feature, Settings $settings ) {
+		$id   = $feature->id();
+		$open = self::opened() === $id;
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only changes the button of the form.
+		$need = $open && isset( $_GET['need'] ) && ! $settings->is_enabled( $id );
+		printf( '<form method="post" action="%1$s" class="hag2-set-f"><input type="hidden" name="action" value="%2$s"><input type="hidden" name="id" value="%3$s">', esc_url( admin_url( 'admin-post.php' ) ), esc_attr( self::SAVE ), esc_attr( $id ) );
+		wp_nonce_field( self::SAVE, '_wpnonce', false );
+		if ( $feature->fields() ) {
+			echo '<h4>' . esc_html__( 'Settings', 'helloadmin-guard' ) . '</h4>';
+			if ( $need ) {
+				echo '<p class="hag-warning">' . esc_html__( 'Enter your own login address first, then the setting can be turned on.', 'helloadmin-guard' ) . '</p><input type="hidden" name="turn_on" value="1">';
+			}
+			Setting_Fields::render( $feature, $settings );
+		}
+		if ( ! $need ) {
+			printf(
+				'<p class="hag2-set-skip"><label><input type="checkbox" name="%1$s" value="1"%2$s> %3$s</label></p>',
+				esc_attr( Settings::OPTION . '[skip][' . $id . ']' ),
+				checked( $settings->is_skipped( $id ), true, false ),
+				esc_html__( 'I do not need this on this site (it stops counting as an open gap)', 'helloadmin-guard' )
+			);
+		}
+		echo '<p class="hag2-set-save"><button type="submit" class="button button-primary">' . esc_html( $need ? __( 'Save and turn on', 'helloadmin-guard' ) : __( 'Save', 'helloadmin-guard' ) ) . '</button>';
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows the result of a checked form.
+		if ( $open && isset( $_GET['saved'] ) ) {
+			echo ' <span class="hag2-ok" role="status">✓ ' . esc_html__( 'Settings saved.', 'helloadmin-guard' ) . '</span>';
+		}
+		echo '</p></form>';
+	}
+
+	/**
+	 * Why the server rules cannot be switched on here.
+	 *
+	 * @return string
+	 */
+	private static function manual_text() {
+		$server = Htaccess::server();
+		if ( 'apache' === $server ) {
+			return __( 'WordPress cannot write the .htaccess file on this site, so this setting cannot be switched on here. Copy the rules below into .htaccess by hand, or ask your host to make the file writable.', 'helloadmin-guard' );
+		}
+		if ( 'nginx' === $server ) {
+			return __( 'This site runs on Nginx, which does not read .htaccess files. Copy the rules below into the server block of your site, or send them to your host.', 'helloadmin-guard' );
+		}
+		return __( 'This setting needs Apache, LiteSpeed or Nginx.', 'helloadmin-guard' );
+	}
+
+	/**
+	 * One label for the article head, from what the last check found, and an optional line for the panel.
+	 * While the gap is open the label carries the risk; once it is closed the risk no longer matters.
+	 *
+	 * @param Feature $feature Setting.
+	 * @param Status  $status  Status of the settings.
+	 * @return array{0: string, 1: string, 2: string} CSS class suffix, label, note.
+	 */
+	public static function state( Feature $feature, Status $status ) {
+		$risk  = in_array( $feature->risk(), array( 'high', 'medium', 'low' ), true ) ? $feature->risk() : 'low';
+		$risks = array(
+			'high'   => __( 'high risk', 'helloadmin-guard' ),
+			'medium' => __( 'medium risk', 'helloadmin-guard' ),
+			'low'    => __( 'low risk', 'helloadmin-guard' ),
+		);
+		switch ( $status->of( $feature->id() ) ) {
+			case 'on':
+				return array( 'on', __( 'Closed by this plugin', 'helloadmin-guard' ), '' );
+			case 'broken':
+				return array( 'broken', __( 'Not working', 'helloadmin-guard' ), __( 'The setting is on, but the last check still found this gap open. Server rules may not work on this server, or another plugin undoes the setting.', 'helloadmin-guard' ) );
+			case 'covered':
+				$by       = $feature->covered_by();
+				$suspects = Status::suspects();
+				if ( '' !== $by ) {
+					/* translators: %s: what closes the gap, for example "wp-config.php (DISALLOW_FILE_EDIT)". */
+					$note = sprintf( __( 'Closed by %s. You can leave this off.', 'helloadmin-guard' ), $by );
+				} elseif ( $suspects ) {
+					/* translators: %s: names of active security plugins. */
+					$note = sprintf( __( 'Probably by %s, the theme or the server settings. You can leave this off.', 'helloadmin-guard' ), implode( ', ', $suspects ) );
+				} else {
+					$note = __( 'By the theme, the server settings or another plugin. You can leave this off.', 'helloadmin-guard' );
+				}
+				return array( 'covered', __( 'Already closed', 'helloadmin-guard' ), $note );
+			case 'open':
+				/* translators: %s: "high risk", "medium risk" or "low risk". */
+				return array( 'open-' . $risk, sprintf( __( 'Open, %s', 'helloadmin-guard' ), $risks[ $risk ] ), '' );
+			case 'skipped':
+				return array( 'skipped', __( 'Not needed', 'helloadmin-guard' ), '' );
+			case 'off':
+				/* translators: %s: "high risk", "medium risk" or "low risk". */
+				return array( 'off', sprintf( __( 'Off, %s', 'helloadmin-guard' ), $risks[ $risk ] ), '' );
+			default:
+				/* translators: %s: "high risk", "medium risk" or "low risk". */
+				$label = null === Status::cached() ? __( 'Not checked yet, %s', 'helloadmin-guard' ) : __( 'Cannot be checked, %s', 'helloadmin-guard' );
+				return array( 'unknown', sprintf( $label, $risks[ $risk ] ), '' );
+		}
+	}
+
+	/**
+	 * The Info card: how the attack works and what stops it.
+	 *
+	 * @param Feature  $feature  Setting.
+	 * @param Settings $settings Stored settings.
+	 * @param Status   $status   Status of the settings.
+	 * @return void
+	 */
+	public static function render_article( Feature $feature, Settings $settings, Status $status ) {
+		$id      = $feature->id();
+		$slug    = str_replace( '_', '-', $id );
+		$article = Articles::get( $id, $settings );
+		if ( null === $article ) {
+			return;
+		}
+		list( $class, $chip ) = self::state( $feature, $status );
+		printf( '<div class="hag-card hag2-art" id="hag-%1$s-card"><div class="hag-head"><span class="hag-title">%2$s</span><span class="hag-chip hag-chip-%3$s">%4$s</span></div>', esc_attr( $slug ), esc_html( $article['name'] ), esc_attr( $class ), esc_html( $chip ) );
+		printf( '<p class="hag-lead">%s</p><div class="hag-body" id="hag-%s-body">', esc_html( $article['lead'] ), esc_attr( $slug ) );
+		printf( '<p class="hag2-art-lead">%s</p><ol class="hag2-art-steps">', esc_html( $article['lead'] ) );
+		foreach ( $article['steps'] as $step ) {
+			printf( '<li><b>%1$s</b><span>%2$s</span></li>', esc_html( $step[0] ), esc_html( $step[1] ) );
+		}
+		echo '</ol><div class="hag2-art-facts">';
+		foreach ( array(
+			array( 'activity', __( 'How to notice it', 'helloadmin-guard' ), $article['signs'] ),
+			array( 'shield-check', __( 'What stops it', 'helloadmin-guard' ), $article['stops'] ),
+			array( 'exclamation-octagon', __( 'What it does not stop', 'helloadmin-guard' ), $article['limit'] ),
+		) as $fact ) {
+			printf( '<div>%1$s<div><b>%2$s</b><p>%3$s</p></div></div>', Icons::svg( $fact[0], 18, '#50575e' ), esc_html( $fact[1] ), esc_html( $fact[2] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+		}
+		echo '</div><p class="hag2-art-go">';
+		/* translators: %s: setting title. */
+		printf( '<a class="button" href="%1$s">%2$s</a>', esc_url( self::url( $id ) ), esc_html( sprintf( __( 'Open the setting "%s"', 'helloadmin-guard' ), $feature->title() ) ) );
+		if ( $feature->learn_more() ) {
+			printf( ' <a class="hag-more" href="%1$s" target="_blank" rel="noopener">%2$s</a>', esc_url( $feature->learn_more() ), esc_html__( 'Learn more', 'helloadmin-guard' ) );
+		}
+		printf( '</p></div><button type="button" class="button-link hag-toggle-body hide-if-no-js" aria-expanded="false" aria-controls="hag-%1$s-body">%2$s</button></div>', esc_attr( $slug ), esc_html__( 'Details', 'helloadmin-guard' ) );
+	}
+}

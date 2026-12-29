@@ -126,7 +126,7 @@ class Admin_Alert extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function undo() {
-		return __( 'Turn this off and save. No users or roles are changed.', 'helloadmin-guard' );
+		return __( 'Turn this off. No users or roles are changed.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -928,7 +928,7 @@ class Admin_Alert extends Feature {
 			$lines[] = sprintf( __( '**From IP address:** %s', 'helloadmin-guard' ), $ip );
 		}
 		if ( \HelloAdmin\Guard\User_Names::name_leaks( $user ) || \HelloAdmin\Guard\User_Names::slug_leaks( $user ) ) {
-			$lines[] = __( 'Its public name or author page address is the login, so the login shows under its posts and comments. "**Info → Hide user names**" in the settings of the HelloAdmin Guard plugin can change that.', 'helloadmin-guard' );
+			$lines[] = __( 'Its public name or author page address is the login, so the login shows under its posts and comments. "**Status → Hide user names**" in the settings of the HelloAdmin Guard plugin can change that.', 'helloadmin-guard' );
 		}
 		$lines[] = '';
 		$lines[] = __( 'If you or your team added this account, nothing to do.', 'helloadmin-guard' );

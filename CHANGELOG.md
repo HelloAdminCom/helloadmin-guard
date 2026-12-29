@@ -13,7 +13,8 @@ A new admin area. The settings and what they do stay the same.
 - Status tab: a ring per group, the score and a rank, a one-click switch per setting that works without a page reload, with an Undo strip, a "!" mark on the risky ones (login URL, REST API for logged-in users, security headers, HSTS) and a strip with what may break that stays until closed, the hand steps from the tips. Modern and Classic views per user (Classic: no rings, ranks or quotes).
 - Monitoring tab: every watching setting in one list or as tiles, with its state, its last check time, a 30-day history bar and a panel with all findings for the ones that need attention; a star keeps a panel open. Failed logins per day with a 7-day chart, deadlines for PHP support and waiting updates, a "Turn all on" line when fewer than half of the monitors run.
 - Notifications tab (e-mail): up to 5 addresses for every e-mail of the plugin, a daily or weekly digest at a chosen hour and weekday, a monthly report (score, what is open, what happened in the last 30 days), a test e-mail ("fire drill"), a log of the last 50 e-mails with a warning on Status when one failed to send.
-- Info tab: every setting in one form, by group, with search, a group list and filters by state; the card views (full, short, switches only) stay.
+- Status tab: the arrow opens a setting under its row: fields, tools (rename a login, fix a public name, check the files), what it does, downsides, how to undo and the server rules. Each setting is saved on its own.
+- Info tab: a reference article for every setting: how the attack works step by step, how to notice it, what stops it and what it does not stop. By group, with search, a group list and filters by state; the card views (full, short, titles only) stay.
 - Tips tab: what the plugin can see is checked for you (two-factor login of every administrator, updates, administrators, open registration, PHP support, system cron, wp-config.php, keys and salts, table prefix); Done and Not for me for the rest, with progress. "Remind by e-mail" for an administrator without two-factor login. New tip: a system cron instead of WP-Cron.
 - Something broke?: pause for 1 hour, 24 hours or until resumed; a timed pause ends by itself and e-mails the admin.
 - If hacked: five steps as a checklist with saved ticks, the log-out-everyone button inside its step, the live list of administrators and must-use plugins, links to the file check and outgoing requests.
@@ -23,8 +24,9 @@ A new admin area. The settings and what they do stay the same.
 - Bootstrap Icons (MIT) inside the plugin, no outside requests.
 
 ### Changed
+- The number of open gaps in the admin menu is switched on the Notifications tab.
 - Score weights: running PHP outside the code folders now weighs 3 of 3 (was 2), the http to https redirect 2 (was 1); both stand higher in the lists.
-- E-mails, tips and messages name the Info tab instead of the old General and Advanced tabs.
+- E-mails, tips and messages name the Status tab instead of the old General and Advanced tabs.
 - Every e-mail of the plugin goes to the addresses of the Notifications tab (the administration e-mail by default).
 - Locks and "send once" marks (SSL check, file check, digest, report, administrator and site e-mail alerts) are taken with one database query each, so two requests at once can no longer both win.
 - Security headers: header names read without a PHP 8.1 notice.

@@ -122,21 +122,21 @@ class Security_Headers extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function what() {
-		return __( 'Adds four headers: X-Content-Type-Options: nosniff (the browser cannot guess the file type), X-Frame-Options: SAMEORIGIN (other sites cannot show your pages in a frame), Referrer-Policy: strict-origin-when-cross-origin (other sites see only your domain, not full URLs) and Permissions-Policy (your pages and anything embedded in them cannot use motion sensors, USB devices, or the browser features you do not tick below).', 'helloadmin-guard' );
+		return __( 'Adds four headers: X-Content-Type-Options: nosniff (the browser cannot guess the file type), X-Frame-Options: SAMEORIGIN (other sites cannot show your pages in a frame), Referrer-Policy: strict-origin-when-cross-origin (other sites see only your domain, not full URLs) and Permissions-Policy (your pages and anything embedded in them cannot use motion sensors, USB devices, or the browser features you do not tick in the settings).', 'helloadmin-guard' );
 	}
 
 	/**
 	 * {@inheritDoc}
 	 */
 	public function may_break() {
-		return __( 'If your pages are shown inside a frame on another domain, for example in a landing page builder or on a partner site, they stop opening there. If you leave a box below unticked but the site uses it, that part stops working: Apple Pay and Google Pay buttons, "find stores near me", video calls. Tilting the phone to look around 360° videos stops working. The editor and the Customizer are not affected.', 'helloadmin-guard' );
+		return __( 'If your pages are shown inside a frame on another domain, for example in a landing page builder or on a partner site, they stop opening there. If you leave a box unticked but the site uses it, that part stops working: Apple Pay and Google Pay buttons, "find stores near me", video calls. Tilting the phone to look around 360° videos stops working. The editor and the Customizer are not affected.', 'helloadmin-guard' );
 	}
 
 	/**
 	 * {@inheritDoc}
 	 */
 	public function undo() {
-		return __( 'Turn this off and save. Browsers drop these headers on the next page load. If the server or another plugin also sends them, those copies stay.', 'helloadmin-guard' );
+		return __( 'Turn this off. Browsers drop these headers on the next page load. If the server or another plugin also sends them, those copies stay.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -276,7 +276,7 @@ class Security_Headers extends Feature {
 			$found = self::detected( $field );
 			if ( $found && '1' !== $this->value( $field ) ) {
 				/* translators: %s: plugin names. */
-				$warnings[] = sprintf( __( '%s may need a feature you left unticked below. Tick it if that part of the site stops working.', 'helloadmin-guard' ), implode( ', ', $found ) );
+				$warnings[] = sprintf( __( '%s may need a feature you left unticked. Tick it if that part of the site stops working.', 'helloadmin-guard' ), implode( ', ', $found ) );
 			}
 		}
 		return $warnings;

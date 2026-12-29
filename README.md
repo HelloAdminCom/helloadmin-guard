@@ -21,7 +21,7 @@ Everything is off until you turn it on. No paid version, no locked features, no 
 | Status | Security score from 0 to 100, a ring for each of the seven groups, one switch per setting with Undo; Modern or Classic view |
 | Monitoring | Every watching setting with its state, last check, 30-day history and a panel with the findings; failed logins per day; PHP and update deadlines |
 | Notifications | Up to 5 addresses for every e-mail, daily or weekly digest, monthly report, test e-mail, log of sent e-mails |
-| Info | Every setting with what it does, what may break and how to undo it, by group, with search and filters |
+| Info | How each attack works, how to notice it and what stops it, by group, with search and filters |
 | Tips | Steps a plugin cannot take for you (two-factor login, backups, one hosting user per site, SPF and DMARC, DISALLOW_FILE_MODS, system cron and more); what the plugin can see, it checks for you |
 | Transfer settings | Export / import JSON, with a preview of the changes and the score before and after |
 | Something broke? | Pause the plugin for 1 hour, 24 hours or until resumed; settings kept |

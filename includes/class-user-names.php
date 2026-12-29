@@ -285,7 +285,7 @@ class User_Names {
 	}
 
 	/**
-	 * The list with a name field and a button per user, shown inside the card. The buttons send the page form
+	 * The list with a name field and a button per user, shown in the panel of the setting. The buttons send the form
 	 * to the plugin page (formaction, see maybe_handle()), so no form is nested in the settings form.
 	 *
 	 * @return void
@@ -377,10 +377,7 @@ class User_Names {
 		}
 		set_transient( 'settings_errors', get_settings_errors(), 30 );
 
-		$back = wp_get_referer();
-		$back = $back ? $back : admin_url( 'admin.php?page=' . Admin_Page::SLUG );
-		// Back to the card, not to the top of the page.
-		wp_safe_redirect( add_query_arg( 'settings-updated', 'true', remove_query_arg( array( 'settings-updated', self::USER_ARG, self::NONCE_ARG ), $back ) ) . '#hag-user-enumeration' );
+		wp_safe_redirect( Setting_Panel::url( 'user_enumeration', array( 'settings-updated' => 'true' ) ) );
 		exit;
 	}
 

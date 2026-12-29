@@ -125,7 +125,7 @@ class Forgotten_Copies extends Htaccess_Feature {
 		$first                          = (string) array_key_first( $fields );
 		$fields[ $first ]['group']      = __( 'Copies found', 'helloadmin-guard' );
 		$fields[ $first ]['group_hint'] = array(
-			__( 'Folders of the site root with their own installed copies of WordPress. Tick the forgotten copies and press "Save Changes" to block access to them (they start answering with a 404 error). Do not tick working folders.', 'helloadmin-guard' ),
+			__( 'Folders of the site root with their own installed copies of WordPress. Tick the forgotten copies and press "Save" to block access to them (they start answering with a 404 error). Do not tick working folders.', 'helloadmin-guard' ),
 		);
 		return $fields;
 	}

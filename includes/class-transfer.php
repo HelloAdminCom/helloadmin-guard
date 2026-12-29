@@ -399,7 +399,7 @@ class Transfer {
 				: array( 'success', __( 'Settings imported.', 'helloadmin-guard' ) )
 		);
 		if ( ! empty( $prepared['login_off'] ) ) {
-			$messages[] = array( 'warning', __( 'The file has "Change the default login address" on, but the login address field was empty, so it stays off. Turn it on on the Info tab with an address for this site.', 'helloadmin-guard' ) );
+			$messages[] = array( 'warning', __( 'The file has "Change the default login address" on, but the login address field was empty, so it stays off. Turn it on on the Status tab with an address for this site.', 'helloadmin-guard' ) );
 		} elseif ( ! empty( $prepared['settings']['enabled']['login_url'] ) && isset( $prepared['slug'] ) ) {
 			/* translators: %s: login page URL. */
 			$messages[] = array( 'info', sprintf( __( 'Login page of this site: %s. Bookmark it.', 'helloadmin-guard' ), home_url( '/' . (string) $prepared['slug'] . '/' ) ) );

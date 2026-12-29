@@ -55,7 +55,7 @@ class Disable_File_Editor extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function undo() {
-		return __( 'Turn this off and save. The editors come back at once; nothing is changed in wp-config.php.', 'helloadmin-guard' );
+		return __( 'Turn this off. The editors come back at once; nothing is changed in wp-config.php.', 'helloadmin-guard' );
 	}
 
 	/**

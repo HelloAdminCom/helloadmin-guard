@@ -85,7 +85,7 @@ class Outgoing extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function undo() {
-		return __( 'Turn this off and save. The list stays saved until you clear it.', 'helloadmin-guard' );
+		return __( 'Turn this off. The list stays saved until you clear it.', 'helloadmin-guard' );
 	}
 
 	/**

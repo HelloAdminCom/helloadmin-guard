@@ -102,9 +102,9 @@ class Status_Tab {
 			wp_safe_redirect( Admin_Page::url( $to ) );
 			exit;
 		}
-		// The login address needs a slug, which only the card can take: send the admin there.
+		// The login address needs a slug, which only its panel can take: open it.
 		if ( $on && 'login_url' === $id && '' === (string) $this->settings->field( 'login_url', 'slug' ) ) {
-			wp_safe_redirect( Admin_Page::url( 'info', array( 'need' => 'login_url' ) ) . '#hag-login-url-card' );
+			wp_safe_redirect( Setting_Panel::url( 'login_url', array( 'need' => 1 ) ) );
 			exit;
 		}
 		$option = get_option( Settings::OPTION, array() );
@@ -133,6 +133,8 @@ class Status_Tab {
 				'done' => $id,
 				'on'   => $on ? 1 : 0,
 			);
+		} elseif ( $on && Setting_Panel::manual( $this->features[ $id ] ) ) {
+			$args['open'] = $id; // The rules to copy by hand are there.
 		}
 		if ( $errors ) {
 			set_transient( 'settings_errors', $errors, 30 );
@@ -326,7 +328,7 @@ class Status_Tab {
 			}
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only opens the list after the checked toggle.
 			$done   = isset( $_GET['done'] ) ? sanitize_key( wp_unslash( $_GET['done'] ) ) : '';
-			$folded = 'on' === $list && ! in_array( $done, $ids, true );
+			$folded = 'on' === $list && ! in_array( $done, $ids, true ) && ! in_array( Setting_Panel::opened(), $ids, true );
 			printf(
 				'<details class="hag2-sec"%s><summary>%s<h3>%s</h3><span class="hag2-n">%d</span></summary>',
 				$folded ? '' : ' open',
@@ -346,7 +348,7 @@ class Status_Tab {
 	}
 
 	/**
-	 * One setting: shape, title, why, group chip, "!" mark, toggle, link to its card.
+	 * One setting: shape, title, why, group chip, "!" mark, toggle, the arrow and the panel it opens.
 	 *
 	 * @param string $id Setting id.
 	 * @return void
@@ -396,13 +398,9 @@ class Status_Tab {
 			$on ? 'true' : 'false',
 			esc_attr( $feature->title() )
 		);
-		printf(
-			'<a class="hag2-more" href="%s" aria-label="%s">%s</a>',
-			esc_url( Admin_Page::url( 'info' ) . '#hag-' . $slug . '-card' ),
-			esc_attr__( 'Settings and details', 'helloadmin-guard' ),
-			Icons::svg( 'chevron-right', 16, '#6c757d' ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
-		);
+		Setting_Panel::arrow( $feature );
 		$this->render_strip( $id, $feature, $risky );
+		Setting_Panel::render( $feature, $this->settings, $this->status );
 		echo '</div>';
 	}
 

@@ -66,7 +66,7 @@ class File_Permissions extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function what() {
-		return __( 'Checks the permissions of wp-config.php, .htaccess, the PHP files in the site root, the site root and the wp-admin, wp-includes, wp-content, uploads, plugins, mu-plugins and themes folders, and the folder of every plugin and theme (one level, not every file inside). Unsafe ones are listed on this card with the value to set: files and folders anyone on the server may change, and wp-config.php with the database password that anyone on the server may read. On shared hosting "anyone" means the other accounts of the same server too. When you turn this on, the administration address (Settings → General) gets one e-mail with the problems found right now, and later an e-mail each time a new one shows up.', 'helloadmin-guard' );
+		return __( 'Checks the permissions of wp-config.php, .htaccess, the PHP files in the site root, the site root and the wp-admin, wp-includes, wp-content, uploads, plugins, mu-plugins and themes folders, and the folder of every plugin and theme (one level, not every file inside). Unsafe ones are listed here with the value to set: files and folders anyone on the server may change, and wp-config.php with the database password that anyone on the server may read. On shared hosting "anyone" means the other accounts of the same server too. When you turn this on, the administration address (Settings → General) gets one e-mail with the problems found right now, and later an e-mail each time a new one shows up.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -80,7 +80,7 @@ class File_Permissions extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function undo() {
-		return __( 'Turn this off and save. No files are changed.', 'helloadmin-guard' );
+		return __( 'Turn this off. No files are changed.', 'helloadmin-guard' );
 	}
 
 	/**

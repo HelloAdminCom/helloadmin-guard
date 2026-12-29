@@ -68,7 +68,7 @@ class Hide_Rest_Index extends Feature {
 	 * @return string
 	 */
 	public function undo() {
-		return __( 'Turn this off and save. The index and the links come back at once.', 'helloadmin-guard' );
+		return __( 'Turn this off. The index and the links come back at once.', 'helloadmin-guard' );
 	}
 
 	/**

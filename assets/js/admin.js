@@ -1,3 +1,27 @@
+/* Parts of the page that come again after a switch on the Status tab: hagEach() runs a function on the page now, and
+   hagWire() runs all of them on a fresh row. */
+var hagParts = [];
+function hagEach( part ) {
+	hagParts.push( part );
+	part( document );
+}
+function hagWire( root ) {
+	hagParts.forEach( function ( part ) {
+		part( root );
+	} );
+}
+/* The rows as the server sent them, before the scripts below change anything in them. */
+var hagRows = {};
+document.querySelectorAll( '.hag-tab-status .hag2-row[id]' ).forEach( function ( row ) {
+	hagRows[ row.id ] = row.outerHTML;
+} );
+/* Whether something in a form was changed and not saved yet. */
+function hagDirty( root ) {
+	return Array.prototype.some.call( root.querySelectorAll( '.hag2-set-f input:not([type="hidden"])' ), function ( input ) {
+		return 'checkbox' === input.type || 'radio' === input.type ? input.checked !== input.defaultChecked : input.value !== input.defaultValue;
+	} );
+}
+
 /* Scrolls an element to the top of the screen, under the admin bar, in about 0.7 s with a soft start and end (the
    browser's own smooth scroll is too quick). Stops when the user starts scrolling; instant when the system asks for
    less motion. Used by the card views and the Tips tab. */
@@ -53,7 +77,7 @@ window.addEventListener( 'load', function () {
 	}
 	window.setTimeout( function () {
 		var url = new URL( window.location.href );
-		[ 'done', 'on', 'settings-updated', 'saved', 'drill', 'reminded' ].forEach( function ( name ) {
+		[ 'done', 'on', 'settings-updated', 'saved', 'drill', 'reminded', 'open', 'need' ].forEach( function ( name ) {
 			url.searchParams.delete( name );
 		} );
 		if ( 0 === url.hash.indexOf( '#hag-row-' ) ) {
@@ -152,9 +176,9 @@ window.addEventListener( 'load', function () {
 }() );
 
 /* Hide user names: the Fix button works without reloading the page; the result shows in the row. */
-( function () {
+hagEach( function ( root ) {
 	var data = window.helloadminGuard;
-	var box = document.querySelector( '.hag-fix' );
+	var box = root.querySelector( '.hag-fix' );
 	if ( ! data || ! box || ! window.fetch ) {
 		return;
 	}
@@ -258,7 +282,7 @@ window.addEventListener( 'load', function () {
 			fix( button );
 		}
 	} );
-	// Enter in a name field fixes that user instead of saving the whole settings form.
+	// Enter in a name field fixes that user.
 	table.addEventListener( 'keydown', function ( event ) {
 		if ( 'Enter' === event.key && event.target.matches( 'input' ) ) {
 			event.preventDefault();
@@ -268,13 +292,13 @@ window.addEventListener( 'load', function () {
 			}
 		}
 	} );
-}() );
+} );;
 
 /* Card views: the icon buttons switch the view at once and save it for this user; "Details" opens one card. */
 ( function () {
 	var data = window.helloadminGuard;
-	// The whole form: every group of the Info tab has its own list of cards.
-	var cards = document.querySelector( '.hag2-info-form' );
+	// Every group of the Info tab has its own list of cards.
+	var cards = document.querySelector( '.hag2-info' );
 	var buttons = document.querySelectorAll( '.hag-view' );
 	if ( ! data || ! cards ) {
 		return;
@@ -513,81 +537,47 @@ window.addEventListener( 'load', function () {
 	} );
 }() );
 
-/* Field groups that matter only for one option of a radio field, or while a checkbox is ticked (data-hag-when-name /
-   -value): hidden otherwise, shown at once on a switch. The values stay in the form and are saved either way. */
-( function () {
-	Array.prototype.forEach.call( document.querySelectorAll( '[data-hag-when-name]' ), function ( part ) {
-		var card = part.closest( '.hag-card' ) || document;
+/* Fields that matter only for one option of a radio field, or while a checkbox is ticked (data-hag-when-name / -value):
+   hidden otherwise, shown at once on a switch. The values stay in the form and are saved either way. */
+hagEach( function ( root ) {
+	root.querySelectorAll( '[data-hag-when-name]' ).forEach( function ( part ) {
 		var name = part.getAttribute( 'data-hag-when-name' );
 		var value = part.getAttribute( 'data-hag-when-value' );
-		var radios = Array.prototype.filter.call( card.querySelectorAll( 'input[type="radio"], input[type="checkbox"]' ), function ( radio ) {
-			return radio.name === name;
-		} );
-		if ( ! radios.length ) {
-			return;
-		}
-		var update = function () {
-			var chosen = radios.filter( function ( radio ) {
-				return radio.checked;
-			} )[ 0 ];
-			part.hidden = ! chosen || chosen.value !== value;
-		};
-		radios.forEach( function ( radio ) {
-			radio.addEventListener( 'change', update );
-		} );
-		update();
-	} );
-}() );
-
-/* Field groups that matter only while the main switch of the card is on (data-hag-when-on = name of the switch):
-   hidden while it is off, shown at once when it is turned on. A disabled switch (server rules to copy by hand) does
-   not hide anything: the choice still shapes the rules shown on the card. The values are saved either way. */
-( function () {
-	Array.prototype.forEach.call( document.querySelectorAll( '[data-hag-when-on]' ), function ( part ) {
-		var card = part.closest( '.hag-card' ) || document;
-		var name = part.getAttribute( 'data-hag-when-on' );
-		var box = Array.prototype.filter.call( card.querySelectorAll( 'input[type="checkbox"]' ), function ( input ) {
+		var inputs = Array.prototype.filter.call( part.closest( '.hag2-set' ).querySelectorAll( 'input[type="radio"], input[type="checkbox"]' ), function ( input ) {
 			return input.name === name;
-		} )[ 0 ];
-		if ( ! box || box.disabled ) {
+		} );
+		if ( ! inputs.length ) {
 			return;
 		}
 		var update = function () {
-			part.hidden = ! box.checked;
+			part.hidden = ! inputs.some( function ( input ) {
+				return input.checked && input.value === value;
+			} );
 		};
-		box.addEventListener( 'change', update );
+		inputs.forEach( function ( input ) {
+			input.addEventListener( 'change', update );
+		} );
 		update();
 	} );
-}() );
+} );
 
-/* A checkbox note with two texts (data-hag-on / data-hag-off): the note follows the box at once. */
-( function () {
-	Array.prototype.forEach.call( document.querySelectorAll( '.hag-found[data-hag-on]' ), function ( note ) {
-		var box = document.querySelector( 'input[type="checkbox"][aria-describedby="' + note.id + '"]' );
-		if ( ! box ) {
-			return;
-		}
-		var update = function () {
-			note.textContent = note.getAttribute( box.checked ? 'data-hag-on' : 'data-hag-off' );
-		};
-		box.addEventListener( 'change', update );
-		update();
-	} );
-}() );
-
-/* Hide user names: typing another blog address selects "Other address" in the Blog page choice. */
-( function () {
-	var field = document.getElementById( 'hag-user-enumeration-blog-custom' );
-	if ( ! field ) {
+/* A checkbox note with two texts (data-hag-on / data-hag-off): the note follows the box at once. Typing another blog
+   address in "Hide user names" selects "Other address" in the Blog page choice. */
+document.addEventListener( 'change', function ( event ) {
+	var note = 'checkbox' === event.target.type && document.getElementById( event.target.getAttribute( 'aria-describedby' ) );
+	if ( note && note.hasAttribute( 'data-hag-on' ) ) {
+		note.textContent = note.getAttribute( event.target.checked ? 'data-hag-on' : 'data-hag-off' );
+	}
+} );
+document.addEventListener( 'input', function ( event ) {
+	if ( 'hag-user-enumeration-blog-custom' !== event.target.id || '' === event.target.value.trim() ) {
 		return;
 	}
-	field.addEventListener( 'input', function () {
-		var custom = document.querySelector( 'input[type="radio"][name="helloadmin_guard_settings[fields][user_enumeration][blog_page]"][value="custom"]' );
-		if ( custom && '' !== field.value.trim() ) {
-			custom.checked = true;
-		}
-	} );
-}() );
+	var custom = document.querySelector( 'input[type="radio"][name="helloadmin_guard_settings[fields][user_enumeration][blog_page]"][value="custom"]' );
+	if ( custom ) {
+		custom.checked = true;
+	}
+} );
 
 // Field help with a "Details" button (description_more): opens and closes the lines after it.
 ( function () {
@@ -611,9 +601,9 @@ window.addEventListener( 'load', function () {
 
 /* File check: "Check now" runs the check in short steps and fills the progress bar, then reloads the card.
    Without JavaScript the button is a plain link that runs the check on the server and comes back. */
-( function () {
+hagEach( function ( root ) {
 	var data = window.helloadminGuard;
-	var button = document.querySelector( '.hag-checksums-run' );
+	var button = root.querySelector( '.hag-checksums-run' );
 	if ( ! data || ! button || ! window.fetch || ! data.filesAction ) {
 		return;
 	}
@@ -659,8 +649,16 @@ window.addEventListener( 'load', function () {
 					bar.max = 1;
 					bar.value = 1;
 					text.textContent = data.filesDone;
-					window.location.hash = 'hag-checksums';
-					window.location.reload();
+					// On the Status tab the page comes back with the setting open; not while another one has unsaved changes.
+					if ( ! button.closest( '.hag2-set' ) ) {
+						window.location.reload();
+					} else if ( ! hagDirty( document ) ) {
+						var url = new URL( window.location.href );
+						url.searchParams.set( 'tab', 'status' );
+						url.searchParams.set( 'open', 'checksums' );
+						url.hash = 'hag-row-checksums';
+						window.location.href = url.href;
+					}
 					return;
 				}
 				fill( result.data );
@@ -681,7 +679,7 @@ window.addEventListener( 'load', function () {
 		button.setAttribute( 'aria-disabled', 'true' );
 		box.hidden = false;
 		// The findings of the last check are out of date while a new one runs: hidden until the page reloads.
-		var card = button.closest( '.hag-card' ) || button.closest( '.hag-checksums-tab' );
+		var card = button.closest( '.hag2-set' ) || button.closest( '.hag-checksums-tab' );
 		Array.prototype.forEach.call( card ? card.querySelectorAll( '.hag-warning' ) : [], function ( line ) {
 			line.hidden = true;
 		} );
@@ -701,7 +699,7 @@ window.addEventListener( 'load', function () {
 	// A check left halfway (the page was closed, WP-Cron waits for a visitor): the page goes on with it from where
 	// it stopped. The static "running in the background" line gives way to the live progress bar.
 	var result = button.closest( '.hag-check-result' );
-	if ( result && '1' === result.getAttribute( 'data-hag-running' ) ) {
+	if ( result && '1' === result.getAttribute( 'data-hag-running' ) && ! result.closest( '.hag2-set[hidden]' ) ) {
 		var state = result.querySelector( '.hag-check-state' );
 		if ( state ) {
 			if ( state.parentNode.querySelector( '.hag-checksums-run' ) ) {
@@ -719,12 +717,12 @@ window.addEventListener( 'load', function () {
 		} );
 		step( false );
 	}
-}() );
+} );;
 
 /* Easy logins: "Rename" works without reloading the page; the result shows in the row. */
-( function () {
+hagEach( function ( root ) {
 	var data = window.helloadminGuard;
-	var box = document.querySelector( '.hag-rename' );
+	var box = root.querySelector( '.hag-rename' );
 	if ( ! data || ! box || ! window.fetch || ! data.renameAction ) {
 		return;
 	}
@@ -775,18 +773,25 @@ window.addEventListener( 'load', function () {
 				note( row, data.renameFailed, false );
 			} );
 	} );
-}() );
+	// Enter in a login field renames that user.
+	box.addEventListener( 'keydown', function ( event ) {
+		if ( 'Enter' === event.key && event.target.matches( 'input' ) ) {
+			event.preventDefault();
+			var button = event.target.closest( 'tr' ).querySelector( 'button[data-user]' );
+			if ( button && ! button.disabled && ! button.hidden ) {
+				button.click();
+			}
+		}
+	} );
+} );;
 
 /* Links that change files ask first (data-hag-confirm holds the question). */
-( function () {
-	Array.prototype.forEach.call( document.querySelectorAll( 'a.hag-confirm[data-hag-confirm]' ), function ( link ) {
-		link.addEventListener( 'click', function ( event ) {
-			if ( ! window.confirm( link.getAttribute( 'data-hag-confirm' ) ) ) {
-				event.preventDefault();
-			}
-		} );
-	} );
-}() );
+document.addEventListener( 'click', function ( event ) {
+	var link = event.target.closest( 'a.hag-confirm[data-hag-confirm]' );
+	if ( link && ! window.confirm( link.getAttribute( 'data-hag-confirm' ) ) ) {
+		event.preventDefault();
+	}
+} );;
 
 /* "Keep open" in the log of blocked requests: adds the route to the "Open for visitors" field; the admin saves. */
 ( function () {
@@ -879,14 +884,33 @@ window.addEventListener( 'load', function () {
 		// Rows: also those that changed along with the switched one. A row that waits for its own request stays.
 		fresh.querySelectorAll( '.hag2-row[id]' ).forEach( function ( then ) {
 			var now = document.getElementById( then.id );
-			if ( ! now || waits( then.id ) || now.outerHTML === then.outerHTML ) {
+			if ( ! now || waits( then.id ) || hagRows[ then.id ] === then.outerHTML ) {
 				return;
 			}
+			hagRows[ then.id ] = then.outerHTML;
 			var focused = now.contains( document.activeElement );
 			var row = document.importNode( then, true );
 			var old = now.querySelector( '.hag2-snack' );
 			var line = row.querySelector( '.hag2-snack' );
+			// A setting opened under its row stays open; with unsaved changes it stays as it is.
+			var panel = now.querySelector( '.hag2-set:not([hidden])' );
+			var blank = row.querySelector( '.hag2-set' );
+			var kept = panel && blank && hagDirty( panel );
+			if ( kept ) {
+				blank.querySelectorAll( '.hag2-set-msg' ).forEach( function ( message ) {
+					panel.prepend( message );
+				} );
+				blank.replaceWith( panel );
+			} else if ( panel && blank ) {
+				blank.hidden = false;
+			}
+			if ( panel && blank ) {
+				row.querySelector( '.hag2-open' ).setAttribute( 'aria-expanded', 'true' );
+			}
 			now.replaceWith( row );
+			if ( ! kept ) {
+				hagWire( row );
+			}
 			if ( old && line ) {
 				// The same row again: the open strip only changes its text, the rows below do not move.
 				line.classList.add( 'hag2-snack-still' );
@@ -920,7 +944,7 @@ window.addEventListener( 'load', function () {
 			return parseInt( text.textContent, 10 ) || 0;
 		} );
 		// Score, menu of the page, number and dot in the admin menu.
-		[ '.hag2-score', '.hag2-classic-sum', '.hag2-nav', '#toplevel_page_helloadmin-guard .wp-menu-name', '#admin-menu-inline-css' ].forEach( function ( selector ) {
+		[ '.hag2-score', '.hag2-classic-sum', '.hag-check-text', '.hag2-nav', '#toplevel_page_helloadmin-guard .wp-menu-name', '#admin-menu-inline-css' ].forEach( function ( selector ) {
 			swap( fresh, selector );
 		} );
 		document.querySelectorAll( '.hag2-score .hag2-ring' ).forEach( function ( svg, i ) {
@@ -957,22 +981,24 @@ window.addEventListener( 'load', function () {
 				if ( ! response.ok ) {
 					throw new Error( 'HTTP ' + response.status );
 				}
+				if ( /[?&]need=/.test( response.url ) ) {
+					// The login address has to be entered first: the server opens its setting.
+					leaving = true;
+					window.location.href = response.url.split( '#' )[ 0 ] + '#hag-row-login-url';
+					return;
+				}
 				return response.text().then( function ( html ) {
 					var fresh = new DOMParser().parseFromString( html, 'text/html' );
 					busy = false;
 					if ( fresh.querySelector( '.hag-tab-status' ) ) {
 						show( fresh, job.row );
-						if ( ! queue.length && fresh.querySelector( '.hag-check-now' ) && ! document.querySelector( '.hag-check-now' ) ) {
+						if ( ! queue.length && fresh.querySelector( '.hag-check-first' ) && ! document.querySelector( '.hag-check-first' ) ) {
 							// The check results ran out while the page was open: the reload runs the check.
 							leaving = true;
 							window.location.reload();
 							return;
 						}
 						next();
-					} else if ( fresh.querySelector( '.hag2' ) ) {
-						// The login address needs a slug first: the server sends to its card.
-						leaving = true;
-						window.location.href = response.url.split( '#' )[ 0 ] + '#hag-login-url-card';
 					} else {
 						throw new Error( 'Not the plugin page' );
 					}
@@ -1113,5 +1139,46 @@ document.querySelectorAll( '.hag2 .hag2-ring' ).forEach( function ( svg ) {
 		};
 		digest.addEventListener( 'change', fit );
 		fit();
+	}
+}() );
+
+/* Status tab: the arrow opens the setting under its row. Without JavaScript the arrow is a link that opens it. */
+( function () {
+	function toggle( link ) {
+		var panel = document.getElementById( link.getAttribute( 'aria-controls' ) );
+		var open = panel.hidden;
+		link.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+		window.clearTimeout( panel.hagTimer );
+		panel.hidden = false;
+		panel.style.setProperty( '--hag-h', panel.scrollHeight + 40 + 'px' );
+		panel.classList.toggle( 'hag2-set-in', open );
+		panel.classList.toggle( 'hag2-set-out', ! open );
+		// A little longer than the animation in the CSS.
+		panel.hagTimer = window.setTimeout( function () {
+			panel.classList.remove( 'hag2-set-in', 'hag2-set-out' );
+			panel.hidden = ! open;
+		}, 270 );
+	}
+	document.addEventListener( 'click', function ( event ) {
+		var link = event.target.closest( '.hag2-open' );
+		if ( link && ! event.metaKey && ! event.ctrlKey ) {
+			event.preventDefault();
+			toggle( link );
+		}
+	} );
+	document.addEventListener( 'keydown', function ( event ) {
+		var link = event.target.closest( '.hag2-open' );
+		if ( link && ' ' === event.key ) {
+			event.preventDefault();
+			toggle( link );
+		}
+	} );
+	// Links from older e-mails and versions led to a card (#hag-checksums, #hag-login-url-card).
+	var old = /^#hag-(?!row-)(.+?)(?:-card)?$/.exec( window.location.hash );
+	var row = old && document.querySelector( '.hag-tab-status' ) && document.getElementById( 'hag-row-' + old[ 1 ] );
+	if ( row ) {
+		row.closest( 'details' ).open = true;
+		toggle( row.querySelector( '.hag2-open' ) );
+		row.scrollIntoView();
 	}
 }() );

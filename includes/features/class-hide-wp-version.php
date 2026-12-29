@@ -54,7 +54,7 @@ class Hide_Wp_Version extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function undo() {
-		return __( 'Turn this off and save. If a page looks broken right after that, clear the page cache once.', 'helloadmin-guard' );
+		return __( 'Turn this off. If a page looks broken right after that, clear the page cache once.', 'helloadmin-guard' );
 	}
 
 	/**

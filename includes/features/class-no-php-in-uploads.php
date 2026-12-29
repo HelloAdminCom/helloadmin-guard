@@ -87,7 +87,7 @@ class No_Php_In_Uploads extends Htaccess_Feature {
 	 * @return string
 	 */
 	public function may_break() {
-		return __( 'If a plugin on the site keeps its own PHP scripts in one of these folders and opens them from the browser, it stops working: untick its folder below. Such plugins are rare today. Autoptimize, which can serve its CSS and JS through PHP from its cache folder, keeps working. Images, PDFs, cached pages and translations keep working.', 'helloadmin-guard' );
+		return __( 'If a plugin on the site keeps its own PHP scripts in one of these folders and opens them from the browser, it stops working: untick its folder in the settings. Such plugins are rare today. Autoptimize, which can serve its CSS and JS through PHP from its cache folder, keeps working. Images, PDFs, cached pages and translations keep working.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -133,9 +133,8 @@ class No_Php_In_Uploads extends Htaccess_Feature {
 				'default' => '1',
 			);
 		}
-		$fields['uploads']['group']        = __( 'Folders', 'helloadmin-guard' );
-		$fields['uploads']['show_when_on'] = true;
-		$fields['uploads']['group_hint']   = __( 'Folders inside wp-content that do not exist yet are covered too, for a cache plugin installed later.', 'helloadmin-guard' );
+		$fields['uploads']['group']      = __( 'Folders', 'helloadmin-guard' );
+		$fields['uploads']['group_hint'] = __( 'Folders inside wp-content that do not exist yet are covered too, for a cache plugin installed later.', 'helloadmin-guard' );
 		return $fields;
 	}
 

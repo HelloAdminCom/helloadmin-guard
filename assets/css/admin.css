@@ -911,3 +911,63 @@
 .hag2 details.hag2-sec>summary .hag2-cnt{margin-left:auto;color:#646970}
 .hag2 .hag2-classic-wrap .hag2-chip{display:none}
 .hag2 .hag2-toast{display:flex;align-items:center;gap:8px}.hag2 .hag2-pin{display:inline-flex}.hag2 .hag2-drill .button{display:inline-flex;align-items:center;gap:6px}
+
+/* ---- A setting opened under its row on the Status tab, and its article on the Info tab ---- */
+.hag2 .hag2-open{align-items:center;justify-content:center;width:28px;height:28px;margin:-4px -6px;border-radius:50%;cursor:pointer}
+.hag2 .hag2-open:hover{background:#e9ecef}
+.hag2 .hag2-open svg{transition:transform .25s ease}
+.hag2 .hag2-open[aria-expanded=true] svg{transform:rotate(90deg)}
+.hag2 .hag2-row:has(.hag2-set:not([hidden])){row-gap:0;background:#fff;box-shadow:inset 3px 0 0 #1a73e8}
+.hag2 .hag2-set{flex-basis:100%;min-width:0;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 32px;margin:14px 0 6px;padding:18px 0 8px;border-top:1px solid #e3e5e8}
+.hag2 .hag2-set[hidden]{display:none}
+.hag2 .hag2-set-in{animation:hag2-unfold .26s ease-out}
+.hag2 .hag2-set-out{animation:hag2-fold .26s ease-in forwards}
+.hag2 .hag2-set h4{margin:0 0 6px;font-size:13px}
+.hag2 .hag2-set-t p{margin:0 0 14px;color:#3c434a;line-height:1.55}
+.hag2 .hag2-set-w{grid-column:1/-1;min-width:0}
+.hag2 .hag2-set-w>:first-child{margin-top:0}
+.hag2 .hag2-set-w>:last-child{margin-bottom:0}
+.hag2 .hag2-set-x{margin:0}
+.hag2 .hag2-set-f{margin:0;align-self:start;min-width:0;background:#f8f9fa;border:1px solid #e3e5e8;border-radius:8px;padding:14px 16px}
+.hag2 .hag2-set-0>.hag2-set-f{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:12px 16px}
+.hag2 .hag2-set-0>.hag2-set-f .hag2-set-skip{margin:0}
+.hag2 .hag2-row:has(.hag2-tg-on) .hag2-set-skip,.hag2 .hag2-row:has(.hag2-tg-on) .hag2-set-0>.hag2-set-f{display:none}
+.hag2 .hag2-fld{margin:0 0 16px}
+.hag2 .hag2-fld[hidden]{display:none}
+.hag2 .hag2-fld>label{display:inline-block}
+.hag2 .hag2-fld-l{display:block;margin:0 0 6px}
+.hag2 .hag2-fld input[type=text]{display:block;width:100%;margin:4px 0}
+.hag2 .hag2-fld input.hag2-digits{width:90px}
+.hag2 .hag2-fld small,.hag2 .hag2-fld .description{display:block;color:#646970;font-size:12.5px;line-height:1.45}
+.hag2 .hag2-fld .description{margin:0 0 6px}
+.hag2 .hag2-fld-c small{padding-left:24px}
+.hag2 .hag2-fld fieldset{margin:0;padding:0;border:0;min-width:0}
+.hag2 .hag2-set-skip{margin:0 0 14px}
+.hag2 .hag2-fld-c>label,.hag2 .hag2-set-skip label{display:flex;align-items:flex-start;gap:8px}
+.hag2 .hag2-fld-c>label input,.hag2 .hag2-set-skip label input{flex:none;margin:5px 0 0}
+.hag2 .hag2-set .hag-checks .hag-found{display:block;padding-left:24px}
+.hag2 .hag2-set-x>div>:first-child,.hag2 .hag2-set-x>div{margin-top:0}
+.hag2 .hag2-set-x>div>:last-child,.hag2 .hag2-set-x>div{margin-bottom:0}
+.hag2 .hag2-set .hag-info-list{margin:6px 0 6px 22px}
+.hag2 .hag2-set .hag-info-list,.hag2 .hag2-set .hag-checks{overflow-wrap:anywhere}
+.hag2 .hag2-set-save{display:flex;align-items:center;gap:12px;margin:0}
+.hag2 .hag2-set .hag-warning,.hag2 .hag2-set .hag-note{margin:0 0 12px}
+.hag2 .hag2-set .hag-rules{margin:0}
+.hag2 .hag2-set .hag-rules pre{max-width:100%;overflow-x:auto}
+.hag2.hag-tab-status .hag-check{margin:16px 0 0}
+.hag2.hag-tab-status .hag-check-first{margin:0 0 16px}
+.hag2 .hag2-art-lead{font-size:14px;margin:4px 0 14px}
+.hag2 .hag2-art-steps{list-style:none;counter-reset:s;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.hag2 .hag2-art-steps li{counter-increment:s;margin:0;padding:12px 14px;background:#f8f9fa;border:1px solid #e3e5e8;border-radius:8px}
+.hag2 .hag2-art-steps li::before{content:counter(s);display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-bottom:8px;border-radius:50%;background:#1d2327;color:#fff;font-size:12px;font-weight:700}
+.hag2 .hag2-art-steps b,.hag2 .hag2-art-steps span{display:block}
+.hag2 .hag2-art-steps span{margin-top:3px;color:#50575e;line-height:1.5}
+.hag2 .hag2-art-facts>div{display:flex;gap:10px;margin:0 0 10px}
+.hag2 .hag2-art-facts svg{flex:none;margin-top:1px}
+.hag2 .hag2-art-facts p{margin:2px 0 0;color:#50575e}
+.hag2 .hag2-art-go{display:flex;align-items:center;gap:14px;margin:14px 0 4px}
+@media (max-width:782px){.hag2 .hag2-set{grid-template-columns:minmax(0,1fr)}.hag2 .hag2-fld-c>label input,.hag2 .hag2-set-skip label input{margin-top:1px}.hag2 .hag2-fld-c small,.hag2 .hag2-set .hag-checks .hag-found{padding-left:33px}.hag2 .hag-rename thead{display:none}.hag2 .hag-rename tr,.hag2 .hag-rename td{display:block}.hag2 .hag-rename td:last-child{width:auto}.hag2 .hag-rename td .regular-text{max-width:none}.hag2 .hag-outgoing{display:block;overflow-x:auto}.hag2 .hag2-art-steps{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.hag2 .hag2-set-in,.hag2 .hag2-set-out{animation:none}.hag2 .hag2-open svg{transition:none}}
+.hag2 .hag2-notify .hag2-save{margin:16px 0}
+@media (max-width:782px){.hag2 .hag2-top{flex-wrap:wrap}.hag2 .hag2-top .hag2-pause,.hag2 .hag2-top .hag2-sv{margin-left:0}.hag2 .hag2-cont{width:100%;max-width:100%}.hag2 .hag2-tips-hero{flex-wrap:wrap}.hag2 .hag2-tips-hero>div{min-width:0;flex:1 1 220px}.hag2 .hag2-pills{flex-wrap:wrap}}
+@media (max-width:782px){.hag2.hag-tab-tips summary:has(.hag2-state){flex-wrap:wrap}.hag2.hag-tab-tips summary .hag2-tx{flex:1 1 calc(100% - 40px);min-width:0}}

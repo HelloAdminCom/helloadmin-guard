@@ -64,7 +64,7 @@ class Hsts extends Feature {
 	 * @return string
 	 */
 	public function undo() {
-		return __( 'Turn this off and save: the header is no longer sent. Browsers that already got it keep using HTTPS until the year runs out, this cannot be taken back from the site.', 'helloadmin-guard' );
+		return __( 'Turn this off: the header is no longer sent. Browsers that already got it keep using HTTPS until the year runs out, this cannot be taken back from the site.', 'helloadmin-guard' );
 	}
 
 	/**

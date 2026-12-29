@@ -177,7 +177,7 @@ class Rest_For_Users extends Feature {
 	 * @return string
 	 */
 	public function what() {
-		return __( 'Visitors who are not logged in get "You are not currently logged in" from the core REST API routes (/wp-json/wp/v2/...). Without this anyone can read the list of posts, pages and categories through the API, and /wp-json/wp/v2/media lists the address of every uploaded file, also files that no page links to, like a PDF you uploaded but never published. Fewer open routes also means fewer places where the next core bug can be used. In the first mode oEmbed and the routes of plugins stay open: forms, shops and statistics keep working. Logged-in users, the block editor and application passwords are not affected.', 'helloadmin-guard' ) . ' ' . __( 'The second mode closes the routes of plugins too, except the ones ticked below: the admin APIs of SEO, analytics, redirect and shop plugins stop answering visitors.', 'helloadmin-guard' );
+		return __( 'Visitors who are not logged in get "You are not currently logged in" from the core REST API routes (/wp-json/wp/v2/...). Without this anyone can read the list of posts, pages and categories through the API, and /wp-json/wp/v2/media lists the address of every uploaded file, also files that no page links to, like a PDF you uploaded but never published. Fewer open routes also means fewer places where the next core bug can be used. In the first mode oEmbed and the routes of plugins stay open: forms, shops and statistics keep working. Logged-in users, the block editor and application passwords are not affected.', 'helloadmin-guard' ) . ' ' . __( 'The second mode closes the routes of plugins too, except the ones you tick: the admin APIs of SEO, analytics, redirect and shop plugins stop answering visitors.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -186,7 +186,7 @@ class Rest_For_Users extends Feature {
 	 * @return string
 	 */
 	public function may_break() {
-		return __( 'A headless front end (Next.js, Gatsby, a mobile app) that reads posts through the API without logging in stops getting them, and so does a theme or plugin that loads posts in the visitor\'s browser through /wp/v2/ ("load more" buttons, live search, post sliders). If something on the site stops loading for visitors, add its route below. In the first mode plugin routes are not closed, so a plugin with its own security hole is not covered by this.', 'helloadmin-guard' ) . ' ' . __( 'In the second mode a plugin feature that visitors use stops working when its namespace is not ticked: a form that does not send, a cart that does not update, a service that can no longer reach the site. After switching, try your forms, cart and checkout as a visitor.', 'helloadmin-guard' );
+		return __( 'A headless front end (Next.js, Gatsby, a mobile app) that reads posts through the API without logging in stops getting them, and so does a theme or plugin that loads posts in the visitor\'s browser through /wp/v2/ ("load more" buttons, live search, post sliders). If something on the site stops loading for visitors, add its route to "Open for visitors". In the first mode plugin routes are not closed, so a plugin with its own security hole is not covered by this.', 'helloadmin-guard' ) . ' ' . __( 'In the second mode a plugin feature that visitors use stops working when its namespace is not ticked: a form that does not send, a cart that does not update, a service that can no longer reach the site. After switching, try your forms, cart and checkout as a visitor.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -195,7 +195,7 @@ class Rest_For_Users extends Feature {
 	 * @return string
 	 */
 	public function undo() {
-		return __( 'Turn this off and save. The routes answer visitors again at once.', 'helloadmin-guard' );
+		return __( 'Turn this off. The routes answer visitors again at once.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -423,7 +423,7 @@ class Rest_For_Users extends Feature {
 			'type'       => 'info',
 			'show_when'  => array( 'mode' => self::MODE_ALL ),
 			'group_hint' => array(
-				__( 'Requests of visitors who are not logged in to closed plugin routes, newest first. If the list has something the site needs (a form, a filter, a chat), press "Keep open" and save the changes.', 'helloadmin-guard' ),
+				__( 'Requests of visitors who are not logged in to closed plugin routes, newest first. If the list has something the site needs (a form, a filter, a chat), press "Keep open", then Save.', 'helloadmin-guard' ),
 				__( '"From the pages of the site" counts requests that carried the key a page of this site gives to its scripts: such requests came from a visitor\'s browser on your site, not from a scanner calling the address directly. Visitors are counted without storing IP addresses.', 'helloadmin-guard' ),
 			),
 			'rows'       => $rows,
@@ -1057,8 +1057,7 @@ class Rest_For_Users extends Feature {
 		}
 		check_admin_referer( self::LOG_CLEAR );
 		delete_option( self::LOG );
-		$back = wp_get_referer();
-		wp_safe_redirect( $back ? $back : admin_url( 'admin.php?page=' . \HelloAdmin\Guard\Admin_Page::SLUG ) );
+		wp_safe_redirect( \HelloAdmin\Guard\Setting_Panel::url( 'rest_for_users' ) );
 		exit;
 	}
 

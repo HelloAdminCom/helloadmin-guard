@@ -90,7 +90,7 @@ class User_Enumeration extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function undo() {
-		return __( 'Turn this off and save. Nothing is deleted or changed in the database.', 'helloadmin-guard' );
+		return __( 'Turn this off. Nothing is deleted or changed in the database.', 'helloadmin-guard' );
 	}
 
 	/**
