@@ -114,6 +114,8 @@
 .hag-checks .description { margin: 0 0 6px; }
 .hag-check-field { margin: 0 0 4px; }
 .hag-found { font-size: 12px; color: #007017; }
+.hag-tone-warn { color: #b35900; }
+.hag-tone-bad { color: #b32d2e; }
 .hag-closes { font-size: 12px; color: #b32d2e; } /* Routes that close: red next to the green "open routes". */
 /* Text-only field (a numbered list under hint lines): the "Full list" link sits on its own line under the list. */
 .hag-info .description { margin: 0 0 6px; }
@@ -928,12 +930,16 @@
 .hag2 .hag2-open svg{transition:transform .25s ease}
 .hag2 .hag2-open[aria-expanded=true] svg{transform:rotate(90deg)}
 .hag2 .hag2-row:has(.hag2-set:not([hidden])){row-gap:0;background:#fff;box-shadow:inset 3px 0 0 #1a73e8}
-.hag2 .hag2-set{flex-basis:100%;min-width:0;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 32px;margin:14px 0 6px;padding:18px 0 8px;border-top:1px solid #e3e5e8}
+.hag2 .hag2-set{flex-basis:100%;min-width:0;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px 32px;margin:14px 0 6px;padding:18px 0 8px;border-top:1px solid #e3e5e8}
 .hag2 .hag2-set[hidden]{display:none}
 .hag2 .hag2-set-in{animation:hag2-unfold .26s ease-out}
 .hag2 .hag2-set-out{animation:hag2-fold .26s ease-in forwards}
 .hag2 .hag2-set h4{margin:0 0 6px;font-size:13px}
 .hag2 .hag2-set-t p{margin:0 0 14px;color:#3c434a;line-height:1.55}
+.hag2 .hag2-set-r{display:flex;flex-direction:column}
+.hag2 .hag2-set-r .hag2-set-info{margin:auto 0 0;text-align:right}
+/* On phones the box goes below the texts, the server rules stay last. */
+@media (max-width:782px){.hag2 .hag2-set-c{display:contents}.hag2 .hag2-set-c>.hag2-set-f{order:1}.hag2 .hag2-set-0>.hag2-set-r~.hag2-set-w{order:2}}
 .hag2 .hag2-set-l{list-style:disc;margin:0 0 14px;padding-left:18px;color:#3c434a;line-height:1.55}
 .hag2 .hag2-set-l li{margin:0 0 8px}
 .hag2 .hag2-set-w{grid-column:1/-1;min-width:0}
@@ -941,9 +947,11 @@
 .hag2 .hag2-set-w>:last-child{margin-bottom:0}
 .hag2 .hag2-set-x{margin:0}
 .hag2 .hag2-set-f{margin:0;align-self:start;min-width:0;background:#f8f9fa;border:1px solid #e3e5e8;border-radius:8px;padding:14px 16px}
-.hag2 .hag2-set-0>.hag2-set-f{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:12px 16px}
-.hag2 .hag2-set-0>.hag2-set-f .hag2-set-skip{margin:0}
-.hag2 .hag2-row:has(.hag2-tg-on) .hag2-set-skip,.hag2 .hag2-row:has(.hag2-tg-on) .hag2-set-0>.hag2-set-f{display:none}
+.hag2 .hag2-set-c{min-width:0}
+.hag2 .hag2-set-c>.hag2-set-f{margin-top:18px;padding:12px 16px}
+/* Last line of every form: "I do not need this" on the left, Save on the right, its message before the button. */
+.hag2 .hag2-set-b{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.hag2 .hag2-row:has(.hag2-tg-on) .hag2-set-skip,.hag2 .hag2-row:has(.hag2-tg-on) .hag2-set-c>.hag2-set-f{display:none}
 .hag2 .hag2-fld{margin:0 0 16px}
 .hag2 .hag2-fld[hidden]{display:none}
 .hag2 .hag2-fld>label{display:inline-block}
@@ -954,7 +962,7 @@
 .hag2 .hag2-fld .description{margin:0 0 6px}
 .hag2 .hag2-fld-c small{padding-left:24px}
 .hag2 .hag2-fld fieldset{margin:0;padding:0;border:0;min-width:0}
-.hag2 .hag2-set-skip{margin:0 0 14px}
+.hag2 .hag2-set-skip{margin:0}
 .hag2 .hag2-fld-c>label,.hag2 .hag2-set-skip label{display:flex;align-items:flex-start;gap:8px}
 .hag2 .hag2-fld-c>label input,.hag2 .hag2-set-skip label input{flex:none}
 /* Boxes in the middle of the first text line; WordPress moves some of them up by 4px. */
@@ -964,9 +972,29 @@
 .hag2 .hag2-set-x>div>:last-child,.hag2 .hag2-set-x>div{margin-bottom:0}
 .hag2 .hag2-set .hag-info-list{margin:6px 0 6px 22px}
 .hag2 .hag2-set .hag-info-list,.hag2 .hag2-set .hag-checks{overflow-wrap:anywhere}
-.hag2 .hag2-set-save{display:flex;align-items:center;gap:12px;margin:0}
+.hag2 .hag2-set .hag-info-files{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(150px,40%),1fr));gap:4px 34px} /* Two columns, one in a narrow box. */
+.hag2 .hag2-set .hag-info-after{margin:10px 0 0}
+.hag-file{display:flex;min-width:0;white-space:pre}
+.hag-file-a{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.hag-file-b{flex:none}
+@media (max-width:782px){
+	.hag-file{display:inline;white-space:normal} /* No hover on a phone: the full name wraps. */
+}
+.hag2 .hag2-set-save{display:flex;align-items:center;gap:12px;margin:0 0 0 auto}
+.hag2 .hag2-set-save .hag2-ok{order:-1}
+.hag2 .hag2-set-save .hag-tone-warn{color:#b35900}
+.hag2 .hag2-save{display:none}
+.hag2 .hag2-row:has(.hag2-tg-on) .hag2-save,.hag2 .hag2-set-b:has(.hag2-set-skip input:checked) .hag2-save{display:inline}
+.hag2 .hag2-row:has(.hag2-tg-on) .hag2-save-on,.hag2 .hag2-set-b:has(.hag2-set-skip input:checked) .hag2-save-on{display:none}
 .hag2 .hag2-set .hag-warning,.hag2 .hag2-set .hag-note{margin:0 0 12px}
+.hag2 .hag2-set .hag2-set-w>:last-child{margin-bottom:0}
 .hag2 .hag2-set .hag-rules{margin:0}
+@media (min-width:783px){
+	.hag2 .hag2-set-w:has(>.hag2-set-info){position:relative}
+	.hag2 .hag2-set .hag2-set-w>.hag2-set-info{position:absolute;top:0;right:0;margin:0}
+	.hag2 .hag2-set-w:has(>.hag2-set-info) summary{padding-right:300px}
+}
+@media (max-width:782px){.hag2 .hag2-set .hag2-set-w>.hag2-set-info{margin:14px 0 0;text-align:right}}
 .hag2 .hag2-set .hag-rules pre{max-width:100%;overflow-x:auto}
 .hag2.hag-tab-status .hag-check{margin:16px 0 0}
 .hag2.hag-tab-status .hag-check-first{margin:0 0 16px}
@@ -979,8 +1007,17 @@
 .hag2 .hag2-art-facts>div{display:flex;gap:10px;margin:0 0 10px}
 .hag2 .hag2-art-facts svg{flex:none;margin-top:1px}
 .hag2 .hag2-art-facts p{margin:2px 0 0;color:#50575e}
-.hag2 .hag2-art-go{display:flex;align-items:center;gap:14px;margin:14px 0 4px}
-@media (max-width:782px){.hag2 .hag2-set{grid-template-columns:minmax(0,1fr)}.hag2 .hag2-set-f label input[type=checkbox],.hag2 .hag2-set-f label input[type=radio]{margin-top:-3.5px!important}.hag2 .hag2-fld-c small,.hag2 .hag2-set .hag-checks .hag-found{padding-left:33px}.hag2 .hag-rename thead{display:none}.hag2 .hag-rename tr,.hag2 .hag-rename td{display:block}.hag2 .hag-rename td:last-child{width:auto}.hag2 .hag-rename td .regular-text{max-width:none}.hag2 .hag-outgoing{display:block;overflow-x:auto}.hag2 .hag2-art-steps{grid-template-columns:minmax(0,1fr)}}
+.hag2 .hag2-art-how{margin:18px 0 0;padding:14px 0 0;border-top:1px solid #e3e5e8;color:#50575e;line-height:1.5}
+.hag2 .hag2-art-how h4{margin:0 0 10px;font-size:14px;color:#1d2327}
+.hag2 .hag2-art-how b{color:#1d2327}
+.hag2 .hag2-art-how ol{margin:0 0 0 18px;padding:0}
+.hag2 .hag2-art-how ol>li{margin:0 0 12px}
+.hag2 .hag2-art-how ol>li::marker{font-weight:600;color:#1d2327}
+.hag2 .hag2-art-how p{margin:2px 0 0;color:inherit}
+.hag2 .hag2-art-how ul{margin:6px 0 0 18px;list-style:disc}
+.hag2 .hag2-art-how ul li{margin:0 0 4px}
+.hag2 .hag2-art-go{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:14px 0 4px}
+@media (max-width:782px){.hag2 .hag2-set{grid-template-columns:minmax(0,1fr)}.hag2 .hag2-art-go .button{max-width:100%;height:auto;white-space:normal}.hag2 .hag2-set-f label input[type=checkbox],.hag2 .hag2-set-f label input[type=radio]{margin-top:-3.5px!important}.hag2 .hag2-fld-c small,.hag2 .hag2-set .hag-checks .hag-found{padding-left:33px}.hag2 .hag-rename thead{display:none}.hag2 .hag-rename tr,.hag2 .hag-rename td{display:block}.hag2 .hag-rename td:last-child{width:auto}.hag2 .hag-rename td .regular-text{max-width:none}.hag2 .hag-outgoing{display:block;overflow-x:auto}.hag2 .hag2-art-steps{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.hag2 .hag2-set-in,.hag2 .hag2-set-out{animation:none}.hag2 .hag2-open svg{transition:none}}
 .hag2 .hag2-notify .hag2-save{margin:16px 0}
 @media (max-width:782px){.hag2 .hag2-top{flex-wrap:wrap}.hag2 .hag2-top .hag2-pause,.hag2 .hag2-top .hag2-sv{margin-left:0}.hag2 .hag2-cont{width:100%;max-width:100%}.hag2 .hag2-tips-hero{flex-wrap:wrap}.hag2 .hag2-tips-hero>div{min-width:0;flex:1 1 220px}.hag2 .hag2-pills{flex-wrap:wrap}}

@@ -69,7 +69,7 @@ class No_Php_In_Uploads extends Htaccess_Feature {
 	 * @return string
 	 */
 	public function title() {
-		return __( 'Block PHP execution outside code folders', 'helloadmin-guard' );
+		return __( 'Block PHP execution in service folders', 'helloadmin-guard' );
 	}
 
 	/**
@@ -78,7 +78,7 @@ class No_Php_In_Uploads extends Htaccess_Feature {
 	 * @return string
 	 */
 	public function what() {
-		return __( 'The server answers 404 when a PHP file is opened from the browser in folders that hold no code: uploads, cache, translations, update files.', 'helloadmin-guard' ) . ' ' . __( 'Also a file with a second extension (shell.php.jpg). If one of the site\'s plugins or forms has a hole in file uploads and someone puts a PHP file there, it cannot be run. WordPress and plugins keep reading these folders as before. The folders with code (plugins, themes, mu-plugins) are not touched.', 'helloadmin-guard' );
+		return __( 'Blocks PHP files (also disguised ones like shell.php.jpg) from running in the folders for uploads, cache, translations and updates: opened directly, they get a 404 from the server. Protects from break-ins through holes in forms and plugins. WordPress, themes and plugins read these folders as before.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -87,7 +87,7 @@ class No_Php_In_Uploads extends Htaccess_Feature {
 	 * @return string
 	 */
 	public function may_break() {
-		return __( 'If a plugin on the site keeps its own PHP scripts in one of these folders and opens them from the browser, it stops working: untick its folder in the settings. Such plugins are rare today. Autoptimize, which can serve its CSS and JS through PHP from its cache folder, keeps working. Images, PDFs, cached pages and translations keep working.', 'helloadmin-guard' );
+		return __( 'If a plugin on the site keeps its own PHP scripts in one of these folders and opens them from the browser, it stops working: untick its folder in the "Settings" section. Such plugins are rare today. Autoptimize, which can serve its CSS and JS through PHP from its cache folder, keeps working. Images, PDFs, cached pages and translations keep working.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -133,8 +133,8 @@ class No_Php_In_Uploads extends Htaccess_Feature {
 				'default' => '1',
 			);
 		}
-		$fields['uploads']['group']      = __( 'Folders', 'helloadmin-guard' );
-		$fields['uploads']['group_hint'] = __( 'Folders inside wp-content that do not exist yet are covered too, for a cache plugin installed later.', 'helloadmin-guard' );
+		$fields['uploads']['group']       = __( 'Block PHP execution in the folders:', 'helloadmin-guard' );
+		$fields['uploads']['group_after'] = __( 'Untick a folder if a plugin needs to run PHP from it. If a folder does not exist yet, the block works as soon as it appears.', 'helloadmin-guard' );
 		return $fields;
 	}
 

@@ -93,10 +93,11 @@ class Setting_Panel {
 			$before                  = isset( $option['fields'][ $id ] ) && is_array( $option['fields'][ $id ] ) ? $option['fields'][ $id ] : array();
 			$option['fields'][ $id ] = array_merge( $before, $fields );
 		}
-		if ( ! empty( $_POST['turn_on'] ) ) {
-			$option['enabled'][ $id ] = true; // The login address: saved and turned on together.
+		$was_on = ! empty( $option['enabled'][ $id ] );
+		if ( ! empty( $_POST['turn_on'] ) && empty( $input['skip'][ $id ] ) && ! self::manual( $features[ $id ] ) ) {
+			$option['enabled'][ $id ] = true; // "Save and turn on": the setting was off.
 			unset( $option['skip'][ $id ] );
-		} elseif ( empty( $option['enabled'][ $id ] ) ) {
+		} elseif ( ! $was_on ) {
 			if ( empty( $input['skip'][ $id ] ) ) {
 				unset( $option['skip'][ $id ] );
 			} else {
@@ -111,7 +112,12 @@ class Setting_Panel {
 			set_transient( 'settings_errors', $errors, 30 );
 			$args['settings-updated'] = 'true';
 		} else {
-			$args['saved'] = 1;
+			$saved = get_option( Settings::OPTION, array() );
+			if ( ! empty( $saved['enabled'][ $id ] ) ) {
+				$args['saved'] = $was_on ? '1' : 'on';
+			} else {
+				$args['saved'] = empty( $saved['skip'][ $id ] ) ? 'off' : 'skip';
+			}
 		}
 		wp_safe_redirect( self::url( $id, $args ) );
 		exit;
@@ -192,20 +198,31 @@ class Setting_Panel {
 			? sprintf( '<h4>%1$s</h4><ul class="hag2-set-l"><li>%2$s</li></ul>', esc_html__( 'What will change', 'helloadmin-guard' ), implode( '</li><li>', array_map( array( __CLASS__, 'text' ), $modes ) ) )
 			: sprintf( '<h4>%1$s</h4><p>%2$s</p>', esc_html__( 'Downsides', 'helloadmin-guard' ), self::text( $feature->may_break() ) );
 		$rest .= sprintf( '<h4>%1$s</h4><p>%2$s</p>', esc_html__( 'How to undo', 'helloadmin-guard' ), esc_html( $feature->undo() ) );
+		$rules = '';
+		if ( $feature->apache_rules() ) {
+			ob_start();
+			Setting_Fields::render_rules( $feature, self::manual( $feature ) );
+			$rules = (string) ob_get_clean();
+		}
+		// The link stands in the right bottom corner: on the line of the server rules when the panel has it.
+		if ( false !== strpos( $rules, '<details' ) ) {
+			$rules .= $info;
+			$info   = '';
+		}
 		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
 		if ( $fields ) {
 			self::render_form( $feature, $settings );
-			echo '<div class="hag2-set-t">' . $what . $rest . $info . '</div>';
+			echo '<div class="hag2-set-t hag2-set-r">' . $what . $rest . $info . '</div>';
 		} else {
-			echo '<div class="hag2-set-t">' . $what . $info . '</div><div class="hag2-set-t">' . $rest . '</div>';
+			// Without fields the box with "I do not need this" stands in the first column under the description.
+			echo '<div class="hag2-set-c"><div class="hag2-set-t">' . $what . '</div>';
 			self::render_form( $feature, $settings );
+			echo '</div><div class="hag2-set-t hag2-set-r">' . $rest . $info . '</div>';
+		}
+		if ( $rules ) {
+			echo '<div class="hag2-set-w">' . $rules . '</div>';
 		}
 		// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
-		if ( $feature->apache_rules() ) {
-			echo '<div class="hag2-set-w">';
-			Setting_Fields::render_rules( $feature, self::manual( $feature ) );
-			echo '</div>';
-		}
 		echo '</div>';
 	}
 
@@ -294,24 +311,64 @@ class Setting_Panel {
 		if ( $feature->fields() ) {
 			echo '<h4>' . esc_html__( 'Settings', 'helloadmin-guard' ) . '</h4>';
 			if ( $need ) {
-				echo '<p class="hag-warning">' . esc_html__( 'Enter your own login address first, then the setting can be turned on.', 'helloadmin-guard' ) . '</p><input type="hidden" name="turn_on" value="1">';
+				echo '<p class="hag-warning">' . esc_html__( 'Enter your own login address first, then the setting can be turned on.', 'helloadmin-guard' ) . '</p>';
 			}
 			Setting_Fields::render( $feature, $settings );
 		}
+		// A setting with values to choose is saved and turned on at once, so that nobody saves and stays unprotected. The
+		// CSS shows the short "Save" while the setting is on or "I do not need this" is ticked.
+		$turn_on = ! self::manual( $feature ) && self::has_inputs( $feature );
+		echo '<div class="hag2-set-b">';
 		if ( ! $need ) {
 			printf(
-				'<p class="hag2-set-skip"><label><input type="checkbox" name="%1$s" value="1"%2$s> %3$s</label></p>',
+				'<p class="hag2-set-skip"><label title="%4$s"><input type="checkbox" name="%1$s" value="1"%2$s> %3$s</label></p>',
 				esc_attr( Settings::OPTION . '[skip][' . $id . ']' ),
 				checked( $settings->is_skipped( $id ), true, false ),
-				esc_html__( 'I do not need this on this site (it stops counting as an open gap)', 'helloadmin-guard' )
+				esc_html__( 'I do not need this on this site', 'helloadmin-guard' ),
+				esc_attr__( 'It stops counting as an open gap, and its points come back to the score', 'helloadmin-guard' )
 			);
 		}
-		echo '<p class="hag2-set-save"><button type="submit" class="button button-primary">' . esc_html( $need ? __( 'Save and turn on', 'helloadmin-guard' ) : __( 'Save', 'helloadmin-guard' ) ) . '</button>';
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows the result of a checked form.
-		if ( $open && isset( $_GET['saved'] ) ) {
-			echo ' <span class="hag2-ok" role="status">✓ ' . esc_html__( 'Settings saved.', 'helloadmin-guard' ) . '</span>';
+		echo '<p class="hag2-set-save">';
+		if ( $turn_on ) {
+			printf(
+				'<input type="hidden" name="turn_on" value="1"><button type="submit" class="button button-primary"><span class="hag2-save-on">%1$s</span><span class="hag2-save">%2$s</span></button>',
+				esc_html__( 'Save and turn on', 'helloadmin-guard' ),
+				esc_html__( 'Save', 'helloadmin-guard' )
+			);
+		} else {
+			echo '<button type="submit" class="button button-primary">' . esc_html__( 'Save', 'helloadmin-guard' ) . '</button>';
 		}
-		echo '</p></form>';
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows the result of a checked form.
+		$saved = $open && isset( $_GET['saved'] ) && is_string( $_GET['saved'] ) ? sanitize_key( wp_unslash( $_GET['saved'] ) ) : '';
+		if ( '' !== $saved ) {
+			$texts = array(
+				'on'   => __( 'Saved and turned on.', 'helloadmin-guard' ),
+				'skip' => __( 'Marked as not needed.', 'helloadmin-guard' ),
+				'off'  => __( 'Saved, the setting is off.', 'helloadmin-guard' ),
+			);
+			printf(
+				' <span class="%1$s" role="status">%2$s%3$s</span>',
+				'off' === $saved ? 'hag2-ok hag-tone-warn' : 'hag2-ok',
+				'off' === $saved ? '' : '✓ ',
+				esc_html( isset( $texts[ $saved ] ) ? $texts[ $saved ] : __( 'Settings saved.', 'helloadmin-guard' ) )
+			);
+		}
+		echo '</p></div></form>';
+	}
+
+	/**
+	 * Whether the setting has values to choose, not only a text or a list of what was found.
+	 *
+	 * @param Feature $feature Setting.
+	 * @return bool
+	 */
+	private static function has_inputs( Feature $feature ) {
+		foreach ( $feature->fields() as $field ) {
+			if ( ! isset( $field['type'] ) || 'info' !== $field['type'] ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**
@@ -353,7 +410,9 @@ class Setting_Panel {
 			case 'covered':
 				$by       = $feature->covered_by();
 				$suspects = Status::suspects();
-				if ( '' !== $by ) {
+				if ( '' !== $feature->covered_note() ) {
+					$note = $feature->covered_note();
+				} elseif ( '' !== $by ) {
 					/* translators: %s: what closes the gap, for example "wp-config.php (DISALLOW_FILE_EDIT)". */
 					$note = sprintf( __( 'Closed by %s. You can leave this off.', 'helloadmin-guard' ), $by );
 				} elseif ( $suspects ) {
@@ -408,7 +467,24 @@ class Setting_Panel {
 		) as $fact ) {
 			printf( '<div>%1$s<div><b>%2$s</b><p>%3$s</p></div></div>', Icons::svg( $fact[0], 18, '#50575e' ), esc_html( $fact[1] ), esc_html( $fact[2] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 		}
-		echo '</div><p class="hag2-art-go">';
+		echo '</div>';
+		if ( isset( $article['how'] ) ) {
+			// How the setting itself works: numbered parts, each a text and maybe a list (name in bold, text).
+			printf( '<div class="hag2-art-how"><h4>%s</h4><ol>', esc_html( $article['how']['title'] ) );
+			foreach ( $article['how']['parts'] as $part ) {
+				printf( '<li><b>%1$s</b><p>%2$s</p>', esc_html( $part[0] ), esc_html( $part[1] ) );
+				if ( isset( $part[2] ) ) {
+					echo '<ul>';
+					foreach ( $part[2] as $item ) {
+						printf( '<li><b>%1$s</b> %2$s</li>', esc_html( $item[0] ), esc_html( $item[1] ) );
+					}
+					echo '</ul>';
+				}
+				echo '</li>';
+			}
+			echo '</ol></div>';
+		}
+		echo '<p class="hag2-art-go">';
 		/* translators: %s: setting title. */
 		printf( '<a class="button" href="%1$s">%2$s</a>', esc_url( self::url( $id ) ), esc_html( sprintf( __( 'Open the setting "%s"', 'helloadmin-guard' ), $feature->title() ) ) );
 		if ( $feature->learn_more() ) {

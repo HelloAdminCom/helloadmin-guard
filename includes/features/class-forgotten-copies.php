@@ -121,12 +121,13 @@ class Forgotten_Copies extends Htaccess_Feature {
 				'default'      => '0',
 				'description'  => implode( ' · ', $parts ),
 			);
+			if ( ! empty( $reach[ $name ] ) ) {
+				$fields[ self::FIELD . $name ]['tone'] = 'bad'; // Opens from the internet.
+			}
 		}
-		$first                          = (string) array_key_first( $fields );
-		$fields[ $first ]['group']      = __( 'Copies found', 'helloadmin-guard' );
-		$fields[ $first ]['group_hint'] = array(
-			__( 'Folders of the site root with their own installed copies of WordPress. Tick the forgotten copies and press "Save" to block access to them (they start answering with a 404 error). Do not tick working folders.', 'helloadmin-guard' ),
-		);
+		$first                           = (string) array_key_first( $fields );
+		$fields[ $first ]['group']       = __( 'Block access to the copies of WordPress:', 'helloadmin-guard' );
+		$fields[ $first ]['group_after'] = __( 'These are folders in the site root with a separate WordPress installed. Tick the forgotten copies and press "Save": they will answer with a 404 error. Do not tick working folders.', 'helloadmin-guard' );
 		return $fields;
 	}
 
@@ -193,7 +194,16 @@ class Forgotten_Copies extends Htaccess_Feature {
 	 * @return string
 	 */
 	public function covered_by() {
-		return self::copies() ? '' : __( 'the site itself: there are no copies of WordPress in its folders', 'helloadmin-guard' );
+		return self::copies() ? '' : __( 'No copies of WordPress in the folders of the site', 'helloadmin-guard' );
+	}
+
+	/**
+	 * The line of the panel when nothing needs closing.
+	 *
+	 * @return string
+	 */
+	public function covered_note() {
+		return self::copies() ? '' : __( 'There are no copies of WordPress in the folders of the site. You can leave this off.', 'helloadmin-guard' );
 	}
 
 	/**

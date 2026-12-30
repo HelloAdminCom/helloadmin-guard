@@ -165,7 +165,8 @@ class Setting_Fields {
 	 * A row may also have 'note_class' (CSS class of the note, red 'hag-closes' by default), 'action' => array(
 	 * 'route' => route, 'target' => name of a text field): a "Keep open" button that adds the route to that field
 	 * (admin.js), and 'done' => short text shown instead of the button. 'links' => list of array( 'url', 'text',
-	 * 'confirm' ): links on the line under the list, asking 'confirm' first.
+	 * 'confirm' ): links on the line under the list, asking 'confirm' first. 'files' => true: the labels are file
+	 * paths, shown in two columns, and a long one is cut in the middle. 'after' => lines under the list.
 	 *
 	 * @param array<string, mixed> $args     Field arguments.
 	 * @param string               $field_id HTML id of the field.
@@ -191,7 +192,8 @@ class Setting_Fields {
 		$items = array();
 		foreach ( ! empty( $args['rows'] ) ? (array) $args['rows'] : array() as $row ) {
 			$row   = (array) $row;
-			$label = esc_html( isset( $row['label'] ) ? (string) $row['label'] : '' );
+			$label = isset( $row['label'] ) ? (string) $row['label'] : '';
+			$label = ! empty( $args['files'] ) ? self::file_name( $label ) : esc_html( $label );
 			if ( ! empty( $row['strong'] ) ) {
 				$label = '<strong>' . esc_html( (string) $row['strong'] ) . '</strong> (' . $label . ')';
 			}
@@ -231,14 +233,15 @@ class Setting_Fields {
 		}
 		$shown = isset( $args['rows_more'] ) ? max( 1, (int) $args['rows_more'] ) : count( $items );
 		$parts = array( array_slice( $items, 0, $shown ), array_slice( $items, $shown ) );
-		echo '<ol class="hag-info-list">';
+		$class = ! empty( $args['files'] ) ? 'hag-info-list hag-info-files' : 'hag-info-list';
+		printf( '<ol class="%s">', esc_attr( $class ) );
 		foreach ( $parts[0] as $item ) {
 			echo '<li>' . $item . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
 		}
 		echo '</ol>';
 		if ( $parts[1] ) {
 			// Without JavaScript the rest shows and the link is hidden.
-			printf( '<div class="hag-help-more" id="%s"><ol class="hag-info-list" start="%d">', esc_attr( $field_id . '-more' ), (int) $shown + 1 );
+			printf( '<div class="hag-help-more" id="%s"><ol class="%s" start="%d">', esc_attr( $field_id . '-more' ), esc_attr( $class ), (int) $shown + 1 );
 			foreach ( $parts[1] as $item ) {
 				echo '<li>' . $item . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
 			}
@@ -261,7 +264,30 @@ class Setting_Fields {
 		if ( $controls ) {
 			echo '<p class="hag-info-toggle">' . implode( '<span class="hag-info-sep" aria-hidden="true"> · </span>', $controls ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
 		}
+		foreach ( ! empty( $args['after'] ) ? (array) $args['after'] : array() as $line ) {
+			printf( '<p class="description hag-info-after">%s</p>', esc_html( (string) $line ) );
+		}
 		echo '</div></div>';
+	}
+
+	/**
+	 * A file path in two parts: when there is no room, the CSS cuts the end of the first part, so the beginning of the
+	 * path and the end of the name with its extension stay. The full path is in the title.
+	 *
+	 * @param string $path File path.
+	 * @return string Escaped HTML.
+	 */
+	private static function file_name( $path ) {
+		$tail = 11;
+		if ( mb_strlen( $path ) <= 2 * $tail ) {
+			return esc_html( $path );
+		}
+		return sprintf(
+			'<span class="hag-file" title="%1$s"><span class="hag-file-a">%2$s</span><span class="hag-file-b">%3$s</span></span>',
+			esc_attr( $path ),
+			esc_html( mb_substr( $path, 0, -$tail ) ),
+			esc_html( mb_substr( $path, -$tail ) )
+		);
 	}
 
 	/**
@@ -285,6 +311,7 @@ class Setting_Fields {
 		$names   = 0;
 		$folded  = false;
 		$more_id = $html . '-' . str_replace( '_', '-', $first ) . '-more';
+		$after   = isset( $fields[ $first ]['group_after'] ) ? (string) $fields[ $first ]['group_after'] : '';
 		foreach ( $fields as $field => $args ) {
 			if ( $field === $first ) {
 				$started = true;
@@ -324,6 +351,8 @@ class Setting_Fields {
 			$label    = esc_html( $args['label'] );
 			if ( ! empty( $args['label_strong'] ) ) {
 				$label = '<strong>' . esc_html( (string) $args['label_strong'] ) . '</strong> (' . $label . ')';
+			} elseif ( ! empty( $args['label_bold'] ) ) {
+				$label = '<strong>' . esc_html( (string) $args['label_bold'] ) . '</strong> ' . $label; // The start of the label in bold.
 			}
 			printf(
 				'<p class="%6$s"><input type="hidden" name="%1$s" value="0"><label for="%2$s"><input type="checkbox" id="%2$s" name="%1$s" value="1"%3$s%4$s> %5$s</label>',
@@ -341,10 +370,11 @@ class Setting_Fields {
 					$swap = sprintf( ' data-hag-on="%s" data-hag-off="%s"', esc_attr( (string) $args['description_checked'] ), esc_attr( (string) $args['description'] ) );
 				}
 				printf(
-					' <span class="hag-found" id="%s"%s>%s</span>',
+					' <span class="hag-found%4$s" id="%1$s"%2$s>%3$s</span>',
 					esc_attr( $field_id . '-help' ),
 					$swap, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped above.
-					esc_html( $is_on && isset( $args['description_checked'] ) ? (string) $args['description_checked'] : (string) $args['description'] )
+					esc_html( $is_on && isset( $args['description_checked'] ) ? (string) $args['description_checked'] : (string) $args['description'] ),
+					isset( $args['tone'] ) ? ' hag-tone-' . esc_attr( (string) $args['tone'] ) : '' // Green without it; 'warn' is orange, 'bad' is red.
 				);
 			}
 			echo '</p>';
@@ -353,6 +383,9 @@ class Setting_Fields {
 			// Without JavaScript the rest shows and the link is hidden.
 			echo '</div>';
 			self::print_full_list_link( $more_id );
+		}
+		if ( '' !== $after ) {
+			printf( '<p class="description hag-info-after">%s</p>', esc_html( $after ) );
 		}
 		echo '</fieldset></div>';
 	}

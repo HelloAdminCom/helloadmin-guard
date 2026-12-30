@@ -137,7 +137,7 @@ msgid "Notifications"
 msgstr "Сповіщення"
 
 #. translators: %s: tab and title of the setting, for example "Info → E-mail me about new administrators".
-#: includes/class-admin-page.php:95 includes/class-feature.php:562 includes/features/class-checksums.php:1131 includes/features/class-file-permissions.php:508 includes/features/class-old-plugins.php:389 includes/features/class-outgoing.php:637 includes/features/class-ssl-expiry.php:658
+#: includes/class-admin-page.php:95 includes/class-feature.php:571 includes/features/class-checksums.php:1131 includes/features/class-file-permissions.php:508 includes/features/class-old-plugins.php:389 includes/features/class-outgoing.php:637 includes/features/class-ssl-expiry.php:658
 msgid "Info"
 msgstr "Інфо"
 
@@ -179,11 +179,11 @@ msgstr[0] "%d відкрита прогалина"
 msgstr[1] "%d відкриті прогалини"
 msgstr[2] "%d відкритих прогалин"
 
-#: includes/class-admin-page.php:373 includes/class-setting-panel.php:295
+#: includes/class-admin-page.php:373 includes/class-setting-panel.php:312
 msgid "Settings"
 msgstr "Налаштування"
 
-#: includes/class-admin-page.php:392 includes/class-notify.php:412 includes/class-setting-panel.php:312
+#: includes/class-admin-page.php:392 includes/class-notify.php:412 includes/class-setting-panel.php:353
 msgid "Settings saved."
 msgstr "Налаштування збережено."
 
@@ -404,1339 +404,1383 @@ msgstr "Це налаштування. З вашими значеннями (с�
 msgid "A password that has already leaked and fits at the first try. Two-factor login helps against that: see the Tips tab."
 msgstr "Пароль, який уже витік і підходить із першої спроби. Від цього допомагає двофакторний вхід: дивіться вкладку «Поради»."
 
+#: includes/class-articles.php:68
+msgid "How the protection against password guessing works"
+msgstr "Як працює захист від перебору паролів"
+
 #: includes/class-articles.php:70
+msgid "Basic protection by IP"
+msgstr "Базовий захист за IP"
+
+#: includes/class-articles.php:70
+msgid "After several failed login attempts from one address the server refuses any login request from it for a while, even with the right password. It covers the standard login form, XML-RPC and the REST API. A successful login resets the counter of attempts."
+msgstr "Після кількох невдалих спроб входу з однієї адреси сервер тимчасово відхиляє з неї будь-які запити на авторизацію – навіть із правильним паролем. Захист охоплює стандартну форму входу, XML-RPC і REST API. Успішний вхід обнуляє лічильник спроб."
+
+#: includes/class-articles.php:72
+msgid "Strict mode against botnets"
+msgstr "Суворий режим проти ботнетів"
+
+#: includes/class-articles.php:73
+msgid "The usual limit by IP is not enough when an attack comes from thousands of different addresses, 1–2 attempts from each. Strict mode adds up failed logins from all sources at once:"
+msgstr "Звичайного ліміту за IP недостатньо, якщо атака йде з тисяч різних адрес по 1–2 спроби з кожної. Суворий режим підсумовує невдалі входи з усіх джерел одразу:"
+
+#: includes/class-articles.php:75
+msgid "New devices are locked out:"
+msgstr "Блокування нових пристроїв:"
+
+#: includes/class-articles.php:75
+msgid "above the threshold, logging in from unknown browsers is closed for a while."
+msgstr "у разі перевищення порога авторизація з незнайомих браузерів тимчасово закривається."
+
+#: includes/class-articles.php:76
+msgid "No trouble for the owners:"
+msgstr "Без перешкод для власників:"
+
+#: includes/class-articles.php:76
+msgid "browsers that have logged in to the site before are recognised by a signed cookie and keep working. From a new device you can get in through the \"Lost your password?\" form: the reset makes that browser trusted."
+msgstr "браузери, з яких уже успішно входили на сайт, розпізнаються за підписаною cookie і працюють далі. З нового пристрою можна ввійти через форму «Забули пароль?» – скидання зробить цей браузер довіреним."
+
+#: includes/class-articles.php:77
+msgid "Message:"
+msgstr "Сповіщення:"
+
+#: includes/class-articles.php:77
+msgid "when a mass attack is found, an e-mail goes to the administrator (the address in Settings → General)."
+msgstr "у разі виявлення масової атаки на email адміністратора (вказаний у «Налаштування → Загальні») надсилається лист."
+
+#: includes/class-articles.php:85
 msgid "Guessing with ready-made logins"
 msgstr "Підбір за готовими логінами"
 
-#: includes/class-articles.php:71
+#: includes/class-articles.php:86
 msgid "To log in, a bot needs a login and a password. When the login is admin or the name of the site, half of the work is done for it."
 msgstr "Щоб увійти, боту потрібні логін і пароль. Якщо логін – admin або назва сайту, половину роботи вже зроблено за нього."
 
-#: includes/class-articles.php:73
+#: includes/class-articles.php:88
 msgid "Takes a list of logins"
 msgstr "Бере список логінів"
 
-#: includes/class-articles.php:73
+#: includes/class-articles.php:88
 msgid "admin, administrator, test, the domain and the site name: they fit so often that bots start with them."
 msgstr "admin, administrator, test, домен і назва сайту: вони підходять так часто, що боти починають із них."
 
-#: includes/class-articles.php:74
+#: includes/class-articles.php:89
 msgid "Tries leaked passwords"
 msgstr "Пробує паролі з витоків"
 
-#: includes/class-articles.php:74
+#: includes/class-articles.php:89
 msgid "The same login is looked up in lists of passwords stolen from other sites."
 msgstr "Той самий логін шукають у списках паролів, украдених з інших сайтів."
 
-#: includes/class-articles.php:75
+#: includes/class-articles.php:90
 msgid "Comes back later"
 msgstr "Повертається пізніше"
 
-#: includes/class-articles.php:75
+#: includes/class-articles.php:90
 msgid "A known login stays on the list of the botnet: next month it is tried with new passwords."
 msgstr "Відомий логін лишається у списку ботнету: за місяць його перевірять із новими паролями."
 
-#: includes/class-articles.php:77
+#: includes/class-articles.php:92
 msgid "Failed logins with the names admin or your domain on the Monitoring tab."
 msgstr "Невдалі входи з логінами admin або вашим доменом на вкладці «Моніторинг»."
 
-#: includes/class-articles.php:78
+#: includes/class-articles.php:93
 msgid "Login with the e-mail address only: the guessed login no longer works at all. Or a new login for the users in the list."
 msgstr "Вхід лише за e-mail: вгаданий логін узагалі перестає працювати. Або новий логін для користувачів зі списку."
 
-#: includes/class-articles.php:79
+#: includes/class-articles.php:94
 msgid "If the e-mail address is printed on the Contacts page, it is known too. A long password that is used only here is still needed."
 msgstr "Якщо e-mail написано на сторінці контактів, він теж відомий. Довгий пароль, який більше ніде не використовується, все одно потрібен."
 
-#: includes/class-articles.php:83
+#: includes/class-articles.php:98
 msgid "Hunting for the login page"
 msgstr "Полювання на сторінку входу"
 
-#: includes/class-articles.php:84
+#: includes/class-articles.php:99
 msgid "The login page of every WordPress site has the same address. Bots do not look for it, they go straight there."
 msgstr "У всіх сайтів на WordPress сторінка входу лежить за однією адресою. Бот її не шукає, а одразу туди йде."
 
-#: includes/class-articles.php:86
+#: includes/class-articles.php:101
 msgid "Knocks"
 msgstr "Стукає"
 
-#: includes/class-articles.php:86
+#: includes/class-articles.php:101
 msgid "The bot opens /wp-login.php. If the form is there, the site goes on the list."
 msgstr "Бот відкриває /wp-login.php. Форма на місці – сайт потрапляє до списку."
 
-#: includes/class-articles.php:87
+#: includes/class-articles.php:102
 msgid "Sends passwords"
 msgstr "Надсилає паролі"
 
-#: includes/class-articles.php:87
+#: includes/class-articles.php:102
 msgid "Thousands of requests a day go to this one address, and the server answers each of them."
 msgstr "На цю одну адресу йдуть тисячі запитів на день, і сервер відповідає на кожен."
 
-#: includes/class-articles.php:88
+#: includes/class-articles.php:103
 msgid "Moves on or gets in"
 msgstr "Іде далі або входить"
 
-#: includes/class-articles.php:88
+#: includes/class-articles.php:103
 msgid "If the address answers 404, most bots cross the site off. If not, they keep guessing."
 msgstr "Якщо адреса відповідає 404, більшість ботів викреслює сайт. Якщо ні, перебір триває."
 
-#: includes/class-articles.php:90
+#: includes/class-articles.php:105
 msgid "Many requests to /wp-login.php in the server log."
 msgstr "Багато запитів до /wp-login.php у лозі сервера."
 
-#: includes/class-articles.php:91
+#: includes/class-articles.php:106
 msgid "Your own login address: bots get a 404 page. The server also has less work."
 msgstr "Власна адреса входу: боти отримують сторінку 404. У сервера теж менше роботи."
 
-#: includes/class-articles.php:92
+#: includes/class-articles.php:107
 msgid "Someone who aims at your site in particular: the address can be found out or overheard. It hides the door but does not replace the lock."
 msgstr "Того, хто націлився саме на ваш сайт: адресу можна дізнатися або підгледіти. Налаштування ховає двері, але не замінює замок."
 
-#: includes/class-articles.php:96
+#: includes/class-articles.php:111
 msgid "Collecting user names"
 msgstr "Збирання імен користувачів"
 
-#: includes/class-articles.php:97
+#: includes/class-articles.php:112
 msgid "WordPress itself tells visitors the names of the authors, and the name is often the login. A bot collects them in a few requests."
 msgstr "WordPress сам показує відвідувачам імена авторів, а ім'я часто збігається з логіном. Бот збирає їх за кілька запитів."
 
-#: includes/class-articles.php:99
+#: includes/class-articles.php:114
 msgid "Asks by number"
 msgstr "Питає за номером"
 
-#: includes/class-articles.php:99
+#: includes/class-articles.php:114
 msgid "The address /?author=1 leads to a page like /author/anna/. Then comes author=2, author=3 and so on."
 msgstr "Адреса /?author=1 веде на сторінку на зразок /author/anna/. Далі йдуть author=2, author=3 і так далі."
 
-#: includes/class-articles.php:100
+#: includes/class-articles.php:115
 msgid "Reads the list"
 msgstr "Читає список"
 
-#: includes/class-articles.php:100
+#: includes/class-articles.php:115
 msgid "/wp-json/wp/v2/users gives all authors at once, without logging in."
 msgstr "/wp-json/wp/v2/users віддає всіх авторів одразу, без входу."
 
-#: includes/class-articles.php:101
+#: includes/class-articles.php:116
 msgid "Checks the answer"
 msgstr "Звіряє відповідь"
 
-#: includes/class-articles.php:101
+#: includes/class-articles.php:116
 msgid "The login form says whether the name or the password is wrong, so every name can be checked."
 msgstr "Форма входу підказує, що неправильне – ім'я чи пароль, тому кожне ім'я можна перевірити."
 
-#: includes/class-articles.php:102
+#: includes/class-articles.php:117
 msgid "Goes to guess"
 msgstr "Іде підбирати пароль"
 
-#: includes/class-articles.php:102
+#: includes/class-articles.php:117
 msgid "Now only the password is left."
 msgstr "Лишається тільки пароль."
 
-#: includes/class-articles.php:104
+#: includes/class-articles.php:119
 msgid "Requests with ?author= in the server log, one number after another."
 msgstr "Запити з ?author= у лозі сервера, номер за номером."
 
-#: includes/class-articles.php:105
+#: includes/class-articles.php:120
 msgid "This setting closes all these places and makes the login form give one answer to both mistakes."
 msgstr "Це налаштування закриває всі ці місця, а форма входу на обидві помилки відповідає однаково."
 
-#: includes/class-articles.php:106
+#: includes/class-articles.php:121
 msgid "A public name that equals the login shows under every post. The list with the Fix button in this setting changes that."
 msgstr "Публічне ім'я, що збігається з логіном, видно під кожним записом. Це виправляє список із кнопкою «Виправити» у цьому ж налаштуванні."
 
-#: includes/class-articles.php:110
+#: includes/class-articles.php:125
 msgid "A hidden administrator"
 msgstr "Таємний адміністратор"
 
-#: includes/class-articles.php:111
+#: includes/class-articles.php:126
 msgid "The first thing done after a break-in is an own administrator account. The owner changes the password, and the stranger still gets in."
 msgstr "Перше, що роблять після зламу, – власний обліковий запис адміністратора. Власник змінює пароль, а чужа людина й далі входить."
 
-#: includes/class-articles.php:113
+#: includes/class-articles.php:128
 msgid "Gets in once"
 msgstr "Потрапляє всередину один раз"
 
-#: includes/class-articles.php:113
+#: includes/class-articles.php:128
 msgid "Through a hole in a plugin or a guessed password."
 msgstr "Через діру в плагіні або підібраний пароль."
 
-#: includes/class-articles.php:114
+#: includes/class-articles.php:129
 msgid "Adds an account"
 msgstr "Додає обліковий запис"
 
-#: includes/class-articles.php:114
+#: includes/class-articles.php:129
 msgid "With a random name, or with one that looks like part of the system: wp_support, backup."
 msgstr "З випадковим іменем або таким, що схоже на частину системи: wp_support, backup."
 
-#: includes/class-articles.php:115
+#: includes/class-articles.php:130
 msgid "Hides it"
 msgstr "Ховає його"
 
-#: includes/class-articles.php:115
+#: includes/class-articles.php:130
 msgid "Malware can remove the account from the Users screen, or write it straight into the database."
 msgstr "Шкідливий код може прибрати обліковий запис з екрана «Користувачі» або записати його просто в базу."
 
-#: includes/class-articles.php:116
+#: includes/class-articles.php:131
 msgid "Comes back any time"
 msgstr "Повертається, коли хоче"
 
-#: includes/class-articles.php:116
+#: includes/class-articles.php:131
 msgid "Even after an update and a clean-up of the files."
 msgstr "Навіть після оновлення та чищення файлів."
 
-#: includes/class-articles.php:118
+#: includes/class-articles.php:133
 msgid "An administrator nobody on the team knows. A letter about a changed e-mail address you did not change."
 msgstr "Адміністратор, якого ніхто в команді не знає. Лист про зміну e-mail, якої ви не робили."
 
-#: includes/class-articles.php:119
+#: includes/class-articles.php:134
 msgid "The letter comes at once, so there are hours and not months to react. Hidden accounts are found too: the plugin compares the database itself."
 msgstr "Лист приходить одразу, і на реакцію є години, а не місяці. Сховані облікові записи теж знаходяться: плагін звіряє саму базу."
 
-#: includes/class-articles.php:120
+#: includes/class-articles.php:135
 msgid "The break-in itself: this is an alarm, not a lock. The hole still has to be found, see the If hacked tab."
 msgstr "Від самого зламу: це сигналізація, а не замок. Діру все одно треба знайти, дивіться вкладку «Якщо зламали»."
 
-#: includes/class-articles.php:124
+#: includes/class-articles.php:139
 msgid "The second door: XML-RPC"
 msgstr "Другі двері: XML-RPC"
 
-#: includes/class-articles.php:125
+#: includes/class-articles.php:140
 msgid "The file xmlrpc.php takes the same login and password as the login page, but has no captcha, and two-factor login does not always cover it."
 msgstr "Файл xmlrpc.php приймає ті самі логін і пароль, що й сторінка входу, але без капчі, а двофакторна автентифікація закриває його не завжди."
 
-#: includes/class-articles.php:127
+#: includes/class-articles.php:142
 msgid "Finds the file"
 msgstr "Знаходить файл"
 
-#: includes/class-articles.php:127
+#: includes/class-articles.php:142
 msgid "It lies in the root of every WordPress site and is on by default."
 msgstr "Він лежить у корені кожного сайту на WordPress і ввімкнений за замовчуванням."
 
-#: includes/class-articles.php:128
+#: includes/class-articles.php:143
 msgid "Guesses passwords past the login page"
 msgstr "Підбирає паролі в обхід сторінки входу"
 
-#: includes/class-articles.php:128
+#: includes/class-articles.php:143
 msgid "A hidden login address does not help here: the request goes to another file."
 msgstr "Прихована адреса входу тут не допомагає: запит іде в інший файл."
 
-#: includes/class-articles.php:129
+#: includes/class-articles.php:144
 msgid "Uses the site against others"
 msgstr "Використовує сайт проти інших"
 
-#: includes/class-articles.php:129
+#: includes/class-articles.php:144
 msgid "A pingback makes your site open somebody else's address. In 2014 one attack was sent through more than 162,000 WordPress sites this way."
 msgstr "Пінгбек змушує ваш сайт відкрити чужу адресу. У 2014 році так провели атаку через понад 162 000 сайтів на WordPress."
 
-#: includes/class-articles.php:131
+#: includes/class-articles.php:146
 msgid "Many POST requests to /xmlrpc.php in the server log."
 msgstr "Багато запитів POST до /xmlrpc.php у лозі сервера."
 
-#: includes/class-articles.php:132
+#: includes/class-articles.php:147
 msgid "This setting closes the file or, if Jetpack needs it, removes only the pingbacks."
 msgstr "Це налаштування закриває файл, а якщо він потрібен Jetpack, прибирає лише пінгбеки."
 
-#: includes/class-articles.php:133
+#: includes/class-articles.php:148
 msgid "Guessing on the login page itself. Limit login attempts works for both doors."
 msgstr "Від підбору на самій сторінці входу. Обмеження спроб входу працює для обох дверей."
 
-#: includes/class-articles.php:137
+#: includes/class-articles.php:152
 msgid "Login past the two-factor code"
 msgstr "Вхід в обхід двофакторного коду"
 
-#: includes/class-articles.php:138
+#: includes/class-articles.php:153
 msgid "An application password is a second password of the same user. It opens the REST API without the login page and without a two-factor code."
 msgstr "Пароль застосунку – це другий пароль того самого користувача. Він відкриває REST API без сторінки входу та без двофакторного коду."
 
-#: includes/class-articles.php:140
+#: includes/class-articles.php:155
 msgid "Asks for permission"
 msgstr "Просить дозволу"
 
-#: includes/class-articles.php:140
+#: includes/class-articles.php:155
 msgid "A letter has a link to your own site: \"Allow the app to connect\". The page is real, and the domain is yours."
 msgstr "У листі посилання на ваш же сайт: «Дозволити застосунку підключитися». Сторінка справжня, домен ваш."
 
-#: includes/class-articles.php:141
+#: includes/class-articles.php:156
 msgid "Gets a password"
 msgstr "Отримує пароль"
 
-#: includes/class-articles.php:141
+#: includes/class-articles.php:156
 msgid "One click, and WordPress makes a new password and hands it to the address in the link."
 msgstr "Один клік, і WordPress створює новий пароль та віддає його на адресу з посилання."
 
-#: includes/class-articles.php:142
+#: includes/class-articles.php:157
 msgid "Works quietly"
 msgstr "Працює тихо"
 
-#: includes/class-articles.php:142
+#: includes/class-articles.php:157
 msgid "Through the API it can add users, posts and plugins. This password stays valid even after you change the main one."
 msgstr "Через API він додає користувачів, записи та плагіни. Цей пароль діє і після зміни основного."
 
-#: includes/class-articles.php:144
+#: includes/class-articles.php:159
 msgid "An application you do not know in Users → Profile → Application Passwords."
 msgstr "Незнайомий застосунок у розділі «Користувачі → Профіль → Паролі застосунків»."
 
-#: includes/class-articles.php:145
+#: includes/class-articles.php:160
 msgid "This setting: there is nothing to allow and nothing to log in with. Existing passwords stop working too."
 msgstr "Це налаштування: дозволяти нічого і входити нічим. Уже створені паролі теж перестають працювати."
 
-#: includes/class-articles.php:146
+#: includes/class-articles.php:161
 msgid "Theft of the main password or of the login cookie."
 msgstr "Від крадіжки основного пароля або cookie входу."
 
-#: includes/class-articles.php:150
+#: includes/class-articles.php:165
 msgid "A list of your plugins in one request"
 msgstr "Список ваших плагінів одним запитом"
 
-#: includes/class-articles.php:151
+#: includes/class-articles.php:166
 msgid "The page /wp-json/ lists the sections of the API. Almost every plugin has its own section with its own name."
 msgstr "Сторінка /wp-json/ перелічує розділи API. Майже кожен плагін має там свій розділ зі своєю назвою."
 
-#: includes/class-articles.php:153
+#: includes/class-articles.php:168
 msgid "Reads the index"
 msgstr "Читає перелік"
 
-#: includes/class-articles.php:153
+#: includes/class-articles.php:168
 msgid "One request shows yoast/v1, wc/v3, contact-form-7/v1 and the rest."
 msgstr "Один запит показує yoast/v1, wc/v3, contact-form-7/v1 і все інше."
 
-#: includes/class-articles.php:154
+#: includes/class-articles.php:169
 msgid "Compares with known holes"
 msgstr "Звіряє з відомими дірами"
 
-#: includes/class-articles.php:154
+#: includes/class-articles.php:169
 msgid "Lists of vulnerable plugins are public. The bot only has to find the same name."
 msgstr "Списки вразливих плагінів відкриті. Боту лишається знайти ту саму назву."
 
-#: includes/class-articles.php:155
+#: includes/class-articles.php:170
 msgid "Attacks on target"
 msgstr "Б'є точно"
 
-#: includes/class-articles.php:155
+#: includes/class-articles.php:170
 msgid "Instead of hundreds of blind requests, one that fits."
 msgstr "Замість сотень запитів навмання – один потрібний."
 
-#: includes/class-articles.php:157
+#: includes/class-articles.php:172
 msgid "Requests to /wp-json/ from addresses that opened no other page."
 msgstr "Запити до /wp-json/ з адрес, які не відкрили жодної іншої сторінки."
 
-#: includes/class-articles.php:158
+#: includes/class-articles.php:173
 msgid "This setting hides the list from visitors who are not logged in. The API itself keeps working."
 msgstr "Це налаштування ховає перелік від відвідувачів без входу. Сам API й далі працює."
 
-#: includes/class-articles.php:159
+#: includes/class-articles.php:174
 msgid "Plugin names are also visible in the links of the page source. Updates protect better than hiding."
 msgstr "Назви плагінів видно і в посиланнях у коді сторінки. Оновлення захищають краще, ніж маскування."
 
-#: includes/class-articles.php:163
+#: includes/class-articles.php:178
 msgid "Reading the site through the API"
 msgstr "Читання сайту через API"
 
-#: includes/class-articles.php:164
+#: includes/class-articles.php:179
 msgid "The REST API gives posts, pages and files to anyone, page by page, in a form that is easy for a program to read."
 msgstr "REST API віддає записи, сторінки та файли будь-кому, сторінка за сторінкою, у зручному для програми вигляді."
 
-#: includes/class-articles.php:166
+#: includes/class-articles.php:181
 msgid "Copies everything"
 msgstr "Копіює все"
 
-#: includes/class-articles.php:166
+#: includes/class-articles.php:181
 msgid "/wp-json/wp/v2/posts gives the full texts, 100 at a time. A copy of the blog takes a minute."
 msgstr "/wp-json/wp/v2/posts віддає повні тексти по 100 штук. Копія блогу готова за хвилину."
 
-#: includes/class-articles.php:167
+#: includes/class-articles.php:182
 msgid "Finds files without links"
 msgstr "Знаходить файли без посилань"
 
-#: includes/class-articles.php:167
+#: includes/class-articles.php:182
 msgid "/wp-json/wp/v2/media lists all uploads: price lists, drafts and documents that no page links to."
 msgstr "/wp-json/wp/v2/media перелічує всі завантаження: прайси, чернетки та документи, на які немає посилань."
 
-#: includes/class-articles.php:168
+#: includes/class-articles.php:183
 msgid "Waits for a bug"
 msgstr "Чекає на помилку"
 
-#: includes/class-articles.php:168
+#: includes/class-articles.php:183
 msgid "In 2017 a bug in the posts route let anyone rewrite posts in WordPress 4.7.0 and 4.7.1. More than a million pages were defaced."
 msgstr "У 2017 році помилка в маршруті записів давала будь-кому переписати записи у WordPress 4.7.0 і 4.7.1. Зіпсували понад мільйон сторінок."
 
-#: includes/class-articles.php:170
+#: includes/class-articles.php:185
 msgid "Many requests to /wp-json/wp/v2/ with page=1, page=2, page=3 in the server log."
 msgstr "Багато запитів до /wp-json/wp/v2/ з page=1, page=2, page=3 у лозі сервера."
 
-#: includes/class-articles.php:171
+#: includes/class-articles.php:186
 msgid "This setting: a visitor without a login gets a refusal instead of the data."
 msgstr "Це налаштування: відвідувач без входу отримує відмову замість даних."
 
-#: includes/class-articles.php:172
+#: includes/class-articles.php:187
 msgid "In the first mode the routes of plugins stay open, with their own holes. Published pages can still be copied from the site itself."
 msgstr "У першому режимі маршрути плагінів лишаються відкритими разом з їхніми дірами. Опубліковані сторінки можна скопіювати й із самого сайту."
 
-#: includes/class-articles.php:176
+#: includes/class-articles.php:191
 msgid "Reading .env and .git"
 msgstr "Читання .env та .git"
 
-#: includes/class-articles.php:177
+#: includes/class-articles.php:192
 msgid "Files whose names start with a dot are not visible in most programs, so people forget them on the server. Bots remember."
 msgstr "Файли, назва яких починається з крапки, більшість програм не показує, і їх забувають на сервері. Боти про них пам'ятають."
 
-#: includes/class-articles.php:179
+#: includes/class-articles.php:194
 msgid "Checks two addresses"
 msgstr "Перевіряє дві адреси"
 
-#: includes/class-articles.php:179
+#: includes/class-articles.php:194
 msgid "/.env and /.git/config. This takes a second per site."
 msgstr "/.env та /.git/config. На сайт іде секунда."
 
-#: includes/class-articles.php:180
+#: includes/class-articles.php:195
 msgid "Downloads the code"
 msgstr "Завантажує код"
 
-#: includes/class-articles.php:180
+#: includes/class-articles.php:195
 msgid "From an open .git folder the whole project is put together again, with all old versions."
 msgstr "З відкритої теки .git збирають увесь проєкт заново, з усіма старими версіями."
 
-#: includes/class-articles.php:181
+#: includes/class-articles.php:196
 msgid "Finds the keys"
 msgstr "Знаходить ключі"
 
-#: includes/class-articles.php:181
+#: includes/class-articles.php:196
 msgid "Database passwords, keys of payment systems and mail services, sometimes deleted from the code long ago but still in its history."
 msgstr "Паролі бази, ключі платіжних систем і поштових сервісів. Іноді їх давно прибрали з коду, але в історії вони лишилися."
 
-#: includes/class-articles.php:183
+#: includes/class-articles.php:198
 msgid "Requests to /.env and /.git/config in the server log. They come to every site."
 msgstr "Запити до /.env та /.git/config у лозі сервера. Вони приходять на будь-який сайт."
 
-#: includes/class-articles.php:184
+#: includes/class-articles.php:199
 msgid "This setting: the server answers 404 for every name that starts with a dot."
 msgstr "Це налаштування: сервер відповідає 404 на будь-яку назву, що починається з крапки."
 
-#: includes/class-articles.php:185
+#: includes/class-articles.php:200
 msgid "If the files were open before, count the keys in them as stolen and change them."
 msgstr "Якщо файли вже були відкриті, вважайте ключі з них украденими та змініть їх."
 
-#: includes/class-articles.php:189
+#: includes/class-articles.php:204
 msgid "Downloading a forgotten backup"
 msgstr "Завантаження забутої копії"
 
-#: includes/class-articles.php:190
+#: includes/class-articles.php:205
 msgid "A backup holds everything: the code, the database, the orders and the password hashes. No break-in is needed, only the right address."
 msgstr "У резервній копії є все: код, база, замовлення та хеші паролів. Зламувати нічого не треба, досить вгадати адресу."
 
-#: includes/class-articles.php:192
+#: includes/class-articles.php:207
 msgid "Guesses the name"
 msgstr "Вгадує назву"
 
-#: includes/class-articles.php:192
+#: includes/class-articles.php:207
 msgid "backup.zip, site.sql, your-domain.zip, wp-config.php.bak: the list is a few hundred names long."
 msgstr "backup.zip, site.sql, ваш-домен.zip, wp-config.php.bak: у списку кілька сотень назв."
 
-#: includes/class-articles.php:193
+#: includes/class-articles.php:208
 msgid "Downloads the file"
 msgstr "Завантажує файл"
 
-#: includes/class-articles.php:193
+#: includes/class-articles.php:208
 msgid "The server gives it like any picture."
 msgstr "Сервер віддає його, як звичайну картинку."
 
-#: includes/class-articles.php:194
+#: includes/class-articles.php:209
 msgid "Works at home"
 msgstr "Працює в себе"
 
-#: includes/class-articles.php:194
+#: includes/class-articles.php:209
 msgid "The database password is in wp-config.php, and the hashes can be guessed on its own computer: no limit of login attempts applies there."
 msgstr "Пароль бази лежить у wp-config.php, а хеші можна підбирати на своєму комп'ютері: обмеження спроб входу там не діє."
 
-#: includes/class-articles.php:196
+#: includes/class-articles.php:211
 msgid "Requests to .zip and .sql files that you never had. The list in this setting shows the ones you do have."
 msgstr "Запити до файлів .zip і .sql, яких у вас не було. Ті, що є, показує список у цьому налаштуванні."
 
-#: includes/class-articles.php:197
+#: includes/class-articles.php:212
 msgid "This setting closes such files from the browser. Better still, move them out of the site folder."
 msgstr "Це налаштування закриває такі файли від браузера. Ще краще прибрати їх із теки сайту."
 
-#: includes/class-articles.php:198
+#: includes/class-articles.php:213
 msgid "Archives in the uploads folder stay open, because people download files from there."
 msgstr "Архіви в теці завантажень лишаються відкритими: звідти люди завантажують файли."
 
-#: includes/class-articles.php:202
+#: includes/class-articles.php:217
 msgid "A way in through an old copy"
 msgstr "Вхід через стару копію"
 
-#: includes/class-articles.php:203
+#: includes/class-articles.php:218
 msgid "The main site is updated, but an old copy in /old/ is not. It lies on the same hosting, next to the main one."
 msgstr "Основний сайт оновлюють, а стару копію в /old/ – ні. Вона лежить на тому самому хостингу, поруч з основним."
 
-#: includes/class-articles.php:205
+#: includes/class-articles.php:220
 msgid "Finds the copy"
 msgstr "Знаходить копію"
 
-#: includes/class-articles.php:205
+#: includes/class-articles.php:220
 msgid "/old/, /dev/, /test/, /backup/, /new/: a few usual names."
 msgstr "/old/, /dev/, /test/, /backup/, /new/: кілька звичних назв."
 
-#: includes/class-articles.php:206
+#: includes/class-articles.php:221
 msgid "Uses an old hole"
 msgstr "Використовує стару діру"
 
-#: includes/class-articles.php:206
+#: includes/class-articles.php:221
 msgid "Plugins there have not been updated for years, so a known hole is easy to find."
 msgstr "Плагіни там не оновлювали роками, тому відому діру знайти легко."
 
-#: includes/class-articles.php:207
+#: includes/class-articles.php:222
 msgid "Moves to the main site"
 msgstr "Переходить на основний сайт"
 
-#: includes/class-articles.php:207
+#: includes/class-articles.php:222
 msgid "Both sites usually belong to the same hosting user, so code from one can change the files of the other."
 msgstr "Зазвичай обидва сайти належать одному користувачеві хостингу, і код одного може змінювати файли іншого."
 
-#: includes/class-articles.php:209
+#: includes/class-articles.php:224
 msgid "The main site is cleaned after a break-in, and the malware is back in a day or two."
 msgstr "Основний сайт почистили після зламу, а за день-два шкідливий код повернувся."
 
-#: includes/class-articles.php:210
+#: includes/class-articles.php:225
 msgid "This setting finds the copies and closes the ones you tick. Then delete the folders you do not need."
 msgstr "Це налаштування знаходить копії та закриває ті, які ви позначите. Потім видаліть непотрібні теки."
 
-#: includes/class-articles.php:211
+#: includes/class-articles.php:226
 msgid "Copies on a subdomain or in a neighbouring folder of the hosting: the plugin does not see them. Look through the hosting yourself."
 msgstr "Від копій на піддомені або в сусідній теці хостингу: плагін їх не бачить. Перегляньте хостинг самі."
 
-#: includes/class-articles.php:215
+#: includes/class-articles.php:230
 msgid "Clues from logs"
 msgstr "Підказки з логів"
 
-#: includes/class-articles.php:216
+#: includes/class-articles.php:231
 msgid "A log tells about the errors of the site in detail. For the owner it is a tool, for a stranger it is a map of the server."
 msgstr "Лог докладно розповідає про помилки сайту. Для власника це інструмент, для чужого – мапа сервера."
 
-#: includes/class-articles.php:218
+#: includes/class-articles.php:233
 msgid "Opens the log"
 msgstr "Відкриває лог"
 
-#: includes/class-articles.php:218
+#: includes/class-articles.php:233
 msgid "/wp-content/debug.log and /error_log have the same address on every site."
 msgstr "/wp-content/debug.log та /error_log на всіх сайтах лежать за однією адресою."
 
-#: includes/class-articles.php:219
+#: includes/class-articles.php:234
 msgid "Reads the details"
 msgstr "Читає подробиці"
 
-#: includes/class-articles.php:219
+#: includes/class-articles.php:234
 msgid "Full paths, the name of the hosting user, plugins with errors, sometimes e-mail addresses and keys."
 msgstr "Повні шляхи, ім'я користувача хостингу, плагіни з помилками, іноді адреси e-mail і ключі."
 
-#: includes/class-articles.php:220
+#: includes/class-articles.php:235
 msgid "Picks a tool"
 msgstr "Підбирає інструмент"
 
-#: includes/class-articles.php:220
+#: includes/class-articles.php:235
 msgid "phpinfo.php shows the PHP version and all modules, so the right hole does not have to be guessed."
 msgstr "phpinfo.php показує версію PHP та всі модулі, і потрібну діру не доводиться вгадувати."
 
-#: includes/class-articles.php:222
+#: includes/class-articles.php:237
 msgid "A debug.log of many megabytes in wp-content that nobody has looked into."
 msgstr "Файл debug.log на багато мегабайтів у wp-content, у який ніхто не заглядав."
 
-#: includes/class-articles.php:223
+#: includes/class-articles.php:238
 msgid "This setting: logs and test pages do not open in the browser, but logging goes on."
 msgstr "Це налаштування: логи та тестові сторінки не відкриваються у браузері, але запис у лог триває."
 
-#: includes/class-articles.php:224
+#: includes/class-articles.php:239
 msgid "Errors printed right on the page. On a live site WP_DEBUG_DISPLAY has to be off."
 msgstr "Від помилок, які виводяться просто на сторінку. На робочому сайті WP_DEBUG_DISPLAY має бути вимкнений."
 
-#: includes/class-articles.php:228
+#: includes/class-articles.php:243
 msgid "Walking through open folders"
 msgstr "Прогулянка відкритими теками"
 
-#: includes/class-articles.php:229
+#: includes/class-articles.php:244
 msgid "If a folder has no index file, the server may show a list of everything in it, like a file manager open to everyone."
 msgstr "Якщо в теці немає індексного файлу, сервер може показати список усього, що в ній лежить. Як файловий менеджер, відкритий для всіх."
 
-#: includes/class-articles.php:231
+#: includes/class-articles.php:246
 msgid "Opens a folder"
 msgstr "Відкриває теку"
 
-#: includes/class-articles.php:231
+#: includes/class-articles.php:246
 msgid "/wp-content/uploads/2026/12/ instead of a picture address."
 msgstr "/wp-content/uploads/2026/12/ замість адреси картинки."
 
-#: includes/class-articles.php:232
+#: includes/class-articles.php:247
 msgid "Looks through the list"
 msgstr "Переглядає список"
 
-#: includes/class-articles.php:232
+#: includes/class-articles.php:247
 msgid "Names, dates and sizes: contracts, invoices, scans, exports of orders."
 msgstr "Назви, дати й розміри: договори, рахунки, скани, вивантаження замовлень."
 
-#: includes/class-articles.php:233
+#: includes/class-articles.php:248
 msgid "Downloads everything"
 msgstr "Завантажує все"
 
-#: includes/class-articles.php:233
+#: includes/class-articles.php:248
 msgid "Search engines go through such lists too, and the files end up in search results."
 msgstr "Такими списками ходять і пошуковики, і файли потрапляють у результати пошуку."
 
-#: includes/class-articles.php:235
+#: includes/class-articles.php:250
 msgid "Open the uploads folder of the site in a private window: you should not see a list with the words \"Index of\"."
 msgstr "Відкрийте теку завантажень сайту у приватному вікні: списку зі словами «Index of» бути не має."
 
-#: includes/class-articles.php:236
+#: includes/class-articles.php:251
 msgid "This setting: instead of the list the server answers 403."
 msgstr "Це налаштування: замість списку сервер відповідає 403."
 
-#: includes/class-articles.php:237
+#: includes/class-articles.php:252
 msgid "A file whose exact address is known still opens. Private documents do not belong in uploads."
 msgstr "Файл, точна адреса якого відома, все одно відкриється. Закритим документам не місце в завантаженнях."
 
-#: includes/class-articles.php:241
+#: includes/class-articles.php:256
 msgid "Developer files as a checklist"
 msgstr "Файли розробника як шпаргалка"
 
-#: includes/class-articles.php:242
+#: includes/class-articles.php:257
 msgid "composer.lock and package-lock.json list every library of the site with its exact version. The site does not need them in the browser."
 msgstr "composer.lock і package-lock.json перелічують усі бібліотеки сайту з точними версіями. Для роботи сайту у браузері вони не потрібні."
 
-#: includes/class-articles.php:244
+#: includes/class-articles.php:259
 msgid "Reads the versions"
 msgstr "Читає версії"
 
-#: includes/class-articles.php:244
+#: includes/class-articles.php:259
 msgid "One file instead of guessing."
 msgstr "Один файл замість здогадок."
 
-#: includes/class-articles.php:245
+#: includes/class-articles.php:260
 msgid "Looks for a match"
 msgstr "Шукає збіг"
 
-#: includes/class-articles.php:245
+#: includes/class-articles.php:260
 msgid "The list goes through a public database of vulnerabilities, automatically."
 msgstr "Список автоматично проганяють через відкриту базу вразливостей."
 
-#: includes/class-articles.php:246
+#: includes/class-articles.php:261
 msgid "Learns about the server"
 msgstr "Дізнається про сервер"
 
-#: includes/class-articles.php:246
+#: includes/class-articles.php:261
 msgid "Dockerfile, docker-compose.yml and deploy.php describe how the site is put together and where it is deployed from."
 msgstr "Dockerfile, docker-compose.yml та deploy.php описують, як зібрано сайт і звідки його викладають."
 
-#: includes/class-articles.php:248
+#: includes/class-articles.php:263
 msgid "/composer.json opens in the browser on your site."
 msgstr "/composer.json відкривається у браузері на вашому сайті."
 
-#: includes/class-articles.php:249
+#: includes/class-articles.php:264
 msgid "This setting: the server answers 404 for such files."
 msgstr "Це налаштування: на такі файли сервер відповідає 404."
 
-#: includes/class-articles.php:250
+#: includes/class-articles.php:265
 msgid "The old libraries themselves: they still have to be updated."
 msgstr "Від самих старих бібліотек: оновлювати їх усе одно треба."
 
-#: includes/class-articles.php:254
+#: includes/class-articles.php:269
 msgid "Errors that give away paths"
 msgstr "Помилки, що видають шляхи"
 
-#: includes/class-articles.php:255
+#: includes/class-articles.php:270
 msgid "Some WordPress files are only parts of others. Opened on their own, they fail and may print an error with the full server path."
 msgstr "Деякі файли WordPress – лише частини інших. Якщо відкрити їх окремо, вони падають і можуть показати помилку з повним шляхом на сервері."
 
-#: includes/class-articles.php:257
+#: includes/class-articles.php:272
 msgid "Opens an inner file"
 msgstr "Відкриває внутрішній файл"
 
-#: includes/class-articles.php:257
+#: includes/class-articles.php:272
 msgid "For example, one of the files of wp-includes."
 msgstr "Наприклад, один із файлів wp-includes."
 
-#: includes/class-articles.php:258
+#: includes/class-articles.php:273
 msgid "Reads the error"
 msgstr "Читає помилку"
 
-#: includes/class-articles.php:258
+#: includes/class-articles.php:273
 msgid "/home/anna/public_html/… holds the path and the name of the hosting user."
 msgstr "/home/anna/public_html/… – тут і шлях, і ім'я користувача хостингу."
 
-#: includes/class-articles.php:259
+#: includes/class-articles.php:274
 msgid "Uses it further"
 msgstr "Використовує далі"
 
-#: includes/class-articles.php:259
+#: includes/class-articles.php:274
 msgid "The name is tried for FTP and the hosting panel, and the path is needed for other attacks."
 msgstr "Ім'я пробують для FTP і панелі хостингу, а шлях потрібен для інших атак."
 
-#: includes/class-articles.php:261
+#: includes/class-articles.php:276
 msgid "Lines with \"Fatal error\" in the log that name files from wp-includes."
 msgstr "Рядки «Fatal error» у лозі з файлами з wp-includes."
 
-#: includes/class-articles.php:262
+#: includes/class-articles.php:277
 msgid "This setting: inner files answer 404, and WordPress keeps using them from inside."
 msgstr "Це налаштування: внутрішні файли відповідають 404, а сам WordPress користується ними, як раніше."
 
-#: includes/class-articles.php:263
+#: includes/class-articles.php:278
 msgid "Errors of plugins and themes. They are hidden by display_errors = off in the PHP settings."
 msgstr "Від помилок плагінів і тем. Їх ховає display_errors = off у налаштуваннях PHP."
 
-#: includes/class-articles.php:267
+#: includes/class-articles.php:282
 msgid "Malicious code through the admin area"
 msgstr "Шкідливий код через адмінку"
 
-#: includes/class-articles.php:268
+#: includes/class-articles.php:283
 msgid "WordPress has an editor for plugin and theme code. With a stolen admin password it is the shortest way to run any code on the server."
 msgstr "У WordPress є редактор коду плагінів і тем. З украденим паролем адміністратора це найкоротший шлях виконати на сервері будь-який код."
 
-#: includes/class-articles.php:270
+#: includes/class-articles.php:285
 msgid "Gets into the admin area"
 msgstr "Потрапляє в адмінку"
 
-#: includes/class-articles.php:270
+#: includes/class-articles.php:285
 msgid "With a guessed password or a stolen login cookie."
 msgstr "З підібраним паролем або вкраденою cookie входу."
 
-#: includes/class-articles.php:271
+#: includes/class-articles.php:286
 msgid "Opens the editor"
 msgstr "Відкриває редактор"
 
-#: includes/class-articles.php:271
+#: includes/class-articles.php:286
 msgid "Appearance → Theme File Editor, then functions.php."
 msgstr "«Вигляд → Редактор файлів теми», потім functions.php."
 
-#: includes/class-articles.php:272
+#: includes/class-articles.php:287
 msgid "Adds a few lines"
 msgstr "Дописує кілька рядків"
 
-#: includes/class-articles.php:272
+#: includes/class-articles.php:287
 msgid "The site looks the same, but the code now sends visitors to other sites or waits for commands."
 msgstr "Сайт має той самий вигляд, але код уже перенаправляє відвідувачів або чекає на команди."
 
-#: includes/class-articles.php:274
+#: includes/class-articles.php:289
 msgid "Changes in functions.php that nobody made."
 msgstr "Зміни у functions.php, яких ніхто не робив."
 
-#: includes/class-articles.php:275
+#: includes/class-articles.php:290
 msgid "This setting removes both editors. The code is then changed only over SFTP, SSH or Git."
 msgstr "Це налаштування прибирає обидва редактори. Код тоді змінюють лише через SFTP, SSH або Git."
 
-#: includes/class-articles.php:276
+#: includes/class-articles.php:291
 msgid "An administrator can still install a plugin from a zip file. So the account itself has to be guarded: two-factor login and an alert about new administrators."
 msgstr "Адміністратор і далі може встановити плагін із zip-файлу. Тому берегти треба сам обліковий запис: двофакторний вхід і лист про нових адміністраторів."
 
-#: includes/class-articles.php:280
+#: includes/class-articles.php:295
 msgid "A program instead of a picture"
 msgstr "Програма замість картинки"
 
-#: includes/class-articles.php:281
+#: includes/class-articles.php:296
 msgid "Many plugins let visitors upload files. If a plugin checks them badly, a PHP file gets in with the pictures, and the server runs it."
 msgstr "Багато плагінів приймає файли від відвідувачів. Якщо плагін перевіряє їх погано, разом із картинками проходить файл PHP, і сервер його виконує."
 
-#: includes/class-articles.php:283
+#: includes/class-articles.php:298
 msgid "Finds a form"
 msgstr "Знаходить форму"
 
-#: includes/class-articles.php:283
+#: includes/class-articles.php:298
 msgid "An avatar, a CV, a photo for a review: any upload field."
 msgstr "Аватар, резюме, фото до відгуку: будь-яке поле завантаження."
 
-#: includes/class-articles.php:284
+#: includes/class-articles.php:299
 msgid "Uploads shell.php"
 msgstr "Завантажує shell.php"
 
-#: includes/class-articles.php:284
+#: includes/class-articles.php:299
 msgid "Or shell.php.jpg, so that it looks like a picture."
 msgstr "Або shell.php.jpg, щоб було схоже на картинку."
 
-#: includes/class-articles.php:285
+#: includes/class-articles.php:300
 msgid "Opens it in the browser"
 msgstr "Відкриває його у браузері"
 
-#: includes/class-articles.php:285
+#: includes/class-articles.php:300
 msgid "The code runs with the rights of the site: it reads wp-config.php, changes files and adds administrators."
 msgstr "Код працює з правами сайту: читає wp-config.php, змінює файли, додає адміністраторів."
 
-#: includes/class-articles.php:287
+#: includes/class-articles.php:302
 msgid "Files with the .php extension in wp-content/uploads. There should be none, except empty index.php files."
 msgstr "Файли .php у wp-content/uploads. Їх там бути не має, крім порожніх index.php."
 
-#: includes/class-articles.php:288
+#: includes/class-articles.php:303
 msgid "This setting: the file may get in, but the server will not run it."
 msgstr "Це налаштування: файл може потрапити на сервер, але сервер його не виконає."
 
-#: includes/class-articles.php:289
+#: includes/class-articles.php:304
 msgid "A hole that lets write into the plugins folder: code has to run there. Updates close such holes."
 msgstr "Від діри, через яку пишуть у теку плагінів: там код має виконуватися. Такі діри закривають оновлення."
 
-#: includes/class-articles.php:293
+#: includes/class-articles.php:308
 msgid "Attack on a plugin that is off"
 msgstr "Атака на вимкнений плагін"
 
-#: includes/class-articles.php:294
+#: includes/class-articles.php:309
 msgid "An inactive plugin does nothing in WordPress, but its files stay on the server and open by their address."
 msgstr "Вимкнений плагін нічого не робить у WordPress, але його файли лишаються на сервері та відкриваються за прямою адресою."
 
-#: includes/class-articles.php:296
+#: includes/class-articles.php:311
 msgid "Checks for the file"
 msgstr "Перевіряє, чи є файл"
 
-#: includes/class-articles.php:296
+#: includes/class-articles.php:311
 msgid "A bot does not ask whether the plugin is on. It opens the file with the known hole."
 msgstr "Бот не питає, чи ввімкнений плагін. Він відкриває файл із відомою дірою."
 
-#: includes/class-articles.php:297
+#: includes/class-articles.php:312
 msgid "Runs it"
 msgstr "Запускає його"
 
-#: includes/class-articles.php:297
+#: includes/class-articles.php:312
 msgid "If the file can work without WordPress, the hole works too."
 msgstr "Якщо файл уміє працювати без WordPress, діра теж працює."
 
-#: includes/class-articles.php:298
+#: includes/class-articles.php:313
 msgid "Uploads its own code"
 msgstr "Завантажує свій код"
 
-#: includes/class-articles.php:298
+#: includes/class-articles.php:313
 msgid "This is what happened in 2020 with a file manager plugin that had about 700,000 installations."
 msgstr "Так було у 2020 році з плагіном – файловим менеджером, який мав близько 700 000 встановлень."
 
-#: includes/class-articles.php:300
+#: includes/class-articles.php:315
 msgid "A long list of inactive plugins \"for later\", with updates waiting."
 msgstr "Довгий список вимкнених плагінів «на потім», які давно чекають на оновлення."
 
-#: includes/class-articles.php:301
+#: includes/class-articles.php:316
 msgid "This setting closes the PHP files of inactive plugins. Deleting a plugin you do not need is better still."
 msgstr "Це налаштування закриває файли PHP вимкнених плагінів. Видалити непотрібний плагін ще краще."
 
-#: includes/class-articles.php:302
+#: includes/class-articles.php:317
 msgid "Holes in active plugins: those have to be updated."
 msgstr "Від дір в активних плагінах: їх треба оновлювати."
 
-#: includes/class-articles.php:306
+#: includes/class-articles.php:321
 msgid "Changed WordPress files"
 msgstr "Підмінені файли WordPress"
 
-#: includes/class-articles.php:307
+#: includes/class-articles.php:322
 msgid "Malware likes to hide inside files that already exist. Among thousands of WordPress files one extra line is not visible."
 msgstr "Шкідливий код любить ховатися у файлах, які вже є. Серед тисяч файлів WordPress зайвий рядок не видно."
 
-#: includes/class-articles.php:309
+#: includes/class-articles.php:324
 msgid "Adds a line"
 msgstr "Дописує рядок"
 
-#: includes/class-articles.php:309
+#: includes/class-articles.php:324
 msgid "At the top of a core file or a popular plugin."
 msgstr "На початок файлу ядра або популярного плагіна."
 
-#: includes/class-articles.php:310
+#: includes/class-articles.php:325
 msgid "Puts its own file nearby"
 msgstr "Кладе поруч свій файл"
 
-#: includes/class-articles.php:310
+#: includes/class-articles.php:325
 msgid "wp-admin/includes/class-wp-cache.php sounds real, but WordPress has no such file."
 msgstr "wp-admin/includes/class-wp-cache.php звучить правдоподібно, але у WordPress такого файлу немає."
 
-#: includes/class-articles.php:311
+#: includes/class-articles.php:326
 msgid "Restores itself"
 msgstr "Відновлює себе"
 
-#: includes/class-articles.php:311
+#: includes/class-articles.php:326
 msgid "You delete one file, and another brings it back."
 msgstr "Ви видаляєте один файл, а інший повертає його."
 
-#: includes/class-articles.php:313
+#: includes/class-articles.php:328
 msgid "Visitors from search are sent to another site while everything looks normal to you."
 msgstr "Відвідувачів із пошуку переводить на чужий сайт, а у вас усе має нормальний вигляд."
 
-#: includes/class-articles.php:314
+#: includes/class-articles.php:329
 msgid "This setting compares every file with the original on WordPress.org and tells which one differs. It also finds updates that stopped halfway."
 msgstr "Це налаштування порівнює кожен файл з оригіналом на WordPress.org і каже, який відрізняється. Воно знаходить і оновлення, що перервалися на середині."
 
-#: includes/class-articles.php:315
+#: includes/class-articles.php:330
 msgid "Paid plugins, your own theme and the database: there is no public original to compare them with."
 msgstr "Від змін у платних плагінах, вашій темі та базі: порівняти їх немає з чим, відкритого оригіналу немає."
 
-#: includes/class-articles.php:319
+#: includes/class-articles.php:334
 msgid "Malware in must-use plugins"
 msgstr "Шкідливий код в обов'язкових плагінах"
 
-#: includes/class-articles.php:320
+#: includes/class-articles.php:335
 msgid "Files in wp-content/mu-plugins run on every page, cannot be turned off and are not in the usual plugin list. A good place to hide."
 msgstr "Файли у wp-content/mu-plugins виконуються на кожній сторінці, не вимикаються й не видні у звичайному списку плагінів. Зручне місце, щоб сховатися."
 
-#: includes/class-articles.php:322
+#: includes/class-articles.php:337
 msgid "Puts one file"
 msgstr "Кладе один файл"
 
-#: includes/class-articles.php:322
+#: includes/class-articles.php:337
 msgid "The name is made to look dull: index.php, health-check.php, cache.php."
 msgstr "Назву обирають нудну: index.php, health-check.php, cache.php."
 
-#: includes/class-articles.php:323
+#: includes/class-articles.php:338
 msgid "Starts with every page"
 msgstr "Запускається з кожною сторінкою"
 
-#: includes/class-articles.php:323
+#: includes/class-articles.php:338
 msgid "No activation is needed: WordPress loads the folder by itself."
 msgstr "Вмикати нічого не треба: WordPress сам завантажує цю теку."
 
-#: includes/class-articles.php:324
+#: includes/class-articles.php:339
 msgid "Outlives the cleaning"
 msgstr "Переживає чищення"
 
-#: includes/class-articles.php:324
+#: includes/class-articles.php:339
 msgid "The owner reinstalls all plugins, but this folder is not in the list."
 msgstr "Власник перевстановлює всі плагіни, а цієї теки у списку немає."
 
-#: includes/class-articles.php:326
+#: includes/class-articles.php:341
 msgid "Files in mu-plugins that neither you nor your host put there."
 msgstr "Файли в mu-plugins, яких не клали ні ви, ні хостинг."
 
-#: includes/class-articles.php:327
+#: includes/class-articles.php:342
 msgid "This setting remembers the files and writes to you about every new or changed one, also about wp-config.php, index.php and .user.ini."
 msgstr "Це налаштування запам'ятовує файли й пише вам про кожен новий або змінений, зокрема про wp-config.php, index.php і .user.ini."
 
-#: includes/class-articles.php:328
+#: includes/class-articles.php:343
 msgid "It deletes nothing. What was there before the setting was turned on counts as known, so look through the folder once yourself."
 msgstr "Нічого не видаляє. Те, що лежало до ввімкнення, вважається знайомим, тому один раз перегляньте теку самі."
 
-#: includes/class-articles.php:332
+#: includes/class-articles.php:347
 msgid "Holes in abandoned plugins"
 msgstr "Діри в покинутих плагінах"
 
-#: includes/class-articles.php:333
+#: includes/class-articles.php:348
 msgid "Holes are found in plugins every day. In a living plugin they are closed by an update, in an abandoned one they stay forever."
 msgstr "Діри в плагінах знаходять щодня. У живому плагіні їх закриває оновлення, у покинутому вони лишаються назавжди."
 
-#: includes/class-articles.php:335
+#: includes/class-articles.php:350
 msgid "The author leaves"
 msgstr "Автор іде"
 
-#: includes/class-articles.php:335
+#: includes/class-articles.php:350
 msgid "The plugin works, so nobody notices."
 msgstr "Плагін працює, тому ніхто не помічає."
 
-#: includes/class-articles.php:336
+#: includes/class-articles.php:351
 msgid "A hole becomes public"
 msgstr "Діра стає відомою"
 
-#: includes/class-articles.php:336
+#: includes/class-articles.php:351
 msgid "WordPress.org closes the plugin, but it stays on your site and WordPress does not warn you."
 msgstr "WordPress.org закриває плагін, але у вас він лишається, а WordPress про це не попереджає."
 
-#: includes/class-articles.php:337
+#: includes/class-articles.php:352
 msgid "Bots add it to the list"
 msgstr "Боти додають його до списку"
 
-#: includes/class-articles.php:337
+#: includes/class-articles.php:352
 msgid "They look for the plugin on every site they find, and there will be no update."
 msgstr "Вони шукають плагін на кожному знайденому сайті, а оновлення не буде."
 
-#: includes/class-articles.php:339
+#: includes/class-articles.php:354
 msgid "The plugin page on WordPress.org says \"has not been tested with the latest 3 major releases\" or does not open."
 msgstr "На сторінці плагіна на WordPress.org написано, що його не перевіряли з останніми 3 великими версіями, або сторінка не відкривається."
 
-#: includes/class-articles.php:340
+#: includes/class-articles.php:355
 msgid "A replacement in time: this setting writes to you when a plugin is closed or left behind."
 msgstr "Своєчасна заміна: це налаштування напише, коли плагін закрили або покинули."
 
-#: includes/class-articles.php:341
+#: includes/class-articles.php:356
 msgid "Holes in plugins that are supported: for those, turn on automatic updates."
 msgstr "Від дір у плагінах, які підтримують: для них увімкніть автооновлення."
 
-#: includes/class-articles.php:345
+#: includes/class-articles.php:360
 msgid "Neighbours on the same server"
 msgstr "Сусіди по серверу"
 
-#: includes/class-articles.php:346
+#: includes/class-articles.php:361
 msgid "On shared hosting your site stands next to hundreds of others. With loose permissions a neighbour can read or change your files."
 msgstr "На звичайному хостингу ваш сайт стоїть поруч із сотнями чужих. Якщо права надто вільні, сусід може прочитати або змінити ваші файли."
 
-#: includes/class-articles.php:348
+#: includes/class-articles.php:363
 msgid "Hacks a neighbour"
 msgstr "Зламує сусіда"
 
-#: includes/class-articles.php:348
+#: includes/class-articles.php:363
 msgid "Any weak site on the same server will do."
 msgstr "Підійде будь-який слабкий сайт на тому самому сервері."
 
-#: includes/class-articles.php:349
+#: includes/class-articles.php:364
 msgid "Looks for open files"
 msgstr "Шукає відкриті файли"
 
-#: includes/class-articles.php:349
+#: includes/class-articles.php:364
 msgid "Permissions 777 or 666 mean: anyone on the server may write here."
 msgstr "Права 777 або 666 означають: писати сюди може будь-хто на сервері."
 
-#: includes/class-articles.php:350
+#: includes/class-articles.php:365
 msgid "Reads wp-config.php"
 msgstr "Читає wp-config.php"
 
-#: includes/class-articles.php:350
+#: includes/class-articles.php:365
 msgid "With the database password in hand, the login page of your site is no longer needed."
 msgstr "Коли в руках пароль бази, сторінка входу вашого сайту вже не потрібна."
 
-#: includes/class-articles.php:352
+#: includes/class-articles.php:367
 msgid "Advice like \"set 777 and it will work\" that somebody once followed on this site."
 msgstr "Порада «постав 777, і запрацює», до якої хтось колись дослухався на цьому сайті."
 
-#: includes/class-articles.php:353
+#: includes/class-articles.php:368
 msgid "Usual values: 755 for folders, 644 for files, 600 or 640 for wp-config.php. This setting finds where they differ."
 msgstr "Звичайні значення: 755 для тек, 644 для файлів, 600 або 640 для wp-config.php. Це налаштування знаходить, де вони інші."
 
-#: includes/class-articles.php:354
+#: includes/class-articles.php:369
 msgid "An attack through the site itself: its own code always has the right to write into its folders."
 msgstr "Від атаки через сам сайт: його власний код завжди має право писати у свої теки."
 
-#: includes/class-articles.php:358
+#: includes/class-articles.php:373
 msgid "Choosing sites by version"
 msgstr "Відбір сайтів за версією"
 
-#: includes/class-articles.php:359
+#: includes/class-articles.php:374
 msgid "When a hole is found in WordPress, bots look for sites with that version. The number is written in the code of every page."
 msgstr "Коли у WordPress знаходять діру, боти шукають сайти з цією версією. Номер написано в коді кожної сторінки."
 
-#: includes/class-articles.php:361
+#: includes/class-articles.php:376
 msgid "Collects the numbers"
 msgstr "Збирає номери"
 
-#: includes/class-articles.php:361
+#: includes/class-articles.php:376
 msgid "The generator tag and ?ver= in the links are read in one request."
 msgstr "Тег generator та ?ver= у посиланнях читаються за один запит."
 
-#: includes/class-articles.php:362
+#: includes/class-articles.php:377
 msgid "Keeps a list"
 msgstr "Тримає список"
 
-#: includes/class-articles.php:362
+#: includes/class-articles.php:377
 msgid "Thousands of sites are sorted by version in advance."
 msgstr "Тисячі сайтів заздалегідь розкладено за версіями."
 
-#: includes/class-articles.php:363
+#: includes/class-articles.php:378
 msgid "Attacks on the same day"
 msgstr "Атакує того ж дня"
 
-#: includes/class-articles.php:363
+#: includes/class-articles.php:378
 msgid "As soon as the hole is known, the right part of the list is ready."
 msgstr "Щойно про діру дізналися, потрібна частина списку вже готова."
 
-#: includes/class-articles.php:365
+#: includes/class-articles.php:380
 msgid "Search for the word generator in the source of your home page."
 msgstr "Пошукайте слово generator у вихідному коді головної сторінки."
 
-#: includes/class-articles.php:366
+#: includes/class-articles.php:381
 msgid "Updates stop the attack. This setting only takes your site off the ready list."
 msgstr "Зупиняють атаку оновлення. Це налаштування лише прибирає ваш сайт із готового списку."
 
-#: includes/class-articles.php:367
+#: includes/class-articles.php:382
 msgid "Bots that try the hole on every site without looking at the version. There are many of them."
 msgstr "Від ботів, які пробують діру на всіх сайтах підряд і на версію не дивляться. Таких багато."
 
-#: includes/class-articles.php:371
+#: includes/class-articles.php:386
 msgid "Versions from readme files"
 msgstr "Версії з файлів readme"
 
-#: includes/class-articles.php:372
+#: includes/class-articles.php:387
 msgid "Every plugin carries a readme.txt with its version. The file is open, and its address is always the same."
 msgstr "У кожному плагіні лежить readme.txt з номером версії. Файл відкритий, а адреса завжди однакова."
 
-#: includes/class-articles.php:374
+#: includes/class-articles.php:389
 msgid "Tries the names"
 msgstr "Перебирає назви"
 
-#: includes/class-articles.php:374
+#: includes/class-articles.php:389
 msgid "/wp-content/plugins/name/readme.txt: if it opens, the plugin is there."
 msgstr "/wp-content/plugins/назва/readme.txt: якщо відкрився, плагін установлено."
 
-#: includes/class-articles.php:375
+#: includes/class-articles.php:390
 msgid "Reads the version"
 msgstr "Читає версію"
 
-#: includes/class-articles.php:375
+#: includes/class-articles.php:390
 msgid "The Stable tag line has the exact number."
 msgstr "У рядку Stable tag стоїть точний номер."
 
-#: includes/class-articles.php:376
+#: includes/class-articles.php:391
 msgid "Takes a ready attack"
 msgstr "Бере готову атаку"
 
-#: includes/class-articles.php:376
+#: includes/class-articles.php:391
 msgid "For a version with a known hole there is often a ready script."
 msgstr "Для версії з відомою дірою часто вже є готовий скрипт."
 
-#: includes/class-articles.php:378
+#: includes/class-articles.php:393
 msgid "A series of requests to readme.txt of plugins you do not have."
 msgstr "Серія запитів до readme.txt плагінів, яких у вас немає."
 
-#: includes/class-articles.php:379
+#: includes/class-articles.php:394
 msgid "This setting closes these files. But first of all update the plugins."
 msgstr "Це налаштування закриває ці файли. Але передусім оновлюйте плагіни."
 
-#: includes/class-articles.php:380
+#: includes/class-articles.php:395
 msgid "The version can also be seen in the links to styles and scripts of the plugin."
 msgstr "Версію видно й у посиланнях на стилі та скрипти плагіна."
 
-#: includes/class-articles.php:384
+#: includes/class-articles.php:399
 msgid "Reading traffic on public Wi-Fi"
 msgstr "Читання трафіку в чужому Wi-Fi"
 
-#: includes/class-articles.php:385
+#: includes/class-articles.php:400
 msgid "Over http:// everything goes as plain text. Everyone on the way sees it: the owner of the Wi-Fi, the provider, a neighbour in a café."
 msgstr "Через http:// усе йде відкритим текстом. Його бачать усі дорогою: власник Wi-Fi, провайдер, сусід у кав'ярні."
 
-#: includes/class-articles.php:387
+#: includes/class-articles.php:402
 msgid "Waits in the network"
 msgstr "Чекає в мережі"
 
-#: includes/class-articles.php:387
+#: includes/class-articles.php:402
 msgid "A free access point with the name of the café is enough."
 msgstr "Досить безкоштовної точки доступу з назвою кав'ярні."
 
-#: includes/class-articles.php:388
+#: includes/class-articles.php:403
 msgid "Reads the page"
 msgstr "Читає сторінку"
 
-#: includes/class-articles.php:388
+#: includes/class-articles.php:403
 msgid "A login, a password, an order form with a phone number and an address."
 msgstr "Логін, пароль, форму замовлення з телефоном та адресою."
 
-#: includes/class-articles.php:389
+#: includes/class-articles.php:404
 msgid "Changes the page"
 msgstr "Змінює сторінку"
 
-#: includes/class-articles.php:389
+#: includes/class-articles.php:404
 msgid "An advert or another card number can be put into it on the way."
 msgstr "Дорогою в неї можна вставити рекламу або інший номер картки."
 
-#: includes/class-articles.php:391
+#: includes/class-articles.php:406
 msgid "The browser writes \"Not secure\" next to the address, or the site opens by a link with http://."
 msgstr "Браузер пише «Не захищено» поруч з адресою, або сайт відкривається за посиланням із http://."
 
-#: includes/class-articles.php:392
+#: includes/class-articles.php:407
 msgid "This setting: any http:// link leads to the secure address."
 msgstr "Це налаштування: будь-яке посилання з http:// веде на захищену адресу."
 
-#: includes/class-articles.php:393
+#: includes/class-articles.php:408
 msgid "The very first request still goes over http://, and it can be intercepted. The HSTS setting removes that step for returning visitors."
 msgstr "Найперший запит усе ще йде через http://, і його можна перехопити. Для тих, хто вже був на сайті, цей крок прибирає налаштування HSTS."
 
-#: includes/class-articles.php:397
+#: includes/class-articles.php:412
 msgid "Taking HTTPS away"
 msgstr "Підміна HTTPS на HTTP"
 
-#: includes/class-articles.php:398
+#: includes/class-articles.php:413
 msgid "A visitor types the address without https://. The first request goes in plain text, and somebody in the network can answer instead of your site."
 msgstr "Відвідувач набирає адресу без https://. Перший запит іде відкритим текстом, і замість вашого сайту може відповісти хтось у мережі."
 
-#: includes/class-articles.php:400
+#: includes/class-articles.php:415
 msgid "Catches the first request"
 msgstr "Ловить перший запит"
 
-#: includes/class-articles.php:400
+#: includes/class-articles.php:415
 msgid "Before the redirect to https:// has worked."
 msgstr "Раніше, ніж спрацює перенаправлення на https://."
 
-#: includes/class-articles.php:401
+#: includes/class-articles.php:416
 msgid "Shows a copy"
 msgstr "Показує копію"
 
-#: includes/class-articles.php:401
+#: includes/class-articles.php:416
 msgid "The same pages, only over http://. The lock next to the address is missing, but few people notice."
 msgstr "Ті самі сторінки, лише через http://. Замка поруч з адресою немає, але помічають це небагато людей."
 
-#: includes/class-articles.php:402
+#: includes/class-articles.php:417
 msgid "Collects what is typed"
 msgstr "Збирає введене"
 
-#: includes/class-articles.php:402
+#: includes/class-articles.php:417
 msgid "Passwords and card numbers pass through the wrong hands."
 msgstr "Паролі та номери карток проходять через чужі руки."
 
-#: includes/class-articles.php:404
+#: includes/class-articles.php:419
 msgid "The site opens without the lock in one network and with it in another."
 msgstr "В одній мережі сайт відкривається без замка, в іншій – із замком."
 
-#: includes/class-articles.php:405
+#: includes/class-articles.php:420
 msgid "This setting: the browser remembers for a year that your site opens only over HTTPS, and sends no plain request at all."
 msgstr "Це налаштування: браузер цілий рік пам'ятає, що ваш сайт відкривається лише через HTTPS, і взагалі не надсилає відкритого запиту."
 
-#: includes/class-articles.php:406
+#: includes/class-articles.php:421
 msgid "The very first visit from a new browser: it does not know the rule yet."
 msgstr "Від найпершого візиту з нового браузера: він ще не знає цього правила."
 
-#: includes/class-articles.php:410
+#: includes/class-articles.php:425
 msgid "Your page inside another site"
 msgstr "Ваша сторінка всередині чужого сайту"
 
-#: includes/class-articles.php:411
+#: includes/class-articles.php:426
 msgid "A browser can show one site inside another. A stranger puts your page under a transparent layer and collects the clicks."
 msgstr "Браузер уміє показувати один сайт усередині іншого. Чужа людина кладе вашу сторінку під прозорий шар і збирає кліки."
 
-#: includes/class-articles.php:413
+#: includes/class-articles.php:428
 msgid "Makes a bait"
 msgstr "Робить приманку"
 
-#: includes/class-articles.php:413
+#: includes/class-articles.php:428
 msgid "A page with a prize and a big button."
 msgstr "Сторінку з призом і великою кнопкою."
 
-#: includes/class-articles.php:414
+#: includes/class-articles.php:429
 msgid "Puts your site on top, invisible"
 msgstr "Кладе зверху ваш сайт, невидимий"
 
-#: includes/class-articles.php:414
+#: includes/class-articles.php:429
 msgid "The visitor presses the prize button but really clicks in your page, where they are logged in."
 msgstr "Відвідувач натискає кнопку призу, а насправді клікає по вашій сторінці, де він увійшов в обліковий запис."
 
-#: includes/class-articles.php:415
+#: includes/class-articles.php:430
 msgid "Gets the action"
 msgstr "Отримує дію"
 
-#: includes/class-articles.php:415
+#: includes/class-articles.php:430
 msgid "An order, a changed address, a deleted item."
 msgstr "Замовлення, зміну адреси, видалення."
 
-#: includes/class-articles.php:417
+#: includes/class-articles.php:432
 msgid "Free checkers of security headers give your site an F."
 msgstr "Безкоштовні перевірки заголовків безпеки ставлять сайту оцінку F."
 
-#: includes/class-articles.php:418
+#: includes/class-articles.php:433
 msgid "This setting tells the browser not to show your pages in frames on other sites, not to guess file types and to send less data about your visitors."
 msgstr "Це налаштування велить браузеру не показувати ваші сторінки у фреймах на чужих сайтах, не вгадувати типи файлів і передавати менше даних про відвідувачів."
 
-#: includes/class-articles.php:419
+#: includes/class-articles.php:434
 msgid "Malicious code already inside the site. A Content-Security-Policy helps against that, but it has to be made for each site by hand."
 msgstr "Від шкідливого коду, який уже всередині сайту. Від нього допомагає Content-Security-Policy, але її складають вручну для кожного сайту."
 
-#: includes/class-articles.php:423
+#: includes/class-articles.php:438
 msgid "An expired certificate"
 msgstr "Прострочений сертифікат"
 
-#: includes/class-articles.php:424
+#: includes/class-articles.php:439
 msgid "Nobody attacks here: the certificate simply ends. Instead of the site visitors see a full-screen warning, and most of them leave."
 msgstr "Тут ніхто не нападає: сертифікат просто закінчується. Замість сайту відвідувачі бачать попередження на весь екран, і більшість іде."
 
-#: includes/class-articles.php:426
+#: includes/class-articles.php:441
 msgid "Renewal stops"
 msgstr "Продовження ламається"
 
-#: includes/class-articles.php:426
+#: includes/class-articles.php:441
 msgid "The DNS was changed, the domain moved, the hosting panel skipped one of the names. No message comes."
 msgstr "Змінили DNS, перенесли домен, панель хостингу пропустила одну з назв. Повідомлення немає."
 
-#: includes/class-articles.php:427
+#: includes/class-articles.php:442
 msgid "The date comes"
 msgstr "Настає дата"
 
-#: includes/class-articles.php:427
+#: includes/class-articles.php:442
 msgid "A Let's Encrypt certificate lives 90 days. The others get shorter too: at most 200 days since March 2026 and 100 days from March 2027."
 msgstr "Сертифікат Let's Encrypt живе 90 днів. Решта теж коротшає: з березня 2026 року не більше ніж 200 днів, з березня 2027 – не більше ніж 100."
 
-#: includes/class-articles.php:428
+#: includes/class-articles.php:443
 msgid "The site closes"
 msgstr "Сайт закривається"
 
-#: includes/class-articles.php:428
+#: includes/class-articles.php:443
 msgid "Orders, adverts and payment notifications stop at the same minute."
 msgstr "Тієї ж хвилини зупиняються замовлення, реклама та сповіщення про оплату."
 
-#: includes/class-articles.php:430
+#: includes/class-articles.php:445
 msgid "The browser shows the end date: press the icon next to the address, then the certificate."
 msgstr "Дату закінчення показує браузер: значок поруч з адресою, потім сертифікат."
 
-#: includes/class-articles.php:431
+#: includes/class-articles.php:446
 msgid "Letters 14, 7, 3 and 1 day before the end leave time to fix the renewal."
 msgstr "Листи за 14, 7, 3 і 1 день до кінця дають час полагодити продовження."
 
-#: includes/class-articles.php:432
+#: includes/class-articles.php:447
 msgid "The plugin does not renew the certificate, the hosting does that."
 msgstr "Сертифікат плагін не продовжує, це робить хостинг."
 
-#: includes/class-articles.php:436
+#: includes/class-articles.php:451
 msgid "The TRACE method"
 msgstr "Метод TRACE"
 
-#: includes/class-articles.php:437
+#: includes/class-articles.php:452
 msgid "TRACE is an old debugging request: the server sends back everything it got, with the cookies. In 2003 this was found to give away the login cookie."
 msgstr "TRACE – старий налагоджувальний запит: сервер повертає все, що отримав, разом із cookie. У 2003 році з'ясувалося, що так можна витягти cookie входу."
 
-#: includes/class-articles.php:439
+#: includes/class-articles.php:454
 msgid "Runs a script on the page"
 msgstr "Запускає скрипт на сторінці"
 
-#: includes/class-articles.php:439
+#: includes/class-articles.php:454
 msgid "It needs another hole for this."
 msgstr "Для цього потрібна інша діра."
 
-#: includes/class-articles.php:440
+#: includes/class-articles.php:455
 msgid "Sends TRACE"
 msgstr "Надсилає TRACE"
 
-#: includes/class-articles.php:440
+#: includes/class-articles.php:455
 msgid "The answer has the cookie that a script cannot read directly."
 msgstr "У відповіді лежить cookie, яку скрипт напряму прочитати не може."
 
-#: includes/class-articles.php:441
+#: includes/class-articles.php:456
 msgid "Logs in as the visitor"
 msgstr "Входить як відвідувач"
 
-#: includes/class-articles.php:441
+#: includes/class-articles.php:456
 msgid "Today browsers do not let scripts send TRACE, so the attack is history. The scanners still check for it."
 msgstr "Сьогодні браузери не дають скриптам надсилати TRACE, і ця атака пішла в історію. Але сканери її й далі перевіряють."
 
-#: includes/class-articles.php:443
+#: includes/class-articles.php:458
 msgid "The line \"TRACE enabled\" in a report of a security scanner."
 msgstr "Рядок «TRACE enabled» у звіті сканера безпеки."
 
-#: includes/class-articles.php:444
+#: includes/class-articles.php:459
 msgid "This setting: the server answers 403, and the line leaves the report."
 msgstr "Це налаштування: сервер відповідає 403, і рядок зникає зі звіту."
 
-#: includes/class-articles.php:445
+#: includes/class-articles.php:460
 msgid "Any real danger of today. This is for a clean report, so its weight in the score is small."
 msgstr "Від справжніх сьогоднішніх загроз. Налаштування потрібне для чистого звіту, тому його вага в оцінці невелика."
 
-#: includes/class-articles.php:449
+#: includes/class-articles.php:464
 msgid "What the site tells others"
 msgstr "Що сайт розповідає іншим"
 
-#: includes/class-articles.php:450
+#: includes/class-articles.php:465
 msgid "Plugins contact their own servers on their own. Mostly for updates and licences, but nobody shows you where and how often."
 msgstr "Плагіни самі звертаються до своїх серверів. Найчастіше по оновлення та ліцензії, але куди і як часто, вам ніхто не показує."
 
-#: includes/class-articles.php:452
+#: includes/class-articles.php:467
 msgid "A plugin sends a request"
 msgstr "Плагін надсилає запит"
 
-#: includes/class-articles.php:452
+#: includes/class-articles.php:467
 msgid "With the address of the site and the versions, sometimes with statistics."
 msgstr "З адресою сайту та версіями, іноді зі статистикою."
 
-#: includes/class-articles.php:453
+#: includes/class-articles.php:468
 msgid "The connection is not checked"
 msgstr "З'єднання не перевіряється"
 
-#: includes/class-articles.php:453
+#: includes/class-articles.php:468
 msgid "Over http://, or with the certificate check turned off, somebody on the way can change the answer."
 msgstr "Через http:// або з вимкненою перевіркою сертифіката відповідь можна підмінити дорогою."
 
-#: includes/class-articles.php:454
+#: includes/class-articles.php:469
 msgid "Malware calls home"
 msgstr "Шкідливий код телефонує додому"
 
-#: includes/class-articles.php:454
+#: includes/class-articles.php:469
 msgid "It also asks its server for orders. Then a server nobody knows appears in the list."
 msgstr "Він теж просить у свого сервера команди. Тоді у списку з'являється сервер, якого ніхто не знає."
 
-#: includes/class-articles.php:456
+#: includes/class-articles.php:471
 msgid "A slow admin area: pages wait for the answer of another server."
 msgstr "Повільна адмінка: сторінки чекають на відповідь чужого сервера."
 
-#: includes/class-articles.php:457
+#: includes/class-articles.php:472
 msgid "The list shows who calls where. \"Require verified HTTPS\" closes the unchecked connections."
 msgstr "Список показує, хто куди звертається. «Вимагати перевірений HTTPS» закриває з'єднання без перевірки."
 
-#: includes/class-articles.php:458
+#: includes/class-articles.php:473
 msgid "Requests made past the WordPress functions are not visible, and malware can do that."
 msgstr "Запити в обхід функцій WordPress не видно, а шкідливий код так уміє."
 
@@ -1752,7 +1796,7 @@ msgstr "Короткий опис"
 msgid "No description"
 msgstr "Без опису"
 
-#: includes/class-card-view.php:101 includes/class-setting-fields.php:147 includes/class-setting-panel.php:417
+#: includes/class-card-view.php:101 includes/class-setting-fields.php:147 includes/class-setting-panel.php:493
 msgid "Details"
 msgstr "Докладніше"
 
@@ -1781,7 +1825,7 @@ msgstr "Увімкнути вхід"
 msgid "Turn off login"
 msgstr "Вимкнути вхід"
 
-#: includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:290 includes/class-monitor.php:156 includes/class-monitor.php:172 includes/class-monitor.php:275 includes/class-notify.php:322 includes/class-notify.php:363 includes/class-pause.php:406 includes/class-setting-panel.php:75 includes/class-status-tab.php:95 includes/class-status-tab.php:154 includes/class-tips.php:95 includes/class-tips.php:124 includes/class-transfer.php:293 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:275 includes/features/class-checksums.php:353 includes/features/class-outgoing.php:773 includes/features/class-rest-for-users.php:1056 includes/features/class-risky-logins.php:374 includes/features/class-risky-logins.php:434 includes/features/class-risky-logins.php:457
+#: includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:290 includes/class-monitor.php:156 includes/class-monitor.php:172 includes/class-monitor.php:275 includes/class-notify.php:322 includes/class-notify.php:363 includes/class-pause.php:406 includes/class-setting-panel.php:75 includes/class-status-tab.php:95 includes/class-status-tab.php:154 includes/class-tips.php:95 includes/class-tips.php:124 includes/class-transfer.php:293 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:275 includes/features/class-checksums.php:353 includes/features/class-outgoing.php:773 includes/features/class-rest-for-users.php:1056 includes/features/class-risky-logins.php:382 includes/features/class-risky-logins.php:442 includes/features/class-risky-logins.php:465
 msgid "Sorry, you are not allowed to do this."
 msgstr "Вибачте, вам не можна це робити."
 
@@ -1837,11 +1881,11 @@ msgstr "Ім’я користувача «%1$s» легко вгадати – 
 msgid "Renaming it is recommended."
 msgstr "Рекомендується перейменувати."
 
-#: includes/class-easy-login-screens.php:175 includes/features/class-risky-logins.php:306
+#: includes/class-easy-login-screens.php:175 includes/features/class-risky-logins.php:313
 msgid "New username"
 msgstr "Нове ім’я користувача"
 
-#: includes/class-easy-login-screens.php:179 includes/features/class-risky-logins.php:329
+#: includes/class-easy-login-screens.php:179 includes/features/class-risky-logins.php:336
 msgid "Rename"
 msgstr "Перейменувати"
 
@@ -1860,11 +1904,11 @@ msgstr "Воно видне під записами й у коментарях, 
 msgid "Go to the field"
 msgstr "Перейти до поля"
 
-#: includes/class-easy-login-screens.php:227 includes/features/class-risky-logins.php:476
+#: includes/class-easy-login-screens.php:227 includes/features/class-risky-logins.php:484
 msgid "Renaming…"
 msgstr "Перейменовуємо…"
 
-#: includes/class-easy-login-screens.php:228 includes/features/class-risky-logins.php:477
+#: includes/class-easy-login-screens.php:228 includes/features/class-risky-logins.php:485
 msgid "Nothing was changed: the server did not answer. Reload the page and try again."
 msgstr "Нічого не змінено: сервер не відповів. Оновіть сторінку й спробуйте ще раз."
 
@@ -1974,7 +2018,7 @@ msgstr "Must-use плагіни:"
 msgid "none"
 msgstr "немає"
 
-#: includes/class-emergency.php:253 includes/class-feature.php:340
+#: includes/class-emergency.php:253 includes/class-feature.php:349
 msgid "Plugins"
 msgstr "Плагіни"
 
@@ -2050,63 +2094,63 @@ msgstr "Завершити сеанси й видалити паролі зас�
 msgid "On a multisite network the button ends sessions on every site, so only a network administrator can press it."
 msgstr "У мультисайті кнопка завершує сеанси на всіх сайтах мережі, тому її може натиснути лише адміністратор мережі."
 
-#: includes/class-feature.php:259
+#: includes/class-feature.php:268
 msgid "Also send to"
 msgstr "Також надсилати на"
 
-#: includes/class-feature.php:262
+#: includes/class-feature.php:271
 msgid "More e-mail addresses besides the administration e-mail in Settings → General, separated by commas, up to 5. Leave empty to use only that one."
 msgstr "Ще адреси пошти, крім пошти адміністратора в «Налаштування → Загальні», через кому, до 5. Залиште порожнім, щоб надсилати лише туди."
 
 #. translators: %s: user name.
-#: includes/class-feature.php:323 includes/features/class-admin-alert.php:754 includes/features/class-admin-alert.php:905 includes/features/class-outgoing.php:627
+#: includes/class-feature.php:332 includes/features/class-admin-alert.php:754 includes/features/class-admin-alert.php:905 includes/features/class-outgoing.php:627
 #, php-format
 msgid "user %s"
 msgstr "користувач %s"
 
-#: includes/class-feature.php:323 includes/features/class-admin-alert.php:756 includes/features/class-admin-alert.php:907
+#: includes/class-feature.php:332 includes/features/class-admin-alert.php:756 includes/features/class-admin-alert.php:907
 msgid "nobody logged in to WordPress (WP-CLI, a scheduled task or code)"
 msgstr "без авторизації у WordPress (WP-CLI, заплановане завдання або код)"
 
 #. translators: %s: site name and address.
-#: includes/class-feature.php:328
+#: includes/class-feature.php:337
 #, php-format
 msgid "On the site %s, the HelloAdmin Guard plugin was deactivated. Its settings and e-mail alerts no longer work."
 msgstr "На сайті %s було деактивовано плагін HelloAdmin Guard. Його налаштування та сповіщення поштою більше не працюють."
 
 #. translators: %s: user name or a short explanation.
-#: includes/class-feature.php:331 includes/features/class-admin-alert.php:544 includes/features/class-admin-alert.php:588 includes/features/class-admin-alert.php:724 includes/features/class-admin-alert.php:925
+#: includes/class-feature.php:340 includes/features/class-admin-alert.php:544 includes/features/class-admin-alert.php:588 includes/features/class-admin-alert.php:724 includes/features/class-admin-alert.php:925
 #, php-format
 msgid "**Changed by:** %s"
 msgstr "**Хто змінив:** %s"
 
 #. translators: %s: IP address.
-#: includes/class-feature.php:334 includes/features/class-admin-alert.php:548 includes/features/class-admin-alert.php:593 includes/features/class-admin-alert.php:728 includes/features/class-admin-alert.php:928
+#: includes/class-feature.php:343 includes/features/class-admin-alert.php:548 includes/features/class-admin-alert.php:593 includes/features/class-admin-alert.php:728 includes/features/class-admin-alert.php:928
 #, php-format
 msgid "**From IP address:** %s"
 msgstr "**З IP-адреси:** %s"
 
-#: includes/class-feature.php:337
+#: includes/class-feature.php:346
 msgid "If you or your team did it, nothing to do."
 msgstr "Якщо це зробили ви або ваша команда, нічого робити не треба."
 
-#: includes/class-feature.php:338
+#: includes/class-feature.php:347
 msgid "**If not:** someone with an administrator account did it. Log in, check the list of administrators, change the passwords of all administrators and of the hosting, and turn the plugin back on."
 msgstr "**Якщо ні:** це зробив хтось з обліковим записом адміністратора. Увійдіть, перевірте список адміністраторів, змініть паролі всіх адміністраторів і хостингу та знову увімкніть плагін."
 
-#: includes/class-feature.php:342
+#: includes/class-feature.php:351
 msgid "HelloAdmin Guard was deactivated"
 msgstr "HelloAdmin Guard деактивовано"
 
 #. translators: %s: tab and title of the setting, for example "Info → E-mail me about new administrators".
-#: includes/class-feature.php:562
+#: includes/class-feature.php:571
 #, php-format
 msgid "This e-mail was sent by the HelloAdmin Guard plugin. To stop these e-mails, turn off \"**%s**\" in the settings of the HelloAdmin Guard plugin."
 msgstr "Цей лист надіслано плагіном HelloAdmin Guard. Щоб більше не отримувати ці листи, вимкніть «**%s**» у налаштуваннях плагіна HelloAdmin Guard."
 
 #: includes/class-htaccess-feature.php:63
-msgid "Turn this setting off: the plugin puts everything back by itself. If the site suddenly stopped opening, go to your hosting account (through the file manager or FTP), open the .htaccess file and delete the block of code between the lines # BEGIN HelloAdmin Guard and # END HelloAdmin Guard."
-msgstr "Вимкніть це налаштування: плагін сам усе поверне. Якщо сайт раптом перестав відкриватися, зайдіть на хостинг (через файловий менеджер або FTP), відкрийте файл .htaccess і видаліть блок коду між рядками # BEGIN HelloAdmin Guard та # END HelloAdmin Guard."
+msgid "Turn this setting off: the plugin puts everything back by itself. If the site suddenly stopped opening, go to your hosting account (through the file manager or SFTP), open the .htaccess file and delete the block of code between the lines # BEGIN HelloAdmin Guard and # END HelloAdmin Guard."
+msgstr "Вимкніть це налаштування: плагін сам усе поверне. Якщо сайт раптом перестав відкриватися, зайдіть на хостинг (через файловий менеджер або SFTP), відкрийте файл .htaccess і видаліть блок коду між рядками # BEGIN HelloAdmin Guard та # END HelloAdmin Guard."
 
 #: includes/class-monitor.php:197
 msgid "Unpin"
@@ -2420,7 +2464,7 @@ msgstr "У меню адмінки"
 msgid "Show the number of open gaps next to HeAd Guard"
 msgstr "Показувати кількість відкритих прогалин поруч із HeAd Guard"
 
-#: includes/class-notify.php:473 includes/class-setting-panel.php:309
+#: includes/class-notify.php:473 includes/class-setting-panel.php:336 includes/class-setting-panel.php:339
 msgid "Save"
 msgstr "Зберегти"
 
@@ -2716,199 +2760,215 @@ msgid "What the site does by itself"
 msgstr "Що сайт робить сам"
 
 #. translators: %s: a route, for example /fluentform/v1/submit.
-#: includes/class-setting-fields.php:206
+#: includes/class-setting-fields.php:208
 #, php-format
 msgid "%s is added to \"Open for visitors\": press Save"
 msgstr "%s додано в «Відкрити для відвідувачів»: натисніть «Зберегти»"
 
 #. translators: %s: a route, for example /fluentform/v1/submit.
-#: includes/class-setting-fields.php:207
+#: includes/class-setting-fields.php:209
 msgid "Keep open"
 msgstr "Лишити відкритим"
 
-#: includes/class-setting-fields.php:380
+#: includes/class-setting-fields.php:413
 msgid "Full list"
 msgstr "Повний список"
 
-#: includes/class-setting-fields.php:381
+#: includes/class-setting-fields.php:414
 msgid "Collapse the list"
 msgstr "Згорнути список"
 
-#: includes/class-setting-fields.php:398
+#: includes/class-setting-fields.php:431
 msgid "Optional: the same for Nginx, to add to the server block"
 msgstr "Необов’язково: те саме для Nginx, додати в блок server"
 
-#: includes/class-setting-fields.php:398
+#: includes/class-setting-fields.php:431
 msgid "Rules to add to the server block, above the PHP location"
 msgstr "Правила для блоку server, над location для PHP"
 
-#: includes/class-setting-fields.php:402
+#: includes/class-setting-fields.php:435
 msgid "Also added to .htaccess, so the server answers before PHP starts"
 msgstr "Також додається в .htaccess, щоб сервер відповідав ще до запуску PHP"
 
-#: includes/class-setting-fields.php:402
+#: includes/class-setting-fields.php:435
 msgid "Optional: the same in .htaccess, to add by hand"
 msgstr "Необов’язково: те саме в .htaccess, додати вручну"
 
-#: includes/class-setting-fields.php:404
+#: includes/class-setting-fields.php:437
 msgid "Rules to add to .htaccess by hand"
 msgstr "Правила, які треба додати в .htaccess вручну"
 
-#: includes/class-setting-fields.php:404
+#: includes/class-setting-fields.php:437
 msgid "Rules the plugin adds to .htaccess"
 msgstr "Правила, які плагін додає в .htaccess"
 
-#: includes/class-setting-fields.php:409 includes/class-setting-panel.php:330
+#: includes/class-setting-fields.php:442 includes/class-setting-panel.php:387
 msgid "This setting needs Apache, LiteSpeed or Nginx."
 msgstr "Для цього налаштування потрібен Apache, LiteSpeed або Nginx."
 
-#: includes/class-setting-fields.php:420
+#: includes/class-setting-fields.php:453
 msgid "Before every change the plugin keeps a copy of the file and then opens your home page; if the page answers with a server error, the old file is put back."
 msgstr "Перед кожною зміною плагін зберігає копію файлу, а потім відкриває головну сторінку. Якщо вона відповідає помилкою сервера, старий файл повертається на місце."
 
 #. translators: 1: setting title, 2: what was entered and refused, comma-separated.
-#: includes/class-setting-panel.php:141
+#: includes/class-setting-panel.php:147
 msgid "Settings saved, but in \"%1$s\" these are not e-mail addresses and were not saved: %2$s. Separate the addresses with commas."
 msgstr "Налаштування збережено, але в «%1$s» це не адреси пошти, і їх не збережено: %2$s. Розділяйте адреси комами."
 
 #. translators: 1: setting title, 2: the most addresses, 3: addresses not saved, comma-separated.
-#: includes/class-setting-panel.php:150
+#: includes/class-setting-panel.php:156
 msgid "Settings saved, but \"%1$s\" keeps up to %2$d addresses. Not saved: %3$s."
 msgstr "Налаштування збережено, але «%1$s» зберігає до %2$d адрес. Не збережено: %3$s."
 
 #. translators: %s: setting title.
-#: includes/class-setting-panel.php:170
+#: includes/class-setting-panel.php:176
 #, php-format
 msgid "Settings and details: %s"
 msgstr "Налаштування та подробиці: %s"
 
-#: includes/class-setting-panel.php:188
+#: includes/class-setting-panel.php:194
 msgid "Description"
 msgstr "Опис"
 
-#: includes/class-setting-panel.php:192
+#: includes/class-setting-panel.php:198
 msgid "What will change"
 msgstr "Що зміниться"
 
-#: includes/class-setting-panel.php:193
+#: includes/class-setting-panel.php:199
 msgid "Downsides"
 msgstr "Ризики"
 
-#: includes/class-setting-panel.php:194
+#: includes/class-setting-panel.php:200
 msgid "How to undo"
 msgstr "Як повернути"
 
-#: includes/class-setting-panel.php:297
+#: includes/class-setting-panel.php:314
 msgid "Enter your own login address first, then the setting can be turned on."
 msgstr "Спочатку введіть свою адресу входу, тоді налаштування можна буде ввімкнути."
 
-#: includes/class-setting-panel.php:306
-msgid "I do not need this on this site (it stops counting as an open gap)"
-msgstr "Мені це не потрібно на цьому сайті (прогалина перестане рахуватися відкритою)"
+#: includes/class-setting-panel.php:327
+msgid "I do not need this on this site"
+msgstr "Мені це не потрібно на цьому сайті"
 
-#: includes/class-setting-panel.php:309
+#: includes/class-setting-panel.php:328
+msgid "It stops counting as an open gap, and its points come back to the score"
+msgstr "Прогалина перестане рахуватися відкритою, бали повернуться в оцінку"
+
+#: includes/class-setting-panel.php:335
 msgid "Save and turn on"
 msgstr "Зберегти та ввімкнути"
 
-#: includes/class-setting-panel.php:325
+#: includes/class-setting-panel.php:345
+msgid "Saved and turned on."
+msgstr "Збережено й увімкнено."
+
+#: includes/class-setting-panel.php:346
+msgid "Marked as not needed."
+msgstr "Позначено як непотрібне."
+
+#: includes/class-setting-panel.php:347
+msgid "Saved, the setting is off."
+msgstr "Збережено, налаштування вимкнено."
+
+#: includes/class-setting-panel.php:382
 msgid "WordPress cannot write the .htaccess file on this site, so this setting cannot be switched on here. Copy the rules below into .htaccess by hand, or ask your host to make the file writable."
 msgstr "На цьому сайті WordPress не може записати файл .htaccess, тому ввімкнути налаштування тут не можна. Скопіюйте правила нижче в .htaccess вручну або попросіть хостинг-провайдера дозволити запис у файл."
 
-#: includes/class-setting-panel.php:328
+#: includes/class-setting-panel.php:385
 msgid "This site runs on Nginx, which does not read .htaccess files. Copy the rules below into the server block of your site, or send them to your host."
 msgstr "Цей сайт працює на Nginx, а він не читає файли .htaccess. Скопіюйте правила нижче в блок server вашого сайту або надішліть їх хостингу."
 
-#: includes/class-setting-panel.php:344
+#: includes/class-setting-panel.php:401
 msgid "high risk"
 msgstr "високий ризик"
 
-#: includes/class-setting-panel.php:345
+#: includes/class-setting-panel.php:402
 msgid "medium risk"
 msgstr "середній ризик"
 
-#: includes/class-setting-panel.php:346
+#: includes/class-setting-panel.php:403
 msgid "low risk"
 msgstr "низький ризик"
 
-#: includes/class-setting-panel.php:350 includes/class-status-tab.php:318
+#: includes/class-setting-panel.php:407 includes/class-status-tab.php:318
 msgid "Closed by this plugin"
 msgstr "Закрито цим плагіном"
 
-#: includes/class-setting-panel.php:352
+#: includes/class-setting-panel.php:409
 msgid "Not working"
 msgstr "Не працює"
 
-#: includes/class-setting-panel.php:352
+#: includes/class-setting-panel.php:409
 msgid "The setting is on, but the last check still found this gap open. Server rules may not work on this server, or another plugin undoes the setting."
 msgstr "Налаштування ввімкнене, але остання перевірка досі знаходить цю прогалину відкритою. Можливо, серверні правила не працюють на цьому сервері або інший плагін скасовує налаштування."
 
 #. translators: %s: what closes the gap, for example "wp-config.php (DISALLOW_FILE_EDIT)".
-#: includes/class-setting-panel.php:358
+#: includes/class-setting-panel.php:417
 #, php-format
 msgid "Closed by %s. You can leave this off."
 msgstr "Закрито: %s. Це налаштування можна не вмикати."
 
 #. translators: %s: names of active security plugins.
-#: includes/class-setting-panel.php:361
+#: includes/class-setting-panel.php:420
 #, php-format
 msgid "Probably by %s, the theme or the server settings. You can leave this off."
 msgstr "Імовірно, це робить %s, тема або налаштування сервера. Це налаштування можна не вмикати."
 
-#: includes/class-setting-panel.php:363
+#: includes/class-setting-panel.php:422
 msgid "By the theme, the server settings or another plugin. You can leave this off."
 msgstr "Це роблять тема, налаштування сервера або інший плагін. Це налаштування можна не вмикати."
 
-#: includes/class-setting-panel.php:365
+#: includes/class-setting-panel.php:424
 msgid "Already closed"
 msgstr "Уже закрито"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-setting-panel.php:368
+#: includes/class-setting-panel.php:427
 #, php-format
 msgid "Open, %s"
 msgstr "Відкрито, %s"
 
-#: includes/class-setting-panel.php:370
+#: includes/class-setting-panel.php:429
 msgid "Not needed"
 msgstr "Не потрібно"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-setting-panel.php:373
+#: includes/class-setting-panel.php:432
 #, php-format
 msgid "Off, %s"
 msgstr "Вимкнено, %s"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-setting-panel.php:376
+#: includes/class-setting-panel.php:435
 #, php-format
 msgid "Not checked yet, %s"
 msgstr "Ще не перевірено, %s"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-setting-panel.php:376
+#: includes/class-setting-panel.php:435
 #, php-format
 msgid "Cannot be checked, %s"
 msgstr "Не вдається перевірити, %s"
 
-#: includes/class-setting-panel.php:405
+#: includes/class-setting-panel.php:464
 msgid "How to notice it"
 msgstr "Як помітити"
 
-#: includes/class-setting-panel.php:406
+#: includes/class-setting-panel.php:465
 msgid "What stops it"
 msgstr "Що зупиняє"
 
-#: includes/class-setting-panel.php:407
+#: includes/class-setting-panel.php:466
 msgid "What it does not stop"
 msgstr "Від чого не рятує"
 
 #. translators: %s: setting title.
-#: includes/class-setting-panel.php:413
+#: includes/class-setting-panel.php:489
 #, php-format
 msgid "Open the setting \"%s\""
 msgstr "Відкрити налаштування «%s»"
 
-#: includes/class-setting-panel.php:415
+#: includes/class-setting-panel.php:491
 msgid "Learn more"
 msgstr "Докладніше"
 
@@ -2929,8 +2989,8 @@ msgid "Server rules were not saved: after writing them the home page answered wi
 msgstr "Серверні правила не збережено: після запису головна сторінка відповіла помилкою сервера, тому старий файл .htaccess повернуто. Можливо, сервер не підтримує одне з правил."
 
 #: includes/class-settings-apply.php:242
-msgid "After writing the server rules the home page answered with a server error, and the old .htaccess file could not be written back. Open .htaccess in the site root over FTP or in the hosting file manager and delete everything between \"# BEGIN HelloAdmin Guard\" and \"# END HelloAdmin Guard\"."
-msgstr "Після запису серверних правил головна сторінка відповіла помилкою сервера, і старий файл .htaccess не вдалося записати назад. Відкрийте .htaccess у корені сайту через FTP або файловий менеджер хостингу й видаліть усе між \"# BEGIN HelloAdmin Guard\" та \"# END HelloAdmin Guard\"."
+msgid "After writing the server rules the home page answered with a server error, and the old .htaccess file could not be written back. Open .htaccess in the site root over SFTP or in the hosting file manager and delete everything between \"# BEGIN HelloAdmin Guard\" and \"# END HelloAdmin Guard\"."
+msgstr "Після запису серверних правил головна сторінка відповіла помилкою сервера, і старий файл .htaccess не вдалося записати назад. Відкрийте .htaccess у корені сайту через SFTP або файловий менеджер хостингу й видаліть усе між \"# BEGIN HelloAdmin Guard\" та \"# END HelloAdmin Guard\"."
 
 #: includes/class-settings-apply.php:243
 msgid "Server rules were saved, but the plugin could not open your home page to check them (some hosts block such requests). Open the site in a new tab to make sure it works."
@@ -3174,8 +3234,8 @@ msgid "Removes code editing from the admin area. It is harder for someone with a
 msgstr "Прибирає редагування коду з адмінки. Зламнику з паролем адміністратора буде складніше вписати свій код."
 
 #: includes/class-status-tab.php:522
-msgid "If someone uploads a malicious file through a hole in a plugin, it cannot be run from the uploads folder."
-msgstr "Якщо через діру в плагіні завантажать шкідливий файл, запустити його з папки завантажень не вийде."
+msgid "If someone uploads a malicious file through a hole in a plugin, it cannot be run from the service folders."
+msgstr "Якщо через діру в плагіні завантажать шкідливий файл, запустити його зі службових папок не вийде."
 
 #: includes/class-status-tab.php:523
 msgid "A plugin that is off can still be attacked by a direct link. Closes access to its PHP files."
@@ -3241,15 +3301,15 @@ msgstr "Під замком"
 msgid "Fortress"
 msgstr "Фортеця"
 
-#: includes/class-status.php:342
+#: includes/class-status.php:355
 msgid "Checking…"
 msgstr "Перевіряю…"
 
-#: includes/class-status.php:343
+#: includes/class-status.php:356
 msgid "The check did not run: the server did not answer or the page is too old. Reload the page and press Check again."
 msgstr "Перевірка не відбулася: сервер не відповів або сторінка застаріла. Оновіть сторінку й натисніть «Перевірити знову»."
 
-#: includes/class-status.php:344
+#: includes/class-status.php:357
 msgid "The site has not been checked yet."
 msgstr "Сайт ще не перевіряли."
 
@@ -4398,8 +4458,8 @@ msgid "Block backups and database dumps"
 msgstr "Закрити бекапи й дампи бази даних"
 
 #: includes/features/class-block-backups.php:45
-msgid "The server answers 404 for database dumps and backups (.sql, .sql.gz, .sql.bz2, .sql.xz, .sqlite, .db, .dump, .bak, .old, .orig, .save, .wpress, Akeeba .jpa, files ending with ~), archives in the site root and in the content folder (backup.zip, site.tar.gz), every file whose name starts with wp-config and has a dot (wp-config.txt, wp-config.old, wp-config.php.save; WordPress still reads wp-config.php from the disk), Duplicator installer.php leftovers and the backup folders of UpdraftPlus, All-in-One WP Migration, Duplicator, BackWPup and WPvivid. A file like this left after a move gives away the whole site and its database."
-msgstr "Сервер відповідає 404 на дампи бази даних і бекапи (.sql, .sql.gz, .sql.bz2, .sql.xz, .sqlite, .db, .dump, .bak, .old, .orig, .save, .wpress, .jpa від Akeeba, файли із ~ у кінці), архіви в корені сайту та в папці контенту (backup.zip, site.tar.gz), усі файли, назва яких починається з wp-config і містить крапку (wp-config.txt, wp-config.old, wp-config.php.save; WordPress і далі читає wp-config.php з диска), забуті installer.php від Duplicator і папки бекапів UpdraftPlus, All-in-One WP Migration, Duplicator, BackWPup та WPvivid. Один такий файл, забутий після переїзду, видає весь сайт разом із базою даних."
+msgid "The server answers 404 for database dumps and backups (.sql, .sql.gz, .sql.bz2, .sql.xz, .sqlite, .db, .dump, .bak, .old, .orig, .save, .wpress, Akeeba .jpa, files ending with ~), archives in the site root and in the content folder (backup.zip, site.tar.gz), every file whose name starts with wp-config and has a dot (wp-config.txt, wp-config.old, wp-config.php.save; WordPress still reads wp-config.php from the disk), Duplicator installer.php leftovers and the backup folders of UpdraftPlus, All-in-One WP Migration, Duplicator, BackWPup and WPvivid. A file like this left after a move can give away the whole site and its database."
+msgstr "Сервер відповідає 404 на дампи бази даних і бекапи (.sql, .sql.gz, .sql.bz2, .sql.xz, .sqlite, .db, .dump, .bak, .old, .orig, .save, .wpress, .jpa від Akeeba, файли із ~ у кінці), архіви в корені сайту та в папці контенту (backup.zip, site.tar.gz), усі файли, назва яких починається з wp-config і містить крапку (wp-config.txt, wp-config.old, wp-config.php.save; WordPress і далі читає wp-config.php з диска), забуті installer.php від Duplicator і папки бекапів UpdraftPlus, All-in-One WP Migration, Duplicator, BackWPup та WPvivid. Один такий файл, забутий після переїзду, може видати весь сайт разом із базою даних."
 
 #: includes/features/class-block-backups.php:54
 msgid "If you share links to archives in the site root or the content folder, or to .sql and .bak files, they stop downloading. Archives in the uploads folder stay open. Backup plugins keep working: they read their folders from PHP, not through the browser."
@@ -4411,14 +4471,18 @@ msgid "%1$s · changed %2$s"
 msgstr "%1$s · змінено %2$s"
 
 #: includes/features/class-block-backups.php:101
+msgid "The plugin found these extra files on the disk:"
+msgstr "Плагін знайшов ці зайві файли на диску:"
+
+#: includes/features/class-block-backups.php:101
 msgid "Found on the disk"
 msgstr "Знайдено на диску"
 
 #: includes/features/class-block-backups.php:103
-msgid "These files are closed for the browser by this setting, but they stay on the disk with the whole site and its database inside. If you no longer need them, delete them over FTP or in the hosting file manager, or keep them outside the site folder."
-msgstr "Це налаштування закриває ці файли для браузера, але вони лишаються на диску, а всередині – весь сайт і його база даних. Якщо вони більше не потрібні, видаліть їх через FTP або файловий менеджер хостингу чи зберігайте поза папкою сайту."
+msgid "What is in them and what they are for is not known. If they are no longer needed, delete them over SFTP or in the hosting file manager, or keep them outside the site folder."
+msgstr "Їхній вміст і призначення невідомі. Якщо вони більше не потрібні, видаліть їх через SFTP або файловий менеджер хостингу чи зберігайте поза папкою сайту."
 
-#: includes/features/class-block-backups.php:106
+#: includes/features/class-block-backups.php:107
 msgid "No backups or database dumps were found in the site root and the content folder."
 msgstr "У корені сайту й у папці wp-content резервних копій і дампів бази не знайдено."
 
@@ -4874,12 +4938,12 @@ msgid "Turn off the file editor"
 msgstr "Вимкнути редактор файлів"
 
 #: includes/features/class-disable-file-editor.php:44
-msgid "Removes Appearance > Theme File Editor and Plugins > Plugin File Editor. Anyone who gets into an admin account can no longer put their own PHP code into the site from the browser."
-msgstr "Прибирає «Зовнішній вигляд → Редактор файлів теми» і «Плагіни → Редактор файлів плагінів». Навіть якщо хтось потрапить в обліковий запис адміністратора, він більше не зможе вставити свій PHP-код на сайт прямо з браузера."
+msgid "Removes code editing from the admin area: Appearance → Theme File Editor and Plugins → Plugin File Editor."
+msgstr "Прибирає можливість редагування коду з адмінки: «Вигляд → Редактор файлів теми» та «Плагіни → Редактор файлів плагінів»."
 
 #: includes/features/class-disable-file-editor.php:51
-msgid "You can no longer edit theme and plugin code in wp-admin: change the files over SFTP, SSH or Git instead. The Site Editor, the Customizer and Additional CSS keep working."
-msgstr "Редагувати код тем і плагінів в адмінці буде неможливо, змінюйте файли через SFTP, SSH або Git. Редактор сайту, Customizer і «Додатковий CSS» і далі працюватимуть."
+msgid "You can no longer edit the code of themes and plugins in the admin area. To make changes, replace the files over SFTP, SSH or Git."
+msgstr "Редагувати код тем і плагінів в адмінці буде неможливо. Щоб внести зміни, замінюйте файли через SFTP, SSH або Git."
 
 #: includes/features/class-disable-file-editor.php:58
 msgid "Turn this off. The editors come back at once; nothing is changed in wp-config.php."
@@ -4942,8 +5006,8 @@ msgid "Checks the permissions of wp-config.php, .htaccess, the PHP files in the 
 msgstr "Перевіряє права на wp-config.php, .htaccess, PHP-файли в корені сайту, корінь сайту, папки wp-admin, wp-includes, wp-content, uploads, plugins, mu-plugins і themes, а також папку кожного плагіна й теми (один рівень, без файлів усередині). Небезпечні показано тут разом зі значенням, яке треба встановити: файли й папки, які може змінити будь-хто на сервері, і wp-config.php з паролем від бази даних, який може прочитати будь-хто на сервері. На спільному хостингу «будь-хто» – це й інші акаунти того самого сервера. Коли ви ввімкнете це налаштування, на адресу адміністратора («Налаштування → Загальні») прийде один лист із проблемами, знайденими зараз, а далі – лист щоразу, коли з’явиться нова."
 
 #: includes/features/class-file-permissions.php:76
-msgid "Nothing stops working: the plugin changes no permissions, it only shows them. Change them yourself over FTP or in the hosting file manager; if the site stops opening after a change, set the old value back and ask your hosting provider which value it needs."
-msgstr "Нічого не перестане працювати: плагін не змінює права, він їх лише показує. Змінюйте їх самі через FTP або у файловому менеджері хостингу; якщо після зміни сайт перестав відкриватися, поверніть старе значення і запитайте в хостингу, яке йому потрібне."
+msgid "Nothing stops working: the plugin changes no permissions, it only shows them. Change them yourself over SFTP or in the hosting file manager; if the site stops opening after a change, set the old value back and ask your hosting provider which value it needs."
+msgstr "Нічого не перестане працювати: плагін не змінює права, він їх лише показує. Змінюйте їх самі через SFTP або у файловому менеджері хостингу; якщо після зміни сайт перестав відкриватися, поверніть старе значення і запитайте в хостингу, яке йому потрібне."
 
 #: includes/features/class-file-permissions.php:148
 msgid "This server runs Windows: file permissions work differently there and are not checked."
@@ -5009,8 +5073,8 @@ msgid "Important!"
 msgstr "Важливо!"
 
 #: includes/features/class-file-permissions.php:533
-msgid "The plugin changes no permissions. Change them over FTP or in the hosting file manager; if the site stops opening after a change, set the old value back and ask your hosting provider which value it needs."
-msgstr "Плагін не змінює права. Змінюйте їх через FTP або у файловому менеджері хостингу; якщо після зміни сайт перестав відкриватися, поверніть старе значення і запитайте в хостингу, яке йому потрібне."
+msgid "The plugin changes no permissions. Change them over SFTP or in the hosting file manager; if the site stops opening after a change, set the old value back and ask your hosting provider which value it needs."
+msgstr "Плагін не змінює права. Змінюйте їх через SFTP або у файловому менеджері хостингу; якщо після зміни сайт перестав відкриватися, поверніть старе значення і запитайте в хостингу, яке йому потрібне."
 
 #: includes/features/class-file-permissions.php:537
 msgid "File permissions check is on: nothing found"
@@ -5041,7 +5105,7 @@ msgstr "Забуті після переїзду чи редизайну коп�
 msgid "The ticked folder stops opening in the browser for everyone, you included. Do not tick folders with working projects (for example, when a second full site or a demo version for a client is there). By default all boxes are unticked."
 msgstr "Вибрана папка перестане відкриватися в браузері для всіх, зокрема й для вас. Не позначайте папки з робочими проєктами (наприклад, якщо там другий повноцінний сайт або демоверсія для клієнта). За замовчуванням усі галочки зняті."
 
-#: includes/features/class-forgotten-copies.php:92 includes/features/class-forgotten-copies.php:126
+#: includes/features/class-forgotten-copies.php:92
 msgid "Copies found"
 msgstr "Знайдені копії"
 
@@ -5074,13 +5138,21 @@ msgstr "відкривається з інтернету"
 msgid "does not open from the internet"
 msgstr "не відкривається з інтернету"
 
-#: includes/features/class-forgotten-copies.php:128
-msgid "Folders of the site root with their own installed copies of WordPress. Tick the forgotten copies and press \"Save\" to block access to them (they start answering with a 404 error). Do not tick working folders."
-msgstr "Папки в корені сайту зі своїми встановленими копіями WordPress. Позначте забуті копії й натисніть «Зберегти», щоб заблокувати до них доступ (вони почнуть віддавати помилку 404). Робочі папки не позначайте."
+#: includes/features/class-forgotten-copies.php:129
+msgid "Block access to the copies of WordPress:"
+msgstr "Закрити доступ до копій WordPress:"
 
-#: includes/features/class-forgotten-copies.php:196
-msgid "the site itself: there are no copies of WordPress in its folders"
-msgstr "сам сайт: у його папках немає копій WordPress"
+#: includes/features/class-forgotten-copies.php:130
+msgid "These are folders in the site root with a separate WordPress installed. Tick the forgotten copies and press \"Save\": they will answer with a 404 error. Do not tick working folders."
+msgstr "Це папки в корені сайту, де встановлено окремий WordPress. Позначте забуті копії та натисніть «Зберегти»: вони почнуть відповідати помилкою 404. Робочі папки не позначайте."
+
+#: includes/features/class-forgotten-copies.php:197
+msgid "No copies of WordPress in the folders of the site"
+msgstr "У папках сайту немає копій WordPress"
+
+#: includes/features/class-forgotten-copies.php:206
+msgid "There are no copies of WordPress in the folders of the site. You can leave this off."
+msgstr "У папках сайту немає копій WordPress. Це налаштування можна не вмикати."
 
 #: includes/features/class-hide-rest-index.php:44
 msgid "Hide the REST API index"
@@ -5183,79 +5255,87 @@ msgid "Limit login attempts"
 msgstr "Обмежити спроби входу"
 
 #: includes/features/class-limit-login.php:116
-msgid "After too many failed logins from one IP address, every login from that address is refused for a while, even with the right password, so a bot cannot keep guessing. Works for the login page, XML-RPC and REST API logins. A successful login resets the count."
-msgstr "Після кількох невдалих входів з однієї IP-адреси будь-який вхід з цієї адреси на деякий час відхиляється, навіть із правильним паролем, і бот не може продовжувати підбір. Працює для сторінки входу, XML-RPC і входу через REST API. Успішний вхід обнуляє лічильник."
+msgid "Temporarily blocks logins from an IP address after several failed attempts (on the site, through XML-RPC and the REST API), even with the right password. A successful login resets the counter."
+msgstr "Тимчасово блокує вхід з IP-адреси після кількох невдалих спроб (на сайті, через XML-RPC і REST API), навіть якщо ввести правильний пароль. Успішна авторизація скидає лічильник."
 
 #: includes/features/class-limit-login.php:117
-msgid "Botnets guess from thousands of addresses, a few tries each, which a limit per address does not stop. Strict mode counts failed logins from all addresses together; when there are too many, logins from new devices are refused for a while. Browsers that logged in to this site before carry a signed cookie and still get in, and \"Lost your password?\" keeps working: a password reset makes that browser known. The administration e-mail (Settings → General) gets a message about the attack."
-msgstr "Ботнети підбирають паролі з тисяч адрес, по кілька спроб з кожної, і ліміт на одну адресу їх не зупиняє. Суворий режим рахує невдалі входи з усіх адрес разом; коли їх забагато, входи з нових пристроїв на якийсь час відхиляються. Браузери, з яких уже входили на цей сайт, мають підписану cookie і входять далі, а «Забули пароль?» працює: скидання пароля робить цей браузер знайомим. На пошту адміністратора (Налаштування → Загальні) приходить лист про атаку."
+msgid "Strict mode (against botnets):"
+msgstr "Суворий режим (проти ботнетів):"
 
-#: includes/features/class-limit-login.php:126
+#: includes/features/class-limit-login.php:118
+msgid "when failed logins pile up from many different IP addresses, it closes login for new devices for a while and sends a message to the administrator. Known browsers (by a cookie or after a password reset) keep logging in as usual."
+msgstr "у разі сплеску помилок із багатьох різних IP тимчасово закриває вхід для нових пристроїв і надсилає сповіщення на пошту адміністратора. Знайомі браузери (за cookie або після скидання пароля) входять як зазвичай."
+
+#: includes/features/class-limit-login.php:127
 msgid "You can lock yourself out for a while by mistyping the password. If the site is behind a proxy or CDN that the host does not unwrap, all visitors share one address and one bot can lock everyone out: then leave this off or ask the host to pass the real visitor IP."
 msgstr "Ви можете на деякий час заблокувати себе, якщо кілька разів помилитеся в паролі. Якщо сайт стоїть за проксі або CDN, а хостинг не передає справжню адресу відвідувача, у всіх відвідувачів одна адреса, і один бот може заблокувати всіх. Тоді не вмикайте це налаштування або попросіть хостинг-провайдера передавати справжню IP-адресу."
 
-#: includes/features/class-limit-login.php:135
-msgid "Turn this off: lockouts end at once. If you are locked out yourself, wait until the time runs out, or rename the folder wp-content/plugins/helloadmin-guard over FTP or in the hosting file manager."
-msgstr "Вимкніть це налаштування – блокування одразу знімаються. Якщо ви заблокували себе, дочекайтеся закінчення блокування або перейменуйте папку wp-content/plugins/helloadmin-guard через FTP або файловий менеджер хостингу."
+#: includes/features/class-limit-login.php:136
+msgid "Turn this off: lockouts end at once. If you are locked out yourself, wait until the time runs out, or rename the folder wp-content/plugins/helloadmin-guard over SFTP or in the hosting file manager."
+msgstr "Вимкніть це налаштування – блокування одразу знімаються. Якщо ви заблокували себе, дочекайтеся закінчення блокування або перейменуйте папку wp-content/plugins/helloadmin-guard через SFTP або файловий менеджер хостингу."
 
-#: includes/features/class-limit-login.php:135
+#: includes/features/class-limit-login.php:136
 msgid "With WP-CLI one address can be let in at once: wp helloadmin-guard unlock <IP address>."
 msgstr "Через WP-CLI можна одразу зняти блокування з однієї адреси: wp helloadmin-guard unlock <IP-адреса>."
 
-#: includes/features/class-limit-login.php:164
-msgid "Attempts"
-msgstr "Спроб"
+#: includes/features/class-limit-login.php:165
+msgid "Number of attempts"
+msgstr "Кількість спроб"
 
-#: includes/features/class-limit-login.php:167
-msgid "Failed logins allowed from one address, 3 to 20."
-msgstr "Скільки невдалих входів дозволено з однієї адреси, від 3 до 20."
+#: includes/features/class-limit-login.php:168
+msgid "Failed logins allowed from one IP address, 3 to 20."
+msgstr "Скільки невдалих входів дозволено з однієї IP-адреси, від 3 до 20."
 
-#: includes/features/class-limit-login.php:170
+#: includes/features/class-limit-login.php:171
 msgid "Lockout, minutes"
 msgstr "Блокування, хвилин"
 
-#: includes/features/class-limit-login.php:173
-msgid "How long the address stays locked, 5 to 1440 minutes (one day)."
-msgstr "На скільки хвилин блокується адреса, від 5 до 1440 (доба)."
+#: includes/features/class-limit-login.php:174
+msgid "How long the IP address stays locked, 5 to 1440 minutes (one day)."
+msgstr "На скільки хвилин блокується IP-адреса, від 5 до 1440 (доба)."
 
-#: includes/features/class-limit-login.php:176
+#: includes/features/class-limit-login.php:177
 msgid "Attacks from many addresses"
 msgstr "Атаки з багатьох адрес"
 
-#: includes/features/class-limit-login.php:177
-msgid "Strict mode: lock new devices out during such an attack."
-msgstr "Суворий режим: не пускати нові пристрої під час такої атаки."
+#: includes/features/class-limit-login.php:178
+msgid "Strict mode:"
+msgstr "Суворий режим:"
 
-#: includes/features/class-limit-login.php:180
+#: includes/features/class-limit-login.php:179
+msgid "lock new devices out during such an attack."
+msgstr "не пускати нові пристрої під час такої атаки."
+
+#: includes/features/class-limit-login.php:183
 msgid "Not for sites where customers or members log in: during an attack they could not log in from a new device without a password reset."
 msgstr "Не для сайтів, де входять покупці чи учасники: під час атаки вони не зможуть увійти з нового пристрою без скидання пароля."
 
-#: includes/features/class-limit-login.php:183
+#: includes/features/class-limit-login.php:186
 msgid "Threshold"
 msgstr "Поріг"
 
-#: includes/features/class-limit-login.php:187
+#: includes/features/class-limit-login.php:190
 msgid "Failed logins from all addresses: set how many failed logins from all addresses together, 20 to 1000. They are counted over the lockout time set above, and new devices are then kept out for that same time."
 msgstr "Кількість невдалих входів з усіх адрес: у полі можна задати кількість невдалих входів з усіх адрес разом, від 20 до 1000. Вони рахуються за час блокування, заданий вище, і на цей самий час нові пристрої не пускаються."
 
 #. translators: %s: IP address.
-#: includes/features/class-limit-login.php:291
+#: includes/features/class-limit-login.php:294
 #, php-format
 msgid "The site sees your address as %s, an address inside the server or its network. A proxy in front of the site (for example Nginx in front of Apache) does not pass the real visitor address, so all visitors share it and one bot can lock everyone out. Ask the host to pass the real visitor IP (mod_remoteip or the real IP module), or leave this setting off until then. Developers can also set the address with the helloadmin_guard_client_ip filter."
 msgstr "Сайт бачить вашу адресу як %s, а це адреса всередині сервера чи його мережі. Проксі перед сайтом (наприклад, Nginx перед Apache) не передає справжню адресу відвідувача, тож усі відвідувачі ділять її, і один бот може заблокувати всіх. Попросіть хостинг-провайдера передавати справжню IP-адресу відвідувача (mod_remoteip або модуль real IP) або поки не вмикайте це налаштування. Розробники також можуть задати адресу фільтром helloadmin_guard_client_ip."
 
 #. translators: %s: IP address.
-#: includes/features/class-limit-login.php:298
+#: includes/features/class-limit-login.php:301
 #, php-format
 msgid "The site sees your address as %s, which belongs to Cloudflare, and the CF-Connecting-IP header with the real visitor address does not reach WordPress. Then all visitors share a few Cloudflare addresses and one bot can lock everyone out. Ask the host why the header is removed, or leave this setting off until then."
 msgstr "Сайт бачить вашу адресу як %s, а вона належить Cloudflare, і заголовок CF-Connecting-IP зі справжньою адресою відвідувача не доходить до WordPress. Тоді всі відвідувачі ділять кілька адрес Cloudflare, і один бот може заблокувати всіх. Запитайте хостинг-провайдера, чому заголовок прибирається, або поки не вмикайте це налаштування."
 
-#: includes/features/class-limit-login.php:428
+#: includes/features/class-limit-login.php:431
 msgid "Logins from new devices are paused for a while because of many failed attempts. If this is your site, use \"Lost your password?\": the reset link lets this browser in."
 msgstr "Входи з нових пристроїв тимчасово призупинено через багато невдалих спроб. Якщо це ваш сайт, скористайтеся «Забули пароль?» – посилання для скидання пустить цей браузер."
 
 #. translators: %d: minutes until the next login attempt is allowed.
-#: includes/features/class-limit-login.php:438
+#: includes/features/class-limit-login.php:441
 #, php-format
 msgid "Too many failed login attempts. Try again in %d minute."
 msgid_plural "Too many failed login attempts. Try again in %d minutes."
@@ -5264,26 +5344,26 @@ msgstr[1] "Забагато невдалих спроб входу. Спробу
 msgstr[2] "Забагато невдалих спроб входу. Спробуйте знову через %d хвилин."
 
 #. translators: 1: number of failed logins, 2: minutes, 3: site name and address.
-#: includes/features/class-limit-login.php:613
+#: includes/features/class-limit-login.php:616
 msgid "**%1$d failed logins** from different addresses in %2$d minutes: a bot network is guessing passwords on the site %3$s."
 msgstr "**%1$d невдалих входів** з різних адрес за %2$d хв – ботнет підбирає паролі на сайті %3$s."
 
 #. translators: %d: minutes.
-#: includes/features/class-limit-login.php:615
+#: includes/features/class-limit-login.php:618
 #, php-format
 msgid "For the next %d minutes, and longer while the attempts go on, logins from new devices are refused. Browsers that logged in to this site before still get in."
 msgstr "Наступні %d хв, а поки спроби тривають, то й довше, входи з нових пристроїв відхиляються. Браузери, з яких уже входили на цей сайт, входять далі."
 
 #. translators: %d: minutes.
-#: includes/features/class-limit-login.php:616
+#: includes/features/class-limit-login.php:619
 msgid "If you need to log in from a new device, use \"**Lost your password?**\" on the login page: the reset link lets that browser in."
 msgstr "Якщо треба увійти з нового пристрою, скористайтеся «**Забули пароль?**» на сторінці входу: посилання для скидання пропустить цей браузер."
 
-#: includes/features/class-limit-login.php:618
+#: includes/features/class-limit-login.php:621
 msgid "**Worth doing now:** check that every administrator has a strong unique password, and turn on two-factor login if you have not yet."
 msgstr "**Варто зробити зараз:** перевірте, що в кожного адміністратора надійний унікальний пароль, і увімкніть двофакторний вхід, якщо ще не ввімкнули."
 
-#: includes/features/class-limit-login.php:620
+#: includes/features/class-limit-login.php:623
 msgid "Login attack from many addresses"
 msgstr "Атака на вхід з багатьох адрес"
 
@@ -5300,8 +5380,8 @@ msgid "Bookmarks and saved passwords for the old login page stop working. If a p
 msgstr "Закладки та збережені паролі для старої сторінки входу перестануть працювати. Якщо якийсь плагін чи застосунок входить напряму через /wp-login.php або інший плагін теж змінює адресу входу, вони перестануть працювати. Відвідувачі, які не авторизувалися, ніколи не отримують нову адресу: посилання «Увійти» в темі чи віджетах ведуть їх на сторінку 404. Якщо в «Налаштування → Загальні» увімкнено «Будь-хто може зареєструватися», посилання на реєстрацію веде на нову адресу входу, і її побачить будь-який відвідувач. Якщо кеш сторінок зберігає сторінки авторизованих користувачів (наприклад, Cloudflare «Cache Everything» з Edge TTL, що ігнорує заголовки сайту, і без винятку для cookie входу), посилання «Вийти» в закешованій панелі покаже нову адресу всім."
 
 #: includes/features/class-login-url.php:86
-msgid "Turn this off. If you forgot the new address and cannot log in, rename the folder wp-content/plugins/helloadmin-guard over FTP or in the hosting file manager, then open .htaccess in the site root and delete everything between \"# BEGIN HelloAdmin Guard\" and \"# END HelloAdmin Guard\": that block also closes the login form on /wp-login.php. After that /wp-login.php works again."
-msgstr "Вимкніть це налаштування. Якщо ви забули нову адресу й не можете ввійти, перейменуйте папку wp-content/plugins/helloadmin-guard через FTP або файловий менеджер хостингу, потім відкрийте .htaccess у корені сайту й видаліть усе між \"# BEGIN HelloAdmin Guard\" та \"# END HelloAdmin Guard\": цей блок теж закриває форму входу на /wp-login.php. Після цього /wp-login.php знову запрацює."
+msgid "Turn this off. If you forgot the new address and cannot log in, rename the folder wp-content/plugins/helloadmin-guard over SFTP or in the hosting file manager, then open .htaccess in the site root and delete everything between \"# BEGIN HelloAdmin Guard\" and \"# END HelloAdmin Guard\": that block also closes the login form on /wp-login.php. After that /wp-login.php works again."
+msgstr "Вимкніть це налаштування. Якщо ви забули нову адресу й не можете ввійти, перейменуйте папку wp-content/plugins/helloadmin-guard через SFTP або файловий менеджер хостингу, потім відкрийте .htaccess у корені сайту й видаліть усе між \"# BEGIN HelloAdmin Guard\" та \"# END HelloAdmin Guard\": цей блок теж закриває форму входу на /wp-login.php. Після цього /wp-login.php знову запрацює."
 
 #. translators: %s: plugin names, comma-separated.
 #: includes/features/class-login-url.php:105
@@ -5458,20 +5538,16 @@ msgid "%1$s, modified %2$s"
 msgstr "%1$s, змінено %2$s"
 
 #: includes/features/class-no-php-in-uploads.php:72
-msgid "Block PHP execution outside code folders"
-msgstr "Заборона виконання PHP поза папками з кодом"
+msgid "Block PHP execution in service folders"
+msgstr "Заборона виконання PHP у службових папках"
 
 #: includes/features/class-no-php-in-uploads.php:81
-msgid "The server answers 404 when a PHP file is opened from the browser in folders that hold no code: uploads, cache, translations, update files."
-msgstr "Сервер відповідає 404, коли PHP-файл відкривають із браузера в папках, де немає коду: завантаження, кеш, переклади, файли оновлень."
-
-#: includes/features/class-no-php-in-uploads.php:81
-msgid "Also a file with a second extension (shell.php.jpg). If one of the site's plugins or forms has a hole in file uploads and someone puts a PHP file there, it cannot be run. WordPress and plugins keep reading these folders as before. The folders with code (plugins, themes, mu-plugins) are not touched."
-msgstr "Також файл із другим розширенням (shell.php.jpg). Якщо в одному з плагінів сайту або у формі є діра в завантаженні файлів і хтось покладе туди PHP-файл, запустити його не вдасться. WordPress і плагіни читають ці папки як і раніше. Папки з кодом (plugins, themes, mu-plugins) не зачіпаються."
+msgid "Blocks PHP files (also disguised ones like shell.php.jpg) from running in the folders for uploads, cache, translations and updates: opened directly, they get a 404 from the server. Protects from break-ins through holes in forms and plugins. WordPress, themes and plugins read these folders as before."
+msgstr "Блокує запуск PHP-файлів (зокрема замаскованих на кшталт shell.php.jpg) у папках для завантажень, кешу, перекладів та оновлень – при прямому відкритті сервер поверне 404. Захищає від зламу через уразливості у формах і плагінах. WordPress, теми та плагіни читають ці папки, як і раніше."
 
 #: includes/features/class-no-php-in-uploads.php:90
-msgid "If a plugin on the site keeps its own PHP scripts in one of these folders and opens them from the browser, it stops working: untick its folder in the settings. Such plugins are rare today. Autoptimize, which can serve its CSS and JS through PHP from its cache folder, keeps working. Images, PDFs, cached pages and translations keep working."
-msgstr "Якщо на сайті є плагін, який тримає свої PHP-скрипти в одній із цих папок і відкриває їх із браузера, він перестане працювати: зніміть позначку з його папки. Зараз такі плагіни рідкість. Autoptimize, який може віддавати свої CSS і JS через PHP із папки кешу, й далі працюватиме. Зображення, PDF, кеш сторінок і переклади й далі працюватимуть."
+msgid "If a plugin on the site keeps its own PHP scripts in one of these folders and opens them from the browser, it stops working: untick its folder in the \"Settings\" section. Such plugins are rare today. Autoptimize, which can serve its CSS and JS through PHP from its cache folder, keeps working. Images, PDFs, cached pages and translations keep working."
+msgstr "Якщо на сайті є плагін, який тримає свої PHP-скрипти в одній із цих папок і відкриває їх із браузера, він перестане працювати: зніміть позначку з його папки в секції «Налаштування». Зараз такі плагіни рідкість. Autoptimize, який може віддавати свої CSS і JS через PHP із папки кешу, й далі працюватиме. Зображення, PDF, кеш сторінок і переклади й далі працюватимуть."
 
 #: includes/features/class-no-php-in-uploads.php:110
 msgid "Uploaded files"
@@ -5494,12 +5570,12 @@ msgid "Translations and fonts"
 msgstr "Переклади та шрифти"
 
 #: includes/features/class-no-php-in-uploads.php:136
-msgid "Folders"
-msgstr "Папки"
+msgid "Block PHP execution in the folders:"
+msgstr "Заборонити виконання PHP у папках:"
 
 #: includes/features/class-no-php-in-uploads.php:137
-msgid "Folders inside wp-content that do not exist yet are covered too, for a cache plugin installed later."
-msgstr "Папки у wp-content, яких ще немає, теж закриті: на випадок, якщо плагін кешу встановлять пізніше."
+msgid "Untick a folder if a plugin needs to run PHP from it. If a folder does not exist yet, the block works as soon as it appears."
+msgstr "Зніміть позначку, якщо плагіну потрібно запускати PHP із цієї папки. Якщо якоїсь папки поки немає, заборона спрацює, коли вона з'явиться."
 
 #: includes/features/class-old-plugins.php:60
 msgid "E-mail me about abandoned and closed plugins"
@@ -6075,70 +6151,75 @@ msgstr "Вимкніть це налаштування: вхід за логін
 msgid "Email address"
 msgstr "Адреса пошти"
 
+#. translators: 1: login in bold, 2: why it is easy to guess.
+#: includes/features/class-risky-logins.php:172
+msgid "Your current administrator login %1$s is easy to guess – %2$s."
+msgstr "Ваш поточний логін адміністратора %1$s легко вгадати – %2$s."
+
 #. translators: 1: logins in bold, comma-separated, 2: why they are easy to guess.
-#: includes/features/class-risky-logins.php:173
-msgid "Administrator login %1$s is easy to guess – %2$s."
+#: includes/features/class-risky-logins.php:180
+msgid "One of the administrator logins, %1$s, is easy to guess – %2$s."
 msgid_plural "Administrator logins %1$s are easy to guess – %2$s."
-msgstr[0] "Логін адміністратора %1$s легко вгадати – %2$s."
+msgstr[0] "Один із логінів адміністраторів %1$s легко вгадати – %2$s."
 msgstr[1] "Логіни адміністраторів %1$s легко вгадати – %2$s."
 msgstr[2] "Логіни адміністраторів %1$s легко вгадати – %2$s."
 
-#: includes/features/class-risky-logins.php:213
+#: includes/features/class-risky-logins.php:220
 msgid "it is one of the first logins bots use to break into accounts"
 msgstr "це один із перших логінів, які використовують боти під час злому акаунта"
 
-#: includes/features/class-risky-logins.php:216
+#: includes/features/class-risky-logins.php:223
 msgid "it is the site name or the domain"
 msgstr "це назва сайту або домен"
 
-#: includes/features/class-risky-logins.php:306
+#: includes/features/class-risky-logins.php:313
 msgid "Username"
 msgstr "Ім’я користувача"
 
 #. translators: %s: login.
-#: includes/features/class-risky-logins.php:325
+#: includes/features/class-risky-logins.php:332
 #, php-format
 msgid "New username for %s"
 msgstr "Нове ім’я користувача для %s"
 
-#: includes/features/class-risky-logins.php:341
+#: includes/features/class-risky-logins.php:348
 msgid "With this setting on, the login form, XML-RPC and the REST API accept the e-mail address and no longer the login, so a login that shows on the site or in a leak is of no use for guessing."
 msgstr "Коли це налаштування ввімкнено, форма входу, XML-RPC і REST API приймають адресу пошти, а не логін, тож логін, який видно на сайті чи в злитій базі, для підбору вже не годиться."
 
-#: includes/features/class-risky-logins.php:352
+#: includes/features/class-risky-logins.php:360
 msgid "Logins that are used everywhere can be dealt with in two ways:"
 msgstr "Проблему широко використовуваних логінів можна вирішити двома способами:"
 
-#: includes/features/class-risky-logins.php:353
-msgid "Turn this setting on. Then the login form of the site takes the e-mail address instead of the username (login)."
-msgstr "Увімкнути це налаштування. У такому разі у формі входу на сайт замість імені користувача (логіна) слід використовувати адресу електронної пошти."
+#: includes/features/class-risky-logins.php:361
+msgid "<strong>Turn this setting on.</strong> Then the login form of the site takes the e-mail address instead of the username (login)."
+msgstr "<strong>Увімкнути це налаштування.</strong> У такому разі у формі входу на сайт замість імені користувача (логіна) слід використовувати адресу електронної пошти."
 
-#: includes/features/class-risky-logins.php:354
-msgid "Rename the user. If you rename the user you are logged in as, you stay logged in in this browser and are logged out in the others."
-msgstr "Перейменувати користувача. Якщо ви перейменуєте користувача, під яким увійшли на сайт, у цьому браузері вхід збережеться, а в інших – завершиться."
+#: includes/features/class-risky-logins.php:362
+msgid "<strong>Rename the user.</strong> If you rename the user you are logged in as, you stay logged in in this browser and are logged out in the others."
+msgstr "<strong>Перейменувати користувача.</strong> Якщо ви перейменуєте користувача, під яким увійшли на сайт, у цьому браузері вхід збережеться, а в інших – завершиться."
 
-#: includes/features/class-risky-logins.php:370
+#: includes/features/class-risky-logins.php:378
 msgid "This user no longer exists."
 msgstr "Цього користувача вже немає."
 
-#: includes/features/class-risky-logins.php:377 includes/features/class-risky-logins.php:380
+#: includes/features/class-risky-logins.php:385 includes/features/class-risky-logins.php:388
 msgid "Use 3 to 60 Latin letters, digits and the signs _ . - @ only."
 msgstr "Лише від 3 до 60 латинських літер, цифр і знаків _ . - @."
 
-#: includes/features/class-risky-logins.php:383
+#: includes/features/class-risky-logins.php:391
 msgid "This login is easy to guess too: choose another one."
 msgstr "Цей логін теж легко вгадати: виберіть інший."
 
-#: includes/features/class-risky-logins.php:386
+#: includes/features/class-risky-logins.php:394
 msgid "This login is taken: choose another one."
 msgstr "Цей логін зайнятий: виберіть інший."
 
-#: includes/features/class-risky-logins.php:404
+#: includes/features/class-risky-logins.php:412
 msgid "The login could not be saved in the database. Nothing changed."
 msgstr "Логін не вдалося зберегти в базі даних. Нічого не змінилося."
 
 #. translators: 1: old login, 2: new login.
-#: includes/features/class-risky-logins.php:422
+#: includes/features/class-risky-logins.php:430
 msgid "Renamed: %1$s is now %2$s."
 msgstr "Перейменовано: %1$s тепер %2$s."
 
@@ -6177,12 +6258,12 @@ msgid "Found: %s."
 msgstr "Знайдено: %s."
 
 #: includes/features/class-security-headers.php:247
-msgid "What does your site use?"
-msgstr "Що використовує ваш сайт?"
+msgid "Allow the site to use:"
+msgstr "Дозволити сайту використовувати:"
 
 #: includes/features/class-security-headers.php:248
-msgid "Permissions-Policy turns off what is not ticked. Boxes for plugins found on this site are ticked by default."
-msgstr "Permissions-Policy вимикає все, що не позначено. Пункти для плагінів, знайдених на цьому сайті, позначені за замовчуванням."
+msgid "The browser turns off everything that is not ticked on the pages of the site. What the plugins found on this site need is already ticked."
+msgstr "Усе, що не позначено, браузер вимкне на сторінках сайту. Те, що потрібно знайденим на сайті плагінам, уже позначено."
 
 #. translators: %s: header names in bold, for example "X-Frame-Options, Strict-Transport-Security".
 #: includes/features/class-security-headers.php:268

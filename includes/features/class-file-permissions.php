@@ -73,7 +73,7 @@ class File_Permissions extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function may_break() {
-		return __( 'Nothing stops working: the plugin changes no permissions, it only shows them. Change them yourself over FTP or in the hosting file manager; if the site stops opening after a change, set the old value back and ask your hosting provider which value it needs.', 'helloadmin-guard' );
+		return __( 'Nothing stops working: the plugin changes no permissions, it only shows them. Change them yourself over SFTP or in the hosting file manager; if the site stops opening after a change, set the old value back and ask your hosting provider which value it needs.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -530,7 +530,7 @@ class File_Permissions extends Feature {
 		}
 		$lines[] = array(
 			'bold' => __( 'Important!', 'helloadmin-guard' ),
-			'text' => __( 'The plugin changes no permissions. Change them over FTP or in the hosting file manager; if the site stops opening after a change, set the old value back and ask your hosting provider which value it needs.', 'helloadmin-guard' ),
+			'text' => __( 'The plugin changes no permissions. Change them over SFTP or in the hosting file manager; if the site stops opening after a change, set the old value back and ask your hosting provider which value it needs.', 'helloadmin-guard' ),
 		);
 		$count   = count( $items );
 		if ( 0 === $count ) {

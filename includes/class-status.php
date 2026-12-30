@@ -144,7 +144,7 @@ class Status {
 			foreach ( $data['pending'] as $id ) {
 				if ( isset( $this->features[ $id ] ) ) {
 					$data['closed'][ $id ] = $this->features[ $id ]->probe();
-					$data['seen'][ $id ]   = $this->settings->fingerprint( $id );
+					$data['seen'][ $id ]   = self::mark( $this->settings, $id );
 				}
 			}
 		} finally {
@@ -188,7 +188,7 @@ class Status {
 			$settings = new Settings();
 			$pending  = isset( $data['pending'] ) ? $data['pending'] : array();
 			foreach ( $data['seen'] as $id => $fingerprint ) {
-				if ( $settings->fingerprint( (string) $id ) !== $fingerprint ) {
+				if ( self::mark( $settings, (string) $id ) !== $fingerprint ) {
 					unset( $data['closed'][ $id ] );
 					$pending[] = (string) $id;
 				}
@@ -198,6 +198,19 @@ class Status {
 			}
 		}
 		return $data;
+	}
+
+	/**
+	 * What a stored result depends on: the saved values of the setting and, for the forgotten copies, the folders with
+	 * them, so that a copy that appears or goes away is checked on the next page load and not a day later.
+	 *
+	 * @param Settings $settings Stored settings.
+	 * @param string   $id       Setting id.
+	 * @return string
+	 */
+	private static function mark( Settings $settings, $id ) {
+		$mark = $settings->fingerprint( $id );
+		return 'forgotten_copies' === $id ? $mark . '|' . md5( implode( '/', array_keys( Features\Forgotten_Copies::copies() ) ) ) : $mark;
 	}
 
 	/**
@@ -226,7 +239,7 @@ class Status {
 		try {
 			foreach ( $this->features as $id => $feature ) {
 				$closed[ $id ] = $feature->probe();
-				$seen[ $id ]   = $this->settings->fingerprint( $id );
+				$seen[ $id ]   = self::mark( $this->settings, $id );
 			}
 		} finally {
 			Probe::cleanup();

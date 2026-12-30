@@ -58,7 +58,7 @@ File leaks (server rules)
 Site code and files
 
 * Turn off the file editor. Removes the theme and plugin file editors from wp-admin, without editing wp-config.php.
-* Block PHP execution outside code folders: uploads, cache folders, cache plugin settings, upgrade, languages and fonts, each with its own box. Files with a second extension (shell.php.jpg) are closed too; the PHP cache files of Autoptimize are let through by their exact names.
+* Block PHP execution in service folders: uploads, cache folders, cache plugin settings, upgrade, languages and fonts, each with its own box. Files with a second extension (shell.php.jpg) are closed too; the PHP cache files of Autoptimize are let through by their exact names.
 * Block PHP files of inactive plugins: they answer 404 when opened by address.
 * Check WordPress and plugin files after updates. Compares the WordPress files and the plugins from WordPress.org with the official checksums: changed and missing files, PHP files that are not part of the package, an update stuck halfway. Runs after every update (also automatic ones and WP-CLI), when versions change without an update (deploy, SFTP, host panel), once a day, and by "Check now"; a File check tab lists every file found. Each finding is e-mailed once. "Reinstall this version" puts back a clean copy of a WordPress.org plugin of the same version.
 * E-mail me about changed must-use plugins and site files. A message about new and changed files in wp-content/mu-plugins and its subfolders, drop-ins like db.php, wp-config.php, index.php, .user.ini and php.ini, where malware likes to hide.
@@ -153,7 +153,7 @@ The quickest way: pause the plugin. Add this line to wp-config.php above "That's
 
 The next page view removes the plugin's server rules and stops its PHP part; log in at /wp-login.php. Your settings are kept. Fix the setting, then remove the line: the PHP part works again at once, the server rules come back with the next visit to the admin area or the login page.
 
-Without access to wp-config.php: rename the folder wp-content/plugins/helloadmin-guard over FTP or in your hosting file manager. WordPress turns the plugin off and every setting stops working at once. A renamed plugin cannot clean up after itself, so also open .htaccess in the site root and delete everything between "# BEGIN HelloAdmin Guard" and "# END HelloAdmin Guard" (with the login URL setting, that block closes the login form on wp-login.php). Rename the folder back and fix the setting in the HelloAdmin Guard menu.
+Without access to wp-config.php: rename the folder wp-content/plugins/helloadmin-guard over SFTP or in your hosting file manager. WordPress turns the plugin off and every setting stops working at once. A renamed plugin cannot clean up after itself, so also open .htaccess in the site root and delete everything between "# BEGIN HelloAdmin Guard" and "# END HelloAdmin Guard" (with the login URL setting, that block closes the login form on wp-login.php). Rename the folder back and fix the setting in the HelloAdmin Guard menu.
 
 = Does it work together with other security plugins? =
 

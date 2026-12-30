@@ -44,7 +44,7 @@ class Articles {
 	 *
 	 * @param string   $id       Setting id.
 	 * @param Settings $settings Stored settings.
-	 * @return array{name: string, lead: string, steps: array<int, array{0: string, 1: string}>, signs: string, stops: string, limit: string}|null
+	 * @return array{name: string, lead: string, steps: array<int, array{0: string, 1: string}>, signs: string, stops: string, limit: string, how?: array{title: string, parts: array<int, array{0: string, 1: string, 2?: array<int, array{0: string, 1: string}>}>}}|null
 	 */
 	public static function get( $id, Settings $settings ) {
 		switch ( $id ) {
@@ -64,6 +64,21 @@ class Articles {
 					/* translators: 1: attempts, 2: minutes, 3: tries a day. */
 					'stops' => sprintf( __( 'This setting. With your values (attempts: %1$d, lockout in minutes: %2$d) one address gets about %3$s tries a day at most. Without a limit, only the speed of the server holds the bot back.', 'helloadmin-guard' ), $attempts, $minutes, number_format_i18n( (int) round( $attempts * 1440 / $minutes ) ) ),
 					'limit' => __( 'A password that has already leaked and fits at the first try. Two-factor login helps against that: see the Tips tab.', 'helloadmin-guard' ),
+					'how'   => array(
+						'title' => __( 'How the protection against password guessing works', 'helloadmin-guard' ),
+						'parts' => array(
+							array( __( 'Basic protection by IP', 'helloadmin-guard' ), __( 'After several failed login attempts from one address the server refuses any login request from it for a while, even with the right password. It covers the standard login form, XML-RPC and the REST API. A successful login resets the counter of attempts.', 'helloadmin-guard' ) ),
+							array(
+								__( 'Strict mode against botnets', 'helloadmin-guard' ),
+								__( 'The usual limit by IP is not enough when an attack comes from thousands of different addresses, 1–2 attempts from each. Strict mode adds up failed logins from all sources at once:', 'helloadmin-guard' ),
+								array(
+									array( __( 'New devices are locked out:', 'helloadmin-guard' ), __( 'above the threshold, logging in from unknown browsers is closed for a while.', 'helloadmin-guard' ) ),
+									array( __( 'No trouble for the owners:', 'helloadmin-guard' ), __( 'browsers that have logged in to the site before are recognised by a signed cookie and keep working. From a new device you can get in through the "Lost your password?" form: the reset makes that browser trusted.', 'helloadmin-guard' ) ),
+									array( __( 'Message:', 'helloadmin-guard' ), __( 'when a mass attack is found, an e-mail goes to the administrator (the address in Settings → General).', 'helloadmin-guard' ) ),
+								),
+							),
+						),
+					),
 				);
 			case 'risky_logins':
 				return array(

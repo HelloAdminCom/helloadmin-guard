@@ -113,8 +113,9 @@ class Limit_Login extends Feature {
 	 * @return string
 	 */
 	public function what() {
-		return __( 'After too many failed logins from one IP address, every login from that address is refused for a while, even with the right password, so a bot cannot keep guessing. Works for the login page, XML-RPC and REST API logins. A successful login resets the count.', 'helloadmin-guard' )
-			. ' ' . __( 'Botnets guess from thousands of addresses, a few tries each, which a limit per address does not stop. Strict mode counts failed logins from all addresses together; when there are too many, logins from new devices are refused for a while. Browsers that logged in to this site before carry a signed cookie and still get in, and "Lost your password?" keeps working: a password reset makes that browser known. The administration e-mail (Settings → General) gets a message about the attack.', 'helloadmin-guard' );
+		return __( 'Temporarily blocks logins from an IP address after several failed attempts (on the site, through XML-RPC and the REST API), even with the right password. A successful login resets the counter.', 'helloadmin-guard' )
+			. ' <br><strong>' . __( 'Strict mode (against botnets):', 'helloadmin-guard' ) . '</strong> '
+			. __( 'when failed logins pile up from many different IP addresses, it closes login for new devices for a while and sends a message to the administrator. Known browsers (by a cookie or after a password reset) keep logging in as usual.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -132,7 +133,7 @@ class Limit_Login extends Feature {
 	 * @return string
 	 */
 	public function undo() {
-		return __( 'Turn this off: lockouts end at once. If you are locked out yourself, wait until the time runs out, or rename the folder wp-content/plugins/helloadmin-guard over FTP or in the hosting file manager.', 'helloadmin-guard' ) . ' ' . __( 'With WP-CLI one address can be let in at once: wp helloadmin-guard unlock <IP address>.', 'helloadmin-guard' );
+		return __( 'Turn this off: lockouts end at once. If you are locked out yourself, wait until the time runs out, or rename the folder wp-content/plugins/helloadmin-guard over SFTP or in the hosting file manager.', 'helloadmin-guard' ) . ' ' . __( 'With WP-CLI one address can be let in at once: wp helloadmin-guard unlock <IP address>.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -161,22 +162,24 @@ class Limit_Login extends Feature {
 	public function fields() {
 		return array(
 			'attempts'        => array(
-				'label'       => __( 'Attempts', 'helloadmin-guard' ),
+				'label'       => __( 'Number of attempts', 'helloadmin-guard' ),
 				'type'        => 'text',
 				'default'     => '5',
-				'description' => __( 'Failed logins allowed from one address, 3 to 20.', 'helloadmin-guard' ),
+				'description' => __( 'Failed logins allowed from one IP address, 3 to 20.', 'helloadmin-guard' ),
 			),
 			'minutes'         => array(
 				'label'       => __( 'Lockout, minutes', 'helloadmin-guard' ),
 				'type'        => 'text',
 				'default'     => '15',
-				'description' => __( 'How long the address stays locked, 5 to 1440 minutes (one day).', 'helloadmin-guard' ),
+				'description' => __( 'How long the IP address stays locked, 5 to 1440 minutes (one day).', 'helloadmin-guard' ),
 			),
 			'strict'          => array(
 				'group'       => __( 'Attacks from many addresses', 'helloadmin-guard' ),
-				'label'       => __( 'Strict mode: lock new devices out during such an attack.', 'helloadmin-guard' ),
+				'label_bold'  => __( 'Strict mode:', 'helloadmin-guard' ),
+				'label'       => __( 'lock new devices out during such an attack.', 'helloadmin-guard' ),
 				'type'        => 'checkbox',
 				'default'     => '0',
+				'tone'        => 'warn',
 				'description' => __( 'Not for sites where customers or members log in: during an attack they could not log in from a new device without a password reset.', 'helloadmin-guard' ),
 			),
 			'strict_attempts' => array(

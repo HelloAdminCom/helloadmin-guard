@@ -161,16 +161,23 @@ class Risky_Logins extends Feature {
 	 * @return string[]
 	 */
 	public function warnings() {
-		// One line per reason; the logins in bold, comma-separated (the card allows <strong> in warnings).
+		// The login of the current user has its own line, first; the others: one line per reason, the logins in bold,
+		// comma-separated (the card allows <strong> in warnings).
 		$by_why = array();
+		$lines  = array();
 		foreach ( self::found() as $user ) {
-			$by_why[ $user['why'] ][] = '<strong>' . esc_html( $user['login'] ) . '</strong>';
+			$login = '<strong>' . esc_html( $user['login'] ) . '</strong>';
+			if ( get_current_user_id() === $user['id'] ) {
+				/* translators: 1: login in bold, 2: why it is easy to guess. */
+				$lines[] = sprintf( esc_html__( 'Your current administrator login %1$s is easy to guess – %2$s.', 'helloadmin-guard' ), $login, esc_html( $user['why'] ) );
+				continue;
+			}
+			$by_why[ $user['why'] ][] = $login;
 		}
-		$lines = array();
 		foreach ( $by_why as $why => $logins ) {
 			$lines[] = sprintf(
 				/* translators: 1: logins in bold, comma-separated, 2: why they are easy to guess. */
-				esc_html( _n( 'Administrator login %1$s is easy to guess – %2$s.', 'Administrator logins %1$s are easy to guess – %2$s.', count( $logins ), 'helloadmin-guard' ) ),
+				esc_html( _n( 'One of the administrator logins, %1$s, is easy to guess – %2$s.', 'Administrator logins %1$s are easy to guess – %2$s.', count( $logins ), 'helloadmin-guard' ) ),
 				implode( ', ', $logins ),
 				esc_html( (string) $why )
 			);
@@ -347,11 +354,12 @@ class Risky_Logins extends Feature {
 	 * @return string HTML.
 	 */
 	public static function ways_html() {
+		$bold = array( 'strong' => array() );
 		return sprintf(
 			'<p>%1$s</p><ol><li>%2$s</li><li>%3$s</li></ol>',
 			esc_html__( 'Logins that are used everywhere can be dealt with in two ways:', 'helloadmin-guard' ),
-			esc_html__( 'Turn this setting on. Then the login form of the site takes the e-mail address instead of the username (login).', 'helloadmin-guard' ) . ' ' . esc_html( self::email_only_text() ),
-			esc_html__( 'Rename the user. If you rename the user you are logged in as, you stay logged in in this browser and are logged out in the others.', 'helloadmin-guard' )
+			wp_kses( __( '<strong>Turn this setting on.</strong> Then the login form of the site takes the e-mail address instead of the username (login).', 'helloadmin-guard' ), $bold ) . ' ' . esc_html( self::email_only_text() ),
+			wp_kses( __( '<strong>Rename the user.</strong> If you rename the user you are logged in as, you stay logged in in this browser and are logged out in the others.', 'helloadmin-guard' ), $bold )
 		);
 	}
 

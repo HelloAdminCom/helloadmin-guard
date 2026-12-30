@@ -519,7 +519,7 @@ class Status_Tab {
 			'block_dev_files'        => __( 'composer.json and similar files list the libraries of the site with exact versions.', 'helloadmin-guard' ),
 			'block_core_internals'   => __( 'Service PHP files cannot be opened directly to read server paths in their errors.', 'helloadmin-guard' ),
 			'disable_file_editor'    => __( 'Removes code editing from the admin area. It is harder for someone with a stolen admin password to add their own code.', 'helloadmin-guard' ),
-			'no_php_in_uploads'      => __( 'If someone uploads a malicious file through a hole in a plugin, it cannot be run from the uploads folder.', 'helloadmin-guard' ),
+			'no_php_in_uploads'      => __( 'If someone uploads a malicious file through a hole in a plugin, it cannot be run from the service folders.', 'helloadmin-guard' ),
 			'block_inactive_plugins' => __( 'A plugin that is off can still be attacked by a direct link. Closes access to its PHP files.', 'helloadmin-guard' ),
 			'checksums'              => __( 'Compares files with the originals on WordPress.org and finds changed or incomplete ones.', 'helloadmin-guard' ),
 			'mu_plugins_watch'       => __( 'These files run on every page but are not in the usual plugin list. Malicious code likes to hide there.', 'helloadmin-guard' ),

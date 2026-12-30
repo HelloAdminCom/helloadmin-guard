@@ -35,7 +35,7 @@ Everything is off until you turn it on. No paid version, no locked features, no 
 | Login and accounts | Limit login attempts · Log in with the e-mail address only (+ rename easy logins) · Change the default login address · Hide user names · E-mail me about new administrators |
 | API and remote access | Turn off or limit XML-RPC · Turn off Application Passwords · Hide the REST API index · REST API only for logged-in users |
 | File leaks (server rules) | Block hidden files (.git, .env) · Block backups and database dumps · Close forgotten copies of the site · Block logs and diagnostic pages · Turn off folder listings · Block developer and build files · Close internal WordPress folders |
-| Site code and files | Turn off the file editor · Block PHP execution outside code folders · Block PHP files of inactive plugins · Check WordPress and plugin files after updates · E-mail me about changed must-use plugins and site files · E-mail me about abandoned and closed plugins · E-mail me about unsafe file and folder permissions |
+| Site code and files | Turn off the file editor · Block PHP execution in service folders · Block PHP files of inactive plugins · Check WordPress and plugin files after updates · E-mail me about changed must-use plugins and site files · E-mail me about abandoned and closed plugins · E-mail me about unsafe file and folder permissions |
 | Hide WordPress traces | Hide the WordPress version · Hide files that show versions |
 | HTTPS and browser | Redirect http:// to https:// · HTTPS only (HSTS) · Security headers · E-mail me before the SSL certificate expires · Refuse TRACE and TRACK requests |
 | Watching | Show which outside servers the site contacts |
@@ -78,7 +78,7 @@ Pause the plugin: the pause button in the header of every tab (or the Something 
 define( 'HELLOADMIN_GUARD_PAUSE', true );
 ```
 
-The settings stay; remove the line (or press Resume) to turn everything back on. Last resort: rename `wp-content/plugins/helloadmin-guard` over FTP or SSH, and delete the block between `# BEGIN HelloAdmin Guard` and `# END HelloAdmin Guard` in `.htaccess`.
+The settings stay; remove the line (or press Resume) to turn everything back on. Last resort: rename `wp-content/plugins/helloadmin-guard` over SFTP or SSH, and delete the block between `# BEGIN HelloAdmin Guard` and `# END HelloAdmin Guard` in `.htaccess`.
 
 ## Development
 

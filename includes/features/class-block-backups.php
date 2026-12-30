@@ -42,7 +42,7 @@ class Block_Backups extends Htaccess_Feature {
 	 * @return string
 	 */
 	public function what() {
-		return __( 'The server answers 404 for database dumps and backups (.sql, .sql.gz, .sql.bz2, .sql.xz, .sqlite, .db, .dump, .bak, .old, .orig, .save, .wpress, Akeeba .jpa, files ending with ~), archives in the site root and in the content folder (backup.zip, site.tar.gz), every file whose name starts with wp-config and has a dot (wp-config.txt, wp-config.old, wp-config.php.save; WordPress still reads wp-config.php from the disk), Duplicator installer.php leftovers and the backup folders of UpdraftPlus, All-in-One WP Migration, Duplicator, BackWPup and WPvivid. A file like this left after a move gives away the whole site and its database.', 'helloadmin-guard' );
+		return __( 'The server answers 404 for database dumps and backups (.sql, .sql.gz, .sql.bz2, .sql.xz, .sqlite, .db, .dump, .bak, .old, .orig, .save, .wpress, Akeeba .jpa, files ending with ~), archives in the site root and in the content folder (backup.zip, site.tar.gz), every file whose name starts with wp-config and has a dot (wp-config.txt, wp-config.old, wp-config.php.save; WordPress still reads wp-config.php from the disk), Duplicator installer.php leftovers and the backup folders of UpdraftPlus, All-in-One WP Migration, Duplicator, BackWPup and WPvivid. A file like this left after a move can give away the whole site and its database.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -98,12 +98,13 @@ class Block_Backups extends Htaccess_Feature {
 		}
 		return array(
 			'found' => array(
-				'label'      => __( 'Found on the disk', 'helloadmin-guard' ),
-				'type'       => 'info',
-				'group_hint' => $rows ? array( __( 'These files are closed for the browser by this setting, but they stay on the disk with the whole site and its database inside. If you no longer need them, delete them over FTP or in the hosting file manager, or keep them outside the site folder.', 'helloadmin-guard' ) ) : array(),
-				'rows'       => $rows,
-				'rows_more'  => 5,
-				'empty'      => __( 'No backups or database dumps were found in the site root and the content folder.', 'helloadmin-guard' ),
+				'label'     => $rows ? __( 'The plugin found these extra files on the disk:', 'helloadmin-guard' ) : __( 'Found on the disk', 'helloadmin-guard' ),
+				'type'      => 'info',
+				'after'     => $rows ? array( __( 'What is in them and what they are for is not known. If they are no longer needed, delete them over SFTP or in the hosting file manager, or keep them outside the site folder.', 'helloadmin-guard' ) ) : array(),
+				'rows'      => $rows,
+				'rows_more' => 6,
+				'files'     => true,
+				'empty'     => __( 'No backups or database dumps were found in the site root and the content folder.', 'helloadmin-guard' ),
 			),
 		);
 	}

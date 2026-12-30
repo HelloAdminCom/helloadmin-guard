@@ -41,14 +41,14 @@ class Disable_File_Editor extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function what() {
-		return __( 'Removes Appearance > Theme File Editor and Plugins > Plugin File Editor. Anyone who gets into an admin account can no longer put their own PHP code into the site from the browser.', 'helloadmin-guard' );
+		return __( 'Removes code editing from the admin area: Appearance → Theme File Editor and Plugins → Plugin File Editor.', 'helloadmin-guard' );
 	}
 
 	/**
 	 * {@inheritDoc}
 	 */
 	public function may_break() {
-		return __( 'You can no longer edit theme and plugin code in wp-admin: change the files over SFTP, SSH or Git instead. The Site Editor, the Customizer and Additional CSS keep working.', 'helloadmin-guard' );
+		return __( 'You can no longer edit the code of themes and plugins in the admin area. To make changes, replace the files over SFTP, SSH or Git.', 'helloadmin-guard' );
 	}
 
 	/**

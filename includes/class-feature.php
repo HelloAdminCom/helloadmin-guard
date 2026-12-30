@@ -184,6 +184,15 @@ abstract class Feature {
 	}
 
 	/**
+	 * The line of the panel in that case, when "Closed by ..." does not fit.
+	 *
+	 * @return string Empty for the usual line.
+	 */
+	public function covered_note() {
+		return '';
+	}
+
+	/**
 	 * Optional Apache rules (written into .htaccess) that do the same before PHP starts, also for static files.
 	 * Settings on the General tab keep working without them; on the Advanced tab the rules are the setting.
 	 *
@@ -584,7 +593,7 @@ abstract class Feature {
 	/**
 	 * Extra fields shown in the panel under the row (Setting_Fields), keyed by field name.
 	 * Each field: array( 'label' => string, 'type' => 'text', 'checkbox' or 'radio', 'default' => string, 'description' => string ).
-	 * The first checkbox of a group also has 'group' (its label) and may have 'group_hint': a text or a list of lines (a line can be array( bold label, text )), and 'show_when':
+	 * The first checkbox of a group also has 'group' (its label) and may have 'group_hint': a text or a list of lines (a line can be array( bold label, text )), 'group_after': a text under the boxes, and 'show_when':
 	 * array( radio field => value ) to show the group only while that option is chosen. A checkbox may have
 	 * 'description_checked': its note while ticked (the note switches at once on a click), and 'label_strong': a bold
 	 * name shown before the label, which then goes in brackets.

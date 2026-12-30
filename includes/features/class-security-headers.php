@@ -244,8 +244,8 @@ class Security_Headers extends Feature {
 				'description' => $hint,
 			);
 		}
-		$fields['uses_payments']['group']      = __( 'What does your site use?', 'helloadmin-guard' );
-		$fields['uses_payments']['group_hint'] = __( 'Permissions-Policy turns off what is not ticked. Boxes for plugins found on this site are ticked by default.', 'helloadmin-guard' );
+		$fields['uses_payments']['group']       = __( 'Allow the site to use:', 'helloadmin-guard' );
+		$fields['uses_payments']['group_after'] = __( 'The browser turns off everything that is not ticked on the pages of the site. What the plugins found on this site need is already ticked.', 'helloadmin-guard' );
 		return $fields;
 	}
 
