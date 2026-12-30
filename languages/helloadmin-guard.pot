@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-30 17:09+0000\n"
+"POT-Creation-Date: 2026-12-30 17:37+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -140,7 +140,7 @@ msgid "Notifications"
 msgstr ""
 
 #. translators: %s: tab and title of the setting, for example "Info → E-mail me about new administrators".
-#: includes/class-admin-page.php:95 includes/class-feature.php:592 includes/features/class-checksums.php:1131 includes/features/class-file-permissions.php:508 includes/features/class-old-plugins.php:389 includes/features/class-outgoing.php:637 includes/features/class-ssl-expiry.php:658
+#: includes/class-admin-page.php:95 includes/class-feature.php:622 includes/features/class-checksums.php:1131 includes/features/class-file-permissions.php:508 includes/features/class-old-plugins.php:389 includes/features/class-outgoing.php:637 includes/features/class-ssl-expiry.php:658
 msgid "Info"
 msgstr ""
 
@@ -1796,7 +1796,7 @@ msgstr ""
 msgid "No description"
 msgstr ""
 
-#: includes/class-card-view.php:101 includes/class-setting-fields.php:177 includes/class-setting-panel.php:618
+#: includes/class-card-view.php:101 includes/class-setting-fields.php:181 includes/class-setting-panel.php:618
 msgid "Details"
 msgstr ""
 
@@ -2017,7 +2017,7 @@ msgstr ""
 msgid "none"
 msgstr ""
 
-#: includes/class-emergency.php:253 includes/class-feature.php:370
+#: includes/class-emergency.php:253 includes/class-feature.php:400
 msgid "Plugins"
 msgstr ""
 
@@ -2093,56 +2093,56 @@ msgstr ""
 msgid "On a multisite network the button ends sessions on every site, so only a network administrator can press it."
 msgstr ""
 
-#: includes/class-feature.php:289
-msgid "Also send to"
+#: includes/class-feature.php:290
+msgid "E-mail addresses for notifications"
 msgstr ""
 
-#: includes/class-feature.php:292
-msgid "More e-mail addresses besides the administration e-mail in Settings → General, separated by commas, up to 5. Leave empty to use only that one."
+#: includes/class-feature.php:295
+msgid "By default the field has the administration address from Settings → General. Up to 5 recipients. Enter the e-mail addresses that should get the notifications, separated by commas."
 msgstr ""
 
 #. translators: %s: user name.
-#: includes/class-feature.php:353 includes/features/class-admin-alert.php:754 includes/features/class-admin-alert.php:905 includes/features/class-outgoing.php:627
+#: includes/class-feature.php:383 includes/features/class-admin-alert.php:754 includes/features/class-admin-alert.php:905 includes/features/class-outgoing.php:627
 #, php-format
 msgid "user %s"
 msgstr ""
 
-#: includes/class-feature.php:353 includes/features/class-admin-alert.php:756 includes/features/class-admin-alert.php:907
+#: includes/class-feature.php:383 includes/features/class-admin-alert.php:756 includes/features/class-admin-alert.php:907
 msgid "nobody logged in to WordPress (WP-CLI, a scheduled task or code)"
 msgstr ""
 
 #. translators: %s: site name and address.
-#: includes/class-feature.php:358
+#: includes/class-feature.php:388
 #, php-format
 msgid "On the site %s, the HelloAdmin Guard plugin was deactivated. Its settings and e-mail alerts no longer work."
 msgstr ""
 
 #. translators: %s: user name or a short explanation.
-#: includes/class-feature.php:361 includes/features/class-admin-alert.php:544 includes/features/class-admin-alert.php:588 includes/features/class-admin-alert.php:724 includes/features/class-admin-alert.php:925
+#: includes/class-feature.php:391 includes/features/class-admin-alert.php:544 includes/features/class-admin-alert.php:588 includes/features/class-admin-alert.php:724 includes/features/class-admin-alert.php:925
 #, php-format
 msgid "**Changed by:** %s"
 msgstr ""
 
 #. translators: %s: IP address.
-#: includes/class-feature.php:364 includes/features/class-admin-alert.php:548 includes/features/class-admin-alert.php:593 includes/features/class-admin-alert.php:728 includes/features/class-admin-alert.php:928
+#: includes/class-feature.php:394 includes/features/class-admin-alert.php:548 includes/features/class-admin-alert.php:593 includes/features/class-admin-alert.php:728 includes/features/class-admin-alert.php:928
 #, php-format
 msgid "**From IP address:** %s"
 msgstr ""
 
-#: includes/class-feature.php:367
+#: includes/class-feature.php:397
 msgid "If you or your team did it, nothing to do."
 msgstr ""
 
-#: includes/class-feature.php:368
+#: includes/class-feature.php:398
 msgid "**If not:** someone with an administrator account did it. Log in, check the list of administrators, change the passwords of all administrators and of the hosting, and turn the plugin back on."
 msgstr ""
 
-#: includes/class-feature.php:372
+#: includes/class-feature.php:402
 msgid "HelloAdmin Guard was deactivated"
 msgstr ""
 
 #. translators: %s: tab and title of the setting, for example "Info → E-mail me about new administrators".
-#: includes/class-feature.php:592
+#: includes/class-feature.php:622
 #, php-format
 msgid "This e-mail was sent by the HelloAdmin Guard plugin. To stop these e-mails, turn off \"**%s**\" in the settings of the HelloAdmin Guard plugin."
 msgstr ""
@@ -2753,53 +2753,53 @@ msgid "What the site does by itself"
 msgstr ""
 
 #. translators: %s: a route, for example /fluentform/v1/submit.
-#: includes/class-setting-fields.php:238
+#: includes/class-setting-fields.php:242
 #, php-format
 msgid "%s is added to \"Open for visitors\": press Save"
 msgstr ""
 
 #. translators: %s: a route, for example /fluentform/v1/submit.
-#: includes/class-setting-fields.php:239
+#: includes/class-setting-fields.php:243
 msgid "Keep open"
 msgstr ""
 
-#: includes/class-setting-fields.php:455
+#: includes/class-setting-fields.php:459
 msgid "Full list"
 msgstr ""
 
-#: includes/class-setting-fields.php:456
+#: includes/class-setting-fields.php:460
 msgid "Collapse the list"
 msgstr ""
 
-#: includes/class-setting-fields.php:473
+#: includes/class-setting-fields.php:477
 msgid "Optional: the same for Nginx, to add to the server block"
 msgstr ""
 
-#: includes/class-setting-fields.php:473
+#: includes/class-setting-fields.php:477
 msgid "Rules to add to the server block, above the PHP location"
 msgstr ""
 
-#: includes/class-setting-fields.php:477
+#: includes/class-setting-fields.php:481
 msgid "Also added to .htaccess, so the server answers before PHP starts"
 msgstr ""
 
-#: includes/class-setting-fields.php:477
+#: includes/class-setting-fields.php:481
 msgid "Optional: the same in .htaccess, to add by hand"
 msgstr ""
 
-#: includes/class-setting-fields.php:479
+#: includes/class-setting-fields.php:483
 msgid "Rules to add to .htaccess by hand"
 msgstr ""
 
-#: includes/class-setting-fields.php:479
+#: includes/class-setting-fields.php:483
 msgid "Rules the plugin adds to .htaccess"
 msgstr ""
 
-#: includes/class-setting-fields.php:484 includes/class-setting-panel.php:511
+#: includes/class-setting-fields.php:488 includes/class-setting-panel.php:511
 msgid "This setting needs Apache, LiteSpeed or Nginx."
 msgstr ""
 
-#: includes/class-setting-fields.php:495
+#: includes/class-setting-fields.php:499
 msgid "Before every change the plugin keeps a copy of the file and then opens your home page; if the page answers with a server error, the old file is put back."
 msgstr ""
 
@@ -4222,7 +4222,7 @@ msgid "E-mail me about new administrators"
 msgstr ""
 
 #: includes/features/class-admin-alert.php:113
-msgid "When an account becomes an administrator, the site e-mail address gets a message with the user name, the e-mail of the account and who made the change. The plugin also compares the administrators in the database with the list it saw last time: after every login, on admin pages and at least once an hour while the site gets visits, without WP-Cron. So an account added straight into the database, or hidden from the Users screen, is reported too, at the latest when someone logs in with it. Hacked sites often get an extra admin with a random name like \"a3f9c2\"."
+msgid "When an account becomes an administrator, the addresses entered here get a message with the user name, the e-mail of the account and who made the change. The plugin also compares the administrators in the database with the list it saw last time: after every login, on admin pages and at least once an hour while the site gets visits, without WP-Cron. So an account added straight into the database, or hidden from the Users screen, is reported too, at the latest when someone logs in with it. Hacked sites often get an extra admin with a random name like \"a3f9c2\"."
 msgstr ""
 
 #: includes/features/class-admin-alert.php:114
@@ -4536,7 +4536,7 @@ msgid "Block logs and diagnostic pages"
 msgstr ""
 
 #: includes/features/class-block-logs.php:45
-msgid "The server answers 404 for log files (debug.log, error_log, php_errorlog, any .log, also numbered copies like error_log.1), WooCommerce logs (uploads/wc-logs), Wordfence data (wflogs), forgotten test pages (phpinfo.php in any folder, info.php and test.php in the site root) and the Apache status pages (/server-status, /server-info). They show server paths, the hosting user name, versions of PHP and libraries, and sometimes errors from payment gateways."
+msgid "The server answers with error 404 when someone tries to open in a browser or download log files (debug.log, error_log, php_errorlog, any .log, also numbered copies like error_log.1). The same goes for WooCommerce logs (uploads/wc-logs), Wordfence data (wflogs), forgotten test pages (phpinfo.php in any folder, info.php and test.php in the site root) and the Apache status pages (/server-status, /server-info). They show server paths, the hosting user name, versions of PHP and libraries, and sometimes errors from payment gateways."
 msgstr ""
 
 #: includes/features/class-block-logs.php:54
@@ -4669,7 +4669,7 @@ msgid "Check WordPress and plugin files after updates"
 msgstr ""
 
 #: includes/features/class-checksums.php:125
-msgid "An update that stops halfway leaves old and new files mixed, and the site shows a white screen or errors; a file changed by an attacker looks the same from outside. After every update (from the admin area, the automatic updates at night, WP-CLI, or files copied by your host or a deploy) and once a day, this setting compares the WordPress files and the plugins from WordPress.org with the official checksums from WordPress.org. The result is shown here; the administration address (Settings → General) gets an e-mail when a file differs, is missing, or a PHP file that is not part of WordPress shows up in the site root, wp-admin or wp-includes. Plugins from other places are not checked: WordPress.org has no checksums for them."
+msgid "An update that stops halfway leaves old and new files mixed, and the site shows a white screen or errors; a file changed by an attacker looks the same from outside. After every update (from the admin area, the automatic updates at night, WP-CLI, or files copied by your host or a deploy) and once a day, this setting compares the WordPress files and the plugins from WordPress.org with the official checksums from WordPress.org. The result is shown here; the addresses entered here get an e-mail when a file differs, is missing, or a PHP file that is not part of WordPress shows up in the site root, wp-admin or wp-includes. Plugins from other places are not checked: WordPress.org has no checksums for them."
 msgstr ""
 
 #: includes/features/class-checksums.php:132
@@ -4995,7 +4995,7 @@ msgid "E-mail me about unsafe file and folder permissions"
 msgstr ""
 
 #: includes/features/class-file-permissions.php:69
-msgid "Checks the permissions of wp-config.php, .htaccess, the PHP files in the site root, the site root and the wp-admin, wp-includes, wp-content, uploads, plugins, mu-plugins and themes folders, and the folder of every plugin and theme (one level, not every file inside). Unsafe ones are listed here with the value to set: files and folders anyone on the server may change, and wp-config.php with the database password that anyone on the server may read. On shared hosting \"anyone\" means the other accounts of the same server too. When you turn this on, the administration address (Settings → General) gets one e-mail with the problems found right now, and later an e-mail each time a new one shows up."
+msgid "Checks the permissions of wp-config.php, .htaccess, the PHP files in the site root, the site root and the wp-admin, wp-includes, wp-content, uploads, plugins, mu-plugins and themes folders, and the folder of every plugin and theme (one level, not every file inside). Unsafe ones are listed here with the value to set: files and folders anyone on the server may change, and wp-config.php with the database password that anyone on the server may read. On shared hosting \"anyone\" means the other accounts of the same server too. When you turn this on, the addresses entered here get one e-mail with the problems found right now, and later an e-mail each time a new one shows up."
 msgstr ""
 
 #: includes/features/class-file-permissions.php:76
@@ -5430,7 +5430,7 @@ msgid "E-mail me about changed must-use plugins and site files"
 msgstr ""
 
 #: includes/features/class-mu-plugins-watch.php:118
-msgid "Must-use plugins in wp-content/mu-plugins and drop-ins like db.php or object-cache.php run on every page, cannot be turned off in the admin area and are not in the normal plugin list, so malware likes to hide there. The same goes for wp-config.php and index.php, and for .user.ini or php.ini in the site folder, which can add a file to every request. After every login, on admin pages and at least once an hour while the site gets visits (without WP-Cron), the plugin compares these files with the list it saw last time and e-mails the administration address (Settings → General) about new and changed ones, including files whose names start with a dot and PHP files in subfolders of mu-plugins (except the folders hosts manage themselves)."
+msgid "Must-use plugins in wp-content/mu-plugins and drop-ins like db.php or object-cache.php run on every page, cannot be turned off in the admin area and are not in the normal plugin list, so malware likes to hide there. The same goes for wp-config.php and index.php, and for .user.ini or php.ini in the site folder, which can add a file to every request. After every login, on admin pages and at least once an hour while the site gets visits (without WP-Cron), the plugin compares these files with the list it saw last time and e-mails the addresses entered here about new and changed ones, including files whose names start with a dot and PHP files in subfolders of mu-plugins (except the folders hosts manage themselves)."
 msgstr ""
 
 #: includes/features/class-mu-plugins-watch.php:125
@@ -5567,7 +5567,7 @@ msgid "E-mail me about abandoned and closed plugins"
 msgstr ""
 
 #: includes/features/class-old-plugins.php:67
-msgid "A plugin nobody maintains gets no fixes when a hole is found in it. Twice a day WordPress asks WordPress.org about updates for your plugins. From that same answer this setting finds plugins that were not tested with the last 3 major WordPress releases, and plugins WordPress.org no longer answers for: they were closed there, often because of a security problem, or they came from somewhere else. They are listed here. When you turn this on, the administration address (Settings → General) gets one e-mail with the plugins found right now, and later an e-mail each time a new one shows up. The plugin makes no requests of its own for this."
+msgid "A plugin nobody maintains gets no fixes when a hole is found in it. Twice a day WordPress asks WordPress.org about updates for your plugins. From that same answer this setting finds plugins that were not tested with the last 3 major WordPress releases, and plugins WordPress.org no longer answers for: they were closed there, often because of a security problem, or they came from somewhere else. They are listed here. When you turn this on, the addresses entered here get one e-mail with the plugins found right now, and later an e-mail each time a new one shows up. The plugin makes no requests of its own for this."
 msgstr ""
 
 #: includes/features/class-old-plugins.php:74
@@ -6281,7 +6281,7 @@ msgid "E-mail me before the SSL certificate expires"
 msgstr ""
 
 #: includes/features/class-ssl-expiry.php:87
-msgid "Twice a day the site connects to its own address over HTTPS, the way a visitor's browser does, and reads the certificate: the addresses it covers, who issued it and when it ends. The administration address (Settings → General) gets an e-mail 14, 7, 3 and 1 day before the end, and at once when the certificate has ended, does not cover the site address or is not trusted by browsers. Automatic renewal (Let's Encrypt, AutoSSL in cPanel) fails quietly more often than it seems: a domain left in the excluded list of the hosting panel, a DNS change, a failed domain check. No outside service is used: the site asks itself."
+msgid "Twice a day the site connects to its own address over HTTPS, the way a visitor's browser does, and reads the certificate: the addresses it covers, who issued it and when it ends. The addresses entered here get an e-mail 14, 7, 3 and 1 day before the end, and at once when the certificate has ended, does not cover the site address or is not trusted by browsers. Automatic renewal (Let's Encrypt, AutoSSL in cPanel) fails quietly more often than it seems: a domain left in the excluded list of the hosting panel, a DNS change, a failed domain check. No outside service is used: the site asks itself."
 msgstr ""
 
 #: includes/features/class-ssl-expiry.php:94

@@ -84,7 +84,7 @@ class Ssl_Expiry extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function what() {
-		return __( 'Twice a day the site connects to its own address over HTTPS, the way a visitor\'s browser does, and reads the certificate: the addresses it covers, who issued it and when it ends. The administration address (Settings → General) gets an e-mail 14, 7, 3 and 1 day before the end, and at once when the certificate has ended, does not cover the site address or is not trusted by browsers. Automatic renewal (Let\'s Encrypt, AutoSSL in cPanel) fails quietly more often than it seems: a domain left in the excluded list of the hosting panel, a DNS change, a failed domain check. No outside service is used: the site asks itself.', 'helloadmin-guard' );
+		return __( 'Twice a day the site connects to its own address over HTTPS, the way a visitor\'s browser does, and reads the certificate: the addresses it covers, who issued it and when it ends. The addresses entered here get an e-mail 14, 7, 3 and 1 day before the end, and at once when the certificate has ended, does not cover the site address or is not trusted by browsers. Automatic renewal (Let\'s Encrypt, AutoSSL in cPanel) fails quietly more often than it seems: a domain left in the excluded list of the hosting panel, a DNS change, a failed domain check. No outside service is used: the site asks itself.', 'helloadmin-guard' );
 	}
 
 	/**

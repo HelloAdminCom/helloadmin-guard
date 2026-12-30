@@ -279,19 +279,49 @@ abstract class Feature {
 	}
 
 	/**
-	 * The optional "Also send to" field of the settings that send e-mail alerts.
+	 * The address field of the settings that send e-mail alerts. It shows the main address first ('emails' => true, see
+	 * shown_emails()); only the addresses added to it are saved.
 	 *
-	 * @return array<string, array<string, string>>
+	 * @return array<string, array<string, string|bool>>
 	 */
 	protected static function email_field() {
 		return array(
 			'email' => array(
-				'label'       => __( 'Also send to', 'helloadmin-guard' ),
-				'type'        => 'text',
-				'default'     => '',
-				'description' => __( 'More e-mail addresses besides the administration e-mail in Settings → General, separated by commas, up to 5. Leave empty to use only that one.', 'helloadmin-guard' ),
+				'label'        => __( 'E-mail addresses for notifications', 'helloadmin-guard' ),
+				'label_hidden' => true,
+				'type'         => 'text',
+				'emails'       => true,
+				'default'      => '',
+				'description'  => __( 'By default the field has the administration address from Settings → General. Up to 5 recipients. Enter the e-mail addresses that should get the notifications, separated by commas.', 'helloadmin-guard' ),
 			),
 		);
+	}
+
+	/**
+	 * The address that gets every alert: the first one on the Notifications tab, by default the administration e-mail
+	 * of Settings → General.
+	 *
+	 * @return string
+	 */
+	private static function main_email() {
+		return (string) Notify::get()['emails'][0];
+	}
+
+	/**
+	 * Text of the address field: the main address, the saved ones, and a comma to go on typing. The main address is not
+	 * saved with them, so a change in Settings → General works for the alerts at once.
+	 *
+	 * @param string $saved Saved addresses.
+	 * @return string
+	 */
+	public static function shown_emails( $saved ) {
+		$list = array_filter( array( self::main_email() ) );
+		foreach ( self::email_list( $saved ) as $email ) {
+			if ( ! in_array( strtolower( $email ), array_map( 'strtolower', $list ), true ) ) {
+				$list[] = $email;
+			}
+		}
+		return implode( ', ', $list ) . ( $list && count( $list ) < self::MAX_EMAILS ? ', ' : '' );
 	}
 
 	/**
@@ -654,13 +684,21 @@ abstract class Feature {
 	}
 
 	/**
-	 * The e-mail addresses for the alerts ("Also send to"), as saved: "a@example.com, b@example.com", or empty.
+	 * The added e-mail addresses for the alerts, as saved: "a@example.com, b@example.com", or empty. The main address,
+	 * which the field shows first, is left out.
 	 *
 	 * @param mixed $value Raw value.
 	 * @return string
 	 */
 	public static function clean_email( $value ) {
-		return implode( ', ', self::split_emails( $value )['good'] );
+		$main = strtolower( self::main_email() );
+		$more = array_filter(
+			self::split_emails( $value )['good'],
+			static function ( $email ) use ( $main ) {
+				return strtolower( $email ) !== $main;
+			}
+		);
+		return implode( ', ', $more );
 	}
 
 	/**

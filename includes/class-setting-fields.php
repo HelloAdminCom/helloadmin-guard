@@ -136,8 +136,11 @@ class Setting_Fields {
 			return;
 		}
 		$number = is_numeric( $default );
+		if ( ! empty( $args['emails'] ) ) {
+			$value = Feature::shown_emails( $value );
+		}
 		printf(
-			'<div class="hag2-fld"%1$s><label for="%2$s"><b>%3$s</b></label><input type="text"%4$s id="%2$s" name="%5$s" value="%6$s"%7$s>%8$s%9$s',
+			'<div class="hag2-fld"%1$s><label for="%2$s"%10$s><b>%3$s</b></label><input type="text"%4$s id="%2$s" name="%5$s" value="%6$s"%7$s>%8$s%9$s',
 			$when,
 			esc_attr( $field_id ),
 			esc_html( (string) $args['label'] ),
@@ -146,7 +149,8 @@ class Setting_Fields {
 			esc_attr( $value ),
 			$help,
 			Setting_Panel::field_error( $id, $field ),
-			$small
+			$small,
+			empty( $args['label_hidden'] ) ? '' : ' class="screen-reader-text"'
 		);
 		// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 		if ( is_array( $hint ) ) {
