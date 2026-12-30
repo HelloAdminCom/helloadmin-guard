@@ -123,9 +123,10 @@ class User_Enumeration extends Feature {
 				'type'        => 'radio',
 				'default'     => self::default_blog_choice(),
 				'options'     => self::blog_candidates() + array(
-					self::BLOG_HOME   => __( 'Home page', 'helloadmin-guard' ) . ' – ' . self::path_of( home_url( '/' ) ),
-					self::BLOG_CUSTOM => __( 'Other address (in the field below)', 'helloadmin-guard' ),
+					self::BLOG_HOME   => __( 'Home page', 'helloadmin-guard' ) . ' – ' . untrailingslashit( (string) preg_replace( '#^https?://#i', '', home_url( '/' ) ) ),
+					self::BLOG_CUSTOM => __( 'Other blog address', 'helloadmin-guard' ),
 				),
+				'text'        => 'blog_custom',
 				'show_when'   => array( 'author_pages' => self::AUTHORS_BLOG ),
 				'description' => __( 'Where "Redirect to the blog page" leads. Found on this site: the posts page from Settings → Reading, pages whose template or address says blog, posts, news or articles, and pages with a Query Loop block.', 'helloadmin-guard' ),
 			),
@@ -133,10 +134,35 @@ class User_Enumeration extends Feature {
 				'label'       => __( 'Other blog address', 'helloadmin-guard' ),
 				'type'        => 'text',
 				'default'     => '',
-				'show_when'   => array( 'author_pages' => self::AUTHORS_BLOG ),
-				'description' => __( 'An address on this site, for example /articles/. Typing here selects "Other address".', 'helloadmin-guard' ),
+				'inside'      => 'blog_page',
+				'placeholder' => '/articles/',
+				'empty'       => self::no_address_text(),
 			),
 		);
+	}
+
+	/**
+	 * What to do when "Other blog address" is chosen and the address is not entered.
+	 *
+	 * @return string
+	 */
+	private static function no_address_text() {
+		return __( 'Enter the blog address or choose another option.', 'helloadmin-guard' );
+	}
+
+	/**
+	 * Author pages lead to an address that is not entered: without this line they would lead to the home page in
+	 * silence.
+	 *
+	 * @param array<string, mixed> $values Saved or entered values.
+	 * @return string
+	 */
+	public function missing( array $values ) {
+		$value = static function ( $field ) use ( $values ) {
+			return isset( $values[ $field ] ) && is_scalar( $values[ $field ] ) ? (string) $values[ $field ] : '';
+		};
+		$empty = self::AUTHORS_BLOG === $value( 'author_pages' ) && self::BLOG_CUSTOM === $value( 'blog_page' ) && '' === trim( $value( 'blog_custom' ) );
+		return $empty ? self::no_address_text() : '';
 	}
 
 	/**

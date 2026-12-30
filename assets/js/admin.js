@@ -562,7 +562,7 @@ hagEach( function ( root ) {
 } );
 
 /* A checkbox note with two texts (data-hag-on / data-hag-off): the note follows the box at once. Typing another blog
-   address in "Hide user names" selects "Other address" in the Blog page choice. */
+   address in "Hide user names" selects that option in the Blog page choice. */
 document.addEventListener( 'change', function ( event ) {
 	var note = 'checkbox' === event.target.type && document.getElementById( event.target.getAttribute( 'aria-describedby' ) );
 	if ( note && note.hasAttribute( 'data-hag-on' ) ) {
@@ -576,6 +576,11 @@ document.addEventListener( 'input', function ( event ) {
 	var custom = document.querySelector( 'input[type="radio"][name="helloadmin_guard_settings[fields][user_enumeration][blog_page]"][value="custom"]' );
 	if ( custom ) {
 		custom.checked = true;
+	}
+	// The line that asked for the address has done its work.
+	var line = event.target.nextElementSibling;
+	if ( line && line.matches( '.hag-warning' ) ) {
+		line.remove();
 	}
 } );
 
@@ -852,7 +857,7 @@ document.addEventListener( 'click', function ( event ) {
 	} );
 
 	/*
-	 * The switches work without reloading the page. The form goes in the background to the same address as without
+	 * The switches and the Save buttons work without reloading the page. The form goes in the background to the same address as without
 	 * JavaScript; the answer is the fresh tab, and the changed parts are taken from it. The row stays in its place (it
 	 * moves to its list on the next visit), so several settings can be switched one after another. Requests go one by
 	 * one: each save reads the option and writes it back, two at once would lose one of the changes.
@@ -880,11 +885,15 @@ document.addEventListener( 'click', function ( event ) {
 		var h3 = section.querySelector( 'summary h3' );
 		return h3 ? h3.textContent : '';
 	}
-	function show( fresh, id ) {
+	function sendable( form ) {
+		return new URLSearchParams( new FormData( form ) );
+	}
+	function show( fresh, job ) {
+		var id = job.row;
 		// Rows: also those that changed along with the switched one. A row that waits for its own request stays.
 		fresh.querySelectorAll( '.hag2-row[id]' ).forEach( function ( then ) {
 			var now = document.getElementById( then.id );
-			if ( ! now || waits( then.id ) || hagRows[ then.id ] === then.outerHTML ) {
+			if ( ! now || waits( then.id ) || ( then.id !== id && hagRows[ then.id ] === then.outerHTML ) ) {
 				return;
 			}
 			hagRows[ then.id ] = then.outerHTML;
@@ -892,10 +901,15 @@ document.addEventListener( 'click', function ( event ) {
 			var row = document.importNode( then, true );
 			var old = now.querySelector( '.hag2-snack' );
 			var line = row.querySelector( '.hag2-snack' );
-			// A setting opened under its row stays open; with unsaved changes it stays as it is.
+			// A setting opened under its row stays open; with unsaved changes it stays as it is. After its own save
+			// they are saved, unless something was changed again while the request was on its way.
 			var panel = now.querySelector( '.hag2-set:not([hidden])' );
 			var blank = row.querySelector( '.hag2-set' );
-			var kept = panel && blank && hagDirty( panel );
+			var saved = then.id === id && job.sent;
+			var kept = panel && blank && ( saved ? sendable( panel.querySelector( '.hag2-set-f' ) ).toString() !== job.sent : hagDirty( panel ) );
+			var pressed = [ '.hag2-set-save button', '.hag2-set-skip input' ].filter( function ( selector ) {
+				return now.contains( document.activeElement ) && document.activeElement.matches( selector );
+			} )[ 0 ];
 			if ( kept ) {
 				blank.querySelectorAll( '.hag2-set-msg' ).forEach( function ( message ) {
 					panel.prepend( message );
@@ -906,6 +920,10 @@ document.addEventListener( 'click', function ( event ) {
 			}
 			if ( panel && blank ) {
 				row.querySelector( '.hag2-open' ).setAttribute( 'aria-expanded', 'true' );
+			} else if ( saved && blank && ! job.need && ! blank.querySelector( '.hag2-set-msg' ) ) {
+				// Saved with the switch while the setting was closed: it opens only when there is something to read.
+				blank.hidden = true;
+				row.querySelector( '.hag2-open' ).setAttribute( 'aria-expanded', 'false' );
 			}
 			now.replaceWith( row );
 			if ( ! kept ) {
@@ -920,7 +938,7 @@ document.addEventListener( 'click', function ( event ) {
 				fold( old );
 			}
 			if ( focused ) {
-				row.querySelector( '.hag2-tg' ).focus( { preventScroll: true } );
+				( pressed && row.querySelector( pressed ) || row.querySelector( '.hag2-tg' ) ).focus( { preventScroll: true } );
 			}
 			if ( then.id === id ) {
 				strip( row );
@@ -981,17 +999,21 @@ document.addEventListener( 'click', function ( event ) {
 				if ( ! response.ok ) {
 					throw new Error( 'HTTP ' + response.status );
 				}
-				if ( /[?&]need=/.test( response.url ) ) {
-					// The login address has to be entered first: the server opens its setting.
-					leaving = true;
-					window.location.href = response.url.split( '#' )[ 0 ] + '#hag-row-login-url';
-					return;
-				}
+				// Something has to be entered or ticked first: the server says so and leaves the setting off.
+				job.need = /[?&]need=/.test( response.url );
 				return response.text().then( function ( html ) {
 					var fresh = new DOMParser().parseFromString( html, 'text/html' );
 					busy = false;
 					if ( fresh.querySelector( '.hag-tab-status' ) ) {
-						show( fresh, job.row );
+						show( fresh, job );
+						var row = document.getElementById( job.row );
+						var asks = job.need && row && ( row.getAttribute( 'data-hag-need' ) || ( row.querySelector( 'h4 + .hag-warning' ) || {} ).textContent );
+						if ( asks ) {
+							refuse( row, asks );
+						} else if ( job.on && row && ! isOn( row ) && row.querySelector( '.hag2-set-msg' ) ) {
+							// Refused by the server (a login address that cannot be used): the message says why.
+							nod( row, row.querySelector( '.hag2-set-msg' ) );
+						}
 						if ( ! queue.length && fresh.querySelector( '.hag-check-first' ) && ! document.querySelector( '.hag-check-first' ) ) {
 							// The check results ran out while the page was open: the reload runs the check.
 							leaving = true;
@@ -1012,6 +1034,141 @@ document.addEventListener( 'click', function ( event ) {
 				}
 			} );
 	}
+	function panelOf( row ) {
+		var link = row.querySelector( '.hag2-open' );
+		var panel = row.querySelector( '.hag2-set' );
+		if ( panel.hidden || panel.classList.contains( 'hag2-set-out' ) ) {
+			link.click();
+		}
+		return panel;
+	}
+	/* Something has to be entered or ticked first: the switch nods in yellow and stays off, the setting opens and the
+	   line that says what to do blinks once. */
+	function refuse( row, text, field ) {
+		var panel = panelOf( row );
+		var form = panel.querySelector( '.hag2-set-f' );
+		var place = field || form.querySelector( 'h4' );
+		var line = place.nextElementSibling && place.nextElementSibling.matches( '.hag-warning' ) ? place.nextElementSibling : null;
+		if ( ! line ) {
+			line = document.createElement( 'p' );
+			line.className = 'hag-warning';
+			line.setAttribute( 'role', 'alert' );
+			place.after( line );
+		}
+		line.textContent = text;
+		// "Saved" or an error of the try before does not belong to this one.
+		row.querySelectorAll( '.hag2-set-save .hag2-ok, .hag2-set-msg' ).forEach( function ( old ) {
+			old.remove();
+		} );
+		panel.style.setProperty( '--hag-h', panel.scrollHeight + 40 + 'px' );
+		nod( row, line );
+	}
+	function nod( row, line ) {
+		[ [ row.querySelector( '.hag2-tg' ), 'hag2-tg-no' ], [ line, 'hag2-blink' ] ].forEach( function ( pair ) {
+			if ( pair[ 0 ].classList.contains( 'hag2-tg-on' ) ) {
+				return; // The setting stays on: only the line blinks.
+			}
+			pair[ 0 ].classList.remove( pair[ 1 ] );
+			void pair[ 0 ].offsetWidth; // The animation starts again on a second press.
+			pair[ 0 ].classList.add( pair[ 1 ] );
+		} );
+		window.setTimeout( function () {
+			line.scrollIntoView( { block: 'nearest' } );
+		}, 300 );
+	}
+	/* Whether the form has something ticked or entered, "I do not need this" aside. */
+	function given( form ) {
+		return Array.prototype.some.call( form.querySelectorAll( 'input:not([type="hidden"])' ), function ( input ) {
+			return ! input.closest( '.hag2-set-skip' ) && ( 'checkbox' === input.type || 'radio' === input.type ? input.checked : '' !== input.value.trim() );
+		} );
+	}
+	/* A text field under the chosen option of a radio field ("Other blog address") that is still empty. */
+	function lacking( form ) {
+		return Array.prototype.filter.call( form.querySelectorAll( '.hag2-in-radio[data-hag-empty]' ), function ( field ) {
+			var options = field.closest( 'fieldset' ).querySelectorAll( 'input[type="radio"]' );
+			return field.getAttribute( 'data-hag-empty' ) && options[ options.length - 1 ].checked && '' === field.value.trim() && ! field.closest( '.hag2-fld[hidden]' );
+		} )[ 0 ];
+	}
+	function isOn( row ) {
+		return 'true' === row.querySelector( '.hag2-tg' ).getAttribute( 'aria-checked' );
+	}
+	/* The switch moves at once, the rest follows the answer. */
+	function move( row, on ) {
+		var button = row.querySelector( '.hag2-tg' );
+		button.classList.toggle( 'hag2-tg-on', on );
+		button.setAttribute( 'aria-checked', on ? 'true' : 'false' );
+	}
+	/* Sends the form of a setting: its Save button, or the switch while something is changed and not saved. */
+	function save( row, form, bySwitch ) {
+		var skip = form.querySelector( '.hag2-set-skip input' );
+		var turnOn = ! isOn( row ) && form.querySelector( '[name="turn_on"]' ) && ! ( skip && skip.checked );
+		if ( turnOn && row.getAttribute( 'data-hag-need' ) && ! given( form ) ) {
+			refuse( row, row.getAttribute( 'data-hag-need' ) );
+			return;
+		}
+		var field = ! ( skip && skip.checked ) && lacking( form );
+		if ( field ) {
+			refuse( row, field.getAttribute( 'data-hag-empty' ), field );
+			field.focus( { preventScroll: true } );
+			return;
+		}
+		var body = sendable( form );
+		var sent = body.toString();
+		if ( bySwitch ) {
+			body.append( 'strip', '1' );
+		}
+		row.setAttribute( 'aria-busy', 'true' );
+		if ( turnOn ) {
+			move( row, true );
+		}
+		queue.push( { row: row.id, url: form.getAttribute( 'action' ), body: body, sent: sent, on: turnOn } );
+		next();
+	}
+	/* "I do not need this on this site" works at once, like a switch. Without the tick the setting is an open gap
+	   again, it does not turn on by itself. */
+	document.addEventListener( 'change', function ( event ) {
+		var skip = event.target.closest( '.hag2-set-skip input' );
+		var row = skip && skip.closest( '.hag2-row' );
+		if ( ! row ) {
+			return;
+		}
+		if ( row.hasAttribute( 'aria-busy' ) ) {
+			skip.checked = ! skip.checked;
+			return;
+		}
+		var form = skip.closest( '.hag2-set-f' );
+		var body = sendable( form );
+		var sent = body.toString();
+		body.delete( 'turn_on' );
+		row.setAttribute( 'aria-busy', 'true' );
+		queue.push( { row: row.id, url: form.getAttribute( 'action' ), body: body, sent: sent } );
+		next();
+	} );
+	/* Before the switch turns a setting on: true when its form does the work. */
+	function turnsOnItself( row ) {
+		var form = row.querySelector( '.hag2-set-f' );
+		if ( ! form || ! form.querySelector( '[name="turn_on"]' ) ) {
+			return false;
+		}
+		var skip = form.querySelector( '.hag2-set-skip input' );
+		if ( skip ) {
+			// Turning on takes back "I do not need this": a tick that is not saved yet must not stop it.
+			skip.checked = skip.defaultChecked;
+		}
+		if ( ! hagDirty( row ) && ! lacking( form ) && ( ! row.getAttribute( 'data-hag-need' ) || given( form ) ) ) {
+			return false;
+		}
+		if ( skip ) {
+			skip.checked = false;
+		}
+		if ( given( form ) && ! form.checkValidity() ) {
+			panelOf( row );
+			form.reportValidity();
+			return true;
+		}
+		save( row, form, true );
+		return true;
+	}
 	window.addEventListener( 'beforeunload', function ( event ) {
 		if ( ! leaving && queue.length ) {
 			event.preventDefault();
@@ -1023,20 +1180,25 @@ document.addEventListener( 'click', function ( event ) {
 		var form = event.target;
 		var row = form.closest( '.hag2-row' );
 		var action = form.querySelector( 'input[name="action"]' );
-		if ( ! row || ! action || 'helloadmin_guard_toggle' !== action.value ) {
+		var panel = form.classList.contains( 'hag2-set-f' );
+		if ( ! row || ! action || ( ! panel && 'helloadmin_guard_toggle' !== action.value ) ) {
 			return;
 		}
 		event.preventDefault();
 		if ( row.hasAttribute( 'aria-busy' ) ) {
 			return;
 		}
-		row.setAttribute( 'aria-busy', 'true' );
-		// The switch moves at once, the rest follows the answer.
+		if ( panel ) {
+			save( row, form, false );
+			return;
+		}
 		var on = '1' === form.querySelector( 'input[name="on"]' ).value;
-		var button = row.querySelector( '.hag2-tg' );
-		button.classList.toggle( 'hag2-tg-on', on );
-		button.setAttribute( 'aria-checked', on ? 'true' : 'false' );
-		queue.push( { row: row.id, url: form.getAttribute( 'action' ), body: new URLSearchParams( new FormData( form ) ) } );
+		if ( on && turnsOnItself( row ) ) {
+			return;
+		}
+		row.setAttribute( 'aria-busy', 'true' );
+		move( row, on );
+		queue.push( { row: row.id, url: form.getAttribute( 'action' ), body: sendable( form ) } );
 		next();
 	} );
 }() );

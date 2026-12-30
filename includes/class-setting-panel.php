@@ -93,12 +93,22 @@ class Setting_Panel {
 			$before                  = isset( $option['fields'][ $id ] ) && is_array( $option['fields'][ $id ] ) ? $option['fields'][ $id ] : array();
 			$option['fields'][ $id ] = array_merge( $before, $fields );
 		}
-		$was_on = ! empty( $option['enabled'][ $id ] );
-		$slug   = 'login_url' === $id && $was_on ? self::login_slug( get_option( Settings::OPTION, array() ) ) : '';
-		if ( ! empty( $_POST['turn_on'] ) && empty( $input['skip'][ $id ] ) && ! self::manual( $features[ $id ] ) ) {
+		$was_on  = ! empty( $option['enabled'][ $id ] );
+		$slug    = 'login_url' === $id && $was_on ? self::login_slug( get_option( Settings::OPTION, array() ) ) : '';
+		$missing = '' !== $features[ $id ]->missing( isset( $option['fields'][ $id ] ) && is_array( $option['fields'][ $id ] ) ? $option['fields'][ $id ] : array() );
+		if ( $missing ) {
+			unset( $option['enabled'][ $id ] ); // Nothing is ticked: on or off, the setting closes nothing.
+		}
+		// A refused login or blog address: the sanitize callback keeps the one saved before and says why. The setting must
+		// not turn on with an address other than the one just typed.
+		$refused = 'login_url' === $id && isset( $fields['slug'] ) && '' !== Features\Login_Url::slug_problem( Features\Login_Url::clean_slug( $fields['slug'] ) );
+		if ( 'user_enumeration' === $id && isset( $fields['blog_custom'], $fields['blog_page'], $fields['author_pages'] ) && Features\User_Enumeration::AUTHORS_BLOG === $fields['author_pages'] && Features\User_Enumeration::BLOG_CUSTOM === $fields['blog_page'] ) {
+			$refused = '' === Features\User_Enumeration::clean_blog_path( (string) $fields['blog_custom'] );
+		}
+		if ( ! $missing && ! $refused && ! empty( $_POST['turn_on'] ) && empty( $input['skip'][ $id ] ) && ! self::manual( $features[ $id ] ) ) {
 			$option['enabled'][ $id ] = true; // "Save and turn on": the setting was off.
 			unset( $option['skip'][ $id ] );
-		} elseif ( ! $was_on ) {
+		} elseif ( ! $was_on || $missing ) {
 			if ( empty( $input['skip'][ $id ] ) ) {
 				unset( $option['skip'][ $id ] );
 			} else {
@@ -121,7 +131,16 @@ class Setting_Panel {
 				}
 			} else {
 				$args['saved'] = empty( $saved['skip'][ $id ] ) ? 'off' : 'skip';
+				// Asks to tick something only when the setting was to be on, not after a click on "I do not need this".
+				if ( $missing && 'off' === $args['saved'] && ( $was_on || ! empty( $_POST['turn_on'] ) ) ) {
+					$args['need'] = 1;
+				}
 			}
+		}
+		// The switch sent the form (values changed but not saved yet): the strip with "Undo", as after any switch.
+		$is_on = ! empty( get_option( Settings::OPTION, array() )['enabled'][ $id ] );
+		if ( ! empty( $_POST['strip'] ) && $is_on !== $was_on ) {
+			$args['done'] = $id;
 		}
 		wp_safe_redirect( self::url( $id, $args ) );
 		exit;
@@ -299,6 +318,33 @@ class Setting_Panel {
 	}
 
 	/**
+	 * What has to be entered or ticked before the setting can be turned on.
+	 *
+	 * @param Feature  $feature  Setting.
+	 * @param Settings $settings Stored settings.
+	 * @return string Empty when it can be turned on right away.
+	 */
+	public static function need( Feature $feature, Settings $settings ) {
+		if ( 'login_url' === $feature->id() ) {
+			return '' === (string) $settings->field( 'login_url', 'slug' ) ? self::ask( $feature ) : '';
+		}
+		return $feature->missing( $settings->fields_of( $feature->id() ) );
+	}
+
+	/**
+	 * The same line for a form with nothing entered or ticked, whatever is saved: the script shows it at once.
+	 *
+	 * @param Feature $feature Setting.
+	 * @return string Empty when the setting works without any values.
+	 */
+	public static function ask( Feature $feature ) {
+		if ( 'login_url' === $feature->id() ) {
+			return __( 'Enter your own login address first, then the setting can be turned on.', 'helloadmin-guard' );
+		}
+		return $feature->missing( array_fill_keys( array_keys( $feature->fields() ), '0' ) );
+	}
+
+	/**
 	 * The form: fields, "I do not need this" and Save.
 	 *
 	 * @param Feature  $feature  Setting.
@@ -310,12 +356,17 @@ class Setting_Panel {
 		$open = self::opened() === $id;
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only changes the button of the form.
 		$need = $open && isset( $_GET['need'] ) && ! $settings->is_enabled( $id );
+		$text = '';
+		if ( $need ) {
+			$text = self::need( $feature, $settings );
+			$need = '' !== $text;
+		}
 		printf( '<form method="post" action="%1$s" class="hag2-set-f"><input type="hidden" name="action" value="%2$s"><input type="hidden" name="id" value="%3$s">', esc_url( admin_url( 'admin-post.php' ) ), esc_attr( self::SAVE ), esc_attr( $id ) );
 		wp_nonce_field( self::SAVE, '_wpnonce', false );
 		if ( $feature->fields() ) {
 			echo '<h4>' . esc_html__( 'Settings', 'helloadmin-guard' ) . '</h4>';
 			if ( $need ) {
-				echo '<p class="hag-warning">' . esc_html__( 'Enter your own login address first, then the setting can be turned on.', 'helloadmin-guard' ) . '</p>';
+				echo '<p class="hag-warning">' . esc_html( $text ) . '</p>';
 			}
 			Setting_Fields::render( $feature, $settings );
 		}
@@ -334,7 +385,7 @@ class Setting_Panel {
 		// CSS shows the short "Save" while the setting is on or "I do not need this" is ticked.
 		$turn_on = ! self::manual( $feature ) && self::has_inputs( $feature );
 		echo '<div class="hag2-set-b">';
-		if ( ! $need ) {
+		if ( ! $need || 'login_url' !== $id ) {
 			printf(
 				'<p class="hag2-set-skip"><label title="%4$s"><input type="checkbox" name="%1$s" value="1"%2$s> %3$s</label></p>',
 				esc_attr( Settings::OPTION . '[skip][' . $id . ']' ),
@@ -351,7 +402,9 @@ class Setting_Panel {
 				esc_html__( 'Save', 'helloadmin-guard' )
 			);
 		} else {
-			echo '<button type="submit" class="button button-primary">' . esc_html__( 'Save', 'helloadmin-guard' ) . '</button>';
+			// Without values there is only "I do not need this", which the script saves on the click.
+			$save = '<button type="submit" class="button button-primary">' . esc_html__( 'Save', 'helloadmin-guard' ) . '</button>';
+			echo self::has_inputs( $feature ) ? $save : '<noscript>' . $save . '</noscript>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows the result of a checked form.
 		$saved = $open && isset( $_GET['saved'] ) && is_string( $_GET['saved'] ) ? sanitize_key( wp_unslash( $_GET['saved'] ) ) : '';
@@ -361,6 +414,11 @@ class Setting_Panel {
 				'skip' => __( 'Marked as not needed.', 'helloadmin-guard' ),
 				'off'  => __( 'Saved, the setting is off.', 'helloadmin-guard' ),
 			);
+			if ( ! self::has_inputs( $feature ) ) {
+				// Only the box was clicked: a short line that fits next to it.
+				$saved = 'box';
+				$texts = array( 'box' => __( 'Saved', 'helloadmin-guard' ) );
+			}
 			printf(
 				' <span class="%1$s" role="status">%2$s%3$s</span>',
 				'off' === $saved ? 'hag2-ok hag-tone-warn' : 'hag2-ok',
@@ -431,7 +489,8 @@ class Setting_Panel {
 			case 'on':
 				return array( 'on', __( 'Closed by this plugin', 'helloadmin-guard' ), '' );
 			case 'broken':
-				return array( 'broken', __( 'Not working', 'helloadmin-guard' ), __( 'The setting is on, but the last check still found this gap open. Server rules may not work on this server, or another plugin undoes the setting.', 'helloadmin-guard' ) );
+				$note = $feature->broken_note();
+				return array( 'broken', __( 'Not working', 'helloadmin-guard' ), '' !== $note ? $note : __( 'The setting is on, but the last check still found this gap open. Server rules may not work on this server, or another plugin undoes the setting.', 'helloadmin-guard' ) );
 			case 'covered':
 				$by       = $feature->covered_by();
 				$suspects = Status::suspects();

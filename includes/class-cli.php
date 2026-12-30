@@ -284,6 +284,12 @@ class Cli {
 		if ( isset( $assoc_args['mode'] ) ) {
 			$option['fields']['rest_for_users']['mode'] = (string) $assoc_args['mode'];
 		}
+		foreach ( $on ? $ids : array() as $id ) {
+			if ( '' !== $this->features[ $id ]->missing( isset( $option['fields'][ $id ] ) && is_array( $option['fields'][ $id ] ) ? $option['fields'][ $id ] : array() ) ) {
+				$why = 'user_enumeration' === $id ? ' leads author pages to an address that is not entered. Enter it on the Status tab first.' : ' has no folder ticked, so it would close nothing. Tick one on the Status tab first.';
+				\WP_CLI::error( $id . $why . ' Nothing changed.' );
+			}
+		}
 		// After every check that can stop the command, so a refused command does not store --server either.
 		self::take_server( $assoc_args );
 		foreach ( $ids as $id ) {

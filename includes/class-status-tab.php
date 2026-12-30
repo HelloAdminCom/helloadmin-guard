@@ -102,9 +102,9 @@ class Status_Tab {
 			wp_safe_redirect( Admin_Page::url( $to ) );
 			exit;
 		}
-		// The login address needs a slug, which only its panel can take: open it.
-		if ( $on && 'login_url' === $id && '' === (string) $this->settings->field( 'login_url', 'slug' ) ) {
-			wp_safe_redirect( Setting_Panel::url( 'login_url', array( 'need' => 1 ) ) );
+		// No login address entered or nothing ticked yet, so there is nothing to turn on: the panel asks for it.
+		if ( $on && '' !== Setting_Panel::need( $this->features[ $id ], $this->settings ) ) {
+			wp_safe_redirect( Setting_Panel::url( $id, array( 'need' => 1 ) ) );
 			exit;
 		}
 		$option = get_option( Settings::OPTION, array() );
@@ -368,7 +368,9 @@ class Status_Tab {
 		$slug   = str_replace( '_', '-', $id );
 		$risky  = in_array( $id, self::RISKY, true );
 
-		printf( '<div class="hag2-row" id="hag-row-%s">', esc_attr( $slug ) );
+		// The script shows this line when the setting is turned on with nothing entered or ticked.
+		$ask = Setting_Panel::ask( $feature );
+		printf( '<div class="hag2-row" id="hag-row-%1$s"%2$s>', esc_attr( $slug ), '' !== $ask ? ' data-hag-need="' . esc_attr( $ask ) . '"' : '' );
 		echo self::shape( $shape ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 		printf(
 			'<div class="hag2-tx"><b>%s</b>%s<small>%s</small></div>',
@@ -448,7 +450,7 @@ class Status_Tab {
 		$text = $on && $risky ? self::first_sentence( $feature->may_break() ) : '';
 		printf(
 			'<div class="hag2-snack%1$s"><span class="hag2-ok">%2$s</span><b>%3$s</b>%4$s<form method="post" action="%5$s"><input type="hidden" name="action" value="%6$s"><input type="hidden" name="id" value="%7$s"><input type="hidden" name="on" value="%8$d"><input type="hidden" name="back" value="status">%9$s<button type="submit" class="hag2-undo">%10$s</button></form><button type="button" class="hag2-x" aria-label="%11$s">✕</button></div>',
-			$risky ? ' hag2-snack-keep' : '',
+			( $risky ? ' hag2-snack-keep' : '' ) . ( $on ? '' : ' hag2-snack-off' ),
 			$on ? '✓' : '○',
 			esc_html( $on ? __( 'Turned on.', 'helloadmin-guard' ) : __( 'Turned off.', 'helloadmin-guard' ) ),
 			'' !== $text ? Icons::svg( 'exclamation-triangle-fill', 18, '#ffc107' ) . '<span>' . esc_html( $text ) . '</span>' : '', // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG and escaped text.

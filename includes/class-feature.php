@@ -184,6 +184,27 @@ abstract class Feature {
 	}
 
 	/**
+	 * What has to be chosen before the setting can be turned on with these values: a setting that closes ticked folders
+	 * does nothing without a tick, and a green switch would only look like protection.
+	 *
+	 * @param array<string, mixed> $values Values of the fields.
+	 * @return string Text for the panel, empty when nothing is missing.
+	 */
+	public function missing( array $values ) {
+		unset( $values );
+		return '';
+	}
+
+	/**
+	 * Why the gap is still open while the setting is on, when the setting can tell.
+	 *
+	 * @return string Empty for the usual line.
+	 */
+	public function broken_note() {
+		return $this->missing( $this->saved_values() );
+	}
+
+	/**
 	 * The line of the panel in that case, when "Closed by ..." does not fit.
 	 *
 	 * @return string Empty for the usual line.

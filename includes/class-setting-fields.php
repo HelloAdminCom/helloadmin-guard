@@ -37,11 +37,14 @@ class Setting_Fields {
 				continue; // Drawn with its group.
 			}
 			$in_group = false;
+			if ( ! empty( $args['inside'] ) ) {
+				continue; // Drawn under the last option of its radio field ('text' => name of this field).
+			}
 			if ( 'info' === $type ) {
 				self::render_info( $args, $field_id, self::when( $id, $args ) );
 				continue;
 			}
-			self::render_field( $id, $field, $args, $field_id, $settings );
+			self::render_field( $feature, $field, $args, $field_id, $settings );
 		}
 	}
 
@@ -65,17 +68,20 @@ class Setting_Fields {
 	}
 
 	/**
-	 * A checkbox of its own, a choice of one option or a text field.
+	 * A checkbox of its own, a choice of one option or a text field. A radio field with 'text' => name of a text field
+	 * draws that field right under its last option.
 	 *
-	 * @param string               $id       Setting id.
+	 * @param Feature              $feature  Setting.
 	 * @param string               $field    Field name.
 	 * @param array<string, mixed> $args     Field.
 	 * @param string               $field_id HTML id of the field.
 	 * @param Settings             $settings Stored settings.
 	 * @return void
 	 */
-	private static function render_field( $id, $field, array $args, $field_id, Settings $settings ) {
+	private static function render_field( Feature $feature, $field, array $args, $field_id, Settings $settings ) {
+		$id      = $feature->id();
 		$name    = Settings::OPTION . '[fields][' . $id . '][' . $field . ']';
+		$inner   = isset( $args['text'], $feature->fields()[ $args['text'] ] ) ? (string) $args['text'] : '';
 		$default = isset( $args['default'] ) ? (string) $args['default'] : '';
 		$value   = $settings->field( $id, $field, $default );
 		$when    = self::when( $id, $args );
@@ -102,6 +108,18 @@ class Setting_Fields {
 			printf( '<div class="hag2-fld"%1$s><b class="hag2-fld-l" id="%2$s-label">%3$s</b><fieldset class="hag-radios" aria-labelledby="%2$s-label"%4$s>', $when, esc_attr( $field_id ), esc_html( (string) $args['label'] ), $help );
 			foreach ( isset( $args['options'] ) ? (array) $args['options'] : array() as $option => $label ) {
 				printf( '<label class="hag-radio"><input type="radio" name="%1$s" value="%2$s"%3$s> %4$s</label>', esc_attr( $name ), esc_attr( (string) $option ), checked( $value, (string) $option, false ), esc_html( (string) $label ) );
+			}
+			if ( '' !== $inner ) {
+				$text = $feature->fields()[ $inner ];
+				printf(
+					'<input type="text" class="hag2-in-radio" id="%1$s" name="%2$s" value="%3$s" placeholder="%4$s" aria-label="%5$s" data-hag-empty="%6$s">',
+					esc_attr( 'hag-' . str_replace( '_', '-', $id . '-' . $inner ) ),
+					esc_attr( Settings::OPTION . '[fields][' . $id . '][' . $inner . ']' ),
+					esc_attr( $settings->field( $id, $inner, '' ) ),
+					esc_attr( isset( $text['placeholder'] ) ? (string) $text['placeholder'] : '' ),
+					esc_attr( (string) $text['label'] ),
+					esc_attr( isset( $text['empty'] ) ? (string) $text['empty'] : '' )
+				);
 			}
 			echo '</fieldset>' . $small . '</div>';
 			return;
@@ -305,6 +323,8 @@ class Setting_Fields {
 		$id      = $feature->id();
 		$fields  = $feature->fields();
 		$started = false;
+		// 'files' => true on the first field: the labels are folders, shown in two columns, a long one cut in the middle.
+		$files = ! empty( $fields[ $first ]['files'] );
 		// 'rows_more' => N on the first field: only the first N names show (rows marked 'more' belong to the name
 		// above), a "Full list" link under the group opens the rest. Printed only when something is hidden.
 		$fold_at = 0;
@@ -337,18 +357,23 @@ class Setting_Fields {
 			} elseif ( ! isset( $args['type'] ) || 'checkbox' !== $args['type'] || ! empty( $args['group'] ) ) {
 				break;
 			}
+			if ( $files && $field === $first ) {
+				echo '<div class="hag-check-files">';
+			}
 			if ( empty( $args['more'] ) ) {
 				++$names;
 				if ( $fold_at && $names === $fold_at + 1 ) {
 					$folded = true;
+					echo $files ? '</div>' : '';
 					printf( '<div class="hag-help-more" id="%s">', esc_attr( $more_id ) );
+					echo $files ? '<div class="hag-check-files">' : '';
 				}
 			}
 			$name     = Settings::OPTION . '[fields][' . $id . '][' . $field . ']';
 			$field_id = $html . '-' . str_replace( '_', '-', $field );
 			$has_hint = ! empty( $args['description'] );
 			$is_on    = '1' === $settings->field( $id, $field, $args['default'] );
-			$label    = esc_html( $args['label'] );
+			$label    = $files ? self::file_name( (string) $args['label'] ) : esc_html( $args['label'] );
 			if ( ! empty( $args['label_strong'] ) ) {
 				$label = '<strong>' . esc_html( (string) $args['label_strong'] ) . '</strong> (' . $label . ')';
 			} elseif ( ! empty( $args['label_bold'] ) ) {
@@ -374,11 +399,16 @@ class Setting_Fields {
 					esc_attr( $field_id . '-help' ),
 					$swap, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped above.
 					esc_html( $is_on && isset( $args['description_checked'] ) ? (string) $args['description_checked'] : (string) $args['description'] ),
-					isset( $args['tone'] ) ? ' hag-tone-' . esc_attr( (string) $args['tone'] ) : '' // Green without it; 'warn' is orange, 'bad' is red.
+					isset( $args['tone'] ) ? ' hag-tone-' . esc_attr( (string) $args['tone'] ) : '' // Green without it; 'mute' is grey, 'warn' is orange, 'bad' is red.
 				);
+			}
+			if ( isset( $args['verdict'] ) ) {
+				// What the check found, on its own line: array( text, tone ).
+				printf( ' <span class="hag-found hag-tone-%1$s">%2$s</span>', esc_attr( (string) $args['verdict'][1] ), esc_html( (string) $args['verdict'][0] ) );
 			}
 			echo '</p>';
 		}
+		echo $files ? '</div>' : '';
 		if ( $folded ) {
 			// Without JavaScript the rest shows and the link is hidden.
 			echo '</div>';

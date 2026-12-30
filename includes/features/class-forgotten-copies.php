@@ -58,7 +58,7 @@ class Forgotten_Copies extends Htaccess_Feature {
 	 * @return string
 	 */
 	public function what() {
-		return __( 'Finds old or test copies of the site in the root folders (for example /old/, /dev/, /backup/) and closes access to them from the internet completely (the server answers with a 404 error).', 'helloadmin-guard' ) . ' ' . __( 'Copies forgotten after a move or a redesign are a common loophole for a break-in: nobody updates them, but they are on the same hosting and often use the same passwords. Breaking into such a copy can give attackers access to your main site. The plugin does not delete the files from the disk: just close access now, and delete the folders you do not need from the hosting later.', 'helloadmin-guard' );
+		return __( 'The ticked old or test copies of the site (for example /old/, /dev/, /backup/) in the root folders stop opening from the internet (the server answers with a 404 error). The plugin does not delete the files from the disk, it only closes access from outside. Turn this setting on now, and delete the folders you do not need from the hosting later.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -101,18 +101,11 @@ class Forgotten_Copies extends Htaccess_Feature {
 		foreach ( $copies as $name => $copy ) {
 			$parts = array();
 			if ( '' !== $copy['version'] ) {
-				$parts[] = version_compare( $copy['version'], get_bloginfo( 'version' ), '<' )
-					/* translators: 1: WordPress version of the copy, 2: WordPress version of the site. */
-					? sprintf( __( 'WordPress %1$s (the site has %2$s)', 'helloadmin-guard' ), $copy['version'], get_bloginfo( 'version' ) )
-					/* translators: %s: WordPress version of the copy. */
-					: sprintf( __( 'WordPress %s', 'helloadmin-guard' ), $copy['version'] );
+				/* translators: %s: WordPress version of the copy. */
+				$parts[] = sprintf( __( 'WordPress %s', 'helloadmin-guard' ), $copy['version'] );
 			}
 			if ( $copy['time'] ) {
-				/* translators: %s: date. */
-				$parts[] = sprintf( __( 'changed %s', 'helloadmin-guard' ), wp_date( (string) get_option( 'date_format' ), $copy['time'] ) );
-			}
-			if ( isset( $reach[ $name ] ) ) {
-				$parts[] = $reach[ $name ] ? __( 'opens from the internet', 'helloadmin-guard' ) : __( 'does not open from the internet', 'helloadmin-guard' );
+				$parts[] = (string) wp_date( (string) get_option( 'date_format' ), $copy['time'] );
 			}
 			$fields[ self::FIELD . $name ] = array(
 				'label'        => '/' . $name . '/',
@@ -120,14 +113,21 @@ class Forgotten_Copies extends Htaccess_Feature {
 				'type'         => 'checkbox',
 				'default'      => '0',
 				'description'  => implode( ' · ', $parts ),
+				'tone'         => 'mute',
 			);
-			if ( ! empty( $reach[ $name ] ) ) {
-				$fields[ self::FIELD . $name ]['tone'] = 'bad'; // Opens from the internet.
+			if ( isset( $reach[ $name ] ) ) {
+				$fields[ self::FIELD . $name ]['verdict'] = $reach[ $name ]
+					? array( __( 'opens from the internet', 'helloadmin-guard' ), 'bad' )
+					: array( __( 'does not open from the internet', 'helloadmin-guard' ), 'good' );
 			}
 		}
-		$first                           = (string) array_key_first( $fields );
-		$fields[ $first ]['group']       = __( 'Block access to the copies of WordPress:', 'helloadmin-guard' );
-		$fields[ $first ]['group_after'] = __( 'These are folders in the site root with a separate WordPress installed. Tick the forgotten copies and press "Save": they will answer with a 404 error. Do not tick working folders.', 'helloadmin-guard' );
+		$first                     = (string) array_key_first( $fields );
+		$fields[ $first ]['group'] = __( 'Block access to the copies of WordPress:', 'helloadmin-guard' );
+		if ( count( $fields ) > 3 ) {
+			$fields[ $first ]['files']     = true; // Two columns, long names cut in the middle.
+			$fields[ $first ]['rows_more'] = 6;
+		}
+		$fields[ $first ]['group_after'] = __( 'These are folders in the site root with a separate WordPress installed. Tick the forgotten copies and save: they will answer with a 404 error. Do not tick working folders.', 'helloadmin-guard' );
 		return $fields;
 	}
 
@@ -144,7 +144,64 @@ class Forgotten_Copies extends Htaccess_Feature {
 	}
 
 	/**
-	 * Is the gap closed now, by anyone? Asks each copy found as a visitor; open when one of them answers.
+	 * Nothing is closed when no copy that is on the disk is ticked.
+	 *
+	 * @param array<string, mixed> $values Values of the fields.
+	 * @return string
+	 */
+	public function missing( array $values ) {
+		$copies = self::copies();
+		foreach ( array_keys( $copies ) as $name ) {
+			if ( isset( $values[ self::FIELD . $name ] ) && '1' === (string) $values[ self::FIELD . $name ] ) {
+				return '';
+			}
+		}
+		return $copies ? __( 'Tick at least one folder: without it the setting closes nothing.', 'helloadmin-guard' ) : '';
+	}
+
+	/**
+	 * Copies the admin saw and left without a tick while ticking others: working folders, not a gap. A copy that
+	 * appeared after the last save is not one of them.
+	 *
+	 * @return string[] Folder names.
+	 */
+	private function left_open() {
+		$values = $this->saved_values();
+		if ( '' !== $this->missing( $values ) ) {
+			return array();
+		}
+		$names = array();
+		foreach ( array_map( 'strval', array_keys( self::copies() ) ) as $name ) {
+			if ( isset( $values[ self::FIELD . $name ] ) && '1' !== (string) $values[ self::FIELD . $name ] ) {
+				$names[] = $name;
+			}
+		}
+		return $names;
+	}
+
+	/**
+	 * Why the gap is still open while the setting is on: nothing is ticked, or a new copy appeared.
+	 *
+	 * @return string
+	 */
+	public function broken_note() {
+		$values  = $this->saved_values();
+		$missing = $this->missing( $values );
+		if ( '' !== $missing ) {
+			return $missing;
+		}
+		foreach ( array_keys( self::copies() ) as $name ) {
+			if ( ! isset( $values[ self::FIELD . $name ] ) ) {
+				/* translators: %s: folder, for example /old/. */
+				return sprintf( __( 'A new copy of WordPress appeared: %s. Tick it to close it, or leave it without a tick if it is a working folder, and save.', 'helloadmin-guard' ), '/' . $name . '/' );
+			}
+		}
+		return '';
+	}
+
+	/**
+	 * Is the gap closed now, by anyone? Asks each copy found as a visitor; open when one of them answers, except the
+	 * working folders left without a tick on purpose (left_open()).
 	 * Closed when there is no copy at all. Keeps the answers for the card for a day.
 	 *
 	 * @return bool|null
@@ -159,6 +216,7 @@ class Forgotten_Copies extends Htaccess_Feature {
 		$home   = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
 		$home   = trailingslashit( '' === $home ? '/' : $home );
 		$root   = self::root();
+		$left   = $this->left_open();
 		foreach ( array_keys( $copies ) as $name ) {
 			// The login page, and a plain file of WordPress: a copy with its login moved (or wp-includes PHP closed)
 			// answers 404 on wp-login.php but still serves its files. Open when either answers.
@@ -180,7 +238,7 @@ class Forgotten_Copies extends Htaccess_Feature {
 					break;
 				}
 			}
-			if ( isset( $reach[ $name ] ) ) {
+			if ( isset( $reach[ $name ] ) && ! in_array( (string) $name, $left, true ) ) {
 				$result = ( null === $result ? true : $result ) && ! $reach[ $name ];
 			}
 		}

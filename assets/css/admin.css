@@ -114,6 +114,7 @@
 .hag-checks .description { margin: 0 0 6px; }
 .hag-check-field { margin: 0 0 4px; }
 .hag-found { font-size: 12px; color: #007017; }
+.hag-tone-mute { color: #646970; }
 .hag-tone-warn { color: #b35900; }
 .hag-tone-bad { color: #b32d2e; }
 .hag-closes { font-size: 12px; color: #b32d2e; } /* Routes that close: red next to the green "open routes". */
@@ -675,9 +676,18 @@
 .hag2 .hag2-tg i{position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .25s ease}
 .hag2 .hag2-tg-on{background:#0cce6b}
 .hag2 .hag2-tg-on i{left:19px}
+/* Nothing to turn on yet: the switch nods in yellow and goes back, the line that says what to do blinks once. */
+.hag2 .hag2-tg-no{animation:hag2-no .7s ease-in-out}
+.hag2 .hag2-tg-no i{animation:hag2-no-i .7s ease-in-out}
+.hag2 .hag2-blink{animation:hag2-blink .9s ease-in-out .3s}
+@keyframes hag2-no{25%,65%{background:#ffc107}}
+@keyframes hag2-no-i{25%,55%{left:12px}}
+@keyframes hag2-blink{40%{background:#ffe08a}}
+@media (prefers-reduced-motion:reduce){.hag2 .hag2-tg-no,.hag2 .hag2-tg-no i,.hag2 .hag2-blink{animation:none}}
 /* The server takes longer than a second: the switch pulses until the answer comes. */
 .hag2 .hag2-row[aria-busy] .hag2-tg{animation:hag-pulse 1s ease-in-out 1s infinite}
 @media (prefers-reduced-motion:reduce){.hag2 .hag2-row[aria-busy] .hag2-tg{animation:none;opacity:.6}}
+.hag2 .hag2-row[aria-busy] .hag2-set-save .button{opacity:.6;pointer-events:none}
 .hag2 .hag2-tg:focus{outline:2px solid #1a73e8;outline-offset:2px}
 .hag2 .hag2-more{display:inline-flex;width:16px}
 .hag2 .hag2-tg-0{width:36px;flex:none}
@@ -697,6 +707,9 @@
 @media (prefers-reduced-motion:reduce){.hag2 .hag2-snack,.hag2 .hag2-snack.hag2-snack-out,.hag2 .hag2-row:has(.hag2-snack)>.hag2-shape{animation:none}.hag2 .hag2-tg,.hag2 .hag2-tg i{transition:none}}
 .hag2 .hag2-snack form{margin:0 0 0 auto}
 .hag2 .hag2-snack .hag2-ok,.hag2 .hag2-snack b{color:#018642;font-weight:700;white-space:nowrap}
+/* Turned off: yellow, because green means protected. */
+.hag2 .hag2-snack-off{background:#fff8e5;border-color:#f5dc8c}
+.hag2 .hag2-snack-off .hag2-ok,.hag2 .hag2-snack-off b{color:#8a5a00}
 .hag2 .hag2-undo{color:#1a73e8;font-weight:600;border:1px solid #1a73e8;border-radius:4px;padding:2px 10px;background:#fff;cursor:pointer}
 .hag2 .hag2-x{border:0;background:none;color:#6c757d;cursor:pointer;font-size:14px}
 
@@ -951,6 +964,9 @@
 .hag2 .hag2-set-c>.hag2-set-f{margin-top:18px;padding:12px 16px}
 /* Last line of every form: "I do not need this" on the left, Save on the right, its message before the button. */
 .hag2 .hag2-set-b{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+/* Cards without values: the box and "Saved" stay on one line, a long label wraps. */
+.hag2 .hag2-set-c .hag2-set-b{flex-wrap:nowrap}
+.hag2 .hag2-set-c .hag2-set-save{white-space:nowrap}
 .hag2 .hag2-row:has(.hag2-tg-on) .hag2-set-skip,.hag2 .hag2-row:has(.hag2-tg-on) .hag2-set-c>.hag2-set-f{display:none}
 .hag2 .hag2-fld{margin:0 0 16px}
 .hag2 .hag2-fld[hidden]{display:none}
@@ -958,6 +974,8 @@
 .hag2 .hag2-fld-l{display:block;margin:0 0 6px}
 .hag2 .hag2-fld input[type=text]{display:block;width:100%;margin:4px 0}
 .hag2 .hag2-fld input.hag2-digits{width:90px}
+.hag2 .hag2-set .hag2-in-radio+.hag-warning{margin:0 0 10px 24px}
+.hag2 .hag2-fld input.hag2-in-radio{margin:2px 0 10px 24px;width:calc(100% - 24px)}
 .hag2 .hag2-fld small,.hag2 .hag2-fld .description{display:block;color:#646970;font-size:12.5px;line-height:1.45}
 .hag2 .hag2-fld .description{margin:0 0 6px}
 .hag2 .hag2-fld-c small{padding-left:24px}
@@ -974,6 +992,10 @@
 .hag2 .hag2-set .hag-info-list,.hag2 .hag2-set .hag-checks{overflow-wrap:anywhere}
 .hag2 .hag2-set .hag-info-files{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(150px,40%),1fr));gap:4px 34px} /* Two columns, one in a narrow box. */
 .hag2 .hag2-set .hag-info-after{margin:10px 0 0}
+.hag2 .hag2-set .hag-check-files{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(150px,40%),1fr));gap:8px 20px}
+.hag2 .hag2-set .hag-check-files p{margin:0;min-width:0}
+.hag2 .hag2-set .hag-check-files+.hag-help-more{margin-top:8px}
+.hag2 .hag2-set .hag-check-files~.hag-info-toggle{margin-top:10px}
 .hag-file{display:flex;min-width:0;white-space:pre}
 .hag-file-a{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .hag-file-b{flex:none}

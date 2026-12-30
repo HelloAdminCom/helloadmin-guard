@@ -151,12 +151,30 @@ class No_Php_In_Uploads extends Htaccess_Feature {
 	}
 
 	/**
+	 * Nothing is closed when every box is unticked.
+	 *
+	 * @param array<string, mixed> $values Values of the fields.
+	 * @return string
+	 */
+	public function missing( array $values ) {
+		foreach ( array_merge( array( 'uploads' ), array_keys( self::FOLDERS ) ) as $field ) {
+			if ( ! isset( $values[ $field ] ) || '1' === (string) $values[ $field ] ) {
+				return '';
+			}
+		}
+		return __( 'Tick at least one folder: without it the setting closes nothing.', 'helloadmin-guard' );
+	}
+
+	/**
 	 * Is the gap closed now, by anyone? A test PHP file in each ticked group (its first folder that exists and is writable) must
 	 * not run. Null when not one test file could be made or the site did not answer.
 	 *
 	 * @return bool|null
 	 */
 	public function probe() {
+		if ( '' !== $this->missing( $this->saved_values() ) ) {
+			return false; // Nothing is ticked: there is nothing this setting could close.
+		}
 		$code  = '<?php echo "hag-check-ran";';
 		$paths = array();
 		if ( $this->ticked( 'uploads' ) ) {
