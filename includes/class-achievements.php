@@ -92,7 +92,7 @@ class Achievements {
 		$skips = false;
 		foreach ( array_keys( $features ) as $id ) {
 			$any = $any || $settings->is_enabled( $id );
-			// An alert that is off is left out of the score like a skipped setting.
+			// Citadel: nothing skipped, every alert on.
 			$skips = $skips || in_array( $status->of( $id ), array( 'skipped', 'off' ), true );
 		}
 		$tests   = array(

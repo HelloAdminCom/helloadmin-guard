@@ -940,7 +940,7 @@ document.addEventListener( 'click', function ( event ) {
 				}
 			} );
 		} );
-		var scores = Array.prototype.map.call( document.querySelectorAll( '.hag2-score .hag2-ring text' ), function ( text ) {
+		var scores = Array.prototype.map.call( document.querySelectorAll( '.hag2-score .hag2-ring text:not(.hag2-unit)' ), function ( text ) {
 			return parseInt( text.textContent, 10 ) || 0;
 		} );
 		// Score, menu of the page, number and dot in the admin menu.
@@ -1180,5 +1180,15 @@ document.querySelectorAll( '.hag2 .hag2-ring' ).forEach( function ( svg ) {
 		row.closest( 'details' ).open = true;
 		toggle( row.querySelector( '.hag2-open' ) );
 		row.scrollIntoView();
+	}
+}() );
+
+/* Tips tab: a link to a tip (#hag-tip-php, from Status or from another tab) opens it. */
+( function () {
+	var id = window.location.hash.slice( 1 );
+	var tip = 0 === id.indexOf( 'hag-tip-' ) && document.getElementById( id );
+	if ( tip && 'DETAILS' === tip.tagName ) {
+		tip.open = true;
+		tip.scrollIntoView();
 	}
 }() );

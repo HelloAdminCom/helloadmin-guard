@@ -10,10 +10,9 @@ namespace HelloAdmin\Guard;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Seven groups by topic, each setting in one primary group (some also show in a second one). The score counts every
- * setting that is closed, by this plugin or by someone else (the host, another plugin). Settings the admin skipped
- * and alerts that are off are left out, so the score is never lowered by a choice the admin made on purpose.
- * Important settings weigh more: priority up to 25 counts three times, up to 50 twice, the rest once.
+ * Seven groups by topic, each setting in one primary group (some also show in a second one). The score is 100
+ * minus the points of the open gaps. A gap closed by someone else (the host, another plugin) takes nothing, nor does a
+ * setting the admin marked as not needed, so the score is never lowered by a choice made on purpose.
  */
 class Score {
 
@@ -27,7 +26,7 @@ class Score {
 	);
 
 	/**
-	 * Setting id => group key. The order inside a group follows priority().
+	 * Setting id => group key. The order inside a group: sorted().
 	 */
 	const MAP = array(
 		'limit_login'            => 'login',
@@ -61,6 +60,44 @@ class Score {
 		'ssl_expiry'             => 'https',
 		'block_trace'            => 'https',
 		'outgoing'               => 'watch',
+	);
+
+	/**
+	 * Setting id => points. All together make exactly 100 (tools/check-points.py, run by tools/release.sh): a new
+	 * setting takes its points from others.
+	 */
+	const POINTS = array(
+		'limit_login'            => 5,
+		'risky_logins'           => 5,
+		'disable_xmlrpc'         => 5,
+		'disable_file_editor'    => 5,
+		'block_hidden_files'     => 5,
+		'block_backups'          => 5,
+		'forgotten_copies'       => 5,
+		'no_php_in_uploads'      => 5,
+		'outgoing'               => 4,
+		'user_enumeration'       => 4,
+		'https_redirect'         => 4,
+		'block_logs'             => 4,
+		'checksums'              => 4,
+		'mu_plugins_watch'       => 4,
+		'old_plugins'            => 4,
+		'file_permissions'       => 4,
+		'login_url'              => 3,
+		'admin_alert'            => 3,
+		'disable_listing'        => 3,
+		'ssl_expiry'             => 3,
+		'block_inactive_plugins' => 3,
+		'disable_app_passwords'  => 2,
+		'security_headers'       => 2,
+		'hsts'                   => 2,
+		'hide_wp_version'        => 1,
+		'hide_version_files'     => 1,
+		'hide_rest_index'        => 1,
+		'rest_for_users'         => 1,
+		'block_core_internals'   => 1,
+		'block_dev_files'        => 1,
+		'block_trace'            => 1,
 	);
 
 	/**
@@ -124,17 +161,40 @@ class Score {
 	}
 
 	/**
-	 * Weight of a setting in the score.
+	 * Points of a setting: what it takes from 100 while its gap is open.
 	 *
-	 * @param Feature $feature Setting.
-	 * @return int 3, 2 or 1.
+	 * @param string $id Setting id.
+	 * @return int 1-5, 0 for an unknown id.
 	 */
-	public static function weight( Feature $feature ) {
-		$priority = $feature->priority();
-		if ( $priority <= 25 ) {
-			return 3;
+	public static function points( $id ) {
+		return isset( self::POINTS[ $id ] ) ? self::POINTS[ $id ] : 0;
+	}
+
+	/**
+	 * Whether the points of a setting are taken away now. A setting marked as not needed takes nothing. Not checked yet
+	 * counts as open, as the Status tab lists it: a score of 100 next to a list of open gaps would be a lie. An alert
+	 * that is off takes its points too, otherwise a site with nothing turned on would start with all of them.
+	 *
+	 * @param string $state State of the setting (Status::of()).
+	 * @return bool
+	 */
+	public static function takes( $state ) {
+		return ! in_array( $state, array( 'on', 'covered', 'skipped' ), true );
+	}
+
+	/**
+	 * Setting ids in display order: more points first, then by priority().
+	 *
+	 * @param Feature[] $features Settings, keyed by id.
+	 * @return string[]
+	 */
+	public static function sorted( array $features ) {
+		$order = array();
+		foreach ( $features as $id => $feature ) {
+			$order[ $id ] = $feature->priority() - 1000 * self::points( $id );
 		}
-		return $priority <= 50 ? 2 : 1;
+		asort( $order );
+		return array_keys( $order );
 	}
 
 	/**
@@ -153,37 +213,31 @@ class Score {
 	}
 
 	/**
-	 * Score of the given settings, or of all of them.
+	 * Score of the given settings, or of all of them: 100 minus the points of the open gaps. For a part of the settings
+	 * it is the percent of their own points.
 	 *
 	 * @param string[]|null         $ids      Setting ids, null for all.
 	 * @param array<string, string> $override Setting id => state to use instead of the stored one.
 	 * @return int 0-100; 100 when nothing counts.
 	 */
 	public function of( $ids = null, array $override = array() ) {
-		$got   = 0;
-		$total = 0;
+		$taken = 0;
+		$all   = 0;
 		foreach ( null === $ids ? array_keys( $this->features ) : $ids as $id ) {
 			if ( ! isset( $this->features[ $id ] ) ) {
 				continue;
 			}
-			$state = isset( $override[ $id ] ) ? $override[ $id ] : $this->status->of( $id );
-			// A choice of the admin: left out. Not checked yet counts as open, as the Status tab lists it: a score of
-			// 100 next to a list of open gaps would be a lie.
-			if ( in_array( $state, array( 'skipped', 'off' ), true ) ) {
-				continue;
-			}
-			$weight = self::weight( $this->features[ $id ] );
-			$total += $weight;
-			if ( in_array( $state, array( 'on', 'covered' ), true ) ) {
-				$got += $weight;
+			$all += self::points( $id );
+			if ( self::takes( isset( $override[ $id ] ) ? $override[ $id ] : $this->status->of( $id ) ) ) {
+				$taken += self::points( $id );
 			}
 		}
-		return $total ? (int) round( 100 * $got / $total ) : 100;
+		return $all ? (int) round( 100 * ( $all - $taken ) / $all ) : 100;
 	}
 
 	/**
 	 * Score after a set of settings is saved: turned on = closed, turned off = open unless something else closes it,
-	 * skipped = left out. A setting that is on but does not work stays that way, and server rules that this server
+	 * skipped = takes nothing. A setting that is on but does not work stays that way, and server rules that this server
 	 * cannot take do not turn on. Used to show what an import would do.
 	 *
 	 * @param array<string, mixed> $option Settings that would be saved.
@@ -203,21 +257,21 @@ class Score {
 			} elseif ( ! empty( $option['skip'][ $id ] ) ) {
 				$override[ $id ] = 'skipped';
 			} elseif ( 'on' === $state || 'broken' === $state ) {
-				$override[ $id ] = $feature->is_alert() ? 'off' : 'open';
+				$override[ $id ] = 'open';
 			}
 		}
 		return $this->of( null, $override );
 	}
 
 	/**
-	 * Whether anything in a group counts (all skipped or alerts that are off: nothing to score).
+	 * Whether anything in a group counts (all skipped: nothing to score).
 	 *
 	 * @param string $group Group key.
 	 * @return bool
 	 */
 	public function counted( $group ) {
 		foreach ( $this->ids( $group ) as $id ) {
-			if ( ! in_array( $this->status->of( $id ), array( 'skipped', 'off' ), true ) ) {
+			if ( 'skipped' !== $this->status->of( $id ) ) {
 				return true;
 			}
 		}
@@ -225,7 +279,7 @@ class Score {
 	}
 
 	/**
-	 * Score of one group (settings of the group plus the ones that also show in it).
+	 * Score of one group in percent of its own points (settings of the group plus the ones that also show in it).
 	 *
 	 * @param string $group Group key.
 	 * @return int
@@ -235,20 +289,19 @@ class Score {
 	}
 
 	/**
-	 * Setting ids of a group, in priority order, including the ones that also show in it.
+	 * Setting ids of a group, in display order, including the ones that also show in it.
 	 *
 	 * @param string $group Group key.
 	 * @return string[]
 	 */
 	public function ids( $group ) {
 		$ids = array();
-		foreach ( $this->features as $id => $feature ) {
+		foreach ( self::sorted( $this->features ) as $id ) {
 			if ( self::group_of( $id ) === $group || ( isset( self::ALSO[ $id ] ) && self::ALSO[ $id ] === $group ) ) {
-				$ids[ $id ] = $feature->priority();
+				$ids[] = $id;
 			}
 		}
-		asort( $ids );
-		return array_keys( $ids );
+		return $ids;
 	}
 
 	/**

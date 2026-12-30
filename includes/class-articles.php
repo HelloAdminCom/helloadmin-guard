@@ -122,7 +122,7 @@ class Articles {
 			case 'disable_xmlrpc':
 				return array(
 					'name'  => __( 'The second door: XML-RPC', 'helloadmin-guard' ),
-					'lead'  => __( 'The file xmlrpc.php takes the same login and password as the login page, but has no captcha and no two-factor code.', 'helloadmin-guard' ),
+					'lead'  => __( 'The file xmlrpc.php takes the same login and password as the login page, but has no captcha, and two-factor login does not always cover it.', 'helloadmin-guard' ),
 					'steps' => array(
 						array( __( 'Finds the file', 'helloadmin-guard' ), __( 'It lies in the root of every WordPress site and is on by default.', 'helloadmin-guard' ) ),
 						array( __( 'Guesses passwords past the login page', 'helloadmin-guard' ), __( 'A hidden login address does not help here: the request goes to another file.', 'helloadmin-guard' ) ),

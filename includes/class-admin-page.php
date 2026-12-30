@@ -176,7 +176,7 @@ class Admin_Page {
 			// A pause sign instead of the number: while paused every gap is open, the number would only alarm.
 			return $title . sprintf( ' <span class="awaiting-mod hag-paused-mark" title="%1$s"><span class="hag-bars" aria-hidden="true"></span><span class="screen-reader-text">%1$s</span></span>', esc_attr__( 'paused', 'helloadmin-guard' ) );
 		}
-		$count = $this->settings->menu_count() ? $this->status->count() : 0;
+		$count = $this->settings->menu_count() ? $this->status->count( true ) : 0;
 		if ( $count > 0 ) {
 			// Same markup as the number of pending comments, so it looks like the rest of the menu.
 			$title .= sprintf(
@@ -523,7 +523,7 @@ class Admin_Page {
 		$states = array();
 		foreach ( array_keys( $this->features ) as $id ) {
 			$state         = $this->status->of( $id );
-			$states[ $id ] = 'on' === $state ? 'on' : ( in_array( $state, array( 'skipped', 'covered', 'off' ), true ) ? 'skip' : 'off' );
+			$states[ $id ] = 'on' === $state ? 'on' : ( in_array( $state, array( 'skipped', 'covered' ), true ) ? 'skip' : 'off' );
 			++$counts[ $states[ $id ] ];
 		}
 

@@ -664,6 +664,8 @@
 .hag2 .hag2-who{margin-left:8px;font-size:12px;background:#e9ecef;color:#495057;border-radius:10px;padding:1px 8px;font-weight:600}
 .hag2 .hag2-chip{font-size:11.5px;color:#495057;border:1px solid #dee2e6;border-radius:10px;padding:1px 8px;white-space:nowrap}
 .hag2 .hag2-warn{width:20px;height:20px;border-radius:50%;background:#ffc107;color:#000;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:help}
+.hag2 .hag2-pts{flex:none;width:26px;text-align:right;font-variant-numeric:tabular-nums;font-size:13px;color:#646970}
+.hag2 .hag2-pts-add{color:#018642;font-weight:700}
 .hag2 .hag2-warn-0{background:none;cursor:default}
 .hag2 .hag2-snack>svg{flex:none}
 .hag2 .hag2-toggle-form{margin:0}
@@ -676,7 +678,9 @@
 @media (prefers-reduced-motion:reduce){.hag2 .hag2-row[aria-busy] .hag2-tg{animation:none;opacity:.6}}
 .hag2 .hag2-tg:focus{outline:2px solid #1a73e8;outline-offset:2px}
 .hag2 .hag2-more{display:inline-flex;width:16px}
-.hag2 .hag2-how{white-space:nowrap}
+.hag2 .hag2-tg-0{width:36px;flex:none}
+.hag2 .hag2-go{align-items:center;justify-content:center;width:28px;height:28px;margin:-4px -6px;border-radius:50%;color:var(--wp-admin-theme-color,#2271b1)}
+.hag2 .hag2-go:hover{background:#e8f0fe}
 .hag2 .hag2-snack{flex-basis:100%;display:flex;align-items:center;gap:8px;margin:2px 0 0 28px;padding:7px 12px;background:#e6faf0;border:1px solid #b7ecd0;border-radius:6px;color:#1d2327;font-size:12.5px}
 /* The strip unfolds and folds; --hag-h is its real height, set by the script. The gap above it belongs to its margin
    (not to the row gap), so it grows and shrinks too. */
@@ -744,6 +748,12 @@
 .hag2 .hag2-tip .hag-tip-body{padding:6px 20px 16px 46px}
 .hag2 .hag2-admins{list-style:none;margin:0 0 10px;padding:0}
 .hag2 .hag2-admins li{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:32px;margin:0;line-height:1.4}
+.hag2 .hag-tip-body .button{display:inline-flex;align-items:center;justify-content:center;padding-top:0;padding-bottom:0}
+.hag2 .hag2-php{margin:0 0 12px}
+.hag2 #hag-tip-php .hag-tip-body>*{max-width:560px}
+.hag2 .hag2-php div{display:flex;flex-wrap:wrap;gap:2px 12px;padding:4px 0;border-bottom:1px solid #f0f0f1;max-width:560px}
+.hag2 .hag2-php dt{flex:1 1 240px;color:#50575e}
+.hag2 .hag2-php dd{margin:0;font-weight:600}
 .hag2 .hag2-ok{color:#018642;font-weight:600}.hag2 .hag2-no{color:#c33300;font-weight:600}
 .hag2 .hag2-mut{color:#6c757d}
 
@@ -924,6 +934,8 @@
 .hag2 .hag2-set-out{animation:hag2-fold .26s ease-in forwards}
 .hag2 .hag2-set h4{margin:0 0 6px;font-size:13px}
 .hag2 .hag2-set-t p{margin:0 0 14px;color:#3c434a;line-height:1.55}
+.hag2 .hag2-set-l{list-style:disc;margin:0 0 14px;padding-left:18px;color:#3c434a;line-height:1.55}
+.hag2 .hag2-set-l li{margin:0 0 8px}
 .hag2 .hag2-set-w{grid-column:1/-1;min-width:0}
 .hag2 .hag2-set-w>:first-child{margin-top:0}
 .hag2 .hag2-set-w>:last-child{margin-bottom:0}
@@ -944,7 +956,9 @@
 .hag2 .hag2-fld fieldset{margin:0;padding:0;border:0;min-width:0}
 .hag2 .hag2-set-skip{margin:0 0 14px}
 .hag2 .hag2-fld-c>label,.hag2 .hag2-set-skip label{display:flex;align-items:flex-start;gap:8px}
-.hag2 .hag2-fld-c>label input,.hag2 .hag2-set-skip label input{flex:none;margin:5px 0 0}
+.hag2 .hag2-fld-c>label input,.hag2 .hag2-set-skip label input{flex:none}
+/* Boxes in the middle of the first text line; WordPress moves some of them up by 4px. */
+.hag2 .hag2-set-f label input[type=checkbox],.hag2 .hag2-set-f label input[type=radio]{margin-top:1px!important;margin-bottom:0!important}
 .hag2 .hag2-set .hag-checks .hag-found{display:block;padding-left:24px}
 .hag2 .hag2-set-x>div>:first-child,.hag2 .hag2-set-x>div{margin-top:0}
 .hag2 .hag2-set-x>div>:last-child,.hag2 .hag2-set-x>div{margin-bottom:0}
@@ -966,7 +980,7 @@
 .hag2 .hag2-art-facts svg{flex:none;margin-top:1px}
 .hag2 .hag2-art-facts p{margin:2px 0 0;color:#50575e}
 .hag2 .hag2-art-go{display:flex;align-items:center;gap:14px;margin:14px 0 4px}
-@media (max-width:782px){.hag2 .hag2-set{grid-template-columns:minmax(0,1fr)}.hag2 .hag2-fld-c>label input,.hag2 .hag2-set-skip label input{margin-top:1px}.hag2 .hag2-fld-c small,.hag2 .hag2-set .hag-checks .hag-found{padding-left:33px}.hag2 .hag-rename thead{display:none}.hag2 .hag-rename tr,.hag2 .hag-rename td{display:block}.hag2 .hag-rename td:last-child{width:auto}.hag2 .hag-rename td .regular-text{max-width:none}.hag2 .hag-outgoing{display:block;overflow-x:auto}.hag2 .hag2-art-steps{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:782px){.hag2 .hag2-set{grid-template-columns:minmax(0,1fr)}.hag2 .hag2-set-f label input[type=checkbox],.hag2 .hag2-set-f label input[type=radio]{margin-top:-3.5px!important}.hag2 .hag2-fld-c small,.hag2 .hag2-set .hag-checks .hag-found{padding-left:33px}.hag2 .hag-rename thead{display:none}.hag2 .hag-rename tr,.hag2 .hag-rename td{display:block}.hag2 .hag-rename td:last-child{width:auto}.hag2 .hag-rename td .regular-text{max-width:none}.hag2 .hag-outgoing{display:block;overflow-x:auto}.hag2 .hag2-art-steps{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.hag2 .hag2-set-in,.hag2 .hag2-set-out{animation:none}.hag2 .hag2-open svg{transition:none}}
 .hag2 .hag2-notify .hag2-save{margin:16px 0}
 @media (max-width:782px){.hag2 .hag2-top{flex-wrap:wrap}.hag2 .hag2-top .hag2-pause,.hag2 .hag2-top .hag2-sv{margin-left:0}.hag2 .hag2-cont{width:100%;max-width:100%}.hag2 .hag2-tips-hero{flex-wrap:wrap}.hag2 .hag2-tips-hero>div{min-width:0;flex:1 1 220px}.hag2 .hag2-pills{flex-wrap:wrap}}

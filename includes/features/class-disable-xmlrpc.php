@@ -54,14 +54,24 @@ class Disable_Xmlrpc extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function what() {
-		return __( 'XML-RPC is an old remote API and a second login door next to the login page: a custom login URL or a captcha does not cover it, and bots use its pingbacks to flood other sites. "Turn off" answers every request to /xmlrpc.php with 403. "Keep for Jetpack and apps" leaves XML-RPC working and removes only the pingback methods. Both remove the X-Pingback header.', 'helloadmin-guard' );
+		return __( 'XML-RPC is an old way of remote access and a second login door to the site: a custom login URL and a captcha do not close it, two-factor login does not always. Bots also use pingbacks to flood other sites with requests.', 'helloadmin-guard' );
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function changes() {
+		return array(
+			__( '<strong>"Turn off"</strong>: /xmlrpc.php answers 403. Jetpack, old blogging programs and pingbacks stop working, and some features of the WordPress app do too.', 'helloadmin-guard' ),
+			__( '<strong>"Keep for Jetpack and apps"</strong>: only pingbacks are turned off. Login through XML-RPC stays open, so turn on "Limit login attempts".', 'helloadmin-guard' ),
+		);
 	}
 
 	/**
 	 * {@inheritDoc}
 	 */
 	public function may_break() {
-		return __( 'Turn off: Jetpack and other services that connect through XML-RPC, old desktop and mobile blogging apps and pingbacks stop working. Keep for Jetpack and apps: only pingbacks stop. The WordPress mobile app works through the REST API and is not affected in either mode.', 'helloadmin-guard' );
+		return implode( ' ', $this->changes() );
 	}
 
 	/**

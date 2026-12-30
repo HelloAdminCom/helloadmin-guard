@@ -11,8 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Each group is a fold-out block like the welcome message; each tip inside folds out too. Tips are ordered from the
- * strongest to the weakest and say plainly what they protect against and what they do not. The only live check is
- * the mail DNS records, and it runs only when the admin asks for it.
+ * strongest to the weakest and say plainly what they protect against and what they do not. The live checks
+ * (the mail DNS records, the latest PHP release) run only when the admin asks for them.
  */
 class Tips {
 
@@ -34,6 +34,11 @@ class Tips {
 	const KSES = array(
 		'code'   => array(),
 		'strong' => array(),
+		'a'      => array(
+			'href'   => true,
+			'target' => true,
+			'rel'    => true,
+		),
 	);
 
 	/**
@@ -47,17 +52,28 @@ class Tips {
 	const MARKS = 'helloadmin_guard_tip_marks';
 
 	/**
-	 * PHP versions and the end of their security support (php.net/supported-versions).
+	 * PHP versions: release, end of active support, end of security support (php.net/supported-versions).
 	 */
-	const PHP_EOL = array(
-		'7.4' => '2022-11-28',
-		'8.0' => '2023-11-26',
-		'8.1' => '2025-12-31',
-		'8.2' => '2026-12-31',
-		'8.3' => '2027-12-31',
-		'8.4' => '2028-12-31',
-		'8.5' => '2029-12-31',
+	const PHP_DATES = array(
+		'7.4' => array( '2019-11-28', '2021-11-28', '2022-11-28' ),
+		'8.0' => array( '2020-11-26', '2022-11-26', '2023-11-26' ),
+		'8.1' => array( '2021-11-25', '2023-11-25', '2025-12-31' ),
+		'8.2' => array( '2022-12-08', '2024-12-31', '2026-12-31' ),
+		'8.3' => array( '2023-11-23', '2025-12-31', '2027-12-31' ),
+		'8.4' => array( '2024-11-21', '2026-12-31', '2028-12-31' ),
+		'8.5' => array( '2025-11-20', '2027-12-31', '2029-12-31' ),
+		'8.6' => array( '2026-11-19', '2028-12-31', '2030-12-31' ),
 	);
+
+	/**
+	 * Query argument (and nonce action) that asks php.net for the latest PHP release.
+	 */
+	const PHP_ARG = 'hag_php_release';
+
+	/**
+	 * Transient with the latest release of the PHP version of this site, kept for a day.
+	 */
+	const PHP_CACHE = 'helloadmin_guard_php_release';
 
 	/**
 	 * Hooks the Done / Not for me handler.
@@ -218,14 +234,14 @@ class Tips {
 				return null;
 			case 'php':
 				$version = PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION;
-				if ( ! isset( self::PHP_EOL[ $version ] ) ) {
+				if ( ! isset( self::PHP_DATES[ $version ] ) ) {
 					return null;
 				}
-				$end = self::PHP_EOL[ $version ];
+				$end = self::PHP_DATES[ $version ][2];
 				return array(
-					'done' => strtotime( $end ) > time(),
+					'done' => strtotime( $end . ' 23:59:59 UTC' ) > time(),
 					/* translators: 1: PHP version, 2: date. */
-					'line' => sprintf( __( 'PHP %1$s – security fixes until %2$s', 'helloadmin-guard' ), $version, wp_date( (string) get_option( 'date_format' ), strtotime( $end . ' 12:00:00' ) ) ),
+					'line' => sprintf( __( 'PHP %1$s – security fixes until %2$s', 'helloadmin-guard' ), $version, self::day( $end ) ),
 				);
 			case 'cron':
 				if ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ) {
@@ -451,6 +467,7 @@ class Tips {
 		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only DNS lookup, nothing is saved.
 		$check  = isset( $_GET[ self::DNS_ARG ] );
+		$php    = isset( $_GET[ self::PHP_ARG ], $_GET['_wpnonce'] ) && wp_verify_nonce( sanitize_key( wp_unslash( $_GET['_wpnonce'] ) ), self::PHP_ARG );
 		$groups = self::groups();
 		$states = array();
 		foreach ( $groups as $group ) {
@@ -497,10 +514,149 @@ class Tips {
 				esc_html( sprintf( __( '%1$d of %2$d', 'helloadmin-guard' ), $done, count( $group['tips'] ) ) )
 			);
 			foreach ( $group['tips'] as $key => $tip ) {
-				self::render_tip( $key, $tip, $states[ $key ], $check && 'mail' === $key );
+				self::render_tip( $key, $tip, $states[ $key ], ( $check && 'mail' === $key ) || ( $php && 'php' === $key ) );
 			}
 			echo '</details>';
 		}
+	}
+
+	/**
+	 * A calendar day in the date format of the site (Settings → General). A custom format without a day, a month or a
+	 * year would make the date useless: the plain 2028-12-31 then.
+	 *
+	 * @param string $day Day, Y-m-d.
+	 * @return string
+	 */
+	private static function day( $day ) {
+		$format = (string) get_option( 'date_format' );
+		$bare   = (string) preg_replace( '/\\\\./', '', $format );
+		if ( ! preg_match( '/[dj]/', $bare ) || ! preg_match( '/[mnMF]/', $bare ) || ! preg_match( '/[Yyo]/', $bare ) ) {
+			return $day;
+		}
+		$utc = new \DateTimeZone( 'UTC' );
+		return (string) wp_date( $format, ( new \DateTime( $day, $utc ) )->getTimestamp(), $utc );
+	}
+
+	/**
+	 * PHP of this site without the suffix of the system package (8.3.6 for 8.3.6-0ubuntu0.24.04.5).
+	 *
+	 * @return string
+	 */
+	private static function php_release() {
+		return PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION . '.' . PHP_RELEASE_VERSION;
+	}
+
+	/**
+	 * Latest release of the PHP version of this site, as php.net told it. Asks only when the admin pressed the button,
+	 * otherwise reads the stored answer. The address of the site is not sent.
+	 *
+	 * @param bool $ask Whether to ask php.net when nothing is stored.
+	 * @return string Release, for example 8.4.29, or an empty string.
+	 */
+	private static function php_latest( $ask = false ) {
+		$branch = PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION;
+		$known  = (string) get_transient( self::PHP_CACHE );
+		if ( 0 === strpos( $known, $branch . '.' ) ) {
+			return $known;
+		}
+		if ( ! $ask ) {
+			return '';
+		}
+		$answer = wp_safe_remote_get(
+			'https://www.php.net/releases/index.php?json&version=' . $branch,
+			array(
+				'timeout'    => 5,
+				'user-agent' => 'HelloAdmin Guard',
+			)
+		);
+		$data   = 200 === (int) wp_remote_retrieve_response_code( $answer ) ? json_decode( wp_remote_retrieve_body( $answer ), true ) : null;
+		$latest = is_array( $data ) && isset( $data['version'] ) && is_string( $data['version'] ) ? $data['version'] : '';
+		if ( ! preg_match( '/^' . preg_quote( $branch, '/' ) . '\.\d+$/D', $latest ) ) {
+			return '';
+		}
+		set_transient( self::PHP_CACHE, $latest, DAY_IN_SECONDS );
+		return $latest;
+	}
+
+	/**
+	 * One line about the PHP of the site for the Status tab.
+	 *
+	 * @return string HTML with <strong> only; empty for a PHP version the plugin does not know.
+	 */
+	public static function php_line() {
+		$version = PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION;
+		if ( ! isset( self::PHP_DATES[ $version ] ) ) {
+			return '';
+		}
+		$parts  = array(
+			/* translators: %s: PHP and its release, for example PHP 8.4.28. */
+			sprintf( esc_html__( 'The site runs on %s', 'helloadmin-guard' ), '<strong>PHP ' . esc_html( self::php_release() ) . '</strong>' ),
+			/* translators: %s: date. */
+			sprintf( esc_html__( 'active support until %s', 'helloadmin-guard' ), '<strong>' . esc_html( self::day( self::PHP_DATES[ $version ][1] ) ) . '</strong>' ),
+			/* translators: %s: date. */
+			sprintf( esc_html__( 'security support (EOL) until %s', 'helloadmin-guard' ), '<strong>' . esc_html( self::day( self::PHP_DATES[ $version ][2] ) ) . '</strong>' ),
+		);
+		$latest = self::php_latest();
+		if ( '' !== $latest ) {
+			/* translators: %s: PHP release, for example 8.4.29. */
+			$parts[] = sprintf( esc_html__( 'latest release %s', 'helloadmin-guard' ), '<strong>' . esc_html( $latest ) . '</strong>' );
+		}
+		return implode( ' · ', $parts );
+	}
+
+	/**
+	 * PHP of the site inside its tip: release, dates of support, the latest release (asked by a button).
+	 *
+	 * @param bool $ask Whether the admin pressed the button.
+	 * @return void
+	 */
+	private static function render_php( $ask ) {
+		$version = PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION;
+		$latest  = self::php_latest( $ask );
+		$rows    = array( array( __( 'The site runs on', 'helloadmin-guard' ), 'PHP ' . self::php_release() ) );
+		if ( isset( self::PHP_DATES[ $version ] ) ) {
+			/* translators: %s: PHP version, for example 8.4. */
+			$rows[] = array( sprintf( __( 'PHP %s came out', 'helloadmin-guard' ), $version ), self::day( self::PHP_DATES[ $version ][0] ) );
+			$rows[] = array( __( 'End of active support', 'helloadmin-guard' ), self::day( self::PHP_DATES[ $version ][1] ) );
+			$rows[] = array( __( 'End of security support (EOL)', 'helloadmin-guard' ), self::day( self::PHP_DATES[ $version ][2] ) );
+		}
+		if ( '' !== $latest ) {
+			$rows[] = array( __( 'Latest release', 'helloadmin-guard' ), 'PHP ' . $latest );
+		}
+		echo '<dl class="hag2-php">';
+		foreach ( $rows as $row ) {
+			printf( '<div><dt>%s</dt><dd>%s</dd></div>', esc_html( $row[0] ), esc_html( $row[1] ) );
+		}
+		echo '</dl>';
+		if ( '' === $latest ) {
+			if ( $ask ) {
+				echo '<p class="hag2-mut">' . esc_html__( 'php.net did not answer. Try again later.', 'helloadmin-guard' ) . '</p>';
+			}
+			printf(
+				'<p><a class="button" href="%s">%s</a></p>',
+				esc_url( wp_nonce_url( Admin_Page::url( 'tips', array( self::PHP_ARG => 1 ) ), self::PHP_ARG ) . '#hag-tip-php' ),
+				esc_html__( 'Check the latest release on php.net', 'helloadmin-guard' )
+			);
+		} elseif ( version_compare( self::php_release(), $latest, '<' ) ) {
+			/* translators: %s: PHP release, for example 8.4.28. */
+			echo '<p class="hag2-no">' . esc_html( sprintf( __( 'Your current release is %s. We recommend updating it yourself or asking the support of your host.', 'helloadmin-guard' ), self::php_release() ) ) . '</p>';
+		}
+	}
+
+	/**
+	 * Page where the current user turns on two-factor login: the plugin found on the site decides.
+	 *
+	 * @return string Empty when no known two-factor plugin is active.
+	 */
+	private static function two_factor_url() {
+		if ( class_exists( 'Two_Factor_Core' ) ) {
+			return self_admin_url( 'profile.php#two-factor-options' );
+		}
+		if ( defined( 'WP_2FA_VERSION' ) ) {
+			return self_admin_url( 'profile.php' );
+		}
+		// Wordfence keeps its menu in the network admin on multisite.
+		return defined( 'WORDFENCE_LS_VERSION' ) ? network_admin_url( 'admin.php?page=WFLS' ) : '';
 	}
 
 	/**
@@ -509,7 +665,7 @@ class Tips {
 	 * @param string               $key   Tip key.
 	 * @param array<string, mixed> $tip   Tip.
 	 * @param string               $state done, todo or skip.
-	 * @param bool                 $dns   Whether the mail DNS check was asked for.
+	 * @param bool                 $dns   Whether the live check of this tip was asked for (mail DNS, PHP release).
 	 * @return void
 	 */
 	private static function render_tip( $key, array $tip, $state, $dns ) {
@@ -542,6 +698,8 @@ class Tips {
 		printf( '<span class="hag2-state hag2-state-%s">%s</span></summary><div class="hag-tip-body">', esc_attr( $state ), esc_html( $labels[ $state ] ) );
 		if ( 'two-factor' === $key ) {
 			self::render_two_factor();
+		} elseif ( 'php' === $key ) {
+			self::render_php( $dns );
 		}
 		foreach ( $tip['text'] as $paragraph ) {
 			echo '<p>' . wp_kses( $paragraph, self::KSES ) . '</p>';
@@ -603,6 +761,7 @@ class Tips {
 			return;
 		}
 		echo '<p><strong>' . esc_html__( 'Which admins turned it on', 'helloadmin-guard' ) . '</strong></p><ul class="hag2-admins">';
+		$url = self::two_factor_url();
 		foreach ( $admins as $login => $on ) {
 			$remind = '';
 			if ( ! $on && wp_get_current_user()->user_login !== $login ) {
@@ -613,6 +772,8 @@ class Tips {
 					wp_nonce_field( 'helloadmin_guard_remind_2fa', '_wpnonce', true, false ),
 					esc_html__( 'Remind by e-mail', 'helloadmin-guard' )
 				);
+			} elseif ( ! $on && '' !== $url ) {
+				$remind = sprintf( '<a class="button button-small" href="%1$s">%2$s</a>', esc_url( $url ), esc_html__( 'Go to settings', 'helloadmin-guard' ) );
 			}
 			printf(
 				'<li><b>%s</b> <span class="%s">%s</span> %s</li>',
@@ -640,7 +801,8 @@ class Tips {
 						'title' => __( 'Turn on two-factor login for every admin', 'helloadmin-guard' ),
 						'text'  => array(
 							__( 'A second step at login, a code from an app on your phone, stops someone who guessed, bought or phished an admin password. Stolen and reused passwords are one of the most common ways into a WordPress site.', 'helloadmin-guard' ),
-							__( 'Free options: the Two Factor plugin, made by WordPress core contributors, or the login security part of a security plugin you already use.', 'helloadmin-guard' ),
+							/* translators: 1: link start, 2: link end. */
+							sprintf( __( 'Free options: the %1$sTwo Factor%2$s plugin, made by WordPress core contributors, or the login security part of a security plugin you already use.', 'helloadmin-guard' ), '<a href="https://wordpress.org/plugins/two-factor/" target="_blank" rel="noopener">', '</a>' ),
 						),
 						'limit' => __( 'holes in plugins and themes: they let an attacker in without logging in at all.', 'helloadmin-guard' ),
 					),
@@ -712,8 +874,8 @@ class Tips {
 					'php'      => array(
 						'title' => __( 'A PHP version that still gets security fixes', 'helloadmin-guard' ),
 						'text'  => array(
-							/* translators: %s: PHP version of this site. */
-							sprintf( __( 'This site runs PHP %s. Versions past their end of life get no security fixes; Tools → Site Health warns about them. Your host can switch the version in the panel. Try the new one on a copy first: very old plugins can break.', 'helloadmin-guard' ), '<code>' . PHP_VERSION . '</code>' ),
+							__( 'Your host can switch the version in the panel.', 'helloadmin-guard' ),
+							__( '<strong>Attention:</strong> a new PHP version can break the site if its code, themes or plugins are not compatible with it. Before you update, make a backup and check the site on a test copy.', 'helloadmin-guard' ),
 						),
 					),
 					'cron'     => array(

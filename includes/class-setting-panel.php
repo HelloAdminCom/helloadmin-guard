@@ -185,9 +185,12 @@ class Setting_Panel {
 		$fields = (bool) $feature->fields();
 		printf( '<div class="hag2-set%1$s" id="hag-set-%2$s"%3$s>', $fields ? '' : ' hag2-set-0', esc_attr( str_replace( '_', '-', $id ) ), self::opened() === $id ? '' : ' hidden' );
 		self::render_top( $feature, $status );
-		$what  = sprintf( '<h4>%1$s</h4><p>%2$s</p>', esc_html__( 'Description', 'helloadmin-guard' ), esc_html( $feature->what() ) );
+		$what  = sprintf( '<h4>%1$s</h4><p>%2$s</p>', esc_html__( 'Description', 'helloadmin-guard' ), self::text( $feature->what() ) );
 		$info  = sprintf( '<p class="hag2-set-info"><a href="%1$s">%2$s</a></p>', esc_url( Articles::url( $id ) ), esc_html( Articles::link_text( $id ) ) );
-		$rest  = sprintf( '<h4>%1$s</h4><p>%2$s</p>', esc_html__( 'Downsides', 'helloadmin-guard' ), esc_html( $feature->may_break() ) );
+		$modes = $feature->changes();
+		$rest  = $modes
+			? sprintf( '<h4>%1$s</h4><ul class="hag2-set-l"><li>%2$s</li></ul>', esc_html__( 'What will change', 'helloadmin-guard' ), implode( '</li><li>', array_map( array( __CLASS__, 'text' ), $modes ) ) )
+			: sprintf( '<h4>%1$s</h4><p>%2$s</p>', esc_html__( 'Downsides', 'helloadmin-guard' ), self::text( $feature->may_break() ) );
 		$rest .= sprintf( '<h4>%1$s</h4><p>%2$s</p>', esc_html__( 'How to undo', 'helloadmin-guard' ), esc_html( $feature->undo() ) );
 		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
 		if ( $fields ) {
@@ -204,6 +207,17 @@ class Setting_Panel {
 			echo '</div>';
 		}
 		echo '</div>';
+	}
+
+	/**
+	 * Text of a setting, escaped, with <strong> and <br> kept. Any other tag is shown as text: some descriptions name
+	 * one (the <link> tag of the REST API).
+	 *
+	 * @param string $text Text.
+	 * @return string HTML.
+	 */
+	private static function text( $text ) {
+		return str_replace( array( '&lt;strong&gt;', '&lt;/strong&gt;', '&lt;br&gt;' ), array( '<strong>', '</strong>', '<br>' ), esc_html( $text ) );
 	}
 
 	/**

@@ -212,7 +212,7 @@ class Status_Tab {
 				'<details class="hag2-sec" open><summary><h3>%1$s</h3><span class="hag2-sub-t">%2$s</span><span class="hag2-cnt">%3$s</span></summary>',
 				esc_html( $group[0] ),
 				esc_html( $group[1] ),
-				$score->counted( $key ) ? (int) $score->of_group( $key ) . ' / 100' : '–'
+				$score->counted( $key ) ? (int) $score->of_group( $key ) . '%' : '–'
 			);
 			foreach ( $ids as $id ) {
 				$this->render_row( $id );
@@ -257,12 +257,12 @@ class Status_Tab {
 			printf(
 				'<a class="hag2-ring-link" href="%s">%s<span>%s</span></a>',
 				esc_url( Admin_Page::url( 'info' ) . '#hag-group-' . $key ),
-				$score->counted( $key ) ? self::ring( $score->of_group( $key ), 64, 3.5, 20 ) : self::ring_empty( 64, 3.5, 20 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG built from numbers.
+				$score->counted( $key ) ? self::ring( $score->of_group( $key ), 64, 3.5, 20, '%', 10 ) : self::ring_empty( 64, 3.5, 20 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG built from numbers.
 				esc_html( $group[0] )
 			);
 		}
 		echo '</div><div class="hag2-hero">';
-		echo self::ring( $total, 150, 6, 46 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG built from numbers.
+		echo self::ring( $total, 150, 6, 46, _n( 'point', 'points', $total, 'helloadmin-guard' ), 13 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG built from numbers.
 		$rank = self::rank( $total );
 		printf(
 			'<div class="hag2-hero-text"><h2>%1$s <span class="hag2-rank" style="background:%2$s;color:%3$s">%4$s %5$s</span></h2>',
@@ -272,7 +272,7 @@ class Status_Tab {
 			Icons::svg( $rank[1], 18, self::COLORS[ $band ][0] ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 			esc_html( $rank[0] )
 		);
-		echo '<p>' . esc_html__( 'Important settings weigh more. "Skipped by you" and "done by hand" do not count in the score.', 'helloadmin-guard' ) . '</p>';
+		echo '<p>' . esc_html__( 'Every open gap takes its points away from 100. "Skipped by you" and "done by hand" take nothing.', 'helloadmin-guard' ) . '</p>';
 		// Gaps closed by the server or other plugins count too: without this line a score above zero with every switch
 		// off looks like a mistake.
 		$covered = 0;
@@ -301,16 +301,11 @@ class Status_Tab {
 			'skip'   => array(),
 			'on'     => array(),
 		);
-		$order = array();
-		foreach ( $this->features as $id => $feature ) {
-			$order[ $id ] = $feature->priority();
-		}
-		asort( $order );
-		foreach ( array_keys( $order ) as $id ) {
+		foreach ( Score::sorted( $this->features ) as $id ) {
 			$state = $this->status->of( $id );
 			if ( 'on' === $state ) {
 				$lists['on'][] = $id;
-			} elseif ( in_array( $state, array( 'skipped', 'covered', 'off' ), true ) ) {
+			} elseif ( in_array( $state, array( 'skipped', 'covered' ), true ) ) {
 				$lists['skip'][] = $id;
 			} else {
 				$lists['off'][] = $id;
@@ -348,7 +343,7 @@ class Status_Tab {
 	}
 
 	/**
-	 * One setting: shape, title, why, group chip, "!" mark, toggle, the arrow and the panel it opens.
+	 * One setting: shape, title, why, group chip, points, "!" mark, toggle, the arrow and the panel it opens.
 	 *
 	 * @param string $id Setting id.
 	 * @return void
@@ -357,7 +352,7 @@ class Status_Tab {
 		$feature = $this->features[ $id ];
 		$state   = $this->status->of( $id );
 		$on      = $this->settings->is_enabled( $id );
-		$shape   = $on ? 'on' : ( in_array( $state, array( 'skipped', 'covered', 'off' ), true ) ? 'skip' : 'off' );
+		$shape   = $on ? 'on' : ( in_array( $state, array( 'skipped', 'covered' ), true ) ? 'skip' : 'off' );
 		$note    = '';
 		if ( 'covered' === $state ) {
 			$by   = $feature->covered_by();
@@ -382,6 +377,7 @@ class Status_Tab {
 			esc_html( self::short( $feature ) )
 		);
 		printf( '<span class="hag2-chip">%s</span>', esc_html( $groups[ Score::group_of( $id ) ][0] ) );
+		self::render_points( Score::points( $id ), $state );
 		if ( $risky ) {
 			printf( '<span class="hag2-warn" role="img" tabindex="0" data-tip="%1$s" aria-label="%1$s">!</span>', esc_attr( self::first_sentence( $feature->may_break() ) ) );
 		} else {
@@ -402,6 +398,36 @@ class Status_Tab {
 		$this->render_strip( $id, $feature, $risky );
 		Setting_Panel::render( $feature, $this->settings, $this->status );
 		echo '</div>';
+	}
+
+	/**
+	 * Points of a row: "+5" while the gap is open (the score grows by this once it is closed), "5" when closed, a dash
+	 * when the setting is skipped.
+	 *
+	 * @param int    $points Points of the setting.
+	 * @param string $state  State of the setting (Status::of()).
+	 * @return void
+	 */
+	private static function render_points( $points, $state ) {
+		if ( ! $points || 'skipped' === $state ) {
+			echo '<span class="hag2-pts">–</span>';
+			return;
+		}
+		$open = Score::takes( $state );
+		if ( $open ) {
+			/* translators: %d: number of points, 1-5. */
+			$tip = sprintf( _n( 'Close this gap and the site score grows by %d point', 'Close this gap and the site score grows by %d points', $points, 'helloadmin-guard' ), $points );
+		} else {
+			/* translators: %d: number of points, 1-5. */
+			$tip = sprintf( _n( '%d point in the site score', '%d points in the site score', $points, 'helloadmin-guard' ), $points );
+		}
+		printf(
+			'<span class="hag2-pts%1$s" title="%2$s"><span aria-hidden="true">%3$s%4$d</span><span class="screen-reader-text">%2$s</span></span>',
+			$open ? ' hag2-pts-add' : '',
+			esc_attr( $tip ),
+			$open ? '+' : '',
+			(int) $points
+		);
 	}
 
 	/**
@@ -451,16 +477,20 @@ class Status_Tab {
 		$state  = Tips::state( $key );
 		$check  = Tips::check( $key );
 		if ( null !== $check ) {
-			$rows[ $key ][1] = $check['line'];
+			$rows[ $key ][1] = 'php' === $key ? Tips::php_line() : esc_html( $check['line'] );
 		}
 		printf(
-			'<div class="hag2-row">%1$s<div class="hag2-tx"><b>%2$s</b><small>%3$s</small></div><span class="hag2-chip">%4$s</span><span class="hag2-warn hag2-warn-0"></span><a class="button hag2-how" href="%5$s">%6$s</a><span class="hag2-more"></span></div>',
+			'<div class="hag2-row">%1$s<div class="hag2-tx"><b>%2$s</b><small>%3$s</small></div><span class="hag2-chip">%4$s</span><span class="hag2-pts%7$s">%8$s</span><span class="hag2-warn hag2-warn-0"></span><span class="hag2-tg-0"></span><a class="hag2-more hag2-go" href="%5$s" title="%6$s" aria-label="%6$s">%9$s</a></div>',
 			self::shape( 'done' === $state ? 'on' : ( 'skip' === $state ? 'skip' : 'manual' ) ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 			esc_html( $rows[ $key ][0] ),
-			esc_html( $rows[ $key ][1] ),
+			wp_kses( $rows[ $key ][1], array( 'strong' => array() ) ),
 			esc_html( $groups[ $rows[ $key ][2] ][0] ),
 			esc_url( Admin_Page::url( 'tips' ) . '#hag-tip-' . $key ),
-			esc_html__( 'How to →', 'helloadmin-guard' )
+			/* translators: %s: title of a step done by hand. */
+			esc_attr( sprintf( __( 'How to do it: %s', 'helloadmin-guard' ), $rows[ $key ][0] ) ),
+			'done' === $state ? ' hag2-pts-add' : '',
+			'done' === $state ? '<span aria-hidden="true">✓</span><span class="screen-reader-text">' . esc_html__( 'Done', 'helloadmin-guard' ) . '</span>' : '–',
+			Icons::svg( 'chevron-double-right', 18 ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 		);
 	}
 
@@ -567,19 +597,25 @@ class Status_Tab {
 	/**
 	 * Score ring.
 	 *
-	 * @param int   $score  0-100.
-	 * @param int   $size   Diameter in pixels.
-	 * @param float $stroke Line width.
-	 * @param int   $font   Number size.
+	 * @param int    $score  0-100.
+	 * @param int    $size   Diameter in pixels.
+	 * @param float  $stroke Line width.
+	 * @param int    $font   Number size.
+	 * @param string $unit   Small grey word or sign under the number, empty for none.
+	 * @param int    $small  Size of the unit.
 	 * @return string SVG.
 	 */
-	public static function ring( $score, $size, $stroke, $font ) {
+	public static function ring( $score, $size, $stroke, $font, $unit = '', $small = 0 ) {
 		$band = Score::band( $score );
 		$r    = ( $size - $stroke ) / 2;
 		$circ = 2 * M_PI * $r;
 		$half = $size / 2;
+		// The number and the unit under it stand in the middle together: capitals are 0.72 of the font size high.
+		$tall = '' === $unit ? 0 : 0.92 * $font + 0.72 * $small;
+		$mid  = '' === $unit ? $half : $half - $tall / 2 + 0.36 * $font;
+		$word = '' === $unit ? '' : sprintf( '<text class="hag2-unit" x="50%%" y="%1$s" text-anchor="middle" font-size="%2$d" fill="#646970">%3$s</text>', esc_attr( (string) round( $half + $tall / 2, 1 ) ), (int) $small, esc_html( $unit ) );
 		return sprintf(
-			'<svg class="hag2-ring" width="%1$d" height="%1$d" viewBox="0 0 %1$d %1$d" role="img" aria-label="%8$d"><circle cx="%2$s" cy="%2$s" r="%3$s" fill="none" stroke="#e8eaed" stroke-width="%4$s"/><circle class="hag2-arc" cx="%2$s" cy="%2$s" r="%3$s" fill="none" stroke="%5$s" stroke-width="%4$s" stroke-linecap="round" stroke-dasharray="%6$s %7$s" transform="rotate(-90 %2$s %2$s)"/><text x="50%%" y="50%%" dy=".35em" text-anchor="middle" font-size="%9$d" font-weight="500" fill="%10$s">%8$d</text></svg>',
+			'<svg class="hag2-ring" width="%1$d" height="%1$d" viewBox="0 0 %1$d %1$d" role="img" aria-label="%8$d%13$s"><circle cx="%2$s" cy="%2$s" r="%3$s" fill="none" stroke="#e8eaed" stroke-width="%4$s"/><circle class="hag2-arc" cx="%2$s" cy="%2$s" r="%3$s" fill="none" stroke="%5$s" stroke-width="%4$s" stroke-linecap="round" stroke-dasharray="%6$s %7$s" transform="rotate(-90 %2$s %2$s)"/><text x="50%%" y="%11$s" dy=".35em" text-anchor="middle" font-size="%9$d" font-weight="500" fill="%10$s">%8$d</text>%12$s</svg>',
 			(int) $size,
 			esc_attr( (string) $half ),
 			esc_attr( (string) round( $r, 2 ) ),
@@ -589,7 +625,10 @@ class Status_Tab {
 			esc_attr( (string) round( $circ, 1 ) ),
 			(int) $score,
 			(int) $font,
-			esc_attr( self::COLORS[ $band ][1] )
+			esc_attr( self::COLORS[ $band ][1] ),
+			esc_attr( (string) round( $mid, 1 ) ),
+			$word,
+			esc_attr( '' === $unit || '%' === $unit ? $unit : ' ' . $unit )
 		);
 	}
 }

@@ -24,7 +24,7 @@ What makes it different:
 * Copy the settings to another site with an export file.
 * Tested together with each of the 100 most popular security plugins on WordPress 7.2: logins, server rules and the pause keep working with almost all of them (the full table is on GitHub).
 * Everything is off until you turn it on. Nothing changes on activation.
-* No paid version, no locked settings, no ads. The plugin itself talks only to WordPress.org, for the official file checksums, and only while the file check is on. The DNS check of your own domain runs only when you press its button on the Tips tab.
+* No paid version, no locked settings, no ads. The plugin itself talks only to WordPress.org, for the official file checksums, and only while the file check is on. Two checks on the Tips tab run only when you press their button: the DNS records of your own domain, and the latest PHP release, which is asked from php.net without the address of your site.
 
 = Settings in this version =
 
@@ -86,7 +86,7 @@ Watching
 
 Status
 
-* A security score from 0 to 100 and a ring for each of the seven groups. Risky settings weigh more; a gap another plugin or the server already closes counts as closed, a setting you mark "skip" is left out.
+* A security score from 0 to 100 and a ring for each of the seven groups. Every setting has its points, 1 to 5, and an open gap takes them away from 100, so you see what each switch adds. A gap another plugin or the server already closes counts as closed, a setting you mark "skip" takes nothing.
 * Every setting with one switch and an Undo strip. The few that can lock you out or break a page (custom login address, REST API only for logged-in users, security headers, HSTS) are marked "!", and after you turn one on the strip says what may break and stays until you close it.
 * The steps you do by hand, from the Tips tab.
 * Modern view with ranks, achievements and quotes, or Classic view with only the groups and numbers. Each admin picks one.
@@ -213,7 +213,7 @@ The PHP settings work on any server. Nginx does not read .htaccess, so every set
 
 = Does the plugin send any data? =
 
-No. The only outside server it contacts is WordPress.org, and only while "Check WordPress and plugin files after updates" is on: it downloads the official checksums of WordPress and of your plugins, the same lists WordPress itself uses. The e-mail settings send their messages through your site's own mail to the addresses you set. Otherwise the plugin only sends requests to your own site, as a visitor who is not logged in: to check which gaps are open, right after writing .htaccess to check that the site still opens, and twice a day, while the SSL card is on, to read the site's own certificate.
+No. The only outside server it contacts by itself is WordPress.org, and only while "Check WordPress and plugin files after updates" is on: it downloads the official checksums of WordPress and of your plugins, the same lists WordPress itself uses. The e-mail settings send their messages through your site's own mail to the addresses you set. The button on the Tips tab that checks the latest PHP release asks php.net. Otherwise the plugin only sends requests to your own site, as a visitor who is not logged in: to check which gaps are open, right after writing .htaccess to check that the site still opens, and twice a day, while the SSL card is on, to read the site's own certificate.
 
 = How do I copy the settings to another site? =
 

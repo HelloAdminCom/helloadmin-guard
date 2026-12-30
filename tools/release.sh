@@ -33,6 +33,7 @@ grep -q "^Stable tag: $VER$" <(git show "$BRANCH:readme.txt") || fail "readme St
 grep -q "^= $VER =$" <(git show "$BRANCH:readme.txt") || fail "no $VER in the readme changelog"
 grep -q "^## \[$VER\]" <(git show "$BRANCH:CHANGELOG.md") || fail "no $VER in CHANGELOG.md"
 git merge-base --is-ancestor main "$BRANCH" || fail "main is not an ancestor of $BRANCH (no fast-forward)"
+python3 tools/check-points.py "$BRANCH" || fail "points of the score"
 echo "ok"
 [ "$PUSH" = "--check" ] && exit 0
 

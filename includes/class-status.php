@@ -290,17 +290,19 @@ class Status {
 	 * as open. With no stored check at all (first run, or results dropped after an update or a .htaccess fix) the
 	 * check is still running: such settings do not count yet, otherwise the menu shows a number for a few seconds
 	 * that disappears once the check finds the gap closed another way. A check that could not tell (stored null)
-	 * does not count, nor does an alert that is off.
+	 * does not count. An alert that is off is not a gap: it counts only for the menu, where the number is the same as in
+	 * the "Not protected" list.
 	 *
+	 * @param bool $alerts Whether to count alerts that are off too.
 	 * @return int
 	 */
-	public function count() {
+	public function count( $alerts = false ) {
 		$count  = 0;
 		$cached = self::cached();
 		foreach ( array_keys( $this->features ) as $id ) {
 			$status    = $this->of( $id );
 			$unchecked = null !== $cached && ! array_key_exists( $id, $cached['closed'] );
-			if ( in_array( $status, array( 'open', 'broken' ), true ) || ( 'unknown' === $status && $unchecked ) ) {
+			if ( in_array( $status, array( 'open', 'broken' ), true ) || ( 'unknown' === $status && $unchecked ) || ( $alerts && 'off' === $status && null !== $cached ) ) {
 				++$count;
 			}
 		}

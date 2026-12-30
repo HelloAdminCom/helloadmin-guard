@@ -103,6 +103,16 @@ abstract class Feature {
 	abstract public function may_break();
 
 	/**
+	 * What each mode does and what stops working with it, for a setting with modes: shown as a list instead of
+	 * may_break(). The name of the mode goes in <strong>.
+	 *
+	 * @return string[] Empty for a setting without modes.
+	 */
+	public function changes() {
+		return array();
+	}
+
+	/**
 	 * How to undo it, including the case when the admin area is not reachable.
 	 *
 	 * @return string
