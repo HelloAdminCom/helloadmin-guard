@@ -119,8 +119,12 @@ class Disable_Xmlrpc extends Feature {
 				'type'        => 'radio',
 				'default'     => self::MODE_OFF,
 				'options'     => array(
-					self::MODE_OFF   => __( 'Turn off (recommended if nothing on the site uses XML-RPC)', 'helloadmin-guard' ),
-					self::MODE_LIMIT => __( 'Keep for Jetpack and apps, turn off pingbacks', 'helloadmin-guard' ),
+					self::MODE_OFF   => __( 'Turn off', 'helloadmin-guard' ),
+					self::MODE_LIMIT => __( 'Keep for Jetpack and apps', 'helloadmin-guard' ),
+				),
+				'notes'       => array(
+					self::MODE_OFF   => __( 'Recommended if nothing on the site uses XML-RPC.', 'helloadmin-guard' ),
+					self::MODE_LIMIT => __( 'XML-RPC keeps working, only pingbacks are turned off.', 'helloadmin-guard' ),
 				),
 				'description' => __( 'Not sure? Choose Turn off, then check that Jetpack or your apps still work. If something breaks, switch to the second option.', 'helloadmin-guard' ),
 			),

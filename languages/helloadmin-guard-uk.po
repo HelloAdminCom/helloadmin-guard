@@ -179,11 +179,11 @@ msgstr[0] "%d відкрита прогалина"
 msgstr[1] "%d відкриті прогалини"
 msgstr[2] "%d відкритих прогалин"
 
-#: includes/class-admin-page.php:373 includes/class-setting-panel.php:364
+#: includes/class-admin-page.php:373 includes/class-setting-panel.php:408
 msgid "Settings"
 msgstr "Налаштування"
 
-#: includes/class-admin-page.php:392 includes/class-notify.php:412 includes/class-setting-panel.php:423
+#: includes/class-admin-page.php:392 includes/class-notify.php:412 includes/class-setting-panel.php:467
 msgid "Settings saved."
 msgstr "Налаштування збережено."
 
@@ -1796,7 +1796,7 @@ msgstr "Короткий опис"
 msgid "No description"
 msgstr "Без опису"
 
-#: includes/class-card-view.php:101 includes/class-setting-fields.php:165 includes/class-setting-panel.php:574
+#: includes/class-card-view.php:101 includes/class-setting-fields.php:177 includes/class-setting-panel.php:618
 msgid "Details"
 msgstr "Докладніше"
 
@@ -1809,7 +1809,7 @@ msgid "Card view"
 msgstr "Вигляд карток"
 
 #. translators: 1: number of sessions, 2: number of users, 3: number of application passwords.
-#: includes/class-cli.php:434
+#: includes/class-cli.php:435
 msgid "Done. Sessions ended: %1$d (users: %2$d). Application passwords deleted: %3$d."
 msgstr "Готово. Завершено сесій: %1$d (користувачів: %2$d). Видалено паролів застосунків: %3$d."
 
@@ -1825,7 +1825,7 @@ msgstr "Увімкнути вхід"
 msgid "Turn off login"
 msgstr "Вимкнути вхід"
 
-#: includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:290 includes/class-monitor.php:156 includes/class-monitor.php:172 includes/class-monitor.php:275 includes/class-notify.php:322 includes/class-notify.php:363 includes/class-pause.php:406 includes/class-setting-panel.php:75 includes/class-status-tab.php:95 includes/class-status-tab.php:154 includes/class-tips.php:95 includes/class-tips.php:124 includes/class-transfer.php:293 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:275 includes/features/class-checksums.php:353 includes/features/class-outgoing.php:773 includes/features/class-rest-for-users.php:1056 includes/features/class-risky-logins.php:382 includes/features/class-risky-logins.php:442 includes/features/class-risky-logins.php:465
+#: includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:290 includes/class-monitor.php:156 includes/class-monitor.php:172 includes/class-monitor.php:275 includes/class-notify.php:322 includes/class-notify.php:363 includes/class-pause.php:406 includes/class-setting-panel.php:103 includes/class-status-tab.php:95 includes/class-status-tab.php:154 includes/class-tips.php:95 includes/class-tips.php:124 includes/class-transfer.php:293 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:275 includes/features/class-checksums.php:353 includes/features/class-outgoing.php:773 includes/features/class-rest-for-users.php:1060 includes/features/class-risky-logins.php:382 includes/features/class-risky-logins.php:442 includes/features/class-risky-logins.php:465
 msgid "Sorry, you are not allowed to do this."
 msgstr "Вибачте, вам не можна це робити."
 
@@ -2464,7 +2464,7 @@ msgstr "У меню адмінки"
 msgid "Show the number of open gaps next to HeAd Guard"
 msgstr "Показувати кількість відкритих прогалин поруч із HeAd Guard"
 
-#: includes/class-notify.php:473 includes/class-setting-panel.php:399 includes/class-setting-panel.php:403
+#: includes/class-notify.php:473 includes/class-setting-panel.php:443 includes/class-setting-panel.php:447
 msgid "Save"
 msgstr "Зберегти"
 
@@ -2760,227 +2760,227 @@ msgid "What the site does by itself"
 msgstr "Що сайт робить сам"
 
 #. translators: %s: a route, for example /fluentform/v1/submit.
-#: includes/class-setting-fields.php:226
+#: includes/class-setting-fields.php:238
 #, php-format
 msgid "%s is added to \"Open for visitors\": press Save"
 msgstr "%s додано в «Відкрити для відвідувачів»: натисніть «Зберегти»"
 
 #. translators: %s: a route, for example /fluentform/v1/submit.
-#: includes/class-setting-fields.php:227
+#: includes/class-setting-fields.php:239
 msgid "Keep open"
 msgstr "Лишити відкритим"
 
-#: includes/class-setting-fields.php:443
+#: includes/class-setting-fields.php:455
 msgid "Full list"
 msgstr "Повний список"
 
-#: includes/class-setting-fields.php:444
+#: includes/class-setting-fields.php:456
 msgid "Collapse the list"
 msgstr "Згорнути список"
 
-#: includes/class-setting-fields.php:461
+#: includes/class-setting-fields.php:473
 msgid "Optional: the same for Nginx, to add to the server block"
 msgstr "Необов’язково: те саме для Nginx, додати в блок server"
 
-#: includes/class-setting-fields.php:461
+#: includes/class-setting-fields.php:473
 msgid "Rules to add to the server block, above the PHP location"
 msgstr "Правила для блоку server, над location для PHP"
 
-#: includes/class-setting-fields.php:465
+#: includes/class-setting-fields.php:477
 msgid "Also added to .htaccess, so the server answers before PHP starts"
 msgstr "Також додається в .htaccess, щоб сервер відповідав ще до запуску PHP"
 
-#: includes/class-setting-fields.php:465
+#: includes/class-setting-fields.php:477
 msgid "Optional: the same in .htaccess, to add by hand"
 msgstr "Необов’язково: те саме в .htaccess, додати вручну"
 
-#: includes/class-setting-fields.php:467
+#: includes/class-setting-fields.php:479
 msgid "Rules to add to .htaccess by hand"
 msgstr "Правила, які треба додати в .htaccess вручну"
 
-#: includes/class-setting-fields.php:467
+#: includes/class-setting-fields.php:479
 msgid "Rules the plugin adds to .htaccess"
 msgstr "Правила, які плагін додає в .htaccess"
 
-#: includes/class-setting-fields.php:472 includes/class-setting-panel.php:467
+#: includes/class-setting-fields.php:484 includes/class-setting-panel.php:511
 msgid "This setting needs Apache, LiteSpeed or Nginx."
 msgstr "Для цього налаштування потрібен Apache, LiteSpeed або Nginx."
 
-#: includes/class-setting-fields.php:483
+#: includes/class-setting-fields.php:495
 msgid "Before every change the plugin keeps a copy of the file and then opens your home page; if the page answers with a server error, the old file is put back."
 msgstr "Перед кожною зміною плагін зберігає копію файлу, а потім відкриває головну сторінку. Якщо вона відповідає помилкою сервера, старий файл повертається на місце."
 
 #. translators: 1: setting title, 2: what was entered and refused, comma-separated.
-#: includes/class-setting-panel.php:167
+#: includes/class-setting-panel.php:208
 msgid "Settings saved, but in \"%1$s\" these are not e-mail addresses and were not saved: %2$s. Separate the addresses with commas."
 msgstr "Налаштування збережено, але в «%1$s» це не адреси пошти, і їх не збережено: %2$s. Розділяйте адреси комами."
 
 #. translators: 1: setting title, 2: the most addresses, 3: addresses not saved, comma-separated.
-#: includes/class-setting-panel.php:176
+#: includes/class-setting-panel.php:217
 msgid "Settings saved, but \"%1$s\" keeps up to %2$d addresses. Not saved: %3$s."
 msgstr "Налаштування збережено, але «%1$s» зберігає до %2$d адрес. Не збережено: %3$s."
 
 #. translators: %s: setting title.
-#: includes/class-setting-panel.php:196
+#: includes/class-setting-panel.php:237
 #, php-format
 msgid "Settings and details: %s"
 msgstr "Налаштування та подробиці: %s"
 
-#: includes/class-setting-panel.php:214
+#: includes/class-setting-panel.php:255
 msgid "Description"
 msgstr "Опис"
 
-#: includes/class-setting-panel.php:218
+#: includes/class-setting-panel.php:259
 msgid "What will change"
 msgstr "Що зміниться"
 
-#: includes/class-setting-panel.php:219
+#: includes/class-setting-panel.php:260
 msgid "Downsides"
 msgstr "Ризики"
 
-#: includes/class-setting-panel.php:220
+#: includes/class-setting-panel.php:261
 msgid "How to undo"
 msgstr "Як повернути"
 
-#: includes/class-setting-panel.php:339
+#: includes/class-setting-panel.php:383
 msgid "Enter your own login address first, then the setting can be turned on."
 msgstr "Спочатку введіть свою адресу входу, тоді налаштування можна буде ввімкнути."
 
-#: includes/class-setting-panel.php:375
+#: includes/class-setting-panel.php:419
 msgid "Your new login address:"
 msgstr "Ваша нова адреса входу:"
 
-#: includes/class-setting-panel.php:378
+#: includes/class-setting-panel.php:422
 msgid "Bookmark it."
 msgstr "Додайте її в закладки."
 
-#: includes/class-setting-panel.php:390
+#: includes/class-setting-panel.php:434
 msgid "I do not need this on this site"
 msgstr "Мені це не потрібно на цьому сайті"
 
-#: includes/class-setting-panel.php:391
+#: includes/class-setting-panel.php:435
 msgid "It stops counting as an open gap, and its points come back to the score"
 msgstr "Прогалина перестане рахуватися відкритою, бали повернуться в оцінку"
 
-#: includes/class-setting-panel.php:398
+#: includes/class-setting-panel.php:442
 msgid "Save and turn on"
 msgstr "Зберегти та ввімкнути"
 
-#: includes/class-setting-panel.php:410
+#: includes/class-setting-panel.php:454
 msgid "Saved and turned on."
 msgstr "Збережено й увімкнено."
 
-#: includes/class-setting-panel.php:411
+#: includes/class-setting-panel.php:455
 msgid "Marked as not needed."
 msgstr "Позначено як непотрібне."
 
-#: includes/class-setting-panel.php:412
+#: includes/class-setting-panel.php:456
 msgid "Saved, the setting is off."
 msgstr "Збережено, налаштування вимкнено."
 
-#: includes/class-setting-panel.php:417
+#: includes/class-setting-panel.php:461
 msgid "Saved"
 msgstr "Збережено"
 
-#: includes/class-setting-panel.php:462
+#: includes/class-setting-panel.php:506
 msgid "WordPress cannot write the .htaccess file on this site, so this setting cannot be switched on here. Copy the rules below into .htaccess by hand, or ask your host to make the file writable."
 msgstr "На цьому сайті WordPress не може записати файл .htaccess, тому ввімкнути налаштування тут не можна. Скопіюйте правила нижче в .htaccess вручну або попросіть хостинг-провайдера дозволити запис у файл."
 
-#: includes/class-setting-panel.php:465
+#: includes/class-setting-panel.php:509
 msgid "This site runs on Nginx, which does not read .htaccess files. Copy the rules below into the server block of your site, or send them to your host."
 msgstr "Цей сайт працює на Nginx, а він не читає файли .htaccess. Скопіюйте правила нижче в блок server вашого сайту або надішліть їх хостингу."
 
-#: includes/class-setting-panel.php:481
+#: includes/class-setting-panel.php:525
 msgid "high risk"
 msgstr "високий ризик"
 
-#: includes/class-setting-panel.php:482
+#: includes/class-setting-panel.php:526
 msgid "medium risk"
 msgstr "середній ризик"
 
-#: includes/class-setting-panel.php:483
+#: includes/class-setting-panel.php:527
 msgid "low risk"
 msgstr "низький ризик"
 
-#: includes/class-setting-panel.php:487 includes/class-status-tab.php:318
+#: includes/class-setting-panel.php:531 includes/class-status-tab.php:318
 msgid "Closed by this plugin"
 msgstr "Закрито цим плагіном"
 
-#: includes/class-setting-panel.php:490
+#: includes/class-setting-panel.php:534
 msgid "Not working"
 msgstr "Не працює"
 
-#: includes/class-setting-panel.php:490
+#: includes/class-setting-panel.php:534
 msgid "The setting is on, but the last check still found this gap open. Server rules may not work on this server, or another plugin undoes the setting."
 msgstr "Налаштування ввімкнене, але остання перевірка досі знаходить цю прогалину відкритою. Можливо, серверні правила не працюють на цьому сервері або інший плагін скасовує налаштування."
 
 #. translators: %s: what closes the gap, for example "wp-config.php (DISALLOW_FILE_EDIT)".
-#: includes/class-setting-panel.php:498
+#: includes/class-setting-panel.php:542
 #, php-format
 msgid "Closed by %s. You can leave this off."
 msgstr "Закрито: %s. Це налаштування можна не вмикати."
 
 #. translators: %s: names of active security plugins.
-#: includes/class-setting-panel.php:501
+#: includes/class-setting-panel.php:545
 #, php-format
 msgid "Probably by %s, the theme or the server settings. You can leave this off."
 msgstr "Імовірно, це робить %s, тема або налаштування сервера. Це налаштування можна не вмикати."
 
-#: includes/class-setting-panel.php:503
+#: includes/class-setting-panel.php:547
 msgid "By the theme, the server settings or another plugin. You can leave this off."
 msgstr "Це роблять тема, налаштування сервера або інший плагін. Це налаштування можна не вмикати."
 
-#: includes/class-setting-panel.php:505
+#: includes/class-setting-panel.php:549
 msgid "Already closed"
 msgstr "Уже закрито"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-setting-panel.php:508
+#: includes/class-setting-panel.php:552
 #, php-format
 msgid "Open, %s"
 msgstr "Відкрито, %s"
 
-#: includes/class-setting-panel.php:510
+#: includes/class-setting-panel.php:554
 msgid "Not needed"
 msgstr "Не потрібно"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-setting-panel.php:513
+#: includes/class-setting-panel.php:557
 #, php-format
 msgid "Off, %s"
 msgstr "Вимкнено, %s"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-setting-panel.php:516
+#: includes/class-setting-panel.php:560
 #, php-format
 msgid "Not checked yet, %s"
 msgstr "Ще не перевірено, %s"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-setting-panel.php:516
+#: includes/class-setting-panel.php:560
 #, php-format
 msgid "Cannot be checked, %s"
 msgstr "Не вдається перевірити, %s"
 
-#: includes/class-setting-panel.php:545
+#: includes/class-setting-panel.php:589
 msgid "How to notice it"
 msgstr "Як помітити"
 
-#: includes/class-setting-panel.php:546
+#: includes/class-setting-panel.php:590
 msgid "What stops it"
 msgstr "Що зупиняє"
 
-#: includes/class-setting-panel.php:547
+#: includes/class-setting-panel.php:591
 msgid "What it does not stop"
 msgstr "Від чого не рятує"
 
 #. translators: %s: setting title.
-#: includes/class-setting-panel.php:570
+#: includes/class-setting-panel.php:614
 #, php-format
 msgid "Open the setting \"%s\""
 msgstr "Відкрити налаштування «%s»"
 
-#: includes/class-setting-panel.php:572
+#: includes/class-setting-panel.php:616
 msgid "Learn more"
 msgstr "Докладніше"
 
@@ -4032,7 +4032,7 @@ msgid "The **\"Import settings\"** function applies the settings saved in a .jso
 msgstr "Функція **«Імпортувати налаштування»** дозволяє розгорнути налаштування, збережені у файлі .json, на іншому сайті з активним HelloAdmin Guard."
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:513 includes/features/class-rest-for-users.php:302 includes/features/class-rest-for-users.php:317
+#: includes/class-transfer.php:513 includes/features/class-rest-for-users.php:306 includes/features/class-rest-for-users.php:321
 msgid "Note:"
 msgstr "Увага:"
 
@@ -4998,14 +4998,22 @@ msgid "Mode"
 msgstr "Режим"
 
 #: includes/features/class-disable-xmlrpc.php:122
-msgid "Turn off (recommended if nothing on the site uses XML-RPC)"
-msgstr "Вимкнути (рекомендовано, якщо на сайті ніщо не використовує XML-RPC)"
+msgid "Turn off"
+msgstr "Вимкнути"
 
 #: includes/features/class-disable-xmlrpc.php:123
-msgid "Keep for Jetpack and apps, turn off pingbacks"
-msgstr "Залишити для Jetpack і застосунків, вимкнути pingback"
+msgid "Keep for Jetpack and apps"
+msgstr "Залишити для Jetpack і застосунків"
 
-#: includes/features/class-disable-xmlrpc.php:125
+#: includes/features/class-disable-xmlrpc.php:126
+msgid "Recommended if nothing on the site uses XML-RPC."
+msgstr "Рекомендовано, якщо на сайті ніщо не використовує XML-RPC."
+
+#: includes/features/class-disable-xmlrpc.php:127
+msgid "XML-RPC keeps working, only pingbacks are turned off."
+msgstr "XML-RPC працюватиме далі, вимкнеться лише pingback."
+
+#: includes/features/class-disable-xmlrpc.php:129
 msgid "Not sure? Choose Turn off, then check that Jetpack or your apps still work. If something breaks, switch to the second option."
 msgstr "Не впевнені? Виберіть «Вимкнути», а потім перевірте, що Jetpack чи ваші застосунки працюють. Якщо щось зламається, перемкніться на другий варіант."
 
@@ -5865,7 +5873,7 @@ msgid "WP-CLI or a script"
 msgstr "WP-CLI або скрипт"
 
 #. translators: 1: date, 2: time.
-#: includes/features/class-outgoing.php:631 includes/features/class-rest-for-users.php:392
+#: includes/features/class-outgoing.php:631 includes/features/class-rest-for-users.php:396
 msgid "%1$s at %2$s"
 msgstr "%1$s о %2$s"
 
@@ -5918,183 +5926,191 @@ msgid "Turn this off. The routes answer visitors again at once."
 msgstr "Вимкніть це налаштування. Маршрути одразу знову відповідатимуть відвідувачам."
 
 #: includes/features/class-rest-for-users.php:240
-msgid "Core protection: close the core routes (recommended)"
-msgstr "Захист ядра: закрити маршрути ядра (рекомендовано)"
+msgid "Core protection"
+msgstr "Захист ядра"
 
 #: includes/features/class-rest-for-users.php:241
-msgid "Core and plugin protection: close all routes, except the ones ticked below (for experienced admins)"
-msgstr "Захист ядра й плагінів: закрити всі маршрути, крім позначених нижче (для досвідчених адміністраторів)"
+msgid "Core and plugin protection"
+msgstr "Захист ядра й плагінів"
 
-#: includes/features/class-rest-for-users.php:274
+#: includes/features/class-rest-for-users.php:244
+msgid "Closes the routes of the WordPress core. Recommended for most sites."
+msgstr "Закриває маршрути ядра WordPress. Рекомендовано для більшості сайтів."
+
+#: includes/features/class-rest-for-users.php:245
+msgid "Closes all routes, except the ones ticked below. For experienced admins."
+msgstr "Закриває всі маршрути, крім позначених нижче. Для досвідчених адміністраторів."
+
+#: includes/features/class-rest-for-users.php:278
 msgid "Keep open in the second mode"
 msgstr "Лишити відкритими в другому режимі"
 
-#: includes/features/class-rest-for-users.php:277
+#: includes/features/class-rest-for-users.php:281
 msgid "Plugins have been found on this site whose REST API routes (the addresses through which the site exchanges data with the browser and outside services) may be needed by visitors who are not logged in or by outside services. The other plugin routes close in the second mode – they are listed below, under \"Will close in the second mode\". If one of them is still needed for the site to work, add the address of its route from the brackets to the \"Open for visitors\" field."
 msgstr "На цьому сайті знайдено плагіни, маршрути REST API яких (адреси, через які сайт обмінюється даними з браузером і зовнішніми сервісами) можуть бути потрібні відвідувачам, які не авторизувалися, або зовнішнім сервісам. Решта маршрутів плагінів у другому режимі закриється – їх перелічено нижче, у блоці «Закриються в другому режимі». Якщо якийсь із них усе ж знадобиться для роботи сайту, додайте адресу його маршруту з дужок у поле «Відкрити для відвідувачів»."
 
-#: includes/features/class-rest-for-users.php:278
+#: includes/features/class-rest-for-users.php:282
 msgid "To make it easier for you to set up access, the plugins found are split into two groups:"
 msgstr "Щоб вам було простіше налаштувати доступ, знайдені плагіни поділено на дві групи:"
 
-#: includes/features/class-rest-for-users.php:279
+#: includes/features/class-rest-for-users.php:283
 msgid "Ticked:"
 msgstr "Позначені:"
 
-#: includes/features/class-rest-for-users.php:279
+#: includes/features/class-rest-for-users.php:283
 msgid "visitors who are not logged in, or outside services, use these namespaces, so they stay open whole."
 msgstr "цими просторами імен користуються неавторизовані відвідувачі або зовнішні сервіси, тому вони лишаються відкритими повністю."
 
-#: includes/features/class-rest-for-users.php:280
+#: includes/features/class-rest-for-users.php:284
 msgid "Unticked:"
 msgstr "Непозначені:"
 
-#: includes/features/class-rest-for-users.php:280
+#: includes/features/class-rest-for-users.php:284
 msgid "by default the plugin made only some routes public. Only those routes stay open; if you need the rest, tick to open the whole namespace."
 msgstr "плагін за замовчуванням зробив публічними лише деякі маршрути. Відкритими лишаються тільки вони; якщо потрібно, позначте, щоб відкрити весь простір імен."
 
-#: includes/features/class-rest-for-users.php:291
+#: includes/features/class-rest-for-users.php:295
 msgid "Open for visitors"
 msgstr "Відкрити для відвідувачів"
 
 #. translators: keep the ** around the word: it is shown in bold.
-#: includes/features/class-rest-for-users.php:297
+#: includes/features/class-rest-for-users.php:301
 msgid "Routes **open** for every visitor of the site who is not logged in, whatever Mode is chosen above: Core protection or Core and plugin protection."
 msgstr "Маршрути, які буде **відкрито** для всіх неавторизованих відвідувачів сайту незалежно від вибраного вище режиму – «Захист ядра» або «Захист ядра й плагінів»."
 
 #. translators: keep the ** around the word: it is shown in bold.
-#: includes/features/class-rest-for-users.php:298 includes/features/class-rest-for-users.php:313
+#: includes/features/class-rest-for-users.php:302 includes/features/class-rest-for-users.php:317
 msgid "If there are several routes, separate them with commas."
 msgstr "Якщо таких маршрутів кілька, запишіть їх через кому."
 
-#: includes/features/class-rest-for-users.php:299 includes/features/class-rest-for-users.php:314
+#: includes/features/class-rest-for-users.php:303 includes/features/class-rest-for-users.php:318
 msgid "**For example:** /wp/v2/posts, /wp/v2/search, /yoast/v1/get_head, /contact-form-7/v1/contact-forms"
 msgstr "**Наприклад:** /wp/v2/posts, /wp/v2/search, /yoast/v1/get_head, /contact-form-7/v1/contact-forms"
 
-#: includes/features/class-rest-for-users.php:300
+#: includes/features/class-rest-for-users.php:304
 msgid "A route **opens** every address under it as well, that is, the ones that continue it after a slash: /wp/v2/posts opens /wp/v2/posts/123 too, and /wp/v2 opens every core route with this start (that undoes the protection of the core routes). Only whole parts between slashes count: /wp/v2/post opens neither /wp/v2/posts nor anything else."
 msgstr "Маршрут **відкриває** і всі адреси, які під ним, тобто ті, що продовжують його після скісної риски: /wp/v2/posts відкриває і /wp/v2/posts/123, а /wp/v2 – усі маршрути ядра з цим початком (це скасовує захист маршрутів ядра). Враховуються лише цілі частини між скісними рисками: /wp/v2/post не відкриває ні /wp/v2/posts, ні щось інше."
 
-#: includes/features/class-rest-for-users.php:301
+#: includes/features/class-rest-for-users.php:305
 msgid "When the first mode is chosen, only core routes make sense in this field: plugin routes are not closed in that mode, so they are open anyway. When the second mode is chosen, any route can go in this field, both of the core and of a plugin."
 msgstr "Якщо вибрано перший режим, у поле має сенс вписувати лише маршрути ядра: маршрути плагінів у цьому режимі не закриваються, тож вони й так відкриті. Якщо вибрано другий режим, у поле можна додати будь-який маршрут, як ядра, так і плагіна."
 
-#: includes/features/class-rest-for-users.php:302
+#: includes/features/class-rest-for-users.php:306
 msgid "on most sites this field stays empty. It is filled in only when visitors who are not logged in read the site through the core API: a headless front end (Next.js, Gatsby, a mobile app), a theme or plugin that loads posts in the browser through /wp/v2/ (\"Load more\" buttons, infinite scroll, live search, post sliders and filters), or an outside service that reads posts through the REST API without logging in (an app, an aggregator, a newsletter service)."
 msgstr "на більшості сайтів це поле лишається порожнім. Поле заповнюють, лише якщо неавторизовані відвідувачі читають сайт через API ядра: headless-фронтенд (Next.js, Gatsby, мобільний застосунок), тема або плагін, що підвантажують записи в браузері через /wp/v2/ (кнопки «Завантажити ще», нескінченне прокручування, живий пошук, слайдери та фільтри записів), або зовнішній сервіс, який читає записи через REST API без авторизації (застосунок, агрегатор, сервіс розсилок)."
 
-#: includes/features/class-rest-for-users.php:306
+#: includes/features/class-rest-for-users.php:310
 msgid "Close for visitors"
 msgstr "Закрити для відвідувачів"
 
 #. translators: keep the ** around the word: it is shown in bold.
-#: includes/features/class-rest-for-users.php:312
+#: includes/features/class-rest-for-users.php:316
 msgid "Routes **closed** for every visitor of the site who is not logged in, whatever Mode is chosen above: Core protection or Core and plugin protection."
 msgstr "Маршрути, які буде **закрито** для всіх неавторизованих відвідувачів сайту незалежно від вибраного вище режиму – «Захист ядра» або «Захист ядра й плагінів»."
 
-#: includes/features/class-rest-for-users.php:315
+#: includes/features/class-rest-for-users.php:319
 msgid "A route **closes** every address under it as well, that is, the ones that continue it after a slash: /yoast/v1/get_head closes /yoast/v1/get_head/123 too, and /yoast/v1 closes every route of the plugin under that prefix. Only whole parts between slashes count: /yoast/v1/get closes neither /yoast/v1/get_head nor anything else."
 msgstr "Маршрут **закриває** і всі адреси, які під ним, тобто ті, що продовжують його після скісної риски: /yoast/v1/get_head закриває і /yoast/v1/get_head/123, а /yoast/v1 – усі маршрути плагіна з цим початком. Враховуються лише цілі частини між скісними рисками: /yoast/v1/get не закриває ні /yoast/v1/get_head, ні щось інше."
 
-#: includes/features/class-rest-for-users.php:316
+#: includes/features/class-rest-for-users.php:320
 msgid "A route in both fields, \"Open for visitors\" and \"Close for visitors\", stays closed."
 msgstr "Маршрут, указаний в обох полях – «Відкрити для відвідувачів» і «Закрити для відвідувачів», лишається закритим."
 
-#: includes/features/class-rest-for-users.php:317
+#: includes/features/class-rest-for-users.php:321
 msgid "by default this field is empty. It is used for a while only: as long as a hole found in a plugin route has no fix. All that time keep the potentially dangerous route closed. When the plugin developer releases the fix, update the plugin, then remove the route you added."
 msgstr "за замовчуванням це поле має бути порожнім. Поле використовується тимчасово – доки для діри, знайденої в маршруті плагіна, немає виправлення. Увесь цей час радимо тримати потенційно небезпечний маршрут закритим. Коли розробник плагіна випустить виправлення, оновіть плагін, а потім видаліть доданий раніше маршрут."
 
 #. translators: %s: name of an outside service, for example WordPress.com or PayPal.
-#: includes/features/class-rest-for-users.php:333
+#: includes/features/class-rest-for-users.php:337
 #, php-format
 msgid "%s connects to the site"
 msgstr "%s підключається до сайту"
 
-#: includes/features/class-rest-for-users.php:336
+#: includes/features/class-rest-for-users.php:340
 msgid "embedding your posts on other sites"
 msgstr "вбудовування ваших записів на інших сайтах"
 
-#: includes/features/class-rest-for-users.php:337
+#: includes/features/class-rest-for-users.php:341
 msgid "sends the form"
 msgstr "надсилає форму"
 
-#: includes/features/class-rest-for-users.php:338
+#: includes/features/class-rest-for-users.php:342
 msgid "cart and checkout"
 msgstr "кошик і оформлення замовлення"
 
-#: includes/features/class-rest-for-users.php:339
+#: includes/features/class-rest-for-users.php:343
 msgid "calendar navigation"
 msgstr "перехід календарем"
 
-#: includes/features/class-rest-for-users.php:340
+#: includes/features/class-rest-for-users.php:344
 msgid "PayPal payment notifications"
 msgstr "сповіщення PayPal про оплати"
 
-#: includes/features/class-rest-for-users.php:341
+#: includes/features/class-rest-for-users.php:345
 msgid "PayPal and Square payment notifications"
 msgstr "сповіщення PayPal і Square про оплати"
 
-#: includes/features/class-rest-for-users.php:342
+#: includes/features/class-rest-for-users.php:346
 msgid "payment through WooPay"
 msgstr "оплата через WooPay"
 
-#: includes/features/class-rest-for-users.php:343
+#: includes/features/class-rest-for-users.php:347
 msgid "Microsoft sign-in when connecting Outlook"
 msgstr "вхід Microsoft під час підключення Outlook"
 
 #. translators: 1: number of routes open to visitors, 2: number of all routes of the plugin namespace.
-#: includes/features/class-rest-for-users.php:359
+#: includes/features/class-rest-for-users.php:363
 msgid "open routes: %1$d of %2$d"
 msgstr "відкрито маршрутів: %1$d з %2$d"
 
-#: includes/features/class-rest-for-users.php:396
+#: includes/features/class-rest-for-users.php:400
 msgid "already open"
 msgstr "вже відкрито"
 
-#: includes/features/class-rest-for-users.php:398
+#: includes/features/class-rest-for-users.php:402
 msgid "closed by hand"
 msgstr "закрито вручну"
 
 #. translators: 1: date and time, 2: number of attempts, 3: number of visitors, 4: number of requests from the pages of this site.
-#: includes/features/class-rest-for-users.php:404
+#: includes/features/class-rest-for-users.php:408
 msgid "last time %1$s · attempts: %2$d · visitors: %3$d · from the pages of the site: %4$d"
 msgstr "востаннє %1$s · спроб: %2$d · відвідувачів: %3$d · зі сторінок сайту: %4$d"
 
-#: includes/features/class-rest-for-users.php:417
+#: includes/features/class-rest-for-users.php:421
 msgid "Clear the log"
 msgstr "Очистити журнал"
 
-#: includes/features/class-rest-for-users.php:418
+#: includes/features/class-rest-for-users.php:422
 msgid "The log of blocked requests is deleted. The settings do not change. Go on?"
 msgstr "Журнал заблокованих запитів буде видалено. Налаштування не зміняться. Продовжити?"
 
-#: includes/features/class-rest-for-users.php:422
+#: includes/features/class-rest-for-users.php:426
 msgid "Blocked requests"
 msgstr "Заблоковані запити"
 
-#: includes/features/class-rest-for-users.php:426
+#: includes/features/class-rest-for-users.php:430
 msgid "Requests of visitors who are not logged in to closed plugin routes, newest first. If the list has something the site needs (a form, a filter, a chat), press \"Keep open\", then Save."
 msgstr "Запити відвідувачів, які не авторизувалися, до закритих маршрутів плагінів, нові – першими. Якщо в списку є те, що потрібно сайту (форма, фільтр, чат), натисніть «Лишити відкритим», потім «Зберегти»."
 
-#: includes/features/class-rest-for-users.php:427
+#: includes/features/class-rest-for-users.php:431
 msgid "\"From the pages of the site\" counts requests that carried the key a page of this site gives to its scripts: such requests came from a visitor's browser on your site, not from a scanner calling the address directly. Visitors are counted without storing IP addresses."
 msgstr "«Зі сторінок сайту» – запити, у яких був ключ, що його сторінка цього сайту видає своїм скриптам: такі запити надійшли з браузера відвідувача на вашому сайті, а не від сканера, який звертається до адреси напряму. Відвідувачів рахують без збереження IP-адрес."
 
-#: includes/features/class-rest-for-users.php:432
+#: includes/features/class-rest-for-users.php:436
 msgid "Nothing has been blocked yet."
 msgstr "Поки нічого не заблоковано."
 
-#: includes/features/class-rest-for-users.php:487
+#: includes/features/class-rest-for-users.php:491
 msgid "In total:"
 msgstr "Усього:"
 
 #. translators: 1: number of plugins with the word, for example "5 plugins"; 2: number of routes with the word, for example "320 routes".
-#: includes/features/class-rest-for-users.php:490
+#: includes/features/class-rest-for-users.php:494
 msgid "%1$s, %2$s."
 msgstr "%1$s, %2$s."
 
 #. translators: %d: number of plugins.
-#: includes/features/class-rest-for-users.php:492
+#: includes/features/class-rest-for-users.php:496
 #, php-format
 msgid "%d plugin"
 msgid_plural "%d plugins"
@@ -6103,7 +6119,7 @@ msgstr[1] "%d плагіни"
 msgstr[2] "%d плагінів"
 
 #. translators: %d: number of REST API routes.
-#: includes/features/class-rest-for-users.php:494
+#: includes/features/class-rest-for-users.php:498
 #, php-format
 msgid "%d route"
 msgid_plural "%d routes"
@@ -6112,25 +6128,25 @@ msgstr[1] "%d маршрути"
 msgstr[2] "%d маршрутів"
 
 #. translators: 1: number of routes closed for visitors, 2: number of all routes of the plugin namespace.
-#: includes/features/class-rest-for-users.php:516
+#: includes/features/class-rest-for-users.php:520
 msgid "closed routes: %1$d of %2$d"
 msgstr "закрито маршрутів: %1$d з %2$d"
 
-#: includes/features/class-rest-for-users.php:523
+#: includes/features/class-rest-for-users.php:527
 msgid "Below are the plugins whose REST API routes all close for visitors who are not logged in. For logged-in users everything works as before, including the admin pages of these plugins."
 msgstr "Нижче – плагіни, у яких закриються всі маршрути REST API для відвідувачів, які не авторизувалися. Для авторизованих користувачів усе працює як раніше, зокрема сторінки цих плагінів в адмінці."
 
 #. translators: %s: address of a REST API namespace from the list below, for example /yoast/v1.
-#: includes/features/class-rest-for-users.php:526
+#: includes/features/class-rest-for-users.php:530
 #, php-format
 msgid "If one of them is still needed by visitors who are not logged in (for example, for a form, a filter or a chat) or by an outside service, add the address of its route from the brackets to the \"Open for visitors\" field below, with a slash at the start: for example, %s."
 msgstr "Якщо якийсь із них усе ж потрібен відвідувачам, які не авторизувалися (наприклад, для форми, фільтра чи чату), або зовнішньому сервісу, додайте адресу його маршруту з дужок у поле «Відкрити для відвідувачів» нижче, зі слешем на початку: наприклад, %s."
 
-#: includes/features/class-rest-for-users.php:533
+#: includes/features/class-rest-for-users.php:537
 msgid "Will close in the second mode"
 msgstr "Закриються в другому режимі"
 
-#: includes/features/class-rest-for-users.php:539
+#: includes/features/class-rest-for-users.php:543
 msgid "No other plugin routes on this site: nothing else closes in the second mode."
 msgstr "Інших маршрутів плагінів на цьому сайті немає: у другому режимі більше нічого не закриється."
 
@@ -6446,79 +6462,105 @@ msgid "Hide user names"
 msgstr "Приховати імена користувачів"
 
 #: includes/features/class-user-enumeration.php:79
-msgid "Visitors who are not logged in can no longer get user names from /?author=1, the REST API user list (/wp-json/wp/v2/users), oEmbed author names and links, the users sitemap and the author class on comments (comment-author-admin). The login form answers \"Wrong username or password\" for both mistakes, and \"Lost your password?\" shows the same answer whether the user exists or not."
-msgstr "Неавторизовані користувачі більше не можуть дізнатися імена користувачів через /?author=1, список користувачів REST API (/wp-json/wp/v2/users), ім’я та посилання на автора в oEmbed, карту сайту користувачів і клас автора в коментарях (comment-author-admin). Форма входу відповідає «Неправильне ім’я користувача або пароль» на обидві помилки, а «Забули пароль?» показує однакову відповідь, є такий користувач чи ні."
+msgid "Visitors who are not logged in can no longer get user names from /?author=1, the REST API user list (/wp-json/wp/v2/users), oEmbed author names and links, the users sitemap and the author class on comments (comment-author-admin). <br>This setting also changes how the login form behaves. Now it answers \"Wrong username or password\" without a hint which field was wrong, \"Username\" or \"Password\". And when a wrong user name is entered in \"Lost your password?\", the form no longer tells whether such a user exists."
+msgstr "Неавторизовані користувачі більше не можуть дізнатися імена користувачів через /?author=1, список користувачів REST API (/wp-json/wp/v2/users), ім’я та посилання на автора в oEmbed, карту сайту користувачів і клас автора в коментарях (comment-author-admin). <br>Також це налаштування оновлює поведінку форми входу. Тепер вона відповідає «Неправильне ім’я користувача або пароль» без підказки, у якому саме полі помилка: «Ім’я користувача» чи «Пароль». Крім цього, якщо ввести неправильне ім’я користувача у формі «Забули пароль?», вона більше не підказує, є такий користувач чи ні."
 
 #: includes/features/class-user-enumeration.php:86
-msgid "If apps or scripts read the user list through the REST API without logging in, they no longer get it. For example, a headless site on Next.js or Gatsby that takes author names from /wp-json/wp/v2/users, or an \"Our authors\" block that loads the list right in the visitor's browser. Author pages drop out of wp-sitemap.xml but keep working. Someone who mistyped the user name is not told what exactly was wrong."
-msgstr "Якщо програми чи скрипти читають список користувачів через REST API без авторизації, вони більше не отримуватимуть його. Наприклад, headless-сайт на Next.js або Gatsby, який бере імена авторів із /wp-json/wp/v2/users, чи блок «Наші автори», що завантажує список просто в браузері відвідувача. Сторінки авторів зникнуть із wp-sitemap.xml, але самі й далі працюватимуть. Той, хто помилився в імені користувача, не дізнається, що саме було неправильно."
+msgid "If apps or scripts read the user list through the REST API without logging in, they no longer get it. For example, a headless site on Next.js or Gatsby that takes author names from /wp-json/wp/v2/users, or an \"Our authors\" block that loads the list right in the visitor's browser. Author pages drop out of wp-sitemap.xml but keep working. Someone who mistyped the user name at login is not told what exactly was wrong, the user name or the password."
+msgstr "Якщо програми чи скрипти читають список користувачів через REST API без авторизації, вони більше не отримуватимуть його. Наприклад, headless-сайт на Next.js або Gatsby, який бере імена авторів із /wp-json/wp/v2/users, чи блок «Наші автори», що завантажує список просто в браузері відвідувача. Сторінки авторів зникнуть із wp-sitemap.xml, але самі й далі працюватимуть. Той, хто помилився в імені користувача під час авторизації на сайті, не дізнається, що саме було введено неправильно: ім’я користувача чи пароль."
 
 #: includes/features/class-user-enumeration.php:111
 msgid "Author pages for visitors"
 msgstr "Сторінки авторів для відвідувачів"
 
 #: includes/features/class-user-enumeration.php:115
-msgid "Keep them (recommended if the blog has several authors)"
-msgstr "Залишити (рекомендовано, якщо в блогу кілька авторів)"
+msgid "Keep author pages"
+msgstr "Залишити сторінки авторів"
 
 #: includes/features/class-user-enumeration.php:116
-msgid "Redirect to the blog page (recommended if the blog has one author)"
-msgstr "Переспрямовувати на сторінку блогу (рекомендовано, якщо в блогу один автор)"
+msgid "Redirect to the blog page"
+msgstr "Переспрямовувати на сторінку блогу"
 
 #: includes/features/class-user-enumeration.php:117
 msgid "Answer \"not found\""
 msgstr "Відповідати «не знайдено»"
 
-#: includes/features/class-user-enumeration.php:119
-msgid "The address /author/name/ shows bots the user name, and it often matches the login. A login is half of what a bot needs to guess a password. On a blog with one author this page only repeats the blog, so hiding it costs visitors nothing. With the last two options every /author/.../ address answers the same way, real or made up, so a bot cannot check which names exist. Author links in the theme lead to the blog page. While logged in, you see author pages as before."
-msgstr "Адреса /author/ім'я/ показує ботам ім'я користувача, і часто воно збігається з логіном. Логін – це половина того, що боту потрібно для підбору пароля. Якщо в блогу один автор, ця сторінка лише повторює блог, тож відвідувачі нічого не втрачають, якщо її приховати. З двома останніми варіантами будь-яка адреса /author/.../ відповідає однаково, справжня чи вигадана, і бот не може перевірити, які імена існують. Посилання на автора в темі ведуть на сторінку блогу. Коли ви увійшли в адмінку, сторінки авторів видно як і раніше."
+#: includes/features/class-user-enumeration.php:120
+msgid "By default WordPress makes a page like /author/name/ for every user, and it often shows the real login. Once the login is known, bots only have to guess the password."
+msgstr "За замовчуванням WordPress створює для кожного користувача сторінку на зразок /author/ім’я/, де часто видно його справжній логін. Якщо логін відомий, ботам залишається підібрати лише пароль."
 
 #: includes/features/class-user-enumeration.php:122
+msgid "Fits a site with several authors, when visitors want to see the posts of each of them separately."
+msgstr "Підходить, якщо на сайті кілька авторів і відвідувачам важливо бачити записи кожного з них окремо."
+
+#: includes/features/class-user-enumeration.php:123
+msgid "Best for a site with one author: the author page repeats the common list of posts anyway. All author links in the theme will lead to the blog."
+msgstr "Оптимально для сайту з одним автором, бо сторінка автора все одно дублює загальну стрічку. Усі посилання на автора в темі вестимуть до блогу."
+
+#: includes/features/class-user-enumeration.php:124
+msgid "Closes author pages completely: the server answers with error 404."
+msgstr "Повністю закриває сторінки авторів: сервер поверне помилку 404."
+
+#: includes/features/class-user-enumeration.php:127
+msgid "**How the protection works:** with the last two options the server gives the same answer for any /author/... address, real or made up, so bots cannot find out which logins exist. While you are logged in, author pages open as usual."
+msgstr "**Як працює захист:** у двох останніх режимах сервер однаково відповідає на будь-які адреси /author/... (справжні та вигадані), тому боти не зможуть визначити наявні логіни. Коли ви авторизовані на сайті, сторінки авторів відкриваються як зазвичай."
+
+#: includes/features/class-user-enumeration.php:131
 msgid "Blog page"
 msgstr "Сторінка блогу"
 
-#: includes/features/class-user-enumeration.php:126
+#: includes/features/class-user-enumeration.php:135
 msgid "Home page"
 msgstr "Головна сторінка"
 
-#: includes/features/class-user-enumeration.php:127 includes/features/class-user-enumeration.php:134
+#: includes/features/class-user-enumeration.php:136 includes/features/class-user-enumeration.php:143
 msgid "Other blog address"
 msgstr "Інша адреса блогу"
 
-#: includes/features/class-user-enumeration.php:131
-msgid "Where \"Redirect to the blog page\" leads. Found on this site: the posts page from Settings → Reading, pages whose template or address says blog, posts, news or articles, and pages with a Query Loop block."
-msgstr "Куди веде «Переспрямовувати на сторінку блогу». Шукаються на цьому сайті: сторінка записів з «Налаштування → Читання», сторінки, у шаблоні чи адресі яких є blog, posts, news або articles, і сторінки з блоком «Цикл запитів»."
+#: includes/features/class-user-enumeration.php:140
+msgid "Visitors of author pages will come here. If the site has a blog page, it appears in this list."
+msgstr "Сюди потраплятимуть відвідувачі зі сторінок авторів. Якщо на сайті є сторінка блогу, вона з’явиться в цьому списку."
 
-#: includes/features/class-user-enumeration.php:150
+#: includes/features/class-user-enumeration.php:159
 msgid "Enter the blog address or choose another option."
 msgstr "Введіть адресу блогу або виберіть інший варіант."
 
-#: includes/features/class-user-enumeration.php:181
+#: includes/features/class-user-enumeration.php:190
 msgid "posts page in Settings → Reading"
 msgstr "сторінка записів у «Налаштування → Читання»"
 
 #. translators: %s: name of a page template, for example "Blog".
-#: includes/features/class-user-enumeration.php:204
+#: includes/features/class-user-enumeration.php:213
 #, php-format
 msgid "page template \"%s\""
 msgstr "шаблон сторінки «%s»"
 
-#: includes/features/class-user-enumeration.php:221
+#: includes/features/class-user-enumeration.php:230
 msgid "page address"
 msgstr "адреса сторінки"
 
-#: includes/features/class-user-enumeration.php:228
+#: includes/features/class-user-enumeration.php:237
 msgid "Query Loop block"
 msgstr "блок «Цикл запитів»"
 
-#: includes/features/class-user-enumeration.php:317
+#: includes/features/class-user-enumeration.php:321
+msgid "The address you entered does not exist on this site. Enter the part of the URL after the domain name of the site, for example /blog/. Nothing was saved."
+msgstr "На поточному сайті введена вами адреса відсутня. Введіть у поле частину URL після доменного імені сайту, наприклад /blog/. Нічого не збережено."
+
+#. translators: %s: address.
+#: includes/features/class-user-enumeration.php:331
+#, php-format
+msgid "There is no page at %s. Check the address: nothing was saved."
+msgstr "Сторінки %s немає. Перевірте адресу: нічого не збережено."
+
+#: includes/features/class-user-enumeration.php:436
 msgid "The other blog address must be an address on this site, for example /articles/. The previous one is kept."
 msgstr "Інша адреса блогу має бути адресою на цьому сайті, наприклад /articles/. Залишено попередню."
 
-#: includes/features/class-user-enumeration.php:478
+#: includes/features/class-user-enumeration.php:597
 msgid "<strong>Error:</strong> Wrong username or password."
 msgstr "<strong>Помилка:</strong> неправильне ім’я користувача або пароль."
 
-#: includes/features/class-user-enumeration.php:538
+#: includes/features/class-user-enumeration.php:657
 msgid "Sorry, you are not allowed to list users."
 msgstr "Вибачте, вам не дозволено переглядати список користувачів."

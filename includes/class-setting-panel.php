@@ -35,6 +35,34 @@ class Setting_Panel {
 	}
 
 	/**
+	 * Messages about one field: code of the message => setting and field. They show under the field.
+	 */
+	const FIELD_ERRORS = array(
+		'helloadmin_guard_login_slug'  => array( 'login_url', 'slug' ),
+		'helloadmin_guard_blog_custom' => array( 'user_enumeration', 'blog_custom' ),
+	);
+
+	/**
+	 * Why the value just entered in a field was not saved.
+	 *
+	 * @param string $id    Setting id.
+	 * @param string $field Field name.
+	 * @return string HTML, '' when there is nothing to say.
+	 */
+	public static function field_error( $id, $field ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows the result of a checked form.
+		if ( self::opened() !== $id || ! isset( $_GET['settings-updated'] ) ) {
+			return '';
+		}
+		foreach ( get_settings_errors( Settings::OPTION ) as $notice ) {
+			if ( isset( self::FIELD_ERRORS[ $notice['code'] ] ) && array( $id, $field ) === self::FIELD_ERRORS[ $notice['code'] ] ) {
+				return '<p class="hag-warning hag2-set-msg" role="alert">' . esc_html( $notice['message'] ) . '</p>';
+			}
+		}
+		return '';
+	}
+
+	/**
 	 * Address of an opened setting.
 	 *
 	 * @param string               $id   Setting id.
@@ -89,22 +117,26 @@ class Setting_Panel {
 			$option[ $key ] = isset( $option[ $key ] ) && is_array( $option[ $key ] ) ? $option[ $key ] : array();
 		}
 		$fields = array_intersect_key( $fields, $features[ $id ]->fields() );
-		if ( $fields ) {
+		// A blog address that cannot be used: nothing of this form is saved, the message says why. An empty one is a
+		// matter of missing().
+		$problem = '';
+		if ( 'user_enumeration' === $id && ! empty( $_POST['turn_on'] ) && empty( $input['skip'][ $id ] ) && isset( $fields['blog_custom'], $fields['blog_page'], $fields['author_pages'] ) && Features\User_Enumeration::AUTHORS_BLOG === $fields['author_pages'] && Features\User_Enumeration::BLOG_CUSTOM === $fields['blog_page'] && '' !== trim( $fields['blog_custom'] ) ) {
+			$problem = Features\User_Enumeration::blog_problem( (string) $fields['blog_custom'] );
+		}
+		if ( $fields && '' === $problem ) {
 			$before                  = isset( $option['fields'][ $id ] ) && is_array( $option['fields'][ $id ] ) ? $option['fields'][ $id ] : array();
 			$option['fields'][ $id ] = array_merge( $before, $fields );
 		}
 		$was_on  = ! empty( $option['enabled'][ $id ] );
 		$slug    = 'login_url' === $id && $was_on ? self::login_slug( get_option( Settings::OPTION, array() ) ) : '';
-		$missing = '' !== $features[ $id ]->missing( isset( $option['fields'][ $id ] ) && is_array( $option['fields'][ $id ] ) ? $option['fields'][ $id ] : array() );
+		$missing = '' === $problem && '' !== $features[ $id ]->missing( isset( $option['fields'][ $id ] ) && is_array( $option['fields'][ $id ] ) ? $option['fields'][ $id ] : array() );
 		if ( $missing ) {
 			unset( $option['enabled'][ $id ] ); // Nothing is ticked: on or off, the setting closes nothing.
 		}
 		// A refused login or blog address: the sanitize callback keeps the one saved before and says why. The setting must
 		// not turn on with an address other than the one just typed.
 		$refused = 'login_url' === $id && isset( $fields['slug'] ) && '' !== Features\Login_Url::slug_problem( Features\Login_Url::clean_slug( $fields['slug'] ) );
-		if ( 'user_enumeration' === $id && isset( $fields['blog_custom'], $fields['blog_page'], $fields['author_pages'] ) && Features\User_Enumeration::AUTHORS_BLOG === $fields['author_pages'] && Features\User_Enumeration::BLOG_CUSTOM === $fields['blog_page'] ) {
-			$refused = '' === Features\User_Enumeration::clean_blog_path( (string) $fields['blog_custom'] );
-		}
+		$refused = $refused || '' !== $problem;
 		if ( ! $missing && ! $refused && ! empty( $_POST['turn_on'] ) && empty( $input['skip'][ $id ] ) && ! self::manual( $features[ $id ] ) ) {
 			$option['enabled'][ $id ] = true; // "Save and turn on": the setting was off.
 			unset( $option['skip'][ $id ] );
@@ -116,12 +148,18 @@ class Setting_Panel {
 			}
 		}
 		update_option( Settings::OPTION, $option );
+		if ( '' !== $problem ) {
+			add_settings_error( Settings::OPTION, 'helloadmin_guard_blog_custom', $problem );
+		}
 		self::report_emails( array( 'fields' => array( $id => $fields ) ), array( $id => $features[ $id ] ) );
 		$errors = get_settings_errors( Settings::OPTION );
 		$args   = array();
 		if ( $errors ) {
 			set_transient( 'settings_errors', $errors, 30 );
 			$args['settings-updated'] = 'true';
+			if ( $refused ) {
+				$args['refused'] = 1; // The script leaves what was typed in the field.
+			}
 		} else {
 			$saved = get_option( Settings::OPTION, array() );
 			if ( ! empty( $saved['enabled'][ $id ] ) ) {
@@ -273,6 +311,9 @@ class Setting_Panel {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows the result of a checked form.
 		if ( self::opened() === $feature->id() && isset( $_GET['settings-updated'] ) ) {
 			foreach ( get_settings_errors( Settings::OPTION ) as $notice ) {
+				if ( isset( self::FIELD_ERRORS[ $notice['code'] ] ) ) {
+					continue; // Stands under its field.
+				}
 				printf( '<p class="%1$s hag2-set-msg" role="alert">%2$s</p>', in_array( $notice['type'], array( 'success', 'updated' ), true ) ? 'hag-check-ok' : 'hag-warning', esc_html( $notice['message'] ) );
 			}
 		}

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-30 15:44+0000\n"
+"POT-Creation-Date: 2026-12-30 17:09+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -181,11 +181,11 @@ msgid_plural "%d open gaps"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-admin-page.php:373 includes/class-setting-panel.php:367
+#: includes/class-admin-page.php:373 includes/class-setting-panel.php:408
 msgid "Settings"
 msgstr ""
 
-#: includes/class-admin-page.php:392 includes/class-notify.php:412 includes/class-setting-panel.php:426
+#: includes/class-admin-page.php:392 includes/class-notify.php:412 includes/class-setting-panel.php:467
 msgid "Settings saved."
 msgstr ""
 
@@ -1796,7 +1796,7 @@ msgstr ""
 msgid "No description"
 msgstr ""
 
-#: includes/class-card-view.php:101 includes/class-setting-fields.php:165 includes/class-setting-panel.php:577
+#: includes/class-card-view.php:101 includes/class-setting-fields.php:177 includes/class-setting-panel.php:618
 msgid "Details"
 msgstr ""
 
@@ -1825,7 +1825,7 @@ msgstr ""
 msgid "Turn off login"
 msgstr ""
 
-#: includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:290 includes/class-monitor.php:156 includes/class-monitor.php:172 includes/class-monitor.php:275 includes/class-notify.php:322 includes/class-notify.php:363 includes/class-pause.php:406 includes/class-setting-panel.php:75 includes/class-status-tab.php:95 includes/class-status-tab.php:154 includes/class-tips.php:95 includes/class-tips.php:124 includes/class-transfer.php:293 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:275 includes/features/class-checksums.php:353 includes/features/class-outgoing.php:773 includes/features/class-rest-for-users.php:1056 includes/features/class-risky-logins.php:382 includes/features/class-risky-logins.php:442 includes/features/class-risky-logins.php:465
+#: includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:290 includes/class-monitor.php:156 includes/class-monitor.php:172 includes/class-monitor.php:275 includes/class-notify.php:322 includes/class-notify.php:363 includes/class-pause.php:406 includes/class-setting-panel.php:103 includes/class-status-tab.php:95 includes/class-status-tab.php:154 includes/class-tips.php:95 includes/class-tips.php:124 includes/class-transfer.php:293 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:275 includes/features/class-checksums.php:353 includes/features/class-outgoing.php:773 includes/features/class-rest-for-users.php:1060 includes/features/class-risky-logins.php:382 includes/features/class-risky-logins.php:442 includes/features/class-risky-logins.php:465
 msgid "Sorry, you are not allowed to do this."
 msgstr ""
 
@@ -2457,7 +2457,7 @@ msgstr ""
 msgid "Show the number of open gaps next to HeAd Guard"
 msgstr ""
 
-#: includes/class-notify.php:473 includes/class-setting-panel.php:402 includes/class-setting-panel.php:406
+#: includes/class-notify.php:473 includes/class-setting-panel.php:443 includes/class-setting-panel.php:447
 msgid "Save"
 msgstr ""
 
@@ -2753,227 +2753,227 @@ msgid "What the site does by itself"
 msgstr ""
 
 #. translators: %s: a route, for example /fluentform/v1/submit.
-#: includes/class-setting-fields.php:226
+#: includes/class-setting-fields.php:238
 #, php-format
 msgid "%s is added to \"Open for visitors\": press Save"
 msgstr ""
 
 #. translators: %s: a route, for example /fluentform/v1/submit.
-#: includes/class-setting-fields.php:227
+#: includes/class-setting-fields.php:239
 msgid "Keep open"
 msgstr ""
 
-#: includes/class-setting-fields.php:443
+#: includes/class-setting-fields.php:455
 msgid "Full list"
 msgstr ""
 
-#: includes/class-setting-fields.php:444
+#: includes/class-setting-fields.php:456
 msgid "Collapse the list"
 msgstr ""
 
-#: includes/class-setting-fields.php:461
+#: includes/class-setting-fields.php:473
 msgid "Optional: the same for Nginx, to add to the server block"
 msgstr ""
 
-#: includes/class-setting-fields.php:461
+#: includes/class-setting-fields.php:473
 msgid "Rules to add to the server block, above the PHP location"
 msgstr ""
 
-#: includes/class-setting-fields.php:465
+#: includes/class-setting-fields.php:477
 msgid "Also added to .htaccess, so the server answers before PHP starts"
 msgstr ""
 
-#: includes/class-setting-fields.php:465
+#: includes/class-setting-fields.php:477
 msgid "Optional: the same in .htaccess, to add by hand"
 msgstr ""
 
-#: includes/class-setting-fields.php:467
+#: includes/class-setting-fields.php:479
 msgid "Rules to add to .htaccess by hand"
 msgstr ""
 
-#: includes/class-setting-fields.php:467
+#: includes/class-setting-fields.php:479
 msgid "Rules the plugin adds to .htaccess"
 msgstr ""
 
-#: includes/class-setting-fields.php:472 includes/class-setting-panel.php:470
+#: includes/class-setting-fields.php:484 includes/class-setting-panel.php:511
 msgid "This setting needs Apache, LiteSpeed or Nginx."
 msgstr ""
 
-#: includes/class-setting-fields.php:483
+#: includes/class-setting-fields.php:495
 msgid "Before every change the plugin keeps a copy of the file and then opens your home page; if the page answers with a server error, the old file is put back."
 msgstr ""
 
 #. translators: 1: setting title, 2: what was entered and refused, comma-separated.
-#: includes/class-setting-panel.php:170
+#: includes/class-setting-panel.php:208
 msgid "Settings saved, but in \"%1$s\" these are not e-mail addresses and were not saved: %2$s. Separate the addresses with commas."
 msgstr ""
 
 #. translators: 1: setting title, 2: the most addresses, 3: addresses not saved, comma-separated.
-#: includes/class-setting-panel.php:179
+#: includes/class-setting-panel.php:217
 msgid "Settings saved, but \"%1$s\" keeps up to %2$d addresses. Not saved: %3$s."
 msgstr ""
 
 #. translators: %s: setting title.
-#: includes/class-setting-panel.php:199
+#: includes/class-setting-panel.php:237
 #, php-format
 msgid "Settings and details: %s"
 msgstr ""
 
-#: includes/class-setting-panel.php:217
+#: includes/class-setting-panel.php:255
 msgid "Description"
 msgstr ""
 
-#: includes/class-setting-panel.php:221
+#: includes/class-setting-panel.php:259
 msgid "What will change"
 msgstr ""
 
-#: includes/class-setting-panel.php:222
+#: includes/class-setting-panel.php:260
 msgid "Downsides"
 msgstr ""
 
-#: includes/class-setting-panel.php:223
+#: includes/class-setting-panel.php:261
 msgid "How to undo"
 msgstr ""
 
-#: includes/class-setting-panel.php:342
+#: includes/class-setting-panel.php:383
 msgid "Enter your own login address first, then the setting can be turned on."
 msgstr ""
 
-#: includes/class-setting-panel.php:378
+#: includes/class-setting-panel.php:419
 msgid "Your new login address:"
 msgstr ""
 
-#: includes/class-setting-panel.php:381
+#: includes/class-setting-panel.php:422
 msgid "Bookmark it."
 msgstr ""
 
-#: includes/class-setting-panel.php:393
+#: includes/class-setting-panel.php:434
 msgid "I do not need this on this site"
 msgstr ""
 
-#: includes/class-setting-panel.php:394
+#: includes/class-setting-panel.php:435
 msgid "It stops counting as an open gap, and its points come back to the score"
 msgstr ""
 
-#: includes/class-setting-panel.php:401
+#: includes/class-setting-panel.php:442
 msgid "Save and turn on"
 msgstr ""
 
-#: includes/class-setting-panel.php:413
+#: includes/class-setting-panel.php:454
 msgid "Saved and turned on."
 msgstr ""
 
-#: includes/class-setting-panel.php:414
+#: includes/class-setting-panel.php:455
 msgid "Marked as not needed."
 msgstr ""
 
-#: includes/class-setting-panel.php:415
+#: includes/class-setting-panel.php:456
 msgid "Saved, the setting is off."
 msgstr ""
 
-#: includes/class-setting-panel.php:420
+#: includes/class-setting-panel.php:461
 msgid "Saved"
 msgstr ""
 
-#: includes/class-setting-panel.php:465
+#: includes/class-setting-panel.php:506
 msgid "WordPress cannot write the .htaccess file on this site, so this setting cannot be switched on here. Copy the rules below into .htaccess by hand, or ask your host to make the file writable."
 msgstr ""
 
-#: includes/class-setting-panel.php:468
+#: includes/class-setting-panel.php:509
 msgid "This site runs on Nginx, which does not read .htaccess files. Copy the rules below into the server block of your site, or send them to your host."
 msgstr ""
 
-#: includes/class-setting-panel.php:484
+#: includes/class-setting-panel.php:525
 msgid "high risk"
 msgstr ""
 
-#: includes/class-setting-panel.php:485
+#: includes/class-setting-panel.php:526
 msgid "medium risk"
 msgstr ""
 
-#: includes/class-setting-panel.php:486
+#: includes/class-setting-panel.php:527
 msgid "low risk"
 msgstr ""
 
-#: includes/class-setting-panel.php:490 includes/class-status-tab.php:318
+#: includes/class-setting-panel.php:531 includes/class-status-tab.php:318
 msgid "Closed by this plugin"
 msgstr ""
 
-#: includes/class-setting-panel.php:493
+#: includes/class-setting-panel.php:534
 msgid "Not working"
 msgstr ""
 
-#: includes/class-setting-panel.php:493
+#: includes/class-setting-panel.php:534
 msgid "The setting is on, but the last check still found this gap open. Server rules may not work on this server, or another plugin undoes the setting."
 msgstr ""
 
 #. translators: %s: what closes the gap, for example "wp-config.php (DISALLOW_FILE_EDIT)".
-#: includes/class-setting-panel.php:501
+#: includes/class-setting-panel.php:542
 #, php-format
 msgid "Closed by %s. You can leave this off."
 msgstr ""
 
 #. translators: %s: names of active security plugins.
-#: includes/class-setting-panel.php:504
+#: includes/class-setting-panel.php:545
 #, php-format
 msgid "Probably by %s, the theme or the server settings. You can leave this off."
 msgstr ""
 
-#: includes/class-setting-panel.php:506
+#: includes/class-setting-panel.php:547
 msgid "By the theme, the server settings or another plugin. You can leave this off."
 msgstr ""
 
-#: includes/class-setting-panel.php:508
+#: includes/class-setting-panel.php:549
 msgid "Already closed"
 msgstr ""
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-setting-panel.php:511
+#: includes/class-setting-panel.php:552
 #, php-format
 msgid "Open, %s"
 msgstr ""
 
-#: includes/class-setting-panel.php:513
+#: includes/class-setting-panel.php:554
 msgid "Not needed"
 msgstr ""
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-setting-panel.php:516
+#: includes/class-setting-panel.php:557
 #, php-format
 msgid "Off, %s"
 msgstr ""
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-setting-panel.php:519
+#: includes/class-setting-panel.php:560
 #, php-format
 msgid "Not checked yet, %s"
 msgstr ""
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-setting-panel.php:519
+#: includes/class-setting-panel.php:560
 #, php-format
 msgid "Cannot be checked, %s"
 msgstr ""
 
-#: includes/class-setting-panel.php:548
+#: includes/class-setting-panel.php:589
 msgid "How to notice it"
 msgstr ""
 
-#: includes/class-setting-panel.php:549
+#: includes/class-setting-panel.php:590
 msgid "What stops it"
 msgstr ""
 
-#: includes/class-setting-panel.php:550
+#: includes/class-setting-panel.php:591
 msgid "What it does not stop"
 msgstr ""
 
 #. translators: %s: setting title.
-#: includes/class-setting-panel.php:573
+#: includes/class-setting-panel.php:614
 #, php-format
 msgid "Open the setting \"%s\""
 msgstr ""
 
-#: includes/class-setting-panel.php:575
+#: includes/class-setting-panel.php:616
 msgid "Learn more"
 msgstr ""
 
@@ -4014,7 +4014,7 @@ msgid "The **\"Import settings\"** function applies the settings saved in a .jso
 msgstr ""
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:513 includes/features/class-rest-for-users.php:302 includes/features/class-rest-for-users.php:317
+#: includes/class-transfer.php:513 includes/features/class-rest-for-users.php:306 includes/features/class-rest-for-users.php:321
 msgid "Note:"
 msgstr ""
 
@@ -4971,14 +4971,22 @@ msgid "Mode"
 msgstr ""
 
 #: includes/features/class-disable-xmlrpc.php:122
-msgid "Turn off (recommended if nothing on the site uses XML-RPC)"
+msgid "Turn off"
 msgstr ""
 
 #: includes/features/class-disable-xmlrpc.php:123
-msgid "Keep for Jetpack and apps, turn off pingbacks"
+msgid "Keep for Jetpack and apps"
 msgstr ""
 
-#: includes/features/class-disable-xmlrpc.php:125
+#: includes/features/class-disable-xmlrpc.php:126
+msgid "Recommended if nothing on the site uses XML-RPC."
+msgstr ""
+
+#: includes/features/class-disable-xmlrpc.php:127
+msgid "XML-RPC keeps working, only pingbacks are turned off."
+msgstr ""
+
+#: includes/features/class-disable-xmlrpc.php:129
 msgid "Not sure? Choose Turn off, then check that Jetpack or your apps still work. If something breaks, switch to the second option."
 msgstr ""
 
@@ -5830,7 +5838,7 @@ msgid "WP-CLI or a script"
 msgstr ""
 
 #. translators: 1: date, 2: time.
-#: includes/features/class-outgoing.php:631 includes/features/class-rest-for-users.php:392
+#: includes/features/class-outgoing.php:631 includes/features/class-rest-for-users.php:396
 msgid "%1$s at %2$s"
 msgstr ""
 
@@ -5883,183 +5891,191 @@ msgid "Turn this off. The routes answer visitors again at once."
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:240
-msgid "Core protection: close the core routes (recommended)"
+msgid "Core protection"
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:241
-msgid "Core and plugin protection: close all routes, except the ones ticked below (for experienced admins)"
+msgid "Core and plugin protection"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:274
-msgid "Keep open in the second mode"
+#: includes/features/class-rest-for-users.php:244
+msgid "Closes the routes of the WordPress core. Recommended for most sites."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:277
-msgid "Plugins have been found on this site whose REST API routes (the addresses through which the site exchanges data with the browser and outside services) may be needed by visitors who are not logged in or by outside services. The other plugin routes close in the second mode – they are listed below, under \"Will close in the second mode\". If one of them is still needed for the site to work, add the address of its route from the brackets to the \"Open for visitors\" field."
+#: includes/features/class-rest-for-users.php:245
+msgid "Closes all routes, except the ones ticked below. For experienced admins."
 msgstr ""
 
 #: includes/features/class-rest-for-users.php:278
+msgid "Keep open in the second mode"
+msgstr ""
+
+#: includes/features/class-rest-for-users.php:281
+msgid "Plugins have been found on this site whose REST API routes (the addresses through which the site exchanges data with the browser and outside services) may be needed by visitors who are not logged in or by outside services. The other plugin routes close in the second mode – they are listed below, under \"Will close in the second mode\". If one of them is still needed for the site to work, add the address of its route from the brackets to the \"Open for visitors\" field."
+msgstr ""
+
+#: includes/features/class-rest-for-users.php:282
 msgid "To make it easier for you to set up access, the plugins found are split into two groups:"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:279
+#: includes/features/class-rest-for-users.php:283
 msgid "Ticked:"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:279
+#: includes/features/class-rest-for-users.php:283
 msgid "visitors who are not logged in, or outside services, use these namespaces, so they stay open whole."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:280
+#: includes/features/class-rest-for-users.php:284
 msgid "Unticked:"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:280
+#: includes/features/class-rest-for-users.php:284
 msgid "by default the plugin made only some routes public. Only those routes stay open; if you need the rest, tick to open the whole namespace."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:291
+#: includes/features/class-rest-for-users.php:295
 msgid "Open for visitors"
 msgstr ""
 
 #. translators: keep the ** around the word: it is shown in bold.
-#: includes/features/class-rest-for-users.php:297
+#: includes/features/class-rest-for-users.php:301
 msgid "Routes **open** for every visitor of the site who is not logged in, whatever Mode is chosen above: Core protection or Core and plugin protection."
 msgstr ""
 
 #. translators: keep the ** around the word: it is shown in bold.
-#: includes/features/class-rest-for-users.php:298 includes/features/class-rest-for-users.php:313
+#: includes/features/class-rest-for-users.php:302 includes/features/class-rest-for-users.php:317
 msgid "If there are several routes, separate them with commas."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:299 includes/features/class-rest-for-users.php:314
+#: includes/features/class-rest-for-users.php:303 includes/features/class-rest-for-users.php:318
 msgid "**For example:** /wp/v2/posts, /wp/v2/search, /yoast/v1/get_head, /contact-form-7/v1/contact-forms"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:300
+#: includes/features/class-rest-for-users.php:304
 msgid "A route **opens** every address under it as well, that is, the ones that continue it after a slash: /wp/v2/posts opens /wp/v2/posts/123 too, and /wp/v2 opens every core route with this start (that undoes the protection of the core routes). Only whole parts between slashes count: /wp/v2/post opens neither /wp/v2/posts nor anything else."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:301
+#: includes/features/class-rest-for-users.php:305
 msgid "When the first mode is chosen, only core routes make sense in this field: plugin routes are not closed in that mode, so they are open anyway. When the second mode is chosen, any route can go in this field, both of the core and of a plugin."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:302
+#: includes/features/class-rest-for-users.php:306
 msgid "on most sites this field stays empty. It is filled in only when visitors who are not logged in read the site through the core API: a headless front end (Next.js, Gatsby, a mobile app), a theme or plugin that loads posts in the browser through /wp/v2/ (\"Load more\" buttons, infinite scroll, live search, post sliders and filters), or an outside service that reads posts through the REST API without logging in (an app, an aggregator, a newsletter service)."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:306
+#: includes/features/class-rest-for-users.php:310
 msgid "Close for visitors"
 msgstr ""
 
 #. translators: keep the ** around the word: it is shown in bold.
-#: includes/features/class-rest-for-users.php:312
+#: includes/features/class-rest-for-users.php:316
 msgid "Routes **closed** for every visitor of the site who is not logged in, whatever Mode is chosen above: Core protection or Core and plugin protection."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:315
+#: includes/features/class-rest-for-users.php:319
 msgid "A route **closes** every address under it as well, that is, the ones that continue it after a slash: /yoast/v1/get_head closes /yoast/v1/get_head/123 too, and /yoast/v1 closes every route of the plugin under that prefix. Only whole parts between slashes count: /yoast/v1/get closes neither /yoast/v1/get_head nor anything else."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:316
+#: includes/features/class-rest-for-users.php:320
 msgid "A route in both fields, \"Open for visitors\" and \"Close for visitors\", stays closed."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:317
+#: includes/features/class-rest-for-users.php:321
 msgid "by default this field is empty. It is used for a while only: as long as a hole found in a plugin route has no fix. All that time keep the potentially dangerous route closed. When the plugin developer releases the fix, update the plugin, then remove the route you added."
 msgstr ""
 
 #. translators: %s: name of an outside service, for example WordPress.com or PayPal.
-#: includes/features/class-rest-for-users.php:333
+#: includes/features/class-rest-for-users.php:337
 #, php-format
 msgid "%s connects to the site"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:336
+#: includes/features/class-rest-for-users.php:340
 msgid "embedding your posts on other sites"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:337
+#: includes/features/class-rest-for-users.php:341
 msgid "sends the form"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:338
+#: includes/features/class-rest-for-users.php:342
 msgid "cart and checkout"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:339
+#: includes/features/class-rest-for-users.php:343
 msgid "calendar navigation"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:340
+#: includes/features/class-rest-for-users.php:344
 msgid "PayPal payment notifications"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:341
+#: includes/features/class-rest-for-users.php:345
 msgid "PayPal and Square payment notifications"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:342
+#: includes/features/class-rest-for-users.php:346
 msgid "payment through WooPay"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:343
+#: includes/features/class-rest-for-users.php:347
 msgid "Microsoft sign-in when connecting Outlook"
 msgstr ""
 
 #. translators: 1: number of routes open to visitors, 2: number of all routes of the plugin namespace.
-#: includes/features/class-rest-for-users.php:359
+#: includes/features/class-rest-for-users.php:363
 msgid "open routes: %1$d of %2$d"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:396
+#: includes/features/class-rest-for-users.php:400
 msgid "already open"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:398
+#: includes/features/class-rest-for-users.php:402
 msgid "closed by hand"
 msgstr ""
 
 #. translators: 1: date and time, 2: number of attempts, 3: number of visitors, 4: number of requests from the pages of this site.
-#: includes/features/class-rest-for-users.php:404
+#: includes/features/class-rest-for-users.php:408
 msgid "last time %1$s · attempts: %2$d · visitors: %3$d · from the pages of the site: %4$d"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:417
+#: includes/features/class-rest-for-users.php:421
 msgid "Clear the log"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:418
+#: includes/features/class-rest-for-users.php:422
 msgid "The log of blocked requests is deleted. The settings do not change. Go on?"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:422
+#: includes/features/class-rest-for-users.php:426
 msgid "Blocked requests"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:426
+#: includes/features/class-rest-for-users.php:430
 msgid "Requests of visitors who are not logged in to closed plugin routes, newest first. If the list has something the site needs (a form, a filter, a chat), press \"Keep open\", then Save."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:427
+#: includes/features/class-rest-for-users.php:431
 msgid "\"From the pages of the site\" counts requests that carried the key a page of this site gives to its scripts: such requests came from a visitor's browser on your site, not from a scanner calling the address directly. Visitors are counted without storing IP addresses."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:432
+#: includes/features/class-rest-for-users.php:436
 msgid "Nothing has been blocked yet."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:487
+#: includes/features/class-rest-for-users.php:491
 msgid "In total:"
 msgstr ""
 
 #. translators: 1: number of plugins with the word, for example "5 plugins"; 2: number of routes with the word, for example "320 routes".
-#: includes/features/class-rest-for-users.php:490
+#: includes/features/class-rest-for-users.php:494
 msgid "%1$s, %2$s."
 msgstr ""
 
 #. translators: %d: number of plugins.
-#: includes/features/class-rest-for-users.php:492
+#: includes/features/class-rest-for-users.php:496
 #, php-format
 msgid "%d plugin"
 msgid_plural "%d plugins"
@@ -6067,7 +6083,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of REST API routes.
-#: includes/features/class-rest-for-users.php:494
+#: includes/features/class-rest-for-users.php:498
 #, php-format
 msgid "%d route"
 msgid_plural "%d routes"
@@ -6075,25 +6091,25 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of routes closed for visitors, 2: number of all routes of the plugin namespace.
-#: includes/features/class-rest-for-users.php:516
+#: includes/features/class-rest-for-users.php:520
 msgid "closed routes: %1$d of %2$d"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:523
+#: includes/features/class-rest-for-users.php:527
 msgid "Below are the plugins whose REST API routes all close for visitors who are not logged in. For logged-in users everything works as before, including the admin pages of these plugins."
 msgstr ""
 
 #. translators: %s: address of a REST API namespace from the list below, for example /yoast/v1.
-#: includes/features/class-rest-for-users.php:526
+#: includes/features/class-rest-for-users.php:530
 #, php-format
 msgid "If one of them is still needed by visitors who are not logged in (for example, for a form, a filter or a chat) or by an outside service, add the address of its route from the brackets to the \"Open for visitors\" field below, with a slash at the start: for example, %s."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:533
+#: includes/features/class-rest-for-users.php:537
 msgid "Will close in the second mode"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:539
+#: includes/features/class-rest-for-users.php:543
 msgid "No other plugin routes on this site: nothing else closes in the second mode."
 msgstr ""
 
@@ -6404,11 +6420,11 @@ msgid "Hide user names"
 msgstr ""
 
 #: includes/features/class-user-enumeration.php:79
-msgid "Visitors who are not logged in can no longer get user names from /?author=1, the REST API user list (/wp-json/wp/v2/users), oEmbed author names and links, the users sitemap and the author class on comments (comment-author-admin). The login form answers \"Wrong username or password\" for both mistakes, and \"Lost your password?\" shows the same answer whether the user exists or not."
+msgid "Visitors who are not logged in can no longer get user names from /?author=1, the REST API user list (/wp-json/wp/v2/users), oEmbed author names and links, the users sitemap and the author class on comments (comment-author-admin). <br>This setting also changes how the login form behaves. Now it answers \"Wrong username or password\" without a hint which field was wrong, \"Username\" or \"Password\". And when a wrong user name is entered in \"Lost your password?\", the form no longer tells whether such a user exists."
 msgstr ""
 
 #: includes/features/class-user-enumeration.php:86
-msgid "If apps or scripts read the user list through the REST API without logging in, they no longer get it. For example, a headless site on Next.js or Gatsby that takes author names from /wp-json/wp/v2/users, or an \"Our authors\" block that loads the list right in the visitor's browser. Author pages drop out of wp-sitemap.xml but keep working. Someone who mistyped the user name is not told what exactly was wrong."
+msgid "If apps or scripts read the user list through the REST API without logging in, they no longer get it. For example, a headless site on Next.js or Gatsby that takes author names from /wp-json/wp/v2/users, or an \"Our authors\" block that loads the list right in the visitor's browser. Author pages drop out of wp-sitemap.xml but keep working. Someone who mistyped the user name at login is not told what exactly was wrong, the user name or the password."
 msgstr ""
 
 #: includes/features/class-user-enumeration.php:111
@@ -6416,67 +6432,93 @@ msgid "Author pages for visitors"
 msgstr ""
 
 #: includes/features/class-user-enumeration.php:115
-msgid "Keep them (recommended if the blog has several authors)"
+msgid "Keep author pages"
 msgstr ""
 
 #: includes/features/class-user-enumeration.php:116
-msgid "Redirect to the blog page (recommended if the blog has one author)"
+msgid "Redirect to the blog page"
 msgstr ""
 
 #: includes/features/class-user-enumeration.php:117
 msgid "Answer \"not found\""
 msgstr ""
 
-#: includes/features/class-user-enumeration.php:119
-msgid "The address /author/name/ shows bots the user name, and it often matches the login. A login is half of what a bot needs to guess a password. On a blog with one author this page only repeats the blog, so hiding it costs visitors nothing. With the last two options every /author/.../ address answers the same way, real or made up, so a bot cannot check which names exist. Author links in the theme lead to the blog page. While logged in, you see author pages as before."
+#: includes/features/class-user-enumeration.php:120
+msgid "By default WordPress makes a page like /author/name/ for every user, and it often shows the real login. Once the login is known, bots only have to guess the password."
 msgstr ""
 
 #: includes/features/class-user-enumeration.php:122
-msgid "Blog page"
+msgid "Fits a site with several authors, when visitors want to see the posts of each of them separately."
 msgstr ""
 
-#: includes/features/class-user-enumeration.php:126
-msgid "Home page"
+#: includes/features/class-user-enumeration.php:123
+msgid "Best for a site with one author: the author page repeats the common list of posts anyway. All author links in the theme will lead to the blog."
 msgstr ""
 
-#: includes/features/class-user-enumeration.php:127 includes/features/class-user-enumeration.php:134
-msgid "Other blog address"
+#: includes/features/class-user-enumeration.php:124
+msgid "Closes author pages completely: the server answers with error 404."
+msgstr ""
+
+#: includes/features/class-user-enumeration.php:127
+msgid "**How the protection works:** with the last two options the server gives the same answer for any /author/... address, real or made up, so bots cannot find out which logins exist. While you are logged in, author pages open as usual."
 msgstr ""
 
 #: includes/features/class-user-enumeration.php:131
-msgid "Where \"Redirect to the blog page\" leads. Found on this site: the posts page from Settings → Reading, pages whose template or address says blog, posts, news or articles, and pages with a Query Loop block."
+msgid "Blog page"
 msgstr ""
 
-#: includes/features/class-user-enumeration.php:150
+#: includes/features/class-user-enumeration.php:135
+msgid "Home page"
+msgstr ""
+
+#: includes/features/class-user-enumeration.php:136 includes/features/class-user-enumeration.php:143
+msgid "Other blog address"
+msgstr ""
+
+#: includes/features/class-user-enumeration.php:140
+msgid "Visitors of author pages will come here. If the site has a blog page, it appears in this list."
+msgstr ""
+
+#: includes/features/class-user-enumeration.php:159
 msgid "Enter the blog address or choose another option."
 msgstr ""
 
-#: includes/features/class-user-enumeration.php:181
+#: includes/features/class-user-enumeration.php:190
 msgid "posts page in Settings → Reading"
 msgstr ""
 
 #. translators: %s: name of a page template, for example "Blog".
-#: includes/features/class-user-enumeration.php:204
+#: includes/features/class-user-enumeration.php:213
 #, php-format
 msgid "page template \"%s\""
 msgstr ""
 
-#: includes/features/class-user-enumeration.php:221
+#: includes/features/class-user-enumeration.php:230
 msgid "page address"
 msgstr ""
 
-#: includes/features/class-user-enumeration.php:228
+#: includes/features/class-user-enumeration.php:237
 msgid "Query Loop block"
 msgstr ""
 
-#: includes/features/class-user-enumeration.php:317
+#: includes/features/class-user-enumeration.php:321
+msgid "The address you entered does not exist on this site. Enter the part of the URL after the domain name of the site, for example /blog/. Nothing was saved."
+msgstr ""
+
+#. translators: %s: address.
+#: includes/features/class-user-enumeration.php:331
+#, php-format
+msgid "There is no page at %s. Check the address: nothing was saved."
+msgstr ""
+
+#: includes/features/class-user-enumeration.php:436
 msgid "The other blog address must be an address on this site, for example /articles/. The previous one is kept."
 msgstr ""
 
-#: includes/features/class-user-enumeration.php:478
+#: includes/features/class-user-enumeration.php:597
 msgid "<strong>Error:</strong> Wrong username or password."
 msgstr ""
 
-#: includes/features/class-user-enumeration.php:538
+#: includes/features/class-user-enumeration.php:657
 msgid "Sorry, you are not allowed to list users."
 msgstr ""

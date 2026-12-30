@@ -974,10 +974,10 @@
 .hag2 .hag2-fld-l{display:block;margin:0 0 6px}
 .hag2 .hag2-fld input[type=text]{display:block;width:100%;margin:4px 0}
 .hag2 .hag2-fld input.hag2-digits{width:90px}
-.hag2 .hag2-set .hag2-in-radio+.hag-warning{margin:0 0 10px 24px}
 .hag2 .hag2-fld input.hag2-in-radio{margin:2px 0 10px 24px;width:calc(100% - 24px)}
 .hag2 .hag2-fld small,.hag2 .hag2-fld .description{display:block;color:#646970;font-size:12.5px;line-height:1.45}
 .hag2 .hag2-fld .description{margin:0 0 6px}
+.hag2 .hag2-fld .hag-radio small{margin:1px 0 3px}
 .hag2 .hag2-fld-c small{padding-left:24px}
 .hag2 .hag2-fld fieldset{margin:0;padding:0;border:0;min-width:0}
 .hag2 .hag2-set-skip{margin:0}
@@ -1010,6 +1010,9 @@
 .hag2 .hag2-row:has(.hag2-tg-on) .hag2-save,.hag2 .hag2-set-b:has(.hag2-set-skip input:checked) .hag2-save{display:inline}
 .hag2 .hag2-row:has(.hag2-tg-on) .hag2-save-on,.hag2 .hag2-set-b:has(.hag2-set-skip input:checked) .hag2-save-on{display:none}
 .hag2 .hag2-set .hag-warning,.hag2 .hag2-set .hag-note{margin:0 0 12px}
+/* Under a field: as far from it as from the text below. */
+.hag2 .hag2-set .hag2-fld input+.hag-warning{margin:10px 0}
+.hag2 .hag2-set .hag2-fld input.hag2-in-radio+.hag-warning{margin:0 0 10px 24px}
 .hag2 .hag2-set .hag2-set-w>:last-child{margin-bottom:0}
 .hag2 .hag2-set .hag-rules{margin:0}
 @media (min-width:783px){

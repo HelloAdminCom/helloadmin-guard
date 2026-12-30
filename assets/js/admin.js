@@ -77,7 +77,7 @@ window.addEventListener( 'load', function () {
 	}
 	window.setTimeout( function () {
 		var url = new URL( window.location.href );
-		[ 'done', 'on', 'settings-updated', 'saved', 'drill', 'reminded', 'open', 'need' ].forEach( function ( name ) {
+		[ 'done', 'on', 'settings-updated', 'saved', 'drill', 'reminded', 'open', 'need', 'refused' ].forEach( function ( name ) {
 			url.searchParams.delete( name );
 		} );
 		if ( 0 === url.hash.indexOf( '#hag-row-' ) ) {
@@ -570,17 +570,17 @@ document.addEventListener( 'change', function ( event ) {
 	}
 } );
 document.addEventListener( 'input', function ( event ) {
+	// The line under a field that asked for another value has done its work.
+	var line = event.target.nextElementSibling;
+	if ( line && line.matches( '.hag2-set-f .hag-warning' ) ) {
+		line.remove();
+	}
 	if ( 'hag-user-enumeration-blog-custom' !== event.target.id || '' === event.target.value.trim() ) {
 		return;
 	}
 	var custom = document.querySelector( 'input[type="radio"][name="helloadmin_guard_settings[fields][user_enumeration][blog_page]"][value="custom"]' );
 	if ( custom ) {
 		custom.checked = true;
-	}
-	// The line that asked for the address has done its work.
-	var line = event.target.nextElementSibling;
-	if ( line && line.matches( '.hag-warning' ) ) {
-		line.remove();
 	}
 } );
 
@@ -902,17 +902,29 @@ document.addEventListener( 'click', function ( event ) {
 			var old = now.querySelector( '.hag2-snack' );
 			var line = row.querySelector( '.hag2-snack' );
 			// A setting opened under its row stays open; with unsaved changes it stays as it is. After its own save
-			// they are saved, unless something was changed again while the request was on its way.
+			// they are saved, unless something was changed again while the request was on its way or the server refused
+			// an address: what was typed stays, to be corrected.
 			var panel = now.querySelector( '.hag2-set:not([hidden])' );
 			var blank = row.querySelector( '.hag2-set' );
 			var saved = then.id === id && job.sent;
-			var kept = panel && blank && ( saved ? sendable( panel.querySelector( '.hag2-set-f' ) ).toString() !== job.sent : hagDirty( panel ) );
+			var kept = panel && blank && ( saved ? job.refused || sendable( panel.querySelector( '.hag2-set-f' ) ).toString() !== job.sent : hagDirty( panel ) );
 			var pressed = [ '.hag2-set-save button', '.hag2-set-skip input' ].filter( function ( selector ) {
 				return now.contains( document.activeElement ) && document.activeElement.matches( selector );
 			} )[ 0 ];
 			if ( kept ) {
+				if ( saved ) {
+					panel.querySelectorAll( '.hag2-set-msg, .hag2-set-save .hag2-ok, .hag2-address' ).forEach( function ( message ) {
+						message.remove();
+					} );
+				}
 				blank.querySelectorAll( '.hag2-set-msg' ).forEach( function ( message ) {
-					panel.prepend( message );
+					var field = message.previousElementSibling;
+					var same = field && field.id && panel.querySelector( '#' + field.id );
+					if ( same ) {
+						same.after( message );
+					} else {
+						panel.prepend( message );
+					}
 				} );
 				blank.replaceWith( panel );
 			} else if ( panel && blank ) {
@@ -1001,6 +1013,7 @@ document.addEventListener( 'click', function ( event ) {
 				}
 				// Something has to be entered or ticked first: the server says so and leaves the setting off.
 				job.need = /[?&]need=/.test( response.url );
+				job.refused = /[?&]refused=/.test( response.url );
 				return response.text().then( function ( html ) {
 					var fresh = new DOMParser().parseFromString( html, 'text/html' );
 					busy = false;
@@ -1008,8 +1021,15 @@ document.addEventListener( 'click', function ( event ) {
 						show( fresh, job );
 						var row = document.getElementById( job.row );
 						var asks = job.need && row && ( row.getAttribute( 'data-hag-need' ) || ( row.querySelector( 'h4 + .hag-warning' ) || {} ).textContent );
+						var error = job.refused && row && row.querySelector( '.hag2-set-msg' );
+						// The message stands under its field.
+						var field = error && error.previousElementSibling;
+						var typed = field && field.matches( 'input[type="text"]' ) ? field : null;
 						if ( asks ) {
 							refuse( row, asks );
+						} else if ( typed ) {
+							refuse( row, error.textContent, typed );
+							typed.focus( { preventScroll: true } );
 						} else if ( job.on && row && ! isOn( row ) && row.querySelector( '.hag2-set-msg' ) ) {
 							// Refused by the server (a login address that cannot be used): the message says why.
 							nod( row, row.querySelector( '.hag2-set-msg' ) );
@@ -1056,6 +1076,7 @@ document.addEventListener( 'click', function ( event ) {
 			place.after( line );
 		}
 		line.textContent = text;
+		line.classList.remove( 'hag2-set-msg' );
 		// "Saved" or an error of the try before does not belong to this one.
 		row.querySelectorAll( '.hag2-set-save .hag2-ok, .hag2-set-msg' ).forEach( function ( old ) {
 			old.remove();
@@ -1082,11 +1103,11 @@ document.addEventListener( 'click', function ( event ) {
 			return ! input.closest( '.hag2-set-skip' ) && ( 'checkbox' === input.type || 'radio' === input.type ? input.checked : '' !== input.value.trim() );
 		} );
 	}
-	/* A text field under the chosen option of a radio field ("Other blog address") that is still empty. */
-	function lacking( form ) {
-		return Array.prototype.filter.call( form.querySelectorAll( '.hag2-in-radio[data-hag-empty]' ), function ( field ) {
+	/* A text field under the chosen option of a radio field ("Other blog address"). */
+	function chosen( form ) {
+		return Array.prototype.filter.call( form.querySelectorAll( '.hag2-in-radio' ), function ( field ) {
 			var options = field.closest( 'fieldset' ).querySelectorAll( 'input[type="radio"]' );
-			return field.getAttribute( 'data-hag-empty' ) && options[ options.length - 1 ].checked && '' === field.value.trim() && ! field.closest( '.hag2-fld[hidden]' );
+			return options[ options.length - 1 ].checked && ! field.closest( '.hag2-fld[hidden]' );
 		} )[ 0 ];
 	}
 	function isOn( row ) {
@@ -1106,8 +1127,8 @@ document.addEventListener( 'click', function ( event ) {
 			refuse( row, row.getAttribute( 'data-hag-need' ) );
 			return;
 		}
-		var field = ! ( skip && skip.checked ) && lacking( form );
-		if ( field ) {
+		var field = ! ( skip && skip.checked ) && chosen( form );
+		if ( field && '' === field.value.trim() ) {
 			refuse( row, field.getAttribute( 'data-hag-empty' ), field );
 			field.focus( { preventScroll: true } );
 			return;
@@ -1155,7 +1176,8 @@ document.addEventListener( 'click', function ( event ) {
 			// Turning on takes back "I do not need this": a tick that is not saved yet must not stop it.
 			skip.checked = skip.defaultChecked;
 		}
-		if ( ! hagDirty( row ) && ! lacking( form ) && ( ! row.getAttribute( 'data-hag-need' ) || given( form ) ) ) {
+		// The form also goes with an address, so that the server looks whether it opens.
+		if ( ! hagDirty( row ) && ! chosen( form ) && ( ! row.getAttribute( 'data-hag-need' ) || given( form ) ) ) {
 			return false;
 		}
 		if ( skip ) {

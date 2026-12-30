@@ -237,8 +237,12 @@ class Rest_For_Users extends Feature {
 				'type'    => 'radio',
 				'default' => self::MODE_CORE,
 				'options' => array(
-					self::MODE_CORE => __( 'Core protection: close the core routes (recommended)', 'helloadmin-guard' ),
-					self::MODE_ALL  => __( 'Core and plugin protection: close all routes, except the ones ticked below (for experienced admins)', 'helloadmin-guard' ),
+					self::MODE_CORE => __( 'Core protection', 'helloadmin-guard' ),
+					self::MODE_ALL  => __( 'Core and plugin protection', 'helloadmin-guard' ),
+				),
+				'notes'   => array(
+					self::MODE_CORE => __( 'Closes the routes of the WordPress core. Recommended for most sites.', 'helloadmin-guard' ),
+					self::MODE_ALL  => __( 'Closes all routes, except the ones ticked below. For experienced admins.', 'helloadmin-guard' ),
 				),
 			),
 		);

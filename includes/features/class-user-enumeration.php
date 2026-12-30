@@ -76,14 +76,14 @@ class User_Enumeration extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function what() {
-		return __( 'Visitors who are not logged in can no longer get user names from /?author=1, the REST API user list (/wp-json/wp/v2/users), oEmbed author names and links, the users sitemap and the author class on comments (comment-author-admin). The login form answers "Wrong username or password" for both mistakes, and "Lost your password?" shows the same answer whether the user exists or not.', 'helloadmin-guard' );
+		return __( 'Visitors who are not logged in can no longer get user names from /?author=1, the REST API user list (/wp-json/wp/v2/users), oEmbed author names and links, the users sitemap and the author class on comments (comment-author-admin). <br>This setting also changes how the login form behaves. Now it answers "Wrong username or password" without a hint which field was wrong, "Username" or "Password". And when a wrong user name is entered in "Lost your password?", the form no longer tells whether such a user exists.', 'helloadmin-guard' );
 	}
 
 	/**
 	 * {@inheritDoc}
 	 */
 	public function may_break() {
-		return __( 'If apps or scripts read the user list through the REST API without logging in, they no longer get it. For example, a headless site on Next.js or Gatsby that takes author names from /wp-json/wp/v2/users, or an "Our authors" block that loads the list right in the visitor\'s browser. Author pages drop out of wp-sitemap.xml but keep working. Someone who mistyped the user name is not told what exactly was wrong.', 'helloadmin-guard' );
+		return __( 'If apps or scripts read the user list through the REST API without logging in, they no longer get it. For example, a headless site on Next.js or Gatsby that takes author names from /wp-json/wp/v2/users, or an "Our authors" block that loads the list right in the visitor\'s browser. Author pages drop out of wp-sitemap.xml but keep working. Someone who mistyped the user name at login is not told what exactly was wrong, the user name or the password.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -108,15 +108,24 @@ class User_Enumeration extends Feature {
 	public function fields() {
 		return array(
 			'author_pages' => array(
-				'label'       => __( 'Author pages for visitors', 'helloadmin-guard' ),
-				'type'        => 'radio',
-				'default'     => self::AUTHORS_KEEP,
-				'options'     => array(
-					self::AUTHORS_KEEP => __( 'Keep them (recommended if the blog has several authors)', 'helloadmin-guard' ),
-					self::AUTHORS_BLOG => __( 'Redirect to the blog page (recommended if the blog has one author)', 'helloadmin-guard' ),
+				'label'        => __( 'Author pages for visitors', 'helloadmin-guard' ),
+				'type'         => 'radio',
+				'default'      => self::AUTHORS_KEEP,
+				'options'      => array(
+					self::AUTHORS_KEEP => __( 'Keep author pages', 'helloadmin-guard' ),
+					self::AUTHORS_BLOG => __( 'Redirect to the blog page', 'helloadmin-guard' ),
 					self::AUTHORS_404  => __( 'Answer "not found"', 'helloadmin-guard' ),
 				),
-				'description' => __( 'The address /author/name/ shows bots the user name, and it often matches the login. A login is half of what a bot needs to guess a password. On a blog with one author this page only repeats the blog, so hiding it costs visitors nothing. With the last two options every /author/.../ address answers the same way, real or made up, so a bot cannot check which names exist. Author links in the theme lead to the blog page. While logged in, you see author pages as before.', 'helloadmin-guard' ),
+				'label_hidden' => true,
+				'intro'        => __( 'By default WordPress makes a page like /author/name/ for every user, and it often shows the real login. Once the login is known, bots only have to guess the password.', 'helloadmin-guard' ),
+				'notes'        => array(
+					self::AUTHORS_KEEP => __( 'Fits a site with several authors, when visitors want to see the posts of each of them separately.', 'helloadmin-guard' ),
+					self::AUTHORS_BLOG => __( 'Best for a site with one author: the author page repeats the common list of posts anyway. All author links in the theme will lead to the blog.', 'helloadmin-guard' ),
+					self::AUTHORS_404  => __( 'Closes author pages completely: the server answers with error 404.', 'helloadmin-guard' ),
+				),
+				'description'  => array(
+					__( '**How the protection works:** with the last two options the server gives the same answer for any /author/... address, real or made up, so bots cannot find out which logins exist. While you are logged in, author pages open as usual.', 'helloadmin-guard' ),
+				),
 			),
 			'blog_page'    => array(
 				'label'       => __( 'Blog page', 'helloadmin-guard' ),
@@ -128,14 +137,14 @@ class User_Enumeration extends Feature {
 				),
 				'text'        => 'blog_custom',
 				'show_when'   => array( 'author_pages' => self::AUTHORS_BLOG ),
-				'description' => __( 'Where "Redirect to the blog page" leads. Found on this site: the posts page from Settings → Reading, pages whose template or address says blog, posts, news or articles, and pages with a Query Loop block.', 'helloadmin-guard' ),
+				'description' => __( 'Visitors of author pages will come here. If the site has a blog page, it appears in this list.', 'helloadmin-guard' ),
 			),
 			'blog_custom'  => array(
 				'label'       => __( 'Other blog address', 'helloadmin-guard' ),
 				'type'        => 'text',
 				'default'     => '',
 				'inside'      => 'blog_page',
-				'placeholder' => '/articles/',
+				'placeholder' => '/blog/',
 				'empty'       => self::no_address_text(),
 			),
 		);
@@ -268,6 +277,11 @@ class User_Enumeration extends Feature {
 		if ( '' === $value ) {
 			return '';
 		}
+		// "example.com/blog/" with the name of this site and without a scheme: the same as with it.
+		$own = (string) preg_replace( '#^https?://#i', '', untrailingslashit( home_url() ) );
+		if ( preg_match( '#^' . preg_quote( $own, '#' ) . '(?=[/?]|$)#i', $value ) ) {
+			$value = 'https://' . $value;
+		}
 		// "articles/" without a scheme: a path on this site.
 		if ( '/' !== $value[0] && false === strpos( $value, '://' ) ) {
 			$value = '/' . $value;
@@ -291,6 +305,111 @@ class User_Enumeration extends Feature {
 			$value = substr( $value, strlen( rtrim( $base, '/' ) ) );
 		}
 		return $value;
+	}
+
+	/**
+	 * Why author pages cannot lead to an entered address, or an empty string when they can. From cheap to expensive:
+	 * how the address is written, then the pages, posts and archives in the database, and one request to the site
+	 * only for an address the database does not know (a page made by a plugin or by the server).
+	 *
+	 * @param string $value Entered address.
+	 * @return string
+	 */
+	public static function blog_problem( $value ) {
+		$path = self::clean_blog_path( $value );
+		if ( '' === $path || ! self::well_written( trim( $value ), $path ) ) {
+			return __( 'The address you entered does not exist on this site. Enter the part of the URL after the domain name of the site, for example /blog/. Nothing was saved.', 'helloadmin-guard' );
+		}
+		if ( self::in_database( $path ) ) {
+			return '';
+		}
+		$code = self::answer_of( home_url( $path ) );
+		if ( $code && ! in_array( $code, array( 404, 410 ), true ) ) {
+			return '';
+		}
+		/* translators: %s: address. */
+		return sprintf( __( 'There is no page at %s. Check the address: nothing was saved.', 'helloadmin-guard' ), home_url( $path ) );
+	}
+
+	/**
+	 * Whether an address looks like one: only characters that addresses have (letters of any language, numbers and
+	 * - _ . ~ % + / and a query), and not a name of another site typed without "https://".
+	 *
+	 * @param string $typed Address as entered.
+	 * @param string $path  The same after clean_blog_path().
+	 * @return bool
+	 */
+	private static function well_written( $typed, $path ) {
+		if ( ! preg_match( '#^/[\p{L}\p{M}\p{N}\-_.~%+/]*(\?[\p{L}\p{M}\p{N}\-_.~%+/=&\[\]]*)?$#u', $path ) || false !== strpos( $path, '//' ) ) {
+			return false;
+		}
+		$first = explode( '/', ltrim( explode( '?', $path )[0], '/' ) )[0];
+		return false !== strpos( $typed, '://' ) || '/' === $typed[0] || ! preg_match( '/\.(?!html?$|php$)\p{L}{2,}$/u', $first );
+	}
+
+	/**
+	 * Whether a published page or post, a category (or another term) or an archive of a post type has this address.
+	 *
+	 * @param string $path Path on this site.
+	 * @return bool
+	 */
+	private static function in_database( $path ) {
+		if ( '/' === $path ) {
+			return true;
+		}
+		$url = home_url( $path );
+		$id  = url_to_postid( $url );
+		if ( $id ) {
+			return 'publish' === get_post_status( $id );
+		}
+		if ( false !== strpos( $path, '?' ) ) {
+			return false;
+		}
+		$same = static function ( $link ) use ( $url ) {
+			return is_string( $link ) && untrailingslashit( rawurldecode( self::path_of( $link ) ) ) === untrailingslashit( rawurldecode( self::path_of( $url ) ) );
+		};
+		foreach ( get_post_types( array( 'public' => true ) ) as $type ) {
+			if ( $same( get_post_type_archive_link( $type ) ) ) {
+				return true;
+			}
+		}
+		$terms = get_terms(
+			array(
+				'taxonomy'   => array_values( get_taxonomies( array( 'public' => true ) ) ),
+				'slug'       => sanitize_title( rawurldecode( basename( $path ) ) ),
+				'hide_empty' => false,
+				'number'     => 10,
+			)
+		);
+		foreach ( is_array( $terms ) ? $terms : array() as $term ) {
+			if ( $term instanceof \WP_Term && $same( get_term_link( $term ) ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * What an address of this site answers to a visitor, after its redirects.
+	 *
+	 * @param string $url Full address.
+	 * @return int Status code, 0 when the host blocks requests of the site to itself.
+	 */
+	private static function answer_of( $url ) {
+		$code = 0;
+		for ( $step = 0; $step < 5; $step++ ) {
+			$answer = Probe::request( $url );
+			if ( null === $answer ) {
+				return $code;
+			}
+			$code = $answer['code'];
+			$next = $code >= 300 && $code < 400 && isset( $answer['headers']['location'] ) ? \WP_Http::make_absolute_url( $answer['headers']['location'], $url ) : '';
+			if ( '' === $next || wp_parse_url( $next, PHP_URL_HOST ) !== wp_parse_url( $url, PHP_URL_HOST ) ) {
+				break;
+			}
+			$url = $next;
+		}
+		return $code;
 	}
 
 	/**

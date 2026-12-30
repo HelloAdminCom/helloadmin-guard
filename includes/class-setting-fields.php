@@ -69,7 +69,9 @@ class Setting_Fields {
 
 	/**
 	 * A checkbox of its own, a choice of one option or a text field. A radio field with 'text' => name of a text field
-	 * draws that field right under its last option.
+	 * draws that field right under its last option; 'intro' is a line above the options ('label_hidden' => true: it
+	 * stands instead of the label, which only screen readers get), 'notes' => option => text a
+	 * line under an option.
 	 *
 	 * @param Feature              $feature  Setting.
 	 * @param string               $field    Field name.
@@ -105,28 +107,37 @@ class Setting_Fields {
 			return;
 		}
 		if ( 'radio' === $type ) {
-			printf( '<div class="hag2-fld"%1$s><b class="hag2-fld-l" id="%2$s-label">%3$s</b><fieldset class="hag-radios" aria-labelledby="%2$s-label"%4$s>', $when, esc_attr( $field_id ), esc_html( (string) $args['label'] ), $help );
+			printf( '<div class="hag2-fld"%1$s><b class="%5$s" id="%2$s-label">%3$s</b><fieldset class="hag-radios" aria-labelledby="%2$s-label"%4$s>', $when, esc_attr( $field_id ), esc_html( (string) $args['label'] ), $help, empty( $args['label_hidden'] ) ? 'hag2-fld-l' : 'screen-reader-text' );
+			if ( ! empty( $args['intro'] ) ) {
+				printf( '<p class="description">%s</p>', esc_html( (string) $args['intro'] ) );
+			}
 			foreach ( isset( $args['options'] ) ? (array) $args['options'] : array() as $option => $label ) {
-				printf( '<label class="hag-radio"><input type="radio" name="%1$s" value="%2$s"%3$s> %4$s</label>', esc_attr( $name ), esc_attr( (string) $option ), checked( $value, (string) $option, false ), esc_html( (string) $label ) );
+				$note = isset( $args['notes'][ $option ] ) ? '<small>' . esc_html( (string) $args['notes'][ $option ] ) . '</small>' : '';
+				printf( '<label class="hag-radio"><input type="radio" name="%1$s" value="%2$s"%3$s> %4$s</label>', esc_attr( $name ), esc_attr( (string) $option ), checked( $value, (string) $option, false ), '' !== $note ? '<span>' . esc_html( (string) $label ) . $note . '</span>' : esc_html( (string) $label ) );
 			}
 			if ( '' !== $inner ) {
 				$text = $feature->fields()[ $inner ];
 				printf(
-					'<input type="text" class="hag2-in-radio" id="%1$s" name="%2$s" value="%3$s" placeholder="%4$s" aria-label="%5$s" data-hag-empty="%6$s">',
+					'<input type="text" class="hag2-in-radio" id="%1$s" name="%2$s" value="%3$s" placeholder="%4$s" aria-label="%5$s" data-hag-empty="%6$s">%7$s',
 					esc_attr( 'hag-' . str_replace( '_', '-', $id . '-' . $inner ) ),
 					esc_attr( Settings::OPTION . '[fields][' . $id . '][' . $inner . ']' ),
 					esc_attr( $settings->field( $id, $inner, '' ) ),
 					esc_attr( isset( $text['placeholder'] ) ? (string) $text['placeholder'] : '' ),
 					esc_attr( (string) $text['label'] ),
-					esc_attr( isset( $text['empty'] ) ? (string) $text['empty'] : '' )
+					esc_attr( isset( $text['empty'] ) ? (string) $text['empty'] : '' ),
+					Setting_Panel::field_error( $id, $inner )
 				);
 			}
-			echo '</fieldset>' . $small . '</div>';
+			echo '</fieldset>' . $small;
+			if ( is_array( $hint ) ) {
+				self::render_lines( $hint, $field_id, 0 );
+			}
+			echo '</div>';
 			return;
 		}
 		$number = is_numeric( $default );
 		printf(
-			'<div class="hag2-fld"%1$s><label for="%2$s"><b>%3$s</b></label><input type="text"%4$s id="%2$s" name="%5$s" value="%6$s"%7$s>%8$s',
+			'<div class="hag2-fld"%1$s><label for="%2$s"><b>%3$s</b></label><input type="text"%4$s id="%2$s" name="%5$s" value="%6$s"%7$s>%8$s%9$s',
 			$when,
 			esc_attr( $field_id ),
 			esc_html( (string) $args['label'] ),
@@ -134,6 +145,7 @@ class Setting_Fields {
 			esc_attr( $name ),
 			esc_attr( $value ),
 			$help,
+			Setting_Panel::field_error( $id, $field ),
 			$small
 		);
 		// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
