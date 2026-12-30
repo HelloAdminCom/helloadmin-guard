@@ -94,6 +94,7 @@ class Setting_Panel {
 			$option['fields'][ $id ] = array_merge( $before, $fields );
 		}
 		$was_on = ! empty( $option['enabled'][ $id ] );
+		$slug   = 'login_url' === $id && $was_on ? self::login_slug( get_option( Settings::OPTION, array() ) ) : '';
 		if ( ! empty( $_POST['turn_on'] ) && empty( $input['skip'][ $id ] ) && ! self::manual( $features[ $id ] ) ) {
 			$option['enabled'][ $id ] = true; // "Save and turn on": the setting was off.
 			unset( $option['skip'][ $id ] );
@@ -115,6 +116,9 @@ class Setting_Panel {
 			$saved = get_option( Settings::OPTION, array() );
 			if ( ! empty( $saved['enabled'][ $id ] ) ) {
 				$args['saved'] = $was_on ? '1' : 'on';
+				if ( 'login_url' === $id && self::login_slug( $saved ) !== $slug ) {
+					$args['address'] = 1; // A new login address: the panel shows it, so that nobody loses the login page.
+				}
 			} else {
 				$args['saved'] = empty( $saved['skip'][ $id ] ) ? 'off' : 'skip';
 			}
@@ -315,6 +319,17 @@ class Setting_Panel {
 			}
 			Setting_Fields::render( $feature, $settings );
 		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows the saved address again.
+		if ( $open && 'login_url' === $id && isset( $_GET['address'] ) && $settings->is_enabled( $id ) ) {
+			$url = home_url( '/' . $settings->field( $id, 'slug' ) . '/' );
+			printf(
+				'<p class="hag2-address" role="status">%1$s <a href="%2$s" target="_blank" rel="noopener">%3$s</a>. <strong>%4$s</strong></p>',
+				esc_html__( 'Your new login address:', 'helloadmin-guard' ),
+				esc_url( $url ),
+				esc_html( $url ),
+				esc_html__( 'Bookmark it.', 'helloadmin-guard' )
+			);
+		}
 		// A setting with values to choose is saved and turned on at once, so that nobody saves and stays unprotected. The
 		// CSS shows the short "Save" while the setting is on or "I do not need this" is ticked.
 		$turn_on = ! self::manual( $feature ) && self::has_inputs( $feature );
@@ -354,6 +369,16 @@ class Setting_Panel {
 			);
 		}
 		echo '</p></div></form>';
+	}
+
+	/**
+	 * The login address in an option value.
+	 *
+	 * @param mixed $option Value of Settings::OPTION.
+	 * @return string
+	 */
+	private static function login_slug( $option ) {
+		return is_array( $option ) && isset( $option['fields']['login_url']['slug'] ) && is_scalar( $option['fields']['login_url']['slug'] ) ? (string) $option['fields']['login_url']['slug'] : '';
 	}
 
 	/**
