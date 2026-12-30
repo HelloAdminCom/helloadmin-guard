@@ -446,7 +446,7 @@ msgstr "Сповіщення:"
 
 #: includes/class-articles.php:77
 msgid "when a mass attack is found, an e-mail goes to the administrator (the address in Settings → General)."
-msgstr "у разі виявлення масової атаки на email адміністратора (вказаний у «Налаштування → Загальні») надсилається лист."
+msgstr "у разі виявлення масової атаки надсилається лист на адресу електронної пошти адміністратора (вказану в «Налаштування → Загальні»)."
 
 #: includes/class-articles.php:85
 msgid "Guessing with ready-made logins"
@@ -486,11 +486,11 @@ msgstr "Невдалі входи з логінами admin або вашим д
 
 #: includes/class-articles.php:93
 msgid "Login with the e-mail address only: the guessed login no longer works at all. Or a new login for the users in the list."
-msgstr "Вхід лише за e-mail: вгаданий логін узагалі перестає працювати. Або новий логін для користувачів зі списку."
+msgstr "Вхід лише за адресою електронної пошти: вгаданий логін узагалі перестає працювати. Або новий логін для користувачів зі списку."
 
 #: includes/class-articles.php:94
 msgid "If the e-mail address is printed on the Contacts page, it is known too. A long password that is used only here is still needed."
-msgstr "Якщо e-mail написано на сторінці контактів, він теж відомий. Довгий пароль, який більше ніде не використовується, все одно потрібен."
+msgstr "Якщо адресу електронної пошти написано на сторінці контактів, вона теж відома. Довгий пароль, який більше ніде не використовується, все одно потрібен."
 
 #: includes/class-articles.php:98
 msgid "Hunting for the login page"
@@ -630,7 +630,7 @@ msgstr "Навіть після оновлення та чищення файл�
 
 #: includes/class-articles.php:133
 msgid "An administrator nobody on the team knows. A letter about a changed e-mail address you did not change."
-msgstr "Адміністратор, якого ніхто в команді не знає. Лист про зміну e-mail, якої ви не робили."
+msgstr "Адміністратор, якого ніхто в команді не знає. Лист про зміну адреси електронної пошти, якої ви не робили."
 
 #: includes/class-articles.php:134
 msgid "The letter comes at once, so there are hours and not months to react. Hidden accounts are found too: the plugin compares the database itself."
@@ -970,7 +970,7 @@ msgstr "Читає подробиці"
 
 #: includes/class-articles.php:234
 msgid "Full paths, the name of the hosting user, plugins with errors, sometimes e-mail addresses and keys."
-msgstr "Повні шляхи, ім'я користувача хостингу, плагіни з помилками, іноді адреси e-mail і ключі."
+msgstr "Повні шляхи, ім'я користувача хостингу, плагіни з помилками, іноді адреси електронної пошти і ключі."
 
 #: includes/class-articles.php:235
 msgid "Picks a tool"
@@ -2096,11 +2096,11 @@ msgstr "У мультисайті кнопка завершує сеанси н�
 
 #: includes/class-feature.php:290
 msgid "E-mail addresses for notifications"
-msgstr "Адреси ел. пошти для сповіщень"
+msgstr "Адреси електронної пошти для сповіщень"
 
 #: includes/class-feature.php:295
 msgid "By default the field has the administration address from Settings → General. Up to 5 recipients. Enter the e-mail addresses that should get the notifications, separated by commas."
-msgstr "За замовчуванням у полі вписано адресу адміністратора зі сторінки «Налаштування → Загальні». Максимальна кількість отримувачів – 5. Внесіть потрібні адреси ел. пошти для отримання сповіщень, розділяючи їх комами."
+msgstr "За замовчуванням у полі вписано адресу адміністратора зі сторінки «Налаштування → Загальні». Максимальна кількість отримувачів – 5. Внесіть потрібні адреси електронної пошти для отримання сповіщень, розділяючи їх комами."
 
 #. translators: %s: user name.
 #: includes/class-feature.php:383 includes/features/class-admin-alert.php:754 includes/features/class-admin-alert.php:905 includes/features/class-outgoing.php:627
