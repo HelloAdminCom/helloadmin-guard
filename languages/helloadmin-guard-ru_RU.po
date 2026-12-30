@@ -2100,7 +2100,7 @@ msgstr "Адреса электронной почты для уведомлен
 
 #: includes/class-feature.php:295
 msgid "By default the field has the administration address from Settings → General. Up to 5 recipients. Enter the e-mail addresses that should get the notifications, separated by commas."
-msgstr "По умолчанию в поле вписан адрес администратора со страницы «Настройки → Общие». Максимальное количество получателей – 5. Внесите необходимые адреса электронной почты для получения уведомлений, разделяя их запятыми."
+msgstr "По умолчанию в поле вписан адрес электронной почты администратора со страницы «Настройки → Общие». Максимальное количество получателей уведомлений – 5. Внесите необходимые адреса электронной почты для получения уведомлений, разделяя их запятыми."
 
 #. translators: %s: user name.
 #: includes/class-feature.php:383 includes/features/class-admin-alert.php:754 includes/features/class-admin-alert.php:905 includes/features/class-outgoing.php:627
