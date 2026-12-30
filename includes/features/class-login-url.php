@@ -76,7 +76,7 @@ class Login_Url extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function may_break() {
-		return __( 'Bookmarks and saved passwords for the old login page stop working. If a plugin or app logs in through /wp-login.php directly, or another plugin also changes the login URL, it stops working. Visitors who are not logged in never get the new address: "Log in" links in the theme or widgets lead them to a 404 page. If "Anyone can register" is ticked in Settings → General, the registration link leads to the new login address, so any visitor can see it. If a page cache keeps pages of logged-in users (for example Cloudflare "Cache Everything" with an Edge TTL that ignores the headers of the site and no exception for the login cookie), the "Log out" link in the cached toolbar shows the new address to everyone.', 'helloadmin-guard' );
+		return __( 'After the address changes, old bookmarks and saved passwords in the browser stop working, so save the new link right away. Other apps or plugins that log in directly through /wp-login.php will fail too, and so will other plugins that change the login page. <br>Visitors who are not logged in are not shown the new address: the standard "Log in" links in the theme or widgets lead them to a 404 page. But if registration is allowed in Settings → General ("Anyone can register"), the link for creating an account shows the new login address to every visitor. <br>Be careful with aggressive caching: if a cache (for example the Cloudflare rule "Cache Everything" with a forced Edge TTL and no exception for the login cookie) keeps pages of logged-in users, the "Log out" link in the toolbar gets into the shared cache and makes the secret address visible to everyone.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -278,13 +278,14 @@ class Login_Url extends Feature {
 		$slug = $slug ? $slug : 'login-' . strtolower( wp_generate_password( 6, false ) );
 		return array(
 			'slug' => array(
-				'label'       => __( 'Login address', 'helloadmin-guard' ),
+				'label'       => __( 'New login address', 'helloadmin-guard' ),
 				'type'        => 'text',
 				'default'     => $slug,
-				'description' => sprintf(
+				'description' => __( 'Lowercase letters, numbers, dashes, underscores and dots, at least 4 characters. A dot cannot be the first or the last character, and the address cannot end like a file name (.php, .html, .txt). Letter case matters: type the address exactly as here.', 'helloadmin-guard' ),
+				'link'        => array(
 					/* translators: %s: login page URL. */
-					__( 'Lowercase letters, numbers, dashes, underscores and dots, at least 4 characters. A dot cannot be the first or the last character, and the address cannot end like a file name (.php, .html, .txt). Letter case matters: type the address exactly as here. Your login page: %s. Bookmark it after saving.', 'helloadmin-guard' ),
-					home_url( '/' . $slug . '/' )
+					__( 'Your login page: %s. Bookmark it after saving.', 'helloadmin-guard' ),
+					home_url( '/' . $slug . '/' ),
 				),
 			),
 		);

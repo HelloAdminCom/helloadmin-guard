@@ -64,7 +64,7 @@ class Old_Plugins extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function what() {
-		return __( 'A plugin nobody maintains gets no fixes when a hole is found in it. Twice a day WordPress asks WordPress.org about updates for your plugins. From that same answer this setting finds plugins that were not tested with the last 3 major WordPress releases, and plugins WordPress.org no longer answers for: they were closed there, often because of a security problem, or they came from somewhere else. They are listed here. When you turn this on, the addresses entered here get one e-mail with the plugins found right now, and later an e-mail each time a new one shows up. The plugin makes no requests of its own for this.', 'helloadmin-guard' );
+		return __( 'Abandoned plugins get no security updates and become an easy target when a vulnerability is found. Twice a day, during the regular update check on WordPress.org, the system analyses the data received, without any extra requests. It finds and shows here plugins that were not tested with the last three major WordPress versions, and also plugins that disappeared from the directory (often because of security problems) or were installed from other sources. After you turn this on, you get an e-mail with the current list of such plugins, and later notifications come only when new ones show up.', 'helloadmin-guard' );
 	}
 
 	/**

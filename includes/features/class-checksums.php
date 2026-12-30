@@ -122,7 +122,7 @@ class Checksums extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function what() {
-		return __( 'An update that stops halfway leaves old and new files mixed, and the site shows a white screen or errors; a file changed by an attacker looks the same from outside. After every update (from the admin area, the automatic updates at night, WP-CLI, or files copied by your host or a deploy) and once a day, this setting compares the WordPress files and the plugins from WordPress.org with the official checksums from WordPress.org. The result is shown here; the addresses entered here get an e-mail when a file differs, is missing, or a PHP file that is not part of WordPress shows up in the site root, wp-admin or wp-includes. Plugins from other places are not checked: WordPress.org has no checksums for them.', 'helloadmin-guard' );
+		return __( 'An interrupted update leaves old and new files mixed, so the site may show a white screen or errors, and a file changed by an attacker looks no different from the original. To notice this in time, the check runs once a day and after every update – from the admin area, automatically at night, over WP-CLI, the hosting panel or a deploy – and compares the files of WordPress and of the plugins from the directory with the official checksums from WordPress.org. <br>The result is shown here, and the addresses entered here get an e-mail when a file is changed or missing, or when a foreign PHP file shows up in the site root, wp-admin or wp-includes. Plugins from other sources are not checked, because WordPress.org has no checksums for them.', 'helloadmin-guard' );
 	}
 
 	/**

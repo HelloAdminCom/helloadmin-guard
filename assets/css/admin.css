@@ -982,7 +982,8 @@
 .hag2 .hag2-fld fieldset{margin:0;padding:0;border:0;min-width:0}
 .hag2 .hag2-set-skip{margin:0}
 .hag2 .hag2-fld-c>label,.hag2 .hag2-set-skip label{display:flex;align-items:flex-start;gap:8px}
-.hag2 .hag2-fld-c>label input,.hag2 .hag2-set-skip label input{flex:none}
+/* No margin of WordPress on the right: the text starts on one line with the hint and the other boxes. */
+.hag2 .hag2-fld-c>label input[type=checkbox],.hag2 .hag2-set-skip label input[type=checkbox]{flex:none;margin-right:0}
 /* Boxes in the middle of the first text line; WordPress moves some of them up by 4px. */
 .hag2 .hag2-set-f label input[type=checkbox],.hag2 .hag2-set-f label input[type=radio]{margin-top:1px!important;margin-bottom:0!important}
 .hag2 .hag2-set .hag-checks .hag-found{display:block;padding-left:24px}
@@ -1005,6 +1006,9 @@
 .hag2 .hag2-set-save{display:flex;align-items:center;gap:12px;margin:0 0 0 auto}
 .hag2 .hag2-set-save .hag2-ok{order:-1}
 .hag2 .hag2-set-save .hag-tone-warn{color:#b35900}
+/* The green box after saving says the same: the line under the field waits until the box is gone (card folded). */
+.hag2 .hag2-hint-link{display:block}
+.hag2 .hag2-set-f:has(.hag2-address) .hag2-hint-link{display:none}
 .hag2 .hag2-set-f .hag2-address{margin:0 0 14px;padding:10px 12px;border:1px solid #9fd8b5;border-radius:6px;background:#edfaef;color:#1d2327;overflow-wrap:anywhere}
 .hag2 .hag2-save{display:none}
 .hag2 .hag2-row:has(.hag2-tg-on) .hag2-save,.hag2 .hag2-set-b:has(.hag2-set-skip input:checked) .hag2-save{display:inline}
@@ -1043,7 +1047,7 @@
 .hag2 .hag2-art-how ul{margin:6px 0 0 18px;list-style:disc}
 .hag2 .hag2-art-how ul li{margin:0 0 4px}
 .hag2 .hag2-art-go{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:14px 0 4px}
-@media (max-width:782px){.hag2 .hag2-set{grid-template-columns:minmax(0,1fr)}.hag2 .hag2-art-go .button{max-width:100%;height:auto;white-space:normal}.hag2 .hag2-set-f label input[type=checkbox],.hag2 .hag2-set-f label input[type=radio]{margin-top:-3.5px!important}.hag2 .hag2-fld-c small,.hag2 .hag2-set .hag-checks .hag-found{padding-left:33px}.hag2 .hag-rename thead{display:none}.hag2 .hag-rename tr,.hag2 .hag-rename td{display:block}.hag2 .hag-rename td:last-child{width:auto}.hag2 .hag-rename td .regular-text{max-width:none}.hag2 .hag-outgoing{display:block;overflow-x:auto}.hag2 .hag2-art-steps{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:782px){.hag2 .hag2-set{grid-template-columns:minmax(0,1fr)}.hag2 .hag2-art-go .button{max-width:100%;height:auto;white-space:normal}.hag2 .hag2-set-f label input[type=checkbox],.hag2 .hag2-set-f label input[type=radio]{margin-top:-3.5px!important}.hag2 .hag2-fld-c small,.hag2 .hag2-set .hag-checks .hag-found{padding-left:33px}.hag2 .hag2-fld input.hag2-in-radio{margin-left:33px;width:calc(100% - 33px)}.hag2 .hag2-set .hag2-fld input.hag2-in-radio+.hag-warning{margin-left:33px}.hag2 .hag-rename thead{display:none}.hag2 .hag-rename tr,.hag2 .hag-rename td{display:block}.hag2 .hag-rename td:last-child{width:auto}.hag2 .hag-rename td .regular-text{max-width:none}.hag2 .hag-outgoing{display:block;overflow-x:auto}.hag2 .hag2-art-steps{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.hag2 .hag2-set-in,.hag2 .hag2-set-out{animation:none}.hag2 .hag2-open svg{transition:none}}
 .hag2 .hag2-notify .hag2-save{margin:16px 0}
 @media (max-width:782px){.hag2 .hag2-top{flex-wrap:wrap}.hag2 .hag2-top .hag2-pause,.hag2 .hag2-top .hag2-sv{margin-left:0}.hag2 .hag2-cont{width:100%;max-width:100%}.hag2 .hag2-tips-hero{flex-wrap:wrap}.hag2 .hag2-tips-hero>div{min-width:0;flex:1 1 220px}.hag2 .hag2-pills{flex-wrap:wrap}}

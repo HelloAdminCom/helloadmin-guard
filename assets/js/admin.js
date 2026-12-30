@@ -1341,6 +1341,11 @@ document.querySelectorAll( '.hag2 .hag2-ring' ).forEach( function ( svg ) {
 		panel.hagTimer = window.setTimeout( function () {
 			panel.classList.remove( 'hag2-set-in', 'hag2-set-out' );
 			panel.hidden = ! open;
+			// "Your new login address" shows once: the next time the line under the field has it.
+			var told = open ? null : panel.querySelector( '.hag2-address' );
+			if ( told ) {
+				told.remove();
+			}
 		}, 270 );
 	}
 	document.addEventListener( 'click', function ( event ) {

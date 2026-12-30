@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-30 17:49+0000\n"
+"POT-Creation-Date: 2026-12-30 18:25+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -140,7 +140,7 @@ msgid "Notifications"
 msgstr ""
 
 #. translators: %s: tab and title of the setting, for example "Info → E-mail me about new administrators".
-#: includes/class-admin-page.php:95 includes/class-feature.php:622 includes/features/class-checksums.php:1131 includes/features/class-file-permissions.php:508 includes/features/class-old-plugins.php:389 includes/features/class-outgoing.php:637 includes/features/class-ssl-expiry.php:658
+#: includes/class-admin-page.php:95 includes/class-feature.php:622 includes/features/class-checksums.php:1131 includes/features/class-file-permissions.php:509 includes/features/class-old-plugins.php:389 includes/features/class-outgoing.php:637 includes/features/class-ssl-expiry.php:658
 msgid "Info"
 msgstr ""
 
@@ -1796,7 +1796,7 @@ msgstr ""
 msgid "No description"
 msgstr ""
 
-#: includes/class-card-view.php:101 includes/class-setting-fields.php:181 includes/class-setting-panel.php:618
+#: includes/class-card-view.php:101 includes/class-setting-fields.php:188 includes/class-setting-panel.php:618
 msgid "Details"
 msgstr ""
 
@@ -2753,53 +2753,53 @@ msgid "What the site does by itself"
 msgstr ""
 
 #. translators: %s: a route, for example /fluentform/v1/submit.
-#: includes/class-setting-fields.php:242
+#: includes/class-setting-fields.php:249
 #, php-format
 msgid "%s is added to \"Open for visitors\": press Save"
 msgstr ""
 
 #. translators: %s: a route, for example /fluentform/v1/submit.
-#: includes/class-setting-fields.php:243
+#: includes/class-setting-fields.php:250
 msgid "Keep open"
 msgstr ""
 
-#: includes/class-setting-fields.php:459
+#: includes/class-setting-fields.php:466
 msgid "Full list"
 msgstr ""
 
-#: includes/class-setting-fields.php:460
+#: includes/class-setting-fields.php:467
 msgid "Collapse the list"
 msgstr ""
 
-#: includes/class-setting-fields.php:477
+#: includes/class-setting-fields.php:484
 msgid "Optional: the same for Nginx, to add to the server block"
 msgstr ""
 
-#: includes/class-setting-fields.php:477
+#: includes/class-setting-fields.php:484
 msgid "Rules to add to the server block, above the PHP location"
 msgstr ""
 
-#: includes/class-setting-fields.php:481
+#: includes/class-setting-fields.php:488
 msgid "Also added to .htaccess, so the server answers before PHP starts"
 msgstr ""
 
-#: includes/class-setting-fields.php:481
+#: includes/class-setting-fields.php:488
 msgid "Optional: the same in .htaccess, to add by hand"
 msgstr ""
 
-#: includes/class-setting-fields.php:483
+#: includes/class-setting-fields.php:490
 msgid "Rules to add to .htaccess by hand"
 msgstr ""
 
-#: includes/class-setting-fields.php:483
+#: includes/class-setting-fields.php:490
 msgid "Rules the plugin adds to .htaccess"
 msgstr ""
 
-#: includes/class-setting-fields.php:488 includes/class-setting-panel.php:511
+#: includes/class-setting-fields.php:495 includes/class-setting-panel.php:511
 msgid "This setting needs Apache, LiteSpeed or Nginx."
 msgstr ""
 
-#: includes/class-setting-fields.php:499
+#: includes/class-setting-fields.php:506
 msgid "Before every change the plugin keeps a copy of the file and then opens your home page; if the page answers with a server error, the old file is put back."
 msgstr ""
 
@@ -3174,7 +3174,7 @@ msgid "Bots start guessing with the most common user names, for example admin. L
 msgstr ""
 
 #: includes/class-status-tab.php:509
-msgid "Bots look for the login form at /wp-login.php and will not find it there. You still need a strong password."
+msgid "Changes the standard login address /wp-login.php, which bots use to break into a site by guessing passwords (brute force)."
 msgstr ""
 
 #: includes/class-status-tab.php:510
@@ -4669,7 +4669,7 @@ msgid "Check WordPress and plugin files after updates"
 msgstr ""
 
 #: includes/features/class-checksums.php:125
-msgid "An update that stops halfway leaves old and new files mixed, and the site shows a white screen or errors; a file changed by an attacker looks the same from outside. After every update (from the admin area, the automatic updates at night, WP-CLI, or files copied by your host or a deploy) and once a day, this setting compares the WordPress files and the plugins from WordPress.org with the official checksums from WordPress.org. The result is shown here; the addresses entered here get an e-mail when a file differs, is missing, or a PHP file that is not part of WordPress shows up in the site root, wp-admin or wp-includes. Plugins from other places are not checked: WordPress.org has no checksums for them."
+msgid "An interrupted update leaves old and new files mixed, so the site may show a white screen or errors, and a file changed by an attacker looks no different from the original. To notice this in time, the check runs once a day and after every update – from the admin area, automatically at night, over WP-CLI, the hosting panel or a deploy – and compares the files of WordPress and of the plugins from the directory with the official checksums from WordPress.org. <br>The result is shown here, and the addresses entered here get an e-mail when a file is changed or missing, or when a foreign PHP file shows up in the site root, wp-admin or wp-includes. Plugins from other sources are not checked, because WordPress.org has no checksums for them."
 msgstr ""
 
 #: includes/features/class-checksums.php:132
@@ -5011,11 +5011,11 @@ msgid "Permissions look wrong across the whole site. PHP on this server runs as 
 msgstr ""
 
 #: includes/features/class-file-permissions.php:447
-msgid "Permissions look wrong across the whole site. To fix them all at once, run these commands over SSH in the site root:"
+msgid "Permissions look wrong across the whole site. To fix them all at once, log in over SSH, then run these commands in the root of your site:"
 msgstr ""
 
 #: includes/features/class-file-permissions.php:452
-msgid "If your hosting plan has no SSH, ask your hosting provider to fix it."
+msgid "If your hosting plan has no SSH, ask the support team of your hosting provider to fix it."
 msgstr ""
 
 #. translators: %s: permissions, for example 777.
@@ -5040,41 +5040,41 @@ msgid "Set %1$s: over SSH %2$s, or in the hosting file manager: the file or fold
 msgstr ""
 
 #. translators: 1: site name and address, 2: tab and setting name, 3: date and time.
-#: includes/features/class-file-permissions.php:508 includes/features/class-old-plugins.php:389 includes/features/class-ssl-expiry.php:658
+#: includes/features/class-file-permissions.php:509 includes/features/class-old-plugins.php:389 includes/features/class-ssl-expiry.php:658
 msgid "On the site %1$s, the setting \"**%2$s**\" in the HelloAdmin Guard plugin was turned on (%3$s)."
 msgstr ""
 
 #. translators: 1: site name and address, 2: date and time.
-#: includes/features/class-file-permissions.php:511
+#: includes/features/class-file-permissions.php:512
 msgid "On the site %1$s, the file permissions changed (%2$s)."
 msgstr ""
 
-#: includes/features/class-file-permissions.php:518
+#: includes/features/class-file-permissions.php:519
 msgid "Unsafe permissions:"
 msgstr ""
 
-#: includes/features/class-file-permissions.php:524
+#: includes/features/class-file-permissions.php:525
 msgid "No unsafe file permissions were found on this site right now."
 msgstr ""
 
-#: includes/features/class-file-permissions.php:528
+#: includes/features/class-file-permissions.php:529
 msgid "Later e-mails will name only problems that show up after this one."
 msgstr ""
 
-#: includes/features/class-file-permissions.php:532 includes/features/class-old-plugins.php:409
+#: includes/features/class-file-permissions.php:533 includes/features/class-old-plugins.php:409
 msgid "Important!"
 msgstr ""
 
-#: includes/features/class-file-permissions.php:533
+#: includes/features/class-file-permissions.php:534
 msgid "The plugin changes no permissions. Change them over SFTP or in the hosting file manager; if the site stops opening after a change, set the old value back and ask your hosting provider which value it needs."
 msgstr ""
 
-#: includes/features/class-file-permissions.php:537
+#: includes/features/class-file-permissions.php:538
 msgid "File permissions check is on: nothing found"
 msgstr ""
 
 #. translators: %d: number of problems.
-#: includes/features/class-file-permissions.php:540
+#: includes/features/class-file-permissions.php:541
 #, php-format
 msgid "%d unsafe file permission"
 msgid_plural "%d unsafe file permissions"
@@ -5362,7 +5362,7 @@ msgid "Moves the login page to your own address. /wp-login.php and /wp-admin/ sh
 msgstr ""
 
 #: includes/features/class-login-url.php:79
-msgid "Bookmarks and saved passwords for the old login page stop working. If a plugin or app logs in through /wp-login.php directly, or another plugin also changes the login URL, it stops working. Visitors who are not logged in never get the new address: \"Log in\" links in the theme or widgets lead them to a 404 page. If \"Anyone can register\" is ticked in Settings → General, the registration link leads to the new login address, so any visitor can see it. If a page cache keeps pages of logged-in users (for example Cloudflare \"Cache Everything\" with an Edge TTL that ignores the headers of the site and no exception for the login cookie), the \"Log out\" link in the cached toolbar shows the new address to everyone."
+msgid "After the address changes, old bookmarks and saved passwords in the browser stop working, so save the new link right away. Other apps or plugins that log in directly through /wp-login.php will fail too, and so will other plugins that change the login page. <br>Visitors who are not logged in are not shown the new address: the standard \"Log in\" links in the theme or widgets lead them to a 404 page. But if registration is allowed in Settings → General (\"Anyone can register\"), the link for creating an account shows the new login address to every visitor. <br>Be careful with aggressive caching: if a cache (for example the Cloudflare rule \"Cache Everything\" with a forced Edge TTL and no exception for the login cookie) keeps pages of logged-in users, the \"Log out\" link in the toolbar gets into the shared cache and makes the secret address visible to everyone."
 msgstr ""
 
 #: includes/features/class-login-url.php:86
@@ -5376,52 +5376,56 @@ msgid "<strong>%s</strong> also changes the login address. Keep one of them: two
 msgstr ""
 
 #: includes/features/class-login-url.php:281
-msgid "Login address"
+msgid "New login address"
+msgstr ""
+
+#: includes/features/class-login-url.php:284
+msgid "Lowercase letters, numbers, dashes, underscores and dots, at least 4 characters. A dot cannot be the first or the last character, and the address cannot end like a file name (.php, .html, .txt). Letter case matters: type the address exactly as here."
 msgstr ""
 
 #. translators: %s: login page URL.
-#: includes/features/class-login-url.php:286
+#: includes/features/class-login-url.php:287
 #, php-format
-msgid "Lowercase letters, numbers, dashes, underscores and dots, at least 4 characters. A dot cannot be the first or the last character, and the address cannot end like a file name (.php, .html, .txt). Letter case matters: type the address exactly as here. Your login page: %s. Bookmark it after saving."
+msgid "Your login page: %s. Bookmark it after saving."
 msgstr ""
 
-#: includes/features/class-login-url.php:315
+#: includes/features/class-login-url.php:316
 msgid "The login address must be at least 4 characters long."
 msgstr ""
 
-#: includes/features/class-login-url.php:320
+#: includes/features/class-login-url.php:321
 msgid "Use only lowercase letters, numbers, dashes, underscores and dots in the login address."
 msgstr ""
 
-#: includes/features/class-login-url.php:323
+#: includes/features/class-login-url.php:324
 msgid "A dot cannot be the first or the last character of the login address, and two dots cannot stand together."
 msgstr ""
 
 #. translators: %s: file ending, for example ".php".
-#: includes/features/class-login-url.php:329
+#: includes/features/class-login-url.php:330
 #, php-format
 msgid "A login address that ends in %s looks like a file: the server or a CDN may answer it before WordPress does. Choose another ending."
 msgstr ""
 
-#: includes/features/class-login-url.php:334
+#: includes/features/class-login-url.php:335
 msgid "This login address is reserved by WordPress or too easy to guess. Choose another one."
 msgstr ""
 
 #. translators: %s: name of another setting of this plugin, for example "Block backup files".
-#: includes/features/class-login-url.php:340
+#: includes/features/class-login-url.php:341
 #, php-format
 msgid "The \"%s\" setting of this plugin closes addresses like this one. Choose another one."
 msgstr ""
 
-#: includes/features/class-login-url.php:345
+#: includes/features/class-login-url.php:346
 msgid "A file or folder with this name exists in the site folder. Choose another address."
 msgstr ""
 
-#: includes/features/class-login-url.php:348
+#: includes/features/class-login-url.php:349
 msgid "A page or post already uses this address. Choose another one."
 msgstr ""
 
-#: includes/features/class-login-url.php:610
+#: includes/features/class-login-url.php:611
 msgid "The requested URL was not found on this server."
 msgstr ""
 
@@ -5567,7 +5571,7 @@ msgid "E-mail me about abandoned and closed plugins"
 msgstr ""
 
 #: includes/features/class-old-plugins.php:67
-msgid "A plugin nobody maintains gets no fixes when a hole is found in it. Twice a day WordPress asks WordPress.org about updates for your plugins. From that same answer this setting finds plugins that were not tested with the last 3 major WordPress releases, and plugins WordPress.org no longer answers for: they were closed there, often because of a security problem, or they came from somewhere else. They are listed here. When you turn this on, the addresses entered here get one e-mail with the plugins found right now, and later an e-mail each time a new one shows up. The plugin makes no requests of its own for this."
+msgid "Abandoned plugins get no security updates and become an easy target when a vulnerability is found. Twice a day, during the regular update check on WordPress.org, the system analyses the data received, without any extra requests. It finds and shows here plugins that were not tested with the last three major WordPress versions, and also plugins that disappeared from the directory (often because of security problems) or were installed from other sources. After you turn this on, you get an e-mail with the current list of such plugins, and later notifications come only when new ones show up."
 msgstr ""
 
 #: includes/features/class-old-plugins.php:74
@@ -5729,7 +5733,7 @@ msgid "Show which outside servers the site contacts"
 msgstr ""
 
 #: includes/features/class-outgoing.php:74
-msgid "Plugins and themes contact their own servers. They need it to get updates, licences, news and banners or to send statistics about how the plugin works. Some plugins do it on every admin page, which can make the admin area slow; with each request they also send at least the site address and the WordPress version. Once switched on, this setting shows every server your site contacts through the standard WordPress functions: which plugin, theme or WordPress itself made the request, where it happened (inside admin pages, background tasks, outside site pages), how often it happens, how long it took and how safe the connection was (HTTPS with the certificate checked proves that the server is the one it claims to be). The call log keeps only the server name, never the address path or any data. The setting blocks nothing, it only writes these requests to the log. Requests a plugin makes without the WordPress functions do not get into the log."
+msgid "Plugins and themes regularly contact outside servers to check for updates and licences, load news or send statistics. Some do it every time the admin area is opened, which slows it down, and with each request they send at least the address of your site and the WordPress version. <br>Once turned on, the log records every outgoing request made through the standard WordPress functions: who sent it (a plugin, a theme or WordPress itself), where (admin area, background tasks or pages for visitors), how often, how long the answer took and whether the connection was protected by HTTPS with the certificate checked. <br>The log only watches: it blocks nothing and does not change how the site works. For privacy it keeps only the domain of the server, without the full path or the data sent. Requests that plugins send around the standard WordPress API do not get here."
 msgstr ""
 
 #: includes/features/class-outgoing.php:81
@@ -5745,13 +5749,17 @@ msgid "Require verified HTTPS for outside servers"
 msgstr ""
 
 #: includes/features/class-outgoing.php:215
-msgid "Every request to an outside server goes over HTTPS with the certificate checked: a plugin that turned the check off gets it back, an http:// address is sent as https://. A server without a valid certificate then gives no answer, and that plugin may lose its updates, licence or news. This site, localhost and local network addresses are left as they are."
+msgid "All outgoing requests to outside servers are switched to the protected https:// protocol, and the SSL certificate is always checked, even if a plugin or theme turned the check off in its code. If the remote server does not support HTTPS or has an invalid certificate, the connection is blocked – because of this such a plugin may stop getting updates or news, or checking its licence."
+msgstr ""
+
+#: includes/features/class-outgoing.php:215
+msgid "Requests to this site, localhost and local network addresses work as before."
 msgstr ""
 
 #: includes/features/class-outgoing.php:215
 #, php-format
-msgid "Rows in the list above that this changes: %d."
-msgid_plural "Rows in the list above that this changes: %d."
+msgid "Rows in the list above that this setting affects: %d."
+msgid_plural "Rows in the list above that this setting affects: %d."
 msgstr[0] ""
 msgstr[1] ""
 

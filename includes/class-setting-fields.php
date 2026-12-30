@@ -89,8 +89,15 @@ class Setting_Fields {
 		$when    = self::when( $id, $args );
 		$hint    = isset( $args['description'] ) ? $args['description'] : '';
 		$help    = $hint ? ' aria-describedby="' . esc_attr( $field_id . '-help' ) . '"' : '';
-		$small   = is_string( $hint ) && '' !== $hint ? '<small id="' . esc_attr( $field_id . '-help' ) . '">' . esc_html( $hint ) . '</small>' : '';
-		$type    = isset( $args['type'] ) ? $args['type'] : 'text';
+		$tail    = '';
+		if ( isset( $args['link'] ) ) {
+			// A line with an address under the hint: a link while the setting is on, bold before that (it does not open yet).
+			$url  = (string) $args['link'][1];
+			$url  = $settings->is_enabled( $id ) ? '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html( $url ) . '</a>' : '<strong>' . esc_html( $url ) . '</strong>';
+			$tail = '<span class="hag2-hint-link">' . sprintf( esc_html( (string) $args['link'][0] ), $url ) . '</span>';
+		}
+		$small = is_string( $hint ) && '' !== $hint ? '<small id="' . esc_attr( $field_id . '-help' ) . '">' . nl2br( esc_html( $hint ) ) . $tail . '</small>' : '';
+		$type  = isset( $args['type'] ) ? $args['type'] : 'text';
 		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- $when, $help and $small are escaped above.
 		if ( 'checkbox' === $type ) {
 			// The hidden "0" goes along with an unticked box, so it is saved as unticked and not replaced by its default.

@@ -506,7 +506,7 @@ class Status_Tab {
 		$lines = array(
 			'limit_login'            => __( 'After several wrong passwords, login from that IP address is closed for a while.', 'helloadmin-guard' ),
 			'risky_logins'           => __( 'Bots start guessing with the most common user names, for example admin. Logging in with a user name no longer works.', 'helloadmin-guard' ),
-			'login_url'              => __( 'Bots look for the login form at /wp-login.php and will not find it there. You still need a strong password.', 'helloadmin-guard' ),
+			'login_url'              => __( 'Changes the standard login address /wp-login.php, which bots use to break into a site by guessing passwords (brute force).', 'helloadmin-guard' ),
 			'user_enumeration'       => __( 'Unless this setting is on, user names are easy to find out, and a bot only has to guess the password.', 'helloadmin-guard' ),
 			'admin_alert'            => __( 'An extra administrator is a common sign of a hack. You also get an e-mail when the e-mail or password of an administrator changes.', 'helloadmin-guard' ),
 			'disable_xmlrpc'         => __( 'An old way of remote access that bots use to guess passwords. Do not turn it off if you use Jetpack or the WordPress app.', 'helloadmin-guard' ),

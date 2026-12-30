@@ -444,12 +444,12 @@ class File_Permissions extends Feature {
 			return array( __( 'Permissions look wrong across the whole site. PHP on this server runs as another user than the owner of the files, so the right values depend on the hosting: ask your hosting provider to fix them.', 'helloadmin-guard' ) );
 		}
 		return array(
-			__( 'Permissions look wrong across the whole site. To fix them all at once, run these commands over SSH in the site root:', 'helloadmin-guard' ),
+			__( 'Permissions look wrong across the whole site. To fix them all at once, log in over SSH, then run these commands in the root of your site:', 'helloadmin-guard' ),
 			'find . -type d -exec chmod 755 {} +',
 			'find . -type f -exec chmod 644 {} +',
 			// find gives wp-config.php 644 too: the third command closes it again.
 			'chmod ' . self::config_mode( $config ) . ' ' . self::command_path( self::show_path( $config, $root ) ),
-			__( 'If your hosting plan has no SSH, ask your hosting provider to fix it.', 'helloadmin-guard' ),
+			__( 'If your hosting plan has no SSH, ask the support team of your hosting provider to fix it.', 'helloadmin-guard' ),
 		);
 	}
 
@@ -475,7 +475,7 @@ class File_Permissions extends Feature {
 	 * One finding as a line: what is wrong and what to set.
 	 *
 	 * @param array{path: string, kind: string, mode: string, set: string} $item Finding.
-	 * @return string May hold <strong>.
+	 * @return string HTML: the path in <strong>, the command in <code>.
 	 */
 	private static function describe( array $item ) {
 		$path = '<strong>' . esc_html( $item['path'] ) . '</strong>';
@@ -489,8 +489,9 @@ class File_Permissions extends Feature {
 			return $path . ' – ' . esc_html( $why ) . ' ' . esc_html__( 'Ask your hosting provider which value it needs: PHP on this server runs as another user than the owner of the files.', 'helloadmin-guard' );
 		}
 		/* translators: 1: permissions to set, for example 600; 2: command; 3: permissions to set again (file manager). */
-		$fix = sprintf( __( 'Set %1$s: over SSH %2$s, or in the hosting file manager: the file or folder → Permissions → %3$s.', 'helloadmin-guard' ), $item['set'], 'chmod ' . $item['set'] . ' ' . self::command_path( $item['path'] ), $item['set'] );
-		return $path . ' – ' . esc_html( $why ) . ' ' . esc_html( $fix );
+		$fix = esc_html__( 'Set %1$s: over SSH %2$s, or in the hosting file manager: the file or folder → Permissions → %3$s.', 'helloadmin-guard' );
+		$run = '<code>' . esc_html( 'chmod ' . $item['set'] . ' ' . self::command_path( $item['path'] ) ) . '</code>';
+		return $path . ' – ' . esc_html( $why ) . ' ' . sprintf( $fix, esc_html( $item['set'] ), $run, esc_html( $item['set'] ) );
 	}
 
 	/**
