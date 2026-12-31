@@ -3114,8 +3114,8 @@ msgid "Alert off"
 msgstr "Уведомление выключено"
 
 #: includes/class-status-tab.php:365
-msgid "On, but the gap is still open"
-msgstr "Включено, но дыра всё ещё открыта"
+msgid "On, but not working"
+msgstr "Включено, но не работает"
 
 #. translators: %d: number of points, 1-5.
 #: includes/class-status-tab.php:421
@@ -3290,8 +3290,8 @@ msgid "The browser will not let another site embed your pages. When a visitor fo
 msgstr "Браузер не даст встроить страницы вашего сайта в чужой. При переходе по ссылке на другой сайт тот увидит только ваш домен, а не полный адрес страницы."
 
 #: includes/class-status-tab.php:535
-msgid "E-mails are sent 14, 7, 3 and 1 day before the end, so that you can renew the certificate before visitors see a browser warning."
-msgstr "Отправляем письма за 14, 7, 3 и 1 день до окончания, чтобы вы успели продлить сертификат до предупреждения в браузере посетителей."
+msgid "We remind you to renew the certificate in advance: 14, 7, 3 and 1 day before it expires."
+msgstr "Напоминаем о продлении сертификата заранее – за 14, 7, 3 и 1 день до истечения срока."
 
 #: includes/class-status-tab.php:536
 msgid "Debugging requests the site does not need. Security scanners often point them out."
@@ -6322,8 +6322,8 @@ msgid "E-mail me before the SSL certificate expires"
 msgstr "Сообщать на почту перед окончанием SSL-сертификата"
 
 #: includes/features/class-ssl-expiry.php:87
-msgid "Twice a day the site connects to its own address over HTTPS, the way a visitor's browser does, and checks the SSL certificate. No outside services are used. <br>The plugin sends e-mails to the addresses entered here 14, 7, 3 and 1 day before the certificate ends, so that you have time to renew it before visitors see a browser warning. If the certificate has already ended, does not cover the site address or is not trusted by browsers, the plugin sends an e-mail right after the check. <br>Automatic renewal (Let's Encrypt, AutoSSL in cPanel) sometimes stops working unnoticed: the domain got into the excluded list at the hosting provider, the DNS changed, or the domain check failed."
-msgstr "Дважды в сутки сайт подключается к своему адресу по HTTPS, как браузер посетителя, и проверяет SSL-сертификат. Внешние сервисы не используются. <br>Плагин отправляет письма на указанные адреса за 14, 7, 3 и 1 день до окончания сертификата, чтобы вы успели продлить его до того, как посетители увидят предупреждение браузера. Если сертификат уже закончился, не подходит к адресу сайта или браузеры ему не доверяют, плагин отправит письмо сразу после проверки. <br>Автопродление (Let's Encrypt, AutoSSL в cPanel) иногда перестаёт работать незаметно: домен попал в исключения на хостинге, изменился DNS или не прошла проверка домена."
+msgid "Twice a day the site connects to its own address over HTTPS, the way a visitor's browser does, and checks the SSL certificate. No outside services are used. <br>When a certificate expires, browsers show visitors a security warning instead of the site. So the plugin sends reminders to the addresses entered here in advance: 14, 7, 3 and 1 day before it expires. If the certificate has already expired, does not cover the site address or is not trusted by browsers, the plugin sends an e-mail right after the check. <br>Automatic renewal (Let's Encrypt, AutoSSL in cPanel) sometimes stops working unnoticed: the domain got into the excluded list at the hosting provider, the DNS changed, or the domain check failed."
+msgstr "Дважды в сутки сайт подключается к своему адресу по HTTPS, как браузер посетителя, и проверяет SSL-сертификат. Внешние сервисы не используются. <br>Когда срок сертификата истекает, браузеры вместо сайта показывают посетителям предупреждение об угрозе безопасности. Поэтому плагин заранее отправляет напоминания на указанные адреса: за 14, 7, 3 и 1 день до истечения срока. Если сертификат уже истёк, не подходит к адресу сайта или браузеры ему не доверяют, плагин отправит письмо сразу после проверки. <br>Автопродление (Let's Encrypt, AutoSSL в cPanel) иногда перестаёт работать незаметно: домен попал в исключения на хостинге, изменился DNS или не прошла проверка домена."
 
 #: includes/features/class-ssl-expiry.php:94
 msgid "Nothing stops working: the plugin only reads the certificate, it does not renew or change it. Renew it in the hosting panel (SSL/TLS Status → Run AutoSSL in cPanel) or ask your hosting provider."
