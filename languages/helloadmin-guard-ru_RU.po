@@ -2621,8 +2621,8 @@ msgid "Test"
 msgstr "Проверить"
 
 #: includes/class-notify.php:594
-msgid "The test e-mail is sent to these addresses. They are filled in from the field above; you can remove or add addresses here, for the test only, nothing is saved."
-msgstr "Тестовое письмо отправляется на эти адреса. Они подставляются из поля «Куда сообщать»; здесь их можно убрать или добавить – только для проверки, это не сохраняется."
+msgid "The test e-mail is sent to these addresses. They are filled in automatically from the field above; you can remove or add addresses here, for the test only, nothing is saved."
+msgstr "Тестовое письмо отправляется на эти адреса. Они автоматически подставляются из поля «Куда сообщать»; здесь их можно убрать или добавить – только для проверки, это не сохраняется."
 
 #: includes/class-notify.php:610
 msgid "Recent notifications"

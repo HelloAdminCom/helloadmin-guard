@@ -591,7 +591,7 @@ class Notify {
 			esc_attr( $emails ),
 			esc_attr__( 'E-mail addresses for the test', 'helloadmin-guard' ),
 			esc_html__( 'Test', 'helloadmin-guard' ),
-			esc_html__( 'The test e-mail is sent to these addresses. They are filled in from the field above; you can remove or add addresses here, for the test only, nothing is saved.', 'helloadmin-guard' )
+			esc_html__( 'The test e-mail is sent to these addresses. They are filled in automatically from the field above; you can remove or add addresses here, for the test only, nothing is saved.', 'helloadmin-guard' )
 		);
 	}
 
