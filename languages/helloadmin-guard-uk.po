@@ -6275,8 +6275,8 @@ msgid "Renamed: %1$s is now %2$s."
 msgstr "Перейменовано: %1$s тепер %2$s."
 
 #: includes/features/class-security-headers.php:118
-msgid "Security headers"
-msgstr "Заголовки безпеки"
+msgid "Add security headers"
+msgstr "Додати заголовки безпеки"
 
 #: includes/features/class-security-headers.php:125
 msgid "The plugin adds four headers that tell the browser how to protect the site:<br>• <strong>X-Content-Type-Options: nosniff</strong> – the browser does not guess the file type, so a malicious script cannot pass for an image or a text.<br>• <strong>X-Frame-Options: SAMEORIGIN</strong> – other sites cannot open your pages inside their own and trick visitors into clicking.<br>• <strong>Referrer-Policy: strict-origin-when-cross-origin</strong> – when a visitor goes to another site, it sees only your domain, not the full address of the page.<br>• <strong>Permissions-Policy</strong> – blocks motion sensors, USB devices and the features you did not tick in the settings."

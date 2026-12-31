@@ -74,7 +74,7 @@ HTTPS and browser
 
 * Redirect http:// to https://, for every file, before WordPress starts. Safe behind Cloudflare; SSL certificate checks stay on http.
 * Open the site only over HTTPS (HSTS).
-* Security headers. X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy. You tick what your site uses (quick payment buttons, visitor location, camera and microphone); the rest is turned off. Boxes for known plugins, like WooCommerce or a store locator, are ticked for you.
+* Add security headers. X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy. You tick what your site uses (quick payment buttons, visitor location, camera and microphone); the rest is turned off. Boxes for known plugins, like WooCommerce or a store locator, are ticked for you.
 * E-mail me before the SSL certificate expires. Twice a day the site connects to its own address over HTTPS, the way a browser does, and reads its certificate. You get an e-mail 14, 7, 3 and 1 day before it ends, and at once when it has ended, does not cover the site address or is not trusted. Automatic renewal (Let's Encrypt, AutoSSL) fails quietly more often than it seems. No outside service: the site asks itself, and the plugin renews nothing.
 * Refuse TRACE and TRACK requests, which security scanners report.
 

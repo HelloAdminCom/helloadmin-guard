@@ -37,7 +37,7 @@ Everything is off until you turn it on. No paid version, no locked features, no 
 | File leaks (server rules) | Block hidden files (.git, .env) · Block backups and database dumps · Close forgotten copies of the site · Block logs and diagnostic pages · Turn off folder listings · Block developer and build files · Close internal WordPress folders |
 | Site code and files | Turn off the file editor · Block PHP execution in service folders · Block PHP files of inactive plugins · Check WordPress and plugin files after updates · E-mail me about changed must-use plugins and site files · E-mail me about abandoned and closed plugins · E-mail me about unsafe file and folder permissions |
 | Hide WordPress traces | Hide the WordPress version · Hide files that show versions |
-| HTTPS and browser | Redirect http:// to https:// · Open the site only over HTTPS (HSTS) · Security headers · E-mail me before the SSL certificate expires · Refuse TRACE and TRACK requests |
+| HTTPS and browser | Redirect http:// to https:// · Open the site only over HTTPS (HSTS) · Add security headers · E-mail me before the SSL certificate expires · Refuse TRACE and TRACK requests |
 | Watching | Show which outside servers the site contacts |
 
 Tested together with each of the 100 most popular security plugins: see [COMPATIBILITY.md](COMPATIBILITY.md).

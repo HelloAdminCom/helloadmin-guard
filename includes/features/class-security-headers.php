@@ -115,7 +115,7 @@ class Security_Headers extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function title() {
-		return __( 'Security headers', 'helloadmin-guard' );
+		return __( 'Add security headers', 'helloadmin-guard' );
 	}
 
 	/**
