@@ -531,7 +531,7 @@ class Status_Tab {
 			'hide_version_files'     => __( 'The files readme.html and readme.txt let bots find sites with known holes.', 'helloadmin-guard' ),
 			'https_redirect'         => __( 'Every visitor gets the secure version of the site, even when they use old links.', 'helloadmin-guard' ),
 			'hsts'                   => __( 'We make browsers open the site only over HTTPS, even on public Wi-Fi.', 'helloadmin-guard' ),
-			'security_headers'       => __( 'The browser will not let another site embed your pages. When a visitor follows a link to another site, that site sees only your domain, not the full address of the page.', 'helloadmin-guard' ),
+			'security_headers'       => __( 'We keep other sites from embedding your pages and turn off browser features you do not need.', 'helloadmin-guard' ),
 			'ssl_expiry'             => __( 'We remind you to renew the certificate in advance: 14, 7, 3 and 1 day before it expires.', 'helloadmin-guard' ),
 			'block_trace'            => __( 'Debugging requests the site does not need. Security scanners often point them out.', 'helloadmin-guard' ),
 			'outgoing'               => __( 'Shows which plugin contacts which server and how often. Blocks nothing.', 'helloadmin-guard' ),
@@ -546,7 +546,9 @@ class Status_Tab {
 	 * @return string
 	 */
 	private static function first_sentence( $text ) {
-		$text = trim( wp_strip_all_tags( (string) $text ) );
+		// A list ("<br>• …"): its lines are separate sentences, the dot of the first one is dropped.
+		$text = trim( wp_strip_all_tags( str_replace( '<br>', ' ', (string) $text ) ) );
+		$text = (string) preg_replace( '/^•\s*/u', '', $text );
 		return preg_match( '/^(.+?[.!?])(\s|$)/u', $text, $m ) ? $m[1] : $text;
 	}
 

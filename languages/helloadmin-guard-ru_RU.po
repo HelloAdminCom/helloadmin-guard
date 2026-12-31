@@ -3286,8 +3286,8 @@ msgid "We make browsers open the site only over HTTPS, even on public Wi-Fi."
 msgstr "Заставляем браузеры открывать сайт только по HTTPS, даже в публичном Wi-Fi."
 
 #: includes/class-status-tab.php:534
-msgid "The browser will not let another site embed your pages. When a visitor follows a link to another site, that site sees only your domain, not the full address of the page."
-msgstr "Браузер не даст встроить страницы вашего сайта в чужой. При переходе по ссылке на другой сайт тот увидит только ваш домен, а не полный адрес страницы."
+msgid "We keep other sites from embedding your pages and turn off browser features you do not need."
+msgstr "Запрещаем встраивать ваши страницы на чужие сайты и отключаем лишние функции браузера."
 
 #: includes/class-status-tab.php:535
 msgid "We remind you to renew the certificate in advance: 14, 7, 3 and 1 day before it expires."
@@ -5238,8 +5238,8 @@ msgid "If the SSL certificate expires or HTTPS stops working, visitors who have 
 msgstr "Если SSL-сертификат истечёт или HTTPS перестанет работать, посетители, которые уже были на сайте, не смогут его открыть: кнопки «Всё равно перейти» в браузере не будет. <br>Включайте эту настройку, только если HTTPS работает на всех страницах, а сертификат продлевается автоматически."
 
 #: includes/features/class-hsts.php:71
-msgid "On Nginx, cached pages may be sent without this header. Copy the rule below into the server config or ask your host's support to do it."
-msgstr "На Nginx страницы из кеша могут отдаваться без этого заголовка. Скопируйте правило ниже в конфигурацию сервера или попросите службу поддержки хостинга."
+msgid "On Nginx, cached pages may be sent without this header. Copy the rule below into the server config or ask your host's support to do it. If you later cancel the rule or turn this setting off, change or remove it there too."
+msgstr "На Nginx страницы из кеша могут отдаваться без этого заголовка. Скопируйте правило ниже в конфигурацию сервера или попросите службу поддержки хостинга. Если потом отмените правило или выключите настройку, замените или удалите его и там."
 
 #: includes/features/class-hsts.php:80
 msgid "Choose \"Cancel the rule\" and save. Do not deactivate or delete the plugin right after that: browsers of those who have not visited the site yet will remember the rule for up to a year. The browser forgets the rule the next time the visitor opens the site over HTTPS. If you only turn this setting off, browsers remember the rule for up to a year. Cancel it while HTTPS still works: without HTTPS the browser does not get the header."
@@ -6279,28 +6279,28 @@ msgid "Security headers"
 msgstr "Заголовки безопасности"
 
 #: includes/features/class-security-headers.php:125
-msgid "Adds four headers: X-Content-Type-Options: nosniff (the browser cannot guess the file type), X-Frame-Options: SAMEORIGIN (other sites cannot show your pages in a frame), Referrer-Policy: strict-origin-when-cross-origin (other sites see only your domain, not full URLs) and Permissions-Policy (your pages and anything embedded in them cannot use motion sensors, USB devices, or the browser features you do not tick in the settings)."
-msgstr "Добавляет четыре заголовка: X-Content-Type-Options: nosniff (браузер не может угадать тип файла), X-Frame-Options: SAMEORIGIN (другие сайты не могут показать ваши страницы во фрейме), Referrer-Policy: strict-origin-when-cross-origin (другие сайты видят только ваш домен, а не полные адреса) и Permissions-Policy (ваши страницы и всё, что в них встроено, не могут использовать датчики движения, USB-устройства и функции браузера, которые вы не отметите)."
+msgid "The plugin adds four headers that tell the browser how to protect the site:<br>• <strong>X-Content-Type-Options: nosniff</strong> – the browser does not guess the file type, so a malicious script cannot pass for an image or a text.<br>• <strong>X-Frame-Options: SAMEORIGIN</strong> – other sites cannot open your pages inside their own and trick visitors into clicking.<br>• <strong>Referrer-Policy: strict-origin-when-cross-origin</strong> – when a visitor goes to another site, it sees only your domain, not the full address of the page.<br>• <strong>Permissions-Policy</strong> – blocks motion sensors, USB devices and the features you did not tick in the settings."
+msgstr "Плагин добавляет четыре заголовка, по которым браузер защищает сайт:<br>• <strong>X-Content-Type-Options: nosniff</strong> – браузер не угадывает тип файла, и вредоносный скрипт не выдать за картинку или текст.<br>• <strong>X-Frame-Options: SAMEORIGIN</strong> – чужие сайты не могут открыть ваши страницы внутри своих и обманом получить клики посетителя.<br>• <strong>Referrer-Policy: strict-origin-when-cross-origin</strong> – при переходе на другой сайт тот видит только ваш домен, а не полный адрес страницы.<br>• <strong>Permissions-Policy</strong> – блокирует датчики движения, USB-устройства и функции, которые вы не отметили в настройках."
 
 #: includes/features/class-security-headers.php:132
-msgid "If your pages are shown inside a frame on another domain, for example in a landing page builder or on a partner site, they stop opening there. If you leave a box unticked but the site uses it, that part stops working: Apple Pay and Google Pay buttons, \"find stores near me\", video calls. Tilting the phone to look around 360° videos stops working. The editor and the Customizer are not affected."
-msgstr "Если ваши страницы показываются во фрейме на другом домене, например в конструкторе лендингов или на сайте партнёра, там они перестанут открываться. Если оставить пункт без отметки, а сайт его использует, эта часть перестанет работать: кнопки Apple Pay и Google Pay, «найти магазины рядом», видеозвонки. Перестанет работать просмотр видео 360° наклоном телефона. Редактор и Customizer это не затрагивает."
+msgid "<br>• If your pages are embedded on another domain, for example in a landing page builder or on a partner site, they stop opening there.<br>• If you do not tick a feature the site uses, it stops working: quick payments, location on a map, video calls.<br>• 360° videos no longer turn when the phone is tilted.<br>• The editor and the Customizer are not affected."
+msgstr "<br>• Если ваши страницы встроены на другой домен, например в конструкторе лендингов или у партнёра, там они перестанут открываться.<br>• Если не отметить функцию, которую сайт использует, она перестанет работать: быстрая оплата, геолокация на карте, видеозвонки.<br>• Видео 360° перестанут поворачиваться при наклоне телефона.<br>• На редактор и настройщик тем (Customizer) это не влияет."
 
 #: includes/features/class-security-headers.php:139
-msgid "Turn this off. Browsers drop these headers on the next page load. If the server or another plugin also sends them, those copies stay."
-msgstr "Выключите эту настройку. Браузеры перестанут получать эти заголовки со следующей загрузки страницы. Если их также отправляет сервер или другой плагин, те копии останутся."
+msgid "Turn this setting off: the headers stop being sent from the next page load. If the server or another plugin sends them too, those stay."
+msgstr "Выключите эту настройку: заголовки перестанут отправляться со следующей загрузки страницы. Если их отправляет ещё и сервер или другой плагин, те останутся."
 
 #: includes/features/class-security-headers.php:228
-msgid "Quick payment buttons (Apple Pay, Google Pay, Link)"
-msgstr "Кнопки быстрой оплаты (Apple Pay, Google Pay, Link)"
+msgid "Quick payments (Apple Pay, Google Pay, Link)"
+msgstr "Быструю оплату (Apple Pay, Google Pay, Link)"
 
 #: includes/features/class-security-headers.php:229
-msgid "Visitor location (store locator, \"near me\" search, map with \"my location\")"
-msgstr "Местоположение посетителя (поиск магазинов, поиск «рядом со мной», карта с «моё местоположение»)"
+msgid "Visitor location (nearest store search, \"near me\" button on a map)"
+msgstr "Геолокацию посетителя (поиск ближайших магазинов, кнопка «рядом со мной» на карте)"
 
 #: includes/features/class-security-headers.php:230
-msgid "Camera and microphone (video calls, recording in the browser)"
-msgstr "Камера и микрофон (видеозвонки, запись в браузере)"
+msgid "Camera and microphone (video calls, audio and video recording)"
+msgstr "Камеру и микрофон (видеозвонки, запись аудио и видео)"
 
 #. translators: %s: plugin names.
 #: includes/features/class-security-headers.php:238
@@ -6313,8 +6313,8 @@ msgid "Allow the site to use:"
 msgstr "Разрешить сайту использовать:"
 
 #: includes/features/class-security-headers.php:248
-msgid "The browser turns off everything that is not ticked on the pages of the site. What the plugins found on this site need is already ticked."
-msgstr "Всё, что не отмечено, браузер отключит на страницах сайта. То, что нужно найденным на сайте плагинам, уже отмечено."
+msgid "The browser blocks everything that is not ticked. The boxes for the plugins we recognized on the site are already ticked."
+msgstr "Всё, что не отмечено, браузер заблокирует. Пункты для плагинов, которые мы узнали на сайте, уже отмечены."
 
 #. translators: %s: header names in bold, for example "X-Frame-Options, Strict-Transport-Security".
 #: includes/features/class-security-headers.php:268

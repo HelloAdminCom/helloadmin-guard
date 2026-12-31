@@ -122,21 +122,21 @@ class Security_Headers extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function what() {
-		return __( 'Adds four headers: X-Content-Type-Options: nosniff (the browser cannot guess the file type), X-Frame-Options: SAMEORIGIN (other sites cannot show your pages in a frame), Referrer-Policy: strict-origin-when-cross-origin (other sites see only your domain, not full URLs) and Permissions-Policy (your pages and anything embedded in them cannot use motion sensors, USB devices, or the browser features you do not tick in the settings).', 'helloadmin-guard' );
+		return __( 'The plugin adds four headers that tell the browser how to protect the site:<br>• <strong>X-Content-Type-Options: nosniff</strong> – the browser does not guess the file type, so a malicious script cannot pass for an image or a text.<br>• <strong>X-Frame-Options: SAMEORIGIN</strong> – other sites cannot open your pages inside their own and trick visitors into clicking.<br>• <strong>Referrer-Policy: strict-origin-when-cross-origin</strong> – when a visitor goes to another site, it sees only your domain, not the full address of the page.<br>• <strong>Permissions-Policy</strong> – blocks motion sensors, USB devices and the features you did not tick in the settings.', 'helloadmin-guard' );
 	}
 
 	/**
 	 * {@inheritDoc}
 	 */
 	public function may_break() {
-		return __( 'If your pages are shown inside a frame on another domain, for example in a landing page builder or on a partner site, they stop opening there. If you leave a box unticked but the site uses it, that part stops working: Apple Pay and Google Pay buttons, "find stores near me", video calls. Tilting the phone to look around 360° videos stops working. The editor and the Customizer are not affected.', 'helloadmin-guard' );
+		return __( '<br>• If your pages are embedded on another domain, for example in a landing page builder or on a partner site, they stop opening there.<br>• If you do not tick a feature the site uses, it stops working: quick payments, location on a map, video calls.<br>• 360° videos no longer turn when the phone is tilted.<br>• The editor and the Customizer are not affected.', 'helloadmin-guard' );
 	}
 
 	/**
 	 * {@inheritDoc}
 	 */
 	public function undo() {
-		return __( 'Turn this off. Browsers drop these headers on the next page load. If the server or another plugin also sends them, those copies stay.', 'helloadmin-guard' );
+		return __( 'Turn this setting off: the headers stop being sent from the next page load. If the server or another plugin sends them too, those stay.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -225,9 +225,9 @@ class Security_Headers extends Feature {
 	 */
 	public function fields() {
 		$labels = array(
-			'uses_payments' => __( 'Quick payment buttons (Apple Pay, Google Pay, Link)', 'helloadmin-guard' ),
-			'uses_location' => __( 'Visitor location (store locator, "near me" search, map with "my location")', 'helloadmin-guard' ),
-			'uses_camera'   => __( 'Camera and microphone (video calls, recording in the browser)', 'helloadmin-guard' ),
+			'uses_payments' => __( 'Quick payments (Apple Pay, Google Pay, Link)', 'helloadmin-guard' ),
+			'uses_location' => __( 'Visitor location (nearest store search, "near me" button on a map)', 'helloadmin-guard' ),
+			'uses_camera'   => __( 'Camera and microphone (video calls, audio and video recording)', 'helloadmin-guard' ),
 		);
 		$fields = array();
 		foreach ( $labels as $name => $label ) {
@@ -245,7 +245,7 @@ class Security_Headers extends Feature {
 			);
 		}
 		$fields['uses_payments']['group']       = __( 'Allow the site to use:', 'helloadmin-guard' );
-		$fields['uses_payments']['group_after'] = __( 'The browser turns off everything that is not ticked on the pages of the site. What the plugins found on this site need is already ticked.', 'helloadmin-guard' );
+		$fields['uses_payments']['group_after'] = __( 'The browser blocks everything that is not ticked. The boxes for the plugins we recognized on the site are already ticked.', 'helloadmin-guard' );
 		return $fields;
 	}
 

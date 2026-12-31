@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-31 14:44+0000\n"
+"POT-Creation-Date: 2026-12-31 14:57+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -3274,7 +3274,7 @@ msgid "We make browsers open the site only over HTTPS, even on public Wi-Fi."
 msgstr ""
 
 #: includes/class-status-tab.php:534
-msgid "The browser will not let another site embed your pages. When a visitor follows a link to another site, that site sees only your domain, not the full address of the page."
+msgid "We keep other sites from embedding your pages and turn off browser features you do not need."
 msgstr ""
 
 #: includes/class-status-tab.php:535
@@ -5210,7 +5210,7 @@ msgid "If the SSL certificate expires or HTTPS stops working, visitors who have 
 msgstr ""
 
 #: includes/features/class-hsts.php:71
-msgid "On Nginx, cached pages may be sent without this header. Copy the rule below into the server config or ask your host's support to do it."
+msgid "On Nginx, cached pages may be sent without this header. Copy the rule below into the server config or ask your host's support to do it. If you later cancel the rule or turn this setting off, change or remove it there too."
 msgstr ""
 
 #: includes/features/class-hsts.php:80
@@ -6241,27 +6241,27 @@ msgid "Security headers"
 msgstr ""
 
 #: includes/features/class-security-headers.php:125
-msgid "Adds four headers: X-Content-Type-Options: nosniff (the browser cannot guess the file type), X-Frame-Options: SAMEORIGIN (other sites cannot show your pages in a frame), Referrer-Policy: strict-origin-when-cross-origin (other sites see only your domain, not full URLs) and Permissions-Policy (your pages and anything embedded in them cannot use motion sensors, USB devices, or the browser features you do not tick in the settings)."
+msgid "The plugin adds four headers that tell the browser how to protect the site:<br>• <strong>X-Content-Type-Options: nosniff</strong> – the browser does not guess the file type, so a malicious script cannot pass for an image or a text.<br>• <strong>X-Frame-Options: SAMEORIGIN</strong> – other sites cannot open your pages inside their own and trick visitors into clicking.<br>• <strong>Referrer-Policy: strict-origin-when-cross-origin</strong> – when a visitor goes to another site, it sees only your domain, not the full address of the page.<br>• <strong>Permissions-Policy</strong> – blocks motion sensors, USB devices and the features you did not tick in the settings."
 msgstr ""
 
 #: includes/features/class-security-headers.php:132
-msgid "If your pages are shown inside a frame on another domain, for example in a landing page builder or on a partner site, they stop opening there. If you leave a box unticked but the site uses it, that part stops working: Apple Pay and Google Pay buttons, \"find stores near me\", video calls. Tilting the phone to look around 360° videos stops working. The editor and the Customizer are not affected."
+msgid "<br>• If your pages are embedded on another domain, for example in a landing page builder or on a partner site, they stop opening there.<br>• If you do not tick a feature the site uses, it stops working: quick payments, location on a map, video calls.<br>• 360° videos no longer turn when the phone is tilted.<br>• The editor and the Customizer are not affected."
 msgstr ""
 
 #: includes/features/class-security-headers.php:139
-msgid "Turn this off. Browsers drop these headers on the next page load. If the server or another plugin also sends them, those copies stay."
+msgid "Turn this setting off: the headers stop being sent from the next page load. If the server or another plugin sends them too, those stay."
 msgstr ""
 
 #: includes/features/class-security-headers.php:228
-msgid "Quick payment buttons (Apple Pay, Google Pay, Link)"
+msgid "Quick payments (Apple Pay, Google Pay, Link)"
 msgstr ""
 
 #: includes/features/class-security-headers.php:229
-msgid "Visitor location (store locator, \"near me\" search, map with \"my location\")"
+msgid "Visitor location (nearest store search, \"near me\" button on a map)"
 msgstr ""
 
 #: includes/features/class-security-headers.php:230
-msgid "Camera and microphone (video calls, recording in the browser)"
+msgid "Camera and microphone (video calls, audio and video recording)"
 msgstr ""
 
 #. translators: %s: plugin names.
@@ -6275,7 +6275,7 @@ msgid "Allow the site to use:"
 msgstr ""
 
 #: includes/features/class-security-headers.php:248
-msgid "The browser turns off everything that is not ticked on the pages of the site. What the plugins found on this site need is already ticked."
+msgid "The browser blocks everything that is not ticked. The boxes for the plugins we recognized on the site are already ticked."
 msgstr ""
 
 #. translators: %s: header names in bold, for example "X-Frame-Options, Strict-Transport-Security".

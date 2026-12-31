@@ -68,7 +68,7 @@ class Hsts extends Feature {
 	public function may_break() {
 		$text = __( 'If the SSL certificate expires or HTTPS stops working, visitors who have been to the site cannot open it: the browser does not show the "Proceed anyway" button. <br>Turn this setting on only if HTTPS works on every page and the certificate renews automatically.', 'helloadmin-guard' );
 		// Elsewhere the rule in .htaccess covers the pages from the cache too.
-		return 'nginx' === \HelloAdmin\Guard\Htaccess::server() ? $text . ' <br>' . __( 'On Nginx, cached pages may be sent without this header. Copy the rule below into the server config or ask your host\'s support to do it.', 'helloadmin-guard' ) : $text;
+		return 'nginx' === \HelloAdmin\Guard\Htaccess::server() ? $text . ' <br>' . __( 'On Nginx, cached pages may be sent without this header. Copy the rule below into the server config or ask your host\'s support to do it. If you later cancel the rule or turn this setting off, change or remove it there too.', 'helloadmin-guard' ) : $text;
 	}
 
 	/**
