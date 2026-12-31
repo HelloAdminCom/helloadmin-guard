@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-31 14:13+0000\n"
+"POT-Creation-Date: 2026-12-31 14:18+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -3190,7 +3190,7 @@ msgid "An old way of remote access that bots use to guess passwords. Do not turn
 msgstr ""
 
 #: includes/class-status-tab.php:513
-msgid "With application passwords someone can log in to the site past the standard login page and working two-factor login. Turn them off if you do not use them."
+msgid "We turn off application passwords: they get past two-factor authentication."
 msgstr ""
 
 #: includes/class-status-tab.php:514
@@ -3238,7 +3238,7 @@ msgid "If someone uploads a malicious file through a hole in a plugin, it cannot
 msgstr ""
 
 #: includes/class-status-tab.php:525
-msgid "We close direct access to PHP files of inactive plugins to prevent attacks by a link."
+msgid "We close PHP files of inactive plugins, so that nobody attacks them by a direct link."
 msgstr ""
 
 #: includes/class-status-tab.php:526
@@ -4895,11 +4895,11 @@ msgid "Turn off Application Passwords"
 msgstr ""
 
 #: includes/features/class-disable-app-passwords.php:40
-msgid "Application Passwords let apps log in to the REST API without the login page and without two-factor login. This turns them off for all users and hides the section in user profiles. Passwords that already exist are kept, they just stop working."
+msgid "Application passwords let programs log in through the REST API, past the login page and two-factor authentication. <br>This setting turns them off for all users and hides their section in the profile. Passwords that already exist are not deleted, but they stop working."
 msgstr ""
 
 #: includes/features/class-disable-app-passwords.php:47
-msgid "If you log in to the WordPress mobile app without Jetpack, connect Zapier, Make or other services with an application password, or publish posts with your own scripts through the REST API, that stops working. The app connected through Jetpack keeps working."
+msgid "Do not turn this on if you use application passwords. These stop working: <br>• the WordPress mobile app, if you logged in to it without Jetpack; <br>• Zapier, Make and other services connected with an application password; <br>• your scripts that publish posts through the REST API. <br>The app connected through Jetpack keeps working."
 msgstr ""
 
 #: includes/features/class-disable-app-passwords.php:54

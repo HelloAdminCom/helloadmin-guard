@@ -37,14 +37,14 @@ class Disable_App_Passwords extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function what() {
-		return __( 'Application Passwords let apps log in to the REST API without the login page and without two-factor login. This turns them off for all users and hides the section in user profiles. Passwords that already exist are kept, they just stop working.', 'helloadmin-guard' );
+		return __( 'Application passwords let programs log in through the REST API, past the login page and two-factor authentication. <br>This setting turns them off for all users and hides their section in the profile. Passwords that already exist are not deleted, but they stop working.', 'helloadmin-guard' );
 	}
 
 	/**
 	 * {@inheritDoc}
 	 */
 	public function may_break() {
-		return __( 'If you log in to the WordPress mobile app without Jetpack, connect Zapier, Make or other services with an application password, or publish posts with your own scripts through the REST API, that stops working. The app connected through Jetpack keeps working.', 'helloadmin-guard' );
+		return __( 'Do not turn this on if you use application passwords. These stop working: <br>• the WordPress mobile app, if you logged in to it without Jetpack; <br>• Zapier, Make and other services connected with an application password; <br>• your scripts that publish posts through the REST API. <br>The app connected through Jetpack keeps working.', 'helloadmin-guard' );
 	}
 
 	/**
