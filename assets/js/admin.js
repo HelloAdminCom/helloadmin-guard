@@ -1385,6 +1385,8 @@ document.querySelectorAll( '.hag2 .hag2-ring' ).forEach( function ( svg ) {
 	var fit = function () {
 		var text = find.value.trim().toLowerCase();
 		var on = '' !== text || '' !== result.value;
+		// Fewer rows make the page shorter, and the browser would scroll it away from the filter: keep the height.
+		box.style.minHeight = on ? box.offsetHeight + 'px' : '';
 		var shown = 0;
 		rows.forEach( function ( row ) {
 			var ok = ( ! text || -1 !== row.dataset.text.indexOf( text ) ) && ( ! result.value || row.dataset.ok === result.value );

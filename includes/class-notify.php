@@ -89,18 +89,19 @@ class Notify {
 	/**
 	 * Stored choices with defaults.
 	 *
-	 * @return array{emails: string[], digest: string, hour: int, weekday: int, report: bool, day: int}
+	 * @return array{emails: string[], digest: string, digest_on: bool, hour: int, weekday: int, report: bool, day: int}
 	 */
 	public static function get() {
 		$o = get_option( self::OPTION, array() );
 		$o = is_array( $o ) ? $o : array();
 		return array(
-			'emails'  => Address::all(),
-			'digest'  => isset( $o['digest'] ) && in_array( $o['digest'], array( 'daily', 'weekly' ), true ) ? $o['digest'] : 'daily',
-			'hour'    => isset( $o['hour'] ) ? min( 23, max( 0, (int) $o['hour'] ) ) : 9,
-			'weekday' => isset( $o['weekday'] ) ? min( 7, max( 1, (int) $o['weekday'] ) ) : 1,
-			'report'  => ! isset( $o['report'] ) || (bool) $o['report'],
-			'day'     => isset( $o['day'] ) ? min( self::LAST_DAY, max( 1, (int) $o['day'] ) ) : 1,
+			'emails'    => Address::all(),
+			'digest'    => isset( $o['digest'] ) && in_array( $o['digest'], array( 'daily', 'weekly' ), true ) ? $o['digest'] : 'daily',
+			'digest_on' => ! isset( $o['digest_on'] ) || (bool) $o['digest_on'],
+			'hour'      => isset( $o['hour'] ) ? min( 23, max( 0, (int) $o['hour'] ) ) : 9,
+			'weekday'   => isset( $o['weekday'] ) ? min( 7, max( 1, (int) $o['weekday'] ) ) : 1,
+			'report'    => ! isset( $o['report'] ) || (bool) $o['report'],
+			'day'       => isset( $o['day'] ) ? min( self::LAST_DAY, max( 1, (int) $o['day'] ) ) : 1,
 		);
 	}
 
@@ -189,7 +190,7 @@ class Notify {
 		}
 		$today  = wp_date( 'Y-m-d' );
 		$plugin = Plugin::instance();
-		if ( ( 'daily' === $o['digest'] || (int) wp_date( 'N' ) === $o['weekday'] ) && self::claim( 'digest', $today ) && ! self::send_digest( $plugin ) ) {
+		if ( $o['digest_on'] && ( 'daily' === $o['digest'] || (int) wp_date( 'N' ) === $o['weekday'] ) && self::claim( 'digest', $today ) && ! self::send_digest( $plugin ) ) {
 			self::failed( 'digest', $today );
 		}
 		$month = $o['report'] ? self::report_month( current_datetime(), $o['day'], (string) Atomic::read( 'helloadmin_guard_sent_report' ) ) : '';
@@ -375,12 +376,13 @@ class Notify {
 		update_option(
 			self::OPTION,
 			array(
-				'emails'  => $saved,
-				'digest'  => isset( $_POST['digest'] ) && 'weekly' === $_POST['digest'] ? 'weekly' : 'daily',
-				'hour'    => isset( $_POST['hour'] ) ? min( 23, absint( $_POST['hour'] ) ) : 9,
-				'weekday' => isset( $_POST['weekday'] ) ? min( 7, max( 1, absint( $_POST['weekday'] ) ) ) : 1,
-				'report'  => ! empty( $_POST['report'] ),
-				'day'     => isset( $_POST['day'] ) ? min( self::LAST_DAY, max( 1, absint( $_POST['day'] ) ) ) : 1,
+				'emails'    => $saved,
+				'digest'    => isset( $_POST['digest'] ) && 'weekly' === $_POST['digest'] ? 'weekly' : 'daily',
+				'digest_on' => ! empty( $_POST['digest_on'] ),
+				'hour'      => isset( $_POST['hour'] ) ? min( 23, absint( $_POST['hour'] ) ) : 9,
+				'weekday'   => isset( $_POST['weekday'] ) ? min( 7, max( 1, absint( $_POST['weekday'] ) ) ) : 1,
+				'report'    => ! empty( $_POST['report'] ),
+				'day'       => isset( $_POST['day'] ) ? min( self::LAST_DAY, max( 1, absint( $_POST['day'] ) ) ) : 1,
 			),
 			false
 		);
@@ -402,7 +404,7 @@ class Notify {
 	}
 
 	/**
-	 * A test e-mail to every address.
+	 * A test e-mail to the chosen addresses.
 	 *
 	 * @return void
 	 */
@@ -411,14 +413,35 @@ class Notify {
 			wp_die( esc_html__( 'Sorry, you are not allowed to do this.', 'helloadmin-guard' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( self::TEST );
+		$emails = self::get()['emails'];
+		$to     = isset( $_POST['to'] ) && is_array( $_POST['to'] ) ? array_map( 'sanitize_text_field', wp_unslash( $_POST['to'] ) ) : array();
+		$to     = array_values( array_intersect( $emails, $to ) );
+		$other  = isset( $_POST['other'] ) && is_string( $_POST['other'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['other'] ) ) ) : '';
+		if ( '' !== $other ) {
+			if ( ! Feature::can_send_to( $other ) ) {
+				wp_safe_redirect( Admin_Page::url( 'notifications', array( 'drill' => 'bad' ) ) );
+				exit;
+			}
+			$to[] = $other;
+		} elseif ( 1 === count( $emails ) ) {
+			$to = $emails; // Nothing to choose from.
+		}
+		if ( ! $to ) {
+			wp_safe_redirect( Admin_Page::url( 'notifications', array( 'drill' => 'none' ) ) );
+			exit;
+		}
 		$ok = Mail::send(
-			array( (string) get_option( 'admin_email' ) ),
+			self::unique( $to ),
 			__( 'Test message', 'helloadmin-guard' ),
 			array(
 				/* translators: %s: site name and address. */
-				sprintf( __( 'This is a test message from HelloAdmin Guard on the site %s. If you read it, alerts reach you.', 'helloadmin-guard' ), Mail::site() ),
+				sprintf( __( 'This is a test message from HelloAdmin Guard on the site %s. If you read it, e-mails from the site reach this address. You do not need to do anything.', 'helloadmin-guard' ), Mail::site() ),
+				'',
+				/* translators: %s: user name. */
+				sprintf( __( '**Test started by:** %s', 'helloadmin-guard' ), Mail::b( wp_get_current_user()->user_login ) ),
 			),
-			__( 'This e-mail was sent by the HelloAdmin Guard plugin.', 'helloadmin-guard' )
+			__( 'This e-mail was sent by the HelloAdmin Guard plugin.', 'helloadmin-guard' ),
+			true
 		);
 		if ( $ok ) {
 			Achievements::earn( 'fire_drill' );
@@ -484,13 +507,20 @@ class Notify {
 		}
 		self::render_refused();
 		if ( isset( $_GET['drill'] ) ) {
-			$ok = 'ok' === $_GET['drill'];
-			wp_admin_notice( esc_html( $ok ? __( 'Test message sent. Check the inbox (and the spam folder) of every address.', 'helloadmin-guard' ) : __( 'The test e-mail could not be sent: the site cannot send e-mail. Set up SMTP or ask your hosting provider.', 'helloadmin-guard' ) ), array( 'type' => $ok ? 'success' : 'error', 'dismissible' => true ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- short.
+			$results = array(
+				'ok'   => array( 'success', __( 'Test message sent. Check the inbox and the spam folder.', 'helloadmin-guard' ) ),
+				'fail' => array( 'error', __( 'The test e-mail could not be sent: the site cannot send e-mail. Set up SMTP or ask your hosting provider.', 'helloadmin-guard' ) ),
+				'none' => array( 'warning', __( 'Nothing was sent: choose an address or enter another one.', 'helloadmin-guard' ) ),
+				'bad'  => array( 'warning', __( 'Nothing was sent: this is not an e-mail address.', 'helloadmin-guard' ) ),
+			);
+			$drill   = is_string( $_GET['drill'] ) ? sanitize_key( $_GET['drill'] ) : '';
+			$result  = isset( $results[ $drill ] ) ? $results[ $drill ] : $results['fail'];
+			wp_admin_notice( esc_html( $result[1] ), array( 'type' => $result[0], 'dismissible' => true ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- short.
 		}
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 		Address::render();
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="hag2-notify">';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="hag2-notify" id="hag-notify-form">';
 		echo '<input type="hidden" name="action" value="' . esc_attr( self::SAVE ) . '">';
 		wp_nonce_field( self::SAVE );
 
@@ -515,6 +545,7 @@ class Notify {
 		printf( '<section class="hag2-sec"><header><h3>%1$s</h3><span class="hag2-hint">%2$s</span></header><div class="hag2-freq">', esc_html__( 'How often', 'helloadmin-guard' ), esc_html__( 'one message per problem – no repeats until you fix it', 'helloadmin-guard' ) );
 		printf( '<div class="hag2-fq"><b>%1$s</b><p>%2$s</p><span class="hag2-fix">%3$s</span></div>', esc_html__( 'Important', 'helloadmin-guard' ), esc_html__( 'A new administrator, a file changed by someone else, an attack on the login, a problem with the SSL certificate', 'helloadmin-guard' ), esc_html__( 'at once, always', 'helloadmin-guard' ) );
 		echo '<div class="hag2-fq"><b>' . esc_html__( 'Digest', 'helloadmin-guard' ) . '</b><p>' . esc_html__( 'Everything else in one message', 'helloadmin-guard' ) . '</p><div class="hag2-ctl">';
+		printf( '<label><input type="checkbox" name="digest_on" value="1"%s> %s</label>', checked( $o['digest_on'], true, false ), esc_html__( 'send', 'helloadmin-guard' ) );
 		echo '<select name="digest"><option value="daily"' . selected( $o['digest'], 'daily', false ) . '>' . esc_html__( 'daily', 'helloadmin-guard' ) . '</option><option value="weekly"' . selected( $o['digest'], 'weekly', false ) . '>' . esc_html__( 'weekly', 'helloadmin-guard' ) . '</option></select>';
 		echo '<select name="weekday">';
 		foreach ( $days as $n => $name ) {
@@ -533,7 +564,7 @@ class Notify {
 			printf( '<option value="%1$d"%2$s>%3$s</option>', (int) $d, selected( $o['day'], $d, false ), esc_html( sprintf( __( 'day %d', 'helloadmin-guard' ), $d ) ) );
 		}
 		printf( '<option value="%1$d"%2$s>%3$s</option>', (int) self::LAST_DAY, selected( $o['day'], self::LAST_DAY, false ), esc_html__( 'last day of the month', 'helloadmin-guard' ) );
-		echo '</select></div><p class="hag2-fq-note">' . esc_html__( 'If a month has no such day, the report is sent on its last day.', 'helloadmin-guard' ) . '</p></div></div>';
+		echo '</select></div><p class="hag2-fq-note">' . esc_html__( 'If a month has no such day, the report is sent on its last day. The hour is the same as for the digest.', 'helloadmin-guard' ) . '</p></div></div>';
 		$cron_off = defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON;
 		printf(
 			'<div class="hag2-cron">%1$s<div><b>%2$s</b> %3$s</div><a class="button" href="%4$s">%5$s</a></div>',
@@ -544,19 +575,45 @@ class Notify {
 			esc_html__( 'How to set it up →', 'helloadmin-guard' )
 		);
 		echo '<p class="hag2-notify-save">' . $save . '</p></section>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
-		printf( '<section class="hag2-sec"><header><h3>%1$s</h3></header><div class="hag2-pad hag2-notify-menu"><label><input type="checkbox" name="menu_count" value="1"%2$s> %3$s</label>%4$s</div></section>', esc_html__( 'In the admin menu', 'helloadmin-guard' ), checked( Plugin::instance()->settings()->menu_count(), true, false ), esc_html__( 'Show the number of open gaps next to HeAd Guard', 'helloadmin-guard' ), $save ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 		echo '</form>';
 
+		self::render_test( $o['emails'] );
+		self::render_log();
+		// Not about e-mail, so last. Part of the form above by its id.
+		printf( '<section class="hag2-sec"><header><h3>%1$s</h3></header><div class="hag2-pad hag2-notify-menu"><label><input type="checkbox" name="menu_count" form="hag-notify-form" value="1"%2$s> %3$s</label>%4$s</div></section>', esc_html__( 'In the admin menu', 'helloadmin-guard' ), checked( Plugin::instance()->settings()->menu_count(), true, false ), esc_html__( 'Show the number of open gaps next to HeAd Guard', 'helloadmin-guard' ), str_replace( '<button ', '<button form="hag-notify-form" ', $save ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+	}
+
+	/**
+	 * The test section: which addresses get the test e-mail. With one saved address there is nothing to choose.
+	 *
+	 * @param string[] $emails Addresses of the plugin's e-mails.
+	 * @return void
+	 */
+	private static function render_test( array $emails ) {
 		printf(
-			'<form method="post" action="%1$s"><input type="hidden" name="action" value="%2$s">%3$s<section class="hag2-sec"><header><h3>%4$s</h3></header><div class="hag2-pad hag2-notify-menu"><span>%5$s</span><button type="submit" class="button button-primary">%6$s</button></div></section></form>',
+			'<form method="post" action="%1$s" class="hag2-test"><input type="hidden" name="action" value="%2$s">%3$s<section class="hag2-sec"><header><h3>%4$s</h3></header><div class="hag2-pad"><p>%5$s</p><div class="hag2-test-to">',
 			esc_url( admin_url( 'admin-post.php' ) ),
 			esc_attr( self::TEST ),
 			wp_nonce_field( self::TEST, '_wpnonce', true, false ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core nonce field markup.
 			esc_html__( 'Test the notifications', 'helloadmin-guard' ),
-			esc_html__( 'Check that notifications reach you: a test e-mail to every address.', 'helloadmin-guard' ),
+			esc_html(
+				count( $emails ) > 1
+					? __( 'Choose who gets a test e-mail, and check that it has arrived.', 'helloadmin-guard' )
+					/* translators: %s: e-mail address. */
+					: sprintf( __( 'A test e-mail is sent to %s. To test another address, enter it in the field.', 'helloadmin-guard' ), $emails[0] )
+			)
+		);
+		if ( count( $emails ) > 1 ) {
+			$mine = strtolower( wp_get_current_user()->user_email );
+			foreach ( $emails as $email ) {
+				printf( '<label title="%1$s"><input type="checkbox" name="to[]" value="%1$s"%2$s> %3$s</label>', esc_attr( $email ), checked( strtolower( $email ), $mine, false ), esc_html( Feature::brief( $email, 34 ) ) );
+			}
+		}
+		printf(
+			'<input type="email" name="other" maxlength="254" placeholder="%1$s" aria-label="%1$s"><button type="submit" class="button button-primary">%2$s</button></div></div></section></form>',
+			esc_attr__( 'Another address', 'helloadmin-guard' ),
 			esc_html__( 'Test', 'helloadmin-guard' )
 		);
-		self::render_log();
 	}
 
 	/**
@@ -583,18 +640,18 @@ class Notify {
 			'<div class="hag2-pad hag2-log-tool" hidden><label class="hag2-search">%1$s<input type="search" placeholder="%2$s" aria-label="%2$s"></label><select aria-label="%3$s"><option value="">%4$s</option><option value="1">%5$s</option><option value="0">%6$s</option></select></div>',
 			Icons::svg( 'search', 15, '#8c8f94' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 			esc_attr__( 'Subject or address', 'helloadmin-guard' ),
-			esc_attr__( 'Result', 'helloadmin-guard' ),
-			esc_html__( 'Any result', 'helloadmin-guard' ),
+			esc_attr__( 'Sending status', 'helloadmin-guard' ),
+			esc_html__( 'Any status', 'helloadmin-guard' ),
 			esc_html( $yes ),
 			esc_html( $no )
 		);
 		printf(
 			'<table class="hag2-log" data-rows="%1$d"><thead><tr><th scope="col">%2$s</th><th scope="col">%3$s</th><th scope="col">%4$s</th><th scope="col">%5$s</th></tr></thead><tbody>',
 			(int) self::LOG_ROWS,
-			esc_html__( 'When', 'helloadmin-guard' ),
-			esc_html__( 'Subject', 'helloadmin-guard' ),
-			esc_html__( 'To', 'helloadmin-guard' ),
-			esc_html__( 'Result', 'helloadmin-guard' )
+			esc_html__( 'Date', 'helloadmin-guard' ),
+			esc_html__( 'E-mail subject', 'helloadmin-guard' ),
+			esc_html__( 'Recipients', 'helloadmin-guard' ),
+			esc_html__( 'Sending status', 'helloadmin-guard' )
 		);
 		foreach ( $log as $row ) {
 			$to = array_values( array_filter( explode( ', ', (string) $row['to'] ) ) );

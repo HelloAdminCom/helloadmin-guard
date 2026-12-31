@@ -200,7 +200,7 @@ msgstr "HeAd Guard → Сповіщення"
 msgid "Users → Administrators"
 msgstr "Користувачі → Адміністратори"
 
-#: includes/class-address.php:312 includes/class-emergency.php:179 includes/class-notify.php:304 includes/class-notify.php:349 includes/class-notify.php:421 includes/class-pause.php:470 includes/class-pause.php:493 includes/class-plugin.php:391
+#: includes/class-address.php:312 includes/class-emergency.php:179 includes/class-notify.php:305 includes/class-notify.php:350 includes/class-notify.php:443 includes/class-pause.php:470 includes/class-pause.php:493 includes/class-plugin.php:391
 msgid "This e-mail was sent by the HelloAdmin Guard plugin."
 msgstr "Цей лист надіслано плагіном HelloAdmin Guard."
 
@@ -223,7 +223,7 @@ msgstr "Це останній лист плагіна на: %s."
 msgid "The change of addresses for notifications was confirmed"
 msgstr "Підтверджено зміну адрес для сповіщень"
 
-#: includes/class-address.php:362 includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:290 includes/class-monitor.php:169 includes/class-monitor.php:185 includes/class-monitor.php:311 includes/class-notify.php:359 includes/class-notify.php:411 includes/class-pause.php:406 includes/class-setting-panel.php:103 includes/class-status-tab.php:95 includes/class-status-tab.php:154 includes/class-tips.php:101 includes/class-tips.php:130 includes/class-transfer.php:293 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:275 includes/features/class-checksums.php:353 includes/features/class-outgoing.php:773 includes/features/class-rest-for-users.php:1109 includes/features/class-risky-logins.php:382 includes/features/class-risky-logins.php:442 includes/features/class-risky-logins.php:465
+#: includes/class-address.php:362 includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:290 includes/class-monitor.php:169 includes/class-monitor.php:185 includes/class-monitor.php:311 includes/class-notify.php:360 includes/class-notify.php:413 includes/class-pause.php:406 includes/class-setting-panel.php:103 includes/class-status-tab.php:95 includes/class-status-tab.php:154 includes/class-tips.php:101 includes/class-tips.php:130 includes/class-transfer.php:293 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:275 includes/features/class-checksums.php:353 includes/features/class-outgoing.php:773 includes/features/class-rest-for-users.php:1109 includes/features/class-risky-logins.php:382 includes/features/class-risky-logins.php:442 includes/features/class-risky-logins.php:465
 msgid "Sorry, you are not allowed to do this."
 msgstr "Вибачте, вам не можна це робити."
 
@@ -309,7 +309,7 @@ msgstr[2] "%d відкритих прогалин"
 msgid "Settings"
 msgstr "Налаштування"
 
-#: includes/class-admin-page.php:392 includes/class-notify.php:483 includes/class-setting-panel.php:513
+#: includes/class-admin-page.php:392 includes/class-notify.php:506 includes/class-setting-panel.php:513
 msgid "Settings saved."
 msgstr "Налаштування збережено."
 
@@ -2212,7 +2212,7 @@ msgstr "Завершити сеанси й видалити паролі зас�
 msgid "On a multisite network the button ends sessions on every site, so only a network administrator can press it."
 msgstr "У мультисайті кнопка завершує сеанси на всіх сайтах мережі, тому її може натиснути лише адміністратор мережі."
 
-#: includes/class-feature.php:290 includes/class-notify.php:505
+#: includes/class-feature.php:290 includes/class-notify.php:534
 msgid "E-mail addresses for notifications"
 msgstr "Адреси електронної пошти для сповіщень"
 
@@ -2282,7 +2282,7 @@ msgstr[0] "З них без перевіреного HTTPS: %d."
 msgstr[1] "З них без перевіреного HTTPS: %d."
 msgstr[2] "З них без перевіреного HTTPS: %d."
 
-#: includes/class-monitor.php:426 includes/class-notify.php:344 includes/class-notify.php:623
+#: includes/class-monitor.php:426 includes/class-notify.php:345 includes/class-notify.php:679
 msgid "Nothing found"
 msgstr "Нічого не знайдено"
 
@@ -2400,248 +2400,272 @@ msgid "Turn on"
 msgstr "Увімкнути"
 
 #. translators: %s: site name and address.
-#: includes/class-notify.php:299
+#: includes/class-notify.php:300
 #, php-format
 msgid "What needs attention on the site %s:"
 msgstr "Що потребує уваги на сайті %s:"
 
-#: includes/class-notify.php:303
+#: includes/class-notify.php:304
 msgid "Open Monitoring"
 msgstr "Відкрити «Моніторинг»"
 
-#: includes/class-notify.php:304
+#: includes/class-notify.php:305
 msgid "HelloAdmin Guard digest"
 msgstr "Зведення HelloAdmin Guard"
 
 #. translators: 1: site name and address, 2: score 0-100.
-#: includes/class-notify.php:332
+#: includes/class-notify.php:333
 msgid "The site %1$s: security score %2$s of 100."
 msgstr "Сайт %1$s: оцінка захищеності %2$s зі 100."
 
-#: includes/class-notify.php:336
+#: includes/class-notify.php:337
 msgid "Not protected yet:"
 msgstr "Ще не захищено:"
 
-#: includes/class-notify.php:339
+#: includes/class-notify.php:340
 msgid "Every setting is closed. Keep it that way."
 msgstr "Усі налаштування закрито. Так тримати."
 
-#: includes/class-notify.php:343
+#: includes/class-notify.php:344
 msgid "In the last 30 days:"
 msgstr "За останні 30 днів:"
 
-#: includes/class-notify.php:348
+#: includes/class-notify.php:349
 msgid "Open the Status tab"
 msgstr "Відкрити вкладку «Стан»"
 
-#: includes/class-notify.php:349
+#: includes/class-notify.php:350
 msgid "HelloAdmin Guard monthly report"
 msgstr "Звіт HelloAdmin Guard за місяць"
 
-#: includes/class-notify.php:416
+#: includes/class-notify.php:435
 msgid "Test message"
-msgstr "Тестове повідомлення"
+msgstr "Тестовий лист"
 
 #. translators: %s: site name and address.
-#: includes/class-notify.php:419
+#: includes/class-notify.php:438
 #, php-format
-msgid "This is a test message from HelloAdmin Guard on the site %s. If you read it, alerts reach you."
-msgstr "Це тестове повідомлення HelloAdmin Guard із сайту %s. Якщо ви його читаєте, сповіщення до вас доходять."
+msgid "This is a test message from HelloAdmin Guard on the site %s. If you read it, e-mails from the site reach this address. You do not need to do anything."
+msgstr "Це тестовий лист від HelloAdmin Guard із сайту %s. Якщо ви його читаєте, листи із сайту доходять на цю адресу. Робити нічого не потрібно."
 
-#: includes/class-notify.php:444
+#. translators: %s: user name.
+#: includes/class-notify.php:441
+#, php-format
+msgid "**Test started by:** %s"
+msgstr "**Хто запустив перевірку:** %s"
+
+#: includes/class-notify.php:467
 msgid "Notifications do not reach your e-mail."
 msgstr "Сповіщення не доходять на пошту."
 
 #. translators: %s: date and time.
-#: includes/class-notify.php:446
+#: includes/class-notify.php:469
 #, php-format
 msgid "The e-mail of %s could not be sent. Until e-mail works, you may miss a problem."
 msgstr "Лист від %s не вдалося надіслати. Доки пошта не працює, ви можете не дізнатися про проблему."
 
-#: includes/class-notify.php:448
+#: includes/class-notify.php:471
 msgid "Check e-mail →"
 msgstr "Перевірити пошту →"
 
-#: includes/class-notify.php:463 includes/class-notify.php:501
+#: includes/class-notify.php:486 includes/class-notify.php:530
 msgid "Where to notify"
 msgstr "Куди повідомляти"
 
 #. translators: 1: setting title, 2: what was entered and refused, comma-separated.
-#: includes/class-notify.php:466 includes/class-setting-panel.php:213
+#: includes/class-notify.php:489 includes/class-setting-panel.php:213
 msgid "Settings saved, but in \"%1$s\" these are not e-mail addresses and were not saved: %2$s. Separate the addresses with commas."
 msgstr "Налаштування збережено, але в «%1$s» це не адреси пошти, і їх не збережено: %2$s. Розділяйте адреси комами."
 
 #. translators: 1: setting title, 2: the most addresses, 3: addresses not saved, comma-separated.
-#: includes/class-notify.php:470 includes/class-setting-panel.php:222
+#: includes/class-notify.php:493 includes/class-setting-panel.php:222
 msgid "Settings saved, but \"%1$s\" keeps up to %2$d addresses. Not saved: %3$s."
 msgstr "Налаштування збережено, але «%1$s» зберігає до %2$d адрес. Не збережено: %3$s."
 
-#: includes/class-notify.php:488
-msgid "Test message sent. Check the inbox (and the spam folder) of every address."
-msgstr "Тестовий лист надіслано. Перевірте вхідні (і папку «Спам») на кожній адресі."
+#: includes/class-notify.php:511
+msgid "Test message sent. Check the inbox and the spam folder."
+msgstr "Тестовий лист надіслано. Перевірте вхідні та папку «Спам»."
 
-#: includes/class-notify.php:488
+#: includes/class-notify.php:512
 msgid "The test e-mail could not be sent: the site cannot send e-mail. Set up SMTP or ask your hosting provider."
 msgstr "Тестовий лист не надіслано: сайт не може надсилати пошту. Налаштуйте SMTP або запитайте в служби підтримки хостингу."
 
-#: includes/class-notify.php:498 includes/class-setting-panel.php:489 includes/class-setting-panel.php:493
+#: includes/class-notify.php:513
+msgid "Nothing was sent: choose an address or enter another one."
+msgstr "Лист не надіслано: виберіть адресу або впишіть іншу."
+
+#: includes/class-notify.php:514
+msgid "Nothing was sent: this is not an e-mail address."
+msgstr "Лист не надіслано: це не адреса пошти."
+
+#: includes/class-notify.php:527 includes/class-setting-panel.php:489 includes/class-setting-panel.php:493
 msgid "Save"
 msgstr "Зберегти"
 
 #. translators: %d: the most addresses.
-#: includes/class-notify.php:503
+#: includes/class-notify.php:532
 #, php-format
 msgid "up to %d addresses, separated by commas"
 msgstr "до %d адрес через кому"
 
-#: includes/class-notify.php:507
+#: includes/class-notify.php:536
 msgid "All e-mails of the plugin go to these addresses. By default it is the administration address from Settings → General. If the address changes, e-mails are also sent to the previous one until you confirm the new one."
 msgstr "На ці адреси надсилаються всі листи плагіна. За замовчуванням це адреса адміністратора з «Налаштування → Загальні». Якщо адреса зміниться, листи надсилаються й на попередню, доки ви не підтвердите нову."
 
-#: includes/class-notify.php:515
+#: includes/class-notify.php:544
 msgid "How often"
 msgstr "Як часто"
 
-#: includes/class-notify.php:515
+#: includes/class-notify.php:544
 msgid "one message per problem – no repeats until you fix it"
 msgstr "одне повідомлення на одну проблему – повтору немає, доки не виправите"
 
-#: includes/class-notify.php:516
+#: includes/class-notify.php:545
 msgid "Important"
 msgstr "Важливе"
 
-#: includes/class-notify.php:516
+#: includes/class-notify.php:545
 msgid "A new administrator, a file changed by someone else, an attack on the login, a problem with the SSL certificate"
 msgstr "З'явився новий адміністратор, хтось змінив файли, сайт атакують, проблема з SSL-сертифікатом"
 
-#: includes/class-notify.php:516
+#: includes/class-notify.php:545
 msgid "at once, always"
 msgstr "одразу, завжди"
 
-#: includes/class-notify.php:517
+#: includes/class-notify.php:546
 msgid "Digest"
 msgstr "Зведення"
 
-#: includes/class-notify.php:517
+#: includes/class-notify.php:546
 msgid "Everything else in one message"
 msgstr "Усе інше одним повідомленням"
 
-#: includes/class-notify.php:518
-msgid "daily"
-msgstr "щодня"
-
-#: includes/class-notify.php:518
-msgid "weekly"
-msgstr "щотижня"
-
-#: includes/class-notify.php:528
-msgid "Monthly report"
-msgstr "Звіт за місяць"
-
-#: includes/class-notify.php:528
-msgid "Score, what is open, what happened"
-msgstr "Оцінка, що не закрито, що сталося"
-
-#: includes/class-notify.php:529
+#: includes/class-notify.php:547 includes/class-notify.php:559
 msgid "send"
 msgstr "надсилати"
 
+#: includes/class-notify.php:548
+msgid "daily"
+msgstr "щодня"
+
+#: includes/class-notify.php:548
+msgid "weekly"
+msgstr "щотижня"
+
+#: includes/class-notify.php:558
+msgid "Monthly report"
+msgstr "Звіт за місяць"
+
+#: includes/class-notify.php:558
+msgid "Score, what is open, what happened"
+msgstr "Оцінка, що не закрито, що сталося"
+
 #. translators: %d: day of the month.
-#: includes/class-notify.php:533
+#: includes/class-notify.php:563
 #, php-format
 msgid "day %d"
 msgstr "%d-го числа"
 
-#: includes/class-notify.php:535
+#: includes/class-notify.php:565
 msgid "last day of the month"
 msgstr "останній день місяця"
 
-#: includes/class-notify.php:536
-msgid "If a month has no such day, the report is sent on its last day."
-msgstr "Якщо такого числа в місяці немає, звіт надсилається в останній день."
+#: includes/class-notify.php:566
+msgid "If a month has no such day, the report is sent on its last day. The hour is the same as for the digest."
+msgstr "Якщо такого числа в місяці немає, звіт надсилається в останній день. Час той самий, що й у зведення."
 
-#: includes/class-notify.php:541 includes/class-tips.php:257
+#: includes/class-notify.php:571 includes/class-tips.php:257
 msgid "System cron: working"
 msgstr "Системний cron: працює"
 
-#: includes/class-notify.php:541
+#: includes/class-notify.php:571
 msgid "Notifications are not sent at an exact time: WP-Cron runs only when someone visits the site."
 msgstr "Час надсилання сповіщень неточний: WP-Cron спрацьовує лише під час відвідувань сайту."
 
-#: includes/class-notify.php:542
+#: includes/class-notify.php:572
 msgid "On a quiet site the digest may come hours late. A system cron fixes it."
 msgstr "На тихому сайті зведення може запізнитися на години. Системний cron це виправить."
 
-#: includes/class-notify.php:544
+#: includes/class-notify.php:574
 msgid "How to set it up →"
 msgstr "Як налаштувати →"
 
-#: includes/class-notify.php:547
+#: includes/class-notify.php:582
 msgid "In the admin menu"
 msgstr "У меню адмінки"
 
-#: includes/class-notify.php:547
+#: includes/class-notify.php:582
 msgid "Show the number of open gaps next to HeAd Guard"
 msgstr "Показувати кількість відкритих прогалин поруч із HeAd Guard"
 
-#: includes/class-notify.php:555
+#: includes/class-notify.php:597
 msgid "Test the notifications"
 msgstr "Тестування надсилання сповіщень"
 
-#: includes/class-notify.php:556
-msgid "Check that notifications reach you: a test e-mail to every address."
-msgstr "Перевірте, що сповіщення доходять: тестовий лист на кожну адресу."
+#: includes/class-notify.php:600
+msgid "Choose who gets a test e-mail, and check that it has arrived."
+msgstr "Виберіть, кому надіслати тестовий лист, і перевірте, що він дійшов."
 
-#: includes/class-notify.php:557
+#. translators: %s: e-mail address.
+#: includes/class-notify.php:602
+#, php-format
+msgid "A test e-mail is sent to %s. To test another address, enter it in the field."
+msgstr "Тестовий лист надсилається на %s. Щоб перевірити іншу адресу, впишіть її в поле."
+
+#: includes/class-notify.php:613
+msgid "Another address"
+msgstr "Інша адреса"
+
+#: includes/class-notify.php:614
 msgid "Test"
 msgstr "Перевірити"
 
-#: includes/class-notify.php:574
+#: includes/class-notify.php:630
 msgid "Recent notifications"
 msgstr "Останні сповіщення"
 
-#: includes/class-notify.php:574
+#: includes/class-notify.php:630
 msgid "the last 50, kept 90 days"
 msgstr "останні 50, зберігаються 90 днів"
 
-#: includes/class-notify.php:576
+#: includes/class-notify.php:632
 msgid "No e-mails yet."
 msgstr "Листів поки не було."
 
-#: includes/class-notify.php:579
+#: includes/class-notify.php:635
 msgid "sent"
 msgstr "надіслано"
 
-#: includes/class-notify.php:580
+#: includes/class-notify.php:636
 msgid "not sent"
 msgstr "не надіслано"
 
-#: includes/class-notify.php:585
+#: includes/class-notify.php:641
 msgid "Subject or address"
 msgstr "Тема або адреса"
 
-#: includes/class-notify.php:586 includes/class-notify.php:597
-msgid "Result"
-msgstr "Результат"
+#: includes/class-notify.php:642 includes/class-notify.php:653
+msgid "Sending status"
+msgstr "Статус"
 
-#: includes/class-notify.php:587
-msgid "Any result"
-msgstr "Будь-який результат"
+#: includes/class-notify.php:643
+msgid "Any status"
+msgstr "Будь-який статус"
 
-#: includes/class-notify.php:594
-msgid "When"
-msgstr "Коли"
+#: includes/class-notify.php:650
+msgid "Date"
+msgstr "Дата"
 
-#: includes/class-notify.php:595
-msgid "Subject"
-msgstr "Тема"
+#: includes/class-notify.php:651
+msgid "E-mail subject"
+msgstr "Тема листа"
 
-#: includes/class-notify.php:596
-msgid "To"
-msgstr "Кому"
+#: includes/class-notify.php:652
+msgid "Recipients"
+msgstr "Одержувачі"
 
 #. translators: %d: number of e-mails.
-#: includes/class-notify.php:625
+#: includes/class-notify.php:681
 #, php-format
 msgid "Show all (%d)"
 msgstr "Показати всі (%d)"
