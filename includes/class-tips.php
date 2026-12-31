@@ -425,7 +425,9 @@ class Tips {
 			$out[] = esc_html( sprintf( _n( '%d update cannot be installed yet: it needs a newer PHP or WordPress. It stands first in the list.', '%d updates cannot be installed yet: they need a newer PHP or WordPress. They stand first in the list.', $blocked, 'helloadmin-guard' ), $blocked ) );
 		}
 		$text = '';
-		if ( $plugins && $themes ) {
+		if ( '' !== self::core_update() ) {
+			$text = __( 'Updates are available:', 'helloadmin-guard' ); // WordPress stands in the list too.
+		} elseif ( $plugins && $themes ) {
 			/* translators: 1: number of plugins, 2: number of themes. */
 			$text = sprintf( __( 'Updates are available for plugins (%1$d) and themes (%2$d):', 'helloadmin-guard' ), $plugins, $themes );
 		} elseif ( $plugins ) {
@@ -463,20 +465,66 @@ class Tips {
 	 * @return string HTML with <strong> and <span>.
 	 */
 	public static function wp_line() {
+		$wp = self::wp_state();
+		return '<strong>WordPress ' . $wp['version'] . '</strong>' . self::update_state( $wp['next'], $wp['known'] );
+	}
+
+	/**
+	 * Version of WordPress and what the last update check says about it.
+	 *
+	 * @return array{version: string, next: string, known: bool} Version as HTML in the colour of its state, newer
+	 *               version, whether the check looked at this very version.
+	 */
+	private static function wp_state() {
 		$version = (string) get_bloginfo( 'version' );
 		$core    = get_site_transient( 'update_core' );
-		$offer   = is_object( $core ) && ! empty( $core->updates ) ? (array) reset( $core->updates ) : array();
-		$known   = isset( $offer['response'], $core->version_checked ) && 'latest' === $offer['response'] && $version === $core->version_checked;
+		$offers  = is_object( $core ) && ! empty( $core->updates ) ? (array) $core->updates : array();
+		$first   = (array) reset( $offers );
+		$known   = isset( $first['response'], $core->version_checked ) && 'latest' === $first['response'] && $version === $core->version_checked;
 		$next    = self::core_update();
 		$level   = '' !== $next ? 'mid' : ( $known ? 'ok' : '' );
 		// Red: a fix release of the same branch is not installed (7.2 when 7.2.1 is out). WordPress offers it next to
 		// the newest version and normally installs it by itself. A step to 7.3 or 8.0 is an ordinary update.
-		foreach ( is_object( $core ) && ! empty( $core->updates ) ? (array) $core->updates : array() as $offer ) {
+		foreach ( $offers as $offer ) {
 			if ( isset( $offer->current ) && self::branch( $version ) === self::branch( (string) $offer->current ) && version_compare( (string) $offer->current, $version, '>' ) ) {
 				$level = 'low';
 			}
 		}
-		return '<strong>WordPress ' . self::version_html( $version, $level ) . '</strong>' . self::update_state( $next, $known );
+		return array(
+			'version' => self::version_html( $version, $level ),
+			'next'    => $next,
+			'known'   => $known,
+		);
+	}
+
+	/**
+	 * The versions of the site in one line for the list of monitors: PHP, WordPress, the active theme, what waits.
+	 *
+	 * @return string HTML with <strong> and <span>.
+	 */
+	public static function versions_line() {
+		$wp    = self::wp_state();
+		$parts = array(
+			'PHP <strong>' . self::version_html( self::php_release(), self::php_state() ) . '</strong>',
+			'WordPress <strong>' . $wp['version'] . '</strong>',
+		);
+		$theme = self::theme_state( get_stylesheet() );
+		if ( $theme ) {
+			$parts[] = esc_html( $theme['name'] ) . ' <strong>' . $theme['version'] . '</strong>';
+		}
+		$waiting = self::updates_waiting();
+		$parts[] = esc_html( $waiting ? implode( ' · ', $waiting ) : __( 'no updates waiting', 'helloadmin-guard' ) );
+		return implode( ' · ', $parts );
+	}
+
+	/**
+	 * State of the PHP version of the site: ok, mid (security support ends within six months), low (it ended).
+	 *
+	 * @return string Empty for a PHP version the plugin does not know.
+	 */
+	public static function php_state() {
+		$version = PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION;
+		return isset( self::PHP_DATES[ $version ] ) ? self::php_level( self::PHP_DATES[ $version ][2], time() ) : '';
 	}
 
 	/**
@@ -522,26 +570,45 @@ class Tips {
 	 * @return string[] HTML with <strong> and <span>.
 	 */
 	public static function theme_lines() {
-		$updates = get_site_transient( 'update_themes' );
-		$out     = array();
+		$out = array();
 		foreach ( array_unique( array( get_stylesheet(), get_template() ) ) as $n => $slug ) {
-			$theme = wp_get_theme( $slug );
-			if ( ! $theme->exists() ) {
+			$theme = self::theme_state( $slug );
+			if ( ! $theme ) {
 				continue;
 			}
-			$version = (string) $theme->get( 'Version' );
-			$new     = is_object( $updates ) && isset( $updates->response[ $slug ] ) ? (array) $updates->response[ $slug ] : array();
-			$known   = is_object( $updates ) && isset( $updates->no_update[ $slug ], $updates->checked[ $slug ] ) && $version === $updates->checked[ $slug ];
-			$name    = html_entity_decode( wp_strip_all_tags( (string) $theme->get( 'Name' ) ), ENT_QUOTES, 'UTF-8' );
-			$next    = isset( $new['new_version'] ) ? (string) $new['new_version'] : '';
-			// No red: WordPress does not say whether a theme update closes a security hole.
-			$level = '' !== $next ? 'mid' : ( $known ? 'ok' : '' );
-			$name  = '<strong>' . esc_html( $name ) . ( '' !== $version ? ' ' . self::version_html( $version, $level ) : '' ) . '</strong>';
+			$name = '<strong>' . trim( esc_html( $theme['name'] ) . ' ' . $theme['version'] ) . '</strong>';
 			/* translators: %s: theme name and version. */
 			$line  = 0 === $n ? sprintf( esc_html__( 'Active theme %s', 'helloadmin-guard' ), $name ) : sprintf( esc_html__( 'Parent theme %s', 'helloadmin-guard' ), $name );
-			$out[] = $line . self::update_state( $next, $known );
+			$out[] = $line . self::update_state( $theme['next'], $theme['known'] );
 		}
 		return $out;
+	}
+
+	/**
+	 * Name and version of a theme and what the last update check says about it.
+	 *
+	 * @param string $slug Theme folder.
+	 * @return array{name: string, version: string, next: string, known: bool}|array{} Name as plain text, the version
+	 *               as HTML; empty when there is no such theme.
+	 */
+	private static function theme_state( $slug ) {
+		$theme = wp_get_theme( $slug );
+		if ( ! $theme->exists() ) {
+			return array();
+		}
+		$updates = get_site_transient( 'update_themes' );
+		$version = (string) $theme->get( 'Version' );
+		$new     = is_object( $updates ) && isset( $updates->response[ $slug ] ) ? (array) $updates->response[ $slug ] : array();
+		$next    = isset( $new['new_version'] ) ? (string) $new['new_version'] : '';
+		$known   = is_object( $updates ) && isset( $updates->no_update[ $slug ], $updates->checked[ $slug ] ) && $version === $updates->checked[ $slug ];
+		// No red: WordPress does not say whether a theme update closes a security hole.
+		$level = '' !== $next ? 'mid' : ( $known ? 'ok' : '' );
+		return array(
+			'name'    => html_entity_decode( wp_strip_all_tags( (string) $theme->get( 'Name' ) ), ENT_QUOTES, 'UTF-8' ),
+			'version' => '' === $version ? '' : self::version_html( $version, $level ),
+			'next'    => $next,
+			'known'   => $known,
+		);
 	}
 
 	/**
@@ -805,7 +872,7 @@ class Tips {
 		if ( ! isset( self::PHP_DATES[ $version ] ) ) {
 			return '';
 		}
-		$level  = $bare ? self::php_level( self::PHP_DATES[ $version ][2], time() ) : '';
+		$level  = $bare ? self::php_state() : '';
 		$php    = '<strong>PHP ' . self::version_html( self::php_release(), $level ) . '</strong>';
 		$parts  = array(
 			/* translators: %s: PHP and its release, for example PHP 8.4.28. */

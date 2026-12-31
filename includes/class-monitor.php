@@ -62,6 +62,14 @@ class Monitor {
 	const PINNABLE = array( 'attacks' );
 
 	/**
+	 * Tags in the lines about versions: names in bold, versions in the colour of their state.
+	 */
+	const TAGS = array(
+		'strong' => array(),
+		'span'   => array( 'class' => true ),
+	);
+
+	/**
 	 * State order, worst first.
 	 */
 	const ORDER = array(
@@ -276,18 +284,13 @@ class Monitor {
 			return;
 		}
 		if ( 'deadlines' === $id ) {
-			$tags = array(
-				'strong' => array(),
-				'span'   => array( 'class' => true ),
-			);
-			$php  = Tips::check( 'php' );
 			$line = Tips::php_line( true );
 			if ( '' !== $line ) {
-				printf( '<p class="%1$s">%2$s</p>', $php && ! $php['done'] ? 'hag-warning' : 'hag2-php', wp_kses( $line, $tags ) );
+				printf( '<p class="%1$s">%2$s</p>', in_array( Tips::php_state(), array( 'low', 'mid' ), true ) ? 'hag-warning' : 'hag2-php', wp_kses( $line, self::TAGS ) );
 			}
 			$list = Tips::updates_list();
 			foreach ( array_merge( array( Tips::wp_line() ), Tips::theme_lines(), Tips::updates_text( $list['blocked'] ) ) as $text ) {
-				printf( '<p class="hag2-php">%s</p>', wp_kses( $text, $tags ) );
+				printf( '<p class="hag2-php">%s</p>', wp_kses( $text, self::TAGS ) );
 			}
 			Setting_Panel::print_warnings( $id, $list['lines'] );
 			echo '<p class="hag2-mut">' . esc_html__( 'New versions fix errors and often close security holes. Before you update, we recommend making a backup and checking the updates on a test copy of the site.', 'helloadmin-guard' ) . '</p>';
@@ -443,6 +446,7 @@ class Monitor {
 		);
 
 		$php     = Tips::check( 'php' );
+		$level   = Tips::php_state();
 		$waiting = Tips::updates_waiting();
 		$parts   = array();
 		if ( $php ) {
@@ -453,8 +457,8 @@ class Monitor {
 			'time'  => time(),
 			'name'  => __( 'Deadlines: PHP and updates', 'helloadmin-guard' ),
 			'group' => $groups['code'][0],
-			'state' => ( $php && ! $php['done'] ) ? 'alert' : ( $waiting ? 'warn' : 'ok' ),
-			'line'  => implode( ' · ', $parts ),
+			'state' => 'low' === $level ? 'alert' : ( $waiting || 'mid' === $level ? 'warn' : 'ok' ),
+			'line'  => implode( ' · ', $parts ), // For e-mails; the page shows Tips::versions_line().
 			'link'  => Admin_Page::url( 'tips' ) . ( $waiting && ( ! $php || $php['done'] ) ? '#hag-tip-updates' : '#hag-tip-php' ),
 		);
 		return $out;
@@ -563,9 +567,9 @@ class Monitor {
 			}
 			if ( 'deadlines' === $id ) {
 				$found = Tips::updates_keys();
-				$php   = Tips::check( 'php' );
-				if ( $php && ! $php['done'] ) {
-					$found[] = 'php';
+				$level = Tips::php_state();
+				if ( 'low' === $level || 'mid' === $level ) {
+					$found[] = 'low' === $level ? 'php' : 'php-soon'; // Told twice: half a year before the end and at the end.
 				}
 			} elseif ( 'outgoing' === $id ) {
 				$found = array_keys( Features\Outgoing::unsafe() );
@@ -723,7 +727,7 @@ class Monitor {
 				esc_url( $m['link'] ),
 				Status_Tab::shape( $c[3] ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 				esc_html( $m['name'] ),
-				esc_html( $m['line'] ),
+				'deadlines' === $id ? wp_kses( Tips::versions_line(), self::TAGS ) : esc_html( $m['line'] ),
 				esc_html( $m['group'] ),
 				$bars, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 				esc_attr( $c[1] ),
