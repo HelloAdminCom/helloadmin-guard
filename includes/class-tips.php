@@ -913,21 +913,19 @@ class Tips {
 	}
 
 	/**
-	 * One line about the PHP of the site for the Status tab and, without the first words, for the card on Monitoring.
+	 * One line about the PHP of the site for the Status tab and the card on Monitoring, the version in the colour of its
+	 * state.
 	 *
-	 * @param bool $bare Whether to start with the version, in the colour of its state.
 	 * @return string HTML with <strong> only; empty for a PHP version the plugin does not know.
 	 */
-	public static function php_line( $bare = false ) {
+	public static function php_line() {
 		$version = PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION;
 		if ( ! isset( self::PHP_DATES[ $version ] ) ) {
 			return '';
 		}
-		$level  = $bare ? self::php_state() : '';
-		$php    = '<strong>PHP ' . self::version_html( self::php_release(), $level ) . '</strong>';
+		$php    = '<strong>PHP ' . self::version_html( self::php_release(), self::php_state() ) . '</strong>';
 		$parts  = array(
-			/* translators: %s: PHP and its release, for example PHP 8.4.28. */
-			$bare ? $php : sprintf( esc_html__( 'The site runs on %s', 'helloadmin-guard' ), $php ),
+			$php,
 			self::php_support( self::PHP_DATES[ $version ][1], false, time() ),
 			self::php_support( self::PHP_DATES[ $version ][2], true, time() ),
 		);

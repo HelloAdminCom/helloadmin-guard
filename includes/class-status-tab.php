@@ -493,11 +493,13 @@ class Status_Tab {
 		if ( null !== $check ) {
 			$rows[ $key ][1] = 'php' === $key ? Tips::php_line() : esc_html( $check['line'] );
 		}
+		// Half a year before the end of security support the step is still done, but the mark is yellow like the version.
+		$done = 'php' === $key && 'mid' === Tips::php_state() ? 'mid' : 'on';
 		printf(
 			'<div class="hag2-row">%1$s<div class="hag2-tx"><b>%2$s</b><small>%3$s</small></div><span class="hag2-chip">%4$s</span><span class="hag2-pts%7$s">%8$s</span><span class="hag2-warn hag2-warn-0"></span><span class="hag2-tg-0"></span><a class="hag2-more hag2-go" href="%5$s" title="%6$s" aria-label="%6$s">%9$s</a></div>',
-			self::shape( 'done' === $state ? 'on' : ( 'skip' === $state ? 'skip' : 'manual' ) ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+			self::shape( 'done' === $state ? $done : ( 'skip' === $state ? 'skip' : 'manual' ) ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 			esc_html( $rows[ $key ][0] ),
-			wp_kses( $rows[ $key ][1], array( 'strong' => array() ) ),
+			wp_kses( $rows[ $key ][1], Monitor::TAGS ),
 			esc_html( $groups[ $rows[ $key ][2] ][0] ),
 			esc_url( Admin_Page::url( 'tips' ) . '#hag-tip-' . $key ),
 			/* translators: %s: title of a step done by hand. */

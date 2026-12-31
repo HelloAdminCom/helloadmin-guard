@@ -284,7 +284,7 @@ class Monitor {
 			return;
 		}
 		if ( 'deadlines' === $id ) {
-			$line = Tips::php_line( true );
+			$line = Tips::php_line();
 			if ( '' !== $line ) {
 				printf( '<p class="%1$s">%2$s</p>', in_array( Tips::php_state(), array( 'low', 'mid' ), true ) ? 'hag-warning' : 'hag2-php', wp_kses( $line, self::TAGS ) );
 			}
