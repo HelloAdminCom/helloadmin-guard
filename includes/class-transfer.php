@@ -384,7 +384,10 @@ class Transfer {
 		}
 		// Through the registered sanitize callback (Admin_Page::sanitize, full option): server rules written and checked
 		// like a save of the settings page; its messages are collected below.
+		$before = get_option( Settings::OPTION, array() );
 		update_option( Settings::OPTION, $prepared['settings'] );
+		$saved = get_option( Settings::OPTION, array() );
+		$saved = is_array( $saved ) ? $saved : array();
 		Status::forget();
 		$messages = array();
 		$failed   = false;
@@ -392,17 +395,45 @@ class Transfer {
 			$messages[] = array( 'updated' === $error['type'] ? 'success' : (string) $error['type'], (string) $error['message'] );
 			$failed     = $failed || 'error' === $error['type'];
 		}
+		if ( $failed && $saved === $before ) {
+			// Refused as a whole (WordPress is installing updates): nothing was saved, so the check is kept for another try.
+			set_transient( $key, $prepared, 15 * MINUTE_IN_SECONDS );
+			return $messages;
+		}
 		array_unshift(
 			$messages,
 			$failed
 				? array( 'warning', __( 'Settings imported, but not all of them could be applied: see the error below.', 'helloadmin-guard' ) )
 				: array( 'success', __( 'Settings imported.', 'helloadmin-guard' ) )
 		);
+		if ( $failed ) {
+			// By name what differs from the file: server rules that were not written keep a setting as it was.
+			$off = array();
+			$on  = array();
+			foreach ( Plugin::instance()->features() as $id => $feature ) {
+				$asked = ! empty( $prepared['settings']['enabled'][ $id ] );
+				$now   = ! empty( $saved['enabled'][ $id ] );
+				if ( $asked && ! $now ) {
+					$off[] = $feature->title();
+				} elseif ( ! $asked && $now ) {
+					$on[] = $feature->title();
+				}
+			}
+			if ( $off ) {
+				/* translators: %s: names of settings. */
+				$messages[] = array( 'warning', sprintf( __( 'On in the file, but stayed off here: %s.', 'helloadmin-guard' ), implode( ', ', $off ) ) );
+			}
+			if ( $on ) {
+				/* translators: %s: names of settings. */
+				$messages[] = array( 'warning', sprintf( __( 'Off in the file, but stayed on here: %s.', 'helloadmin-guard' ), implode( ', ', $on ) ) );
+			}
+		}
 		if ( ! empty( $prepared['login_off'] ) ) {
 			$messages[] = array( 'warning', __( 'The file has "Change the default login address" on, but the login address field was empty, so it stays off. Turn it on on the Status tab with an address for this site.', 'helloadmin-guard' ) );
-		} elseif ( ! empty( $prepared['settings']['enabled']['login_url'] ) && isset( $prepared['slug'] ) ) {
+		} elseif ( ! empty( $saved['enabled']['login_url'] ) && isset( $saved['fields']['login_url']['slug'] ) ) {
+			// From what was saved, not from the file: a server rule that was not written can change the result.
 			/* translators: %s: login page URL. */
-			$messages[] = array( 'info', sprintf( __( 'Login page of this site: %s. Bookmark it.', 'helloadmin-guard' ), home_url( '/' . (string) $prepared['slug'] . '/' ) ) );
+			$messages[] = array( 'info', sprintf( __( 'Login page of this site: %s. Bookmark it.', 'helloadmin-guard' ), home_url( '/' . (string) $saved['fields']['login_url']['slug'] . '/' ) ) );
 		}
 		return $messages;
 	}

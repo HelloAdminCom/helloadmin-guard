@@ -4233,127 +4233,139 @@ msgstr "Ничего не импортировано: сначала поста�
 msgid "Nothing was imported: the checked file is no longer kept (15 minutes). Check the file again."
 msgstr "Ничего не импортировано: проверенный файл хранится только 15 минут. Проверьте файл ещё раз."
 
-#: includes/class-transfer.php:398
+#: includes/class-transfer.php:406
 msgid "Settings imported, but not all of them could be applied: see the error below."
 msgstr "Настройки импортированы, но не все удалось применить: смотрите ошибку ниже."
 
-#: includes/class-transfer.php:399
+#: includes/class-transfer.php:407
 msgid "Settings imported."
 msgstr "Настройки импортированы."
 
-#: includes/class-transfer.php:402
+#. translators: %s: names of settings.
+#: includes/class-transfer.php:424
+#, php-format
+msgid "On in the file, but stayed off here: %s."
+msgstr "В файле включены, но на этом сайте остались выключенными: %s."
+
+#. translators: %s: names of settings.
+#: includes/class-transfer.php:428
+#, php-format
+msgid "Off in the file, but stayed on here: %s."
+msgstr "В файле выключены, но на этом сайте остались включёнными: %s."
+
+#: includes/class-transfer.php:432
 msgid "The file has \"Change the default login address\" on, but the login address field was empty, so it stays off. Turn it on on the Status tab with an address for this site."
 msgstr "В файле включена настройка «Изменить стандартный адрес входа в админку», но поле адреса входа было пустым, поэтому настройка остаётся выключенной. Включите её на вкладке «Состояние» с адресом для этого сайта."
 
 #. translators: %s: login page URL.
-#: includes/class-transfer.php:405
+#: includes/class-transfer.php:436
 #, php-format
 msgid "Login page of this site: %s. Bookmark it."
 msgstr "Страница входа этого сайта: %s. Добавьте её в закладки."
 
 #. translators: %s: file name.
-#: includes/class-transfer.php:421
+#: includes/class-transfer.php:452
 #, php-format
 msgid "What the file %s changes on this site"
 msgstr "Что файл %s изменит на этом сайте"
 
-#: includes/class-transfer.php:423
+#: includes/class-transfer.php:454
 msgid "Turns off (the protection gets weaker):"
 msgstr "Выключит (защита станет слабее):"
 
-#: includes/class-transfer.php:424
+#: includes/class-transfer.php:455
 msgid "Turns on:"
 msgstr "Включит:"
 
-#: includes/class-transfer.php:425
+#: includes/class-transfer.php:456
 msgid "Stays on with other values inside:"
 msgstr "Останется включённым, но с другими значениями внутри:"
 
-#: includes/class-transfer.php:441
+#: includes/class-transfer.php:472
 msgid "The settings in the file are the same as on this site."
 msgstr "Настройки в файле такие же, как на этом сайте."
 
-#: includes/class-transfer.php:444
+#: includes/class-transfer.php:475
 msgid "Login address:"
 msgstr "Адрес входа:"
 
-#: includes/class-transfer.php:454
+#: includes/class-transfer.php:485
 msgid "Score:"
 msgstr "Оценка:"
 
-#: includes/class-transfer.php:465
+#: includes/class-transfer.php:496
 msgid "I understand that the settings of this site are replaced by the ones in the file."
 msgstr "Я понимаю, что настройки этого сайта заменятся настройками из файла."
 
-#: includes/class-transfer.php:466
+#: includes/class-transfer.php:497
 msgid "Import settings"
 msgstr "Импортировать настройки"
 
-#: includes/class-transfer.php:467
+#: includes/class-transfer.php:498
 msgid "Cancel"
 msgstr "Отмена"
 
-#: includes/class-transfer.php:508
+#: includes/class-transfer.php:542
 msgid "Copy the settings to another site"
 msgstr "Перенести настройки на другой сайт"
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:510
+#: includes/class-transfer.php:544
 msgid "The **\"Export settings\"** function saves the current settings of the plugin to a .json file."
 msgstr "Функция **«Экспортировать настройки»** позволяет сохранить текущие настройки плагина в файл .json."
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:512
+#: includes/class-transfer.php:546
 msgid "The **\"Import settings\"** function applies the settings saved in a .json file on another site with HelloAdmin Guard active."
 msgstr "Функция **«Импортировать настройки»** позволяет развернуть настройки, сохранённые в файле .json, на другом сайте с активным HelloAdmin Guard."
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:513 includes/features/class-rest-for-users.php:311 includes/features/class-rest-for-users.php:327
+#: includes/class-transfer.php:547 includes/features/class-rest-for-users.php:311 includes/features/class-rest-for-users.php:327
 msgid "Note:"
 msgstr "Внимание:"
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:513
+#: includes/class-transfer.php:547
 msgid "on import the server rules are checked on that server, so whatever cannot work on the site stays off."
 msgstr "при импорте настроек выполняется проверка серверных правил окружения, таким образом всё, что на сайте работать не может, остаётся выключенным."
 
-#: includes/class-transfer.php:514
+#: includes/class-transfer.php:548
 msgid "The import goes in two steps: first the plugin shows what the file turns off, turns on and changes on this site, and only then you import it."
 msgstr "Импорт идёт в два шага: сначала плагин показывает, что файл выключит, включит и изменит на этом сайте, и только потом вы его импортируете."
 
-#: includes/class-transfer.php:521
+#: includes/class-transfer.php:555
 msgid "Add the custom login URL to the export file. This option speeds up setting up a site: the settings move in two clicks, for example from a local copy to the live website."
 msgstr "Добавить свой адрес входа в файл экспорта. Данная опция ускоряет развёртывание сайта, поскольку настройки переносятся в два клика, например с локальной копии на рабочий веб-сайт."
 
-#: includes/class-transfer.php:521
+#: includes/class-transfer.php:555
 msgid "Careful:"
 msgstr "Внимание:"
 
-#: includes/class-transfer.php:521
+#: includes/class-transfer.php:555
 msgid "keeping the custom login URL in a file is not safe: whoever gets the file learns where the login page of the site is."
 msgstr "хранить свой адрес входа в файле небезопасно – тот, к кому попадёт файл, узнает, где находится страница входа сайта."
 
-#: includes/class-transfer.php:522
+#: includes/class-transfer.php:556
 msgid "Export settings"
 msgstr "Экспортировать настройки"
 
-#: includes/class-transfer.php:529
+#: includes/class-transfer.php:563
 msgid "Custom login URL of this site"
 msgstr "Свой адрес входа этого сайта"
 
-#: includes/class-transfer.php:531
+#: includes/class-transfer.php:565
 msgid "Used when the file turns \"Change the default login address\" on. Filled with the current address of this site. Empty: the setting stays off; to turn it on, type an address. Note it before importing."
 msgstr "Используется, если в файле включена настройка «Изменить стандартный адрес входа в админку». Заполнено текущим адресом этого сайта. Пустое поле – настройка остаётся выключенной; чтобы включить её, впишите адрес. Запишите его до импорта."
 
-#: includes/class-transfer.php:532
+#: includes/class-transfer.php:566
 msgid "No custom login URL set"
 msgstr "Свой адрес входа не задан"
 
-#: includes/class-transfer.php:534
+#: includes/class-transfer.php:568
 msgid "Take the custom login URL from the file instead, if the file has one"
 msgstr "Взять свой адрес входа из файла, если он там есть"
 
-#: includes/class-transfer.php:535
+#: includes/class-transfer.php:569
 msgid "Check the file"
 msgstr "Проверить файл"
 

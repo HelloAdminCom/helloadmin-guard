@@ -37,6 +37,15 @@ python3 tools/check-points.py "$BRANCH" || fail "points of the score"
 echo "ok"
 [ "$PUSH" = "--check" ] && exit 0
 
+# Stopped before the tag for any reason: no zip stays behind (the next run would refuse it as "already exists").
+PASSED=""
+cleanup() {
+  [ -n "$PASSED" ] && return 0
+  rm -f "$ZIP" "$ZIP.sha256" "$CHECK_SITE/.release-check.zip"
+  git switch -q "$BRANCH" 2>/dev/null || true
+}
+trap cleanup EXIT
+
 say "Zip"
 mkdir -p "$OUT"
 git archive --format=zip --prefix="$SLUG/" -o "$ZIP" "$BRANCH"
@@ -50,16 +59,18 @@ cp "$ZIP" "$CHECK_SITE/.release-check.zip"
 ( cd "$CHECK_SITE" && ddev wp plugin install .release-check.zip --force >/dev/null && rm -f .release-check.zip \
   && [ "$(ddev wp plugin get "$SLUG" --field=version)" = "$VER" ] || { rm -f .release-check.zip; exit 1; } ) \
   || fail "zip not installed in $CHECK_SITE"
-CHECK="$(cd "$CHECK_SITE" && ddev wp plugin check "$SLUG" 2>&1)"
+CHECK="$(cd "$CHECK_SITE" && ddev wp plugin check "$SLUG" 2>&1)" || true
 echo "$CHECK" | tail -3
-echo "$CHECK" | grep -q "No errors found" || { rm -f "$ZIP" "$ZIP.sha256"; fail "Plugin Check found problems (zip removed, no tag made)"; }
+echo "$CHECK" | grep -q "No errors found" || fail "Plugin Check found problems (zip removed, no tag made)"
 
-say "main -> $BRANCH, signed tag v$VER"
+say "Signed tag v$VER, main -> $BRANCH"
+# The tag first: if signing fails, main has not moved.
+git tag -s "v$VER" -m "HelloAdmin Guard $VER" "$BRANCH" || fail "tag not signed"
+git tag -v "v$VER" 2>&1 | grep -q "Good" || { git tag -d "v$VER" >/dev/null; fail "tag signature not good (tag removed)"; }
 git switch -q main
 git merge --ff-only -q "$BRANCH"
-git tag -s "v$VER" -m "HelloAdmin Guard $VER"
-git tag -v "v$VER" 2>&1 | grep -q "Good" || fail "tag signature not good"
 git switch -q "$BRANCH"
+PASSED=1
 echo "main = $(git rev-parse --short main), tag signed"
 
 say "SVN: trunk + tags/$VER"
