@@ -281,7 +281,11 @@ class Monitor {
 			if ( '' !== $line ) {
 				printf( '<p class="%1$s">%2$s</p>', $php && ! $php['done'] ? 'hag-warning' : 'hag2-php', wp_kses( $line, array( 'strong' => array() ) ) );
 			}
-			Setting_Panel::print_warnings( $id, Tips::updates_list() );
+			$list = Tips::updates_list();
+			foreach ( Tips::updates_text( $list ) as $text ) {
+				printf( '<p class="hag2-php">%s</p>', wp_kses( $text, array( 'strong' => array() ) ) );
+			}
+			Setting_Panel::print_warnings( $id, $list['lines'] );
 			return;
 		}
 		// Drawn like in the setting itself: commands on their own lines, a long list folded.
