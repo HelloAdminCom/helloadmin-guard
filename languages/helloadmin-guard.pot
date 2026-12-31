@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-31 21:02+0000\n"
+"POT-Creation-Date: 2026-12-31 21:05+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -2508,7 +2508,7 @@ msgid "up to %d addresses, separated by commas"
 msgstr ""
 
 #: includes/class-notify.php:529
-msgid "By default, the site administration address. If it changes, e-mails also go to the previous one until you confirm the new one."
+msgid "All e-mails go to these addresses. By default, the administration address. If it changes, the previous one gets them too until you confirm the new one."
 msgstr ""
 
 #: includes/class-notify.php:537

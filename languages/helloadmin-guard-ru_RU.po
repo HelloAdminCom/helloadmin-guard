@@ -2515,8 +2515,8 @@ msgid "up to %d addresses, separated by commas"
 msgstr "до %d адресов через запятую"
 
 #: includes/class-notify.php:529
-msgid "By default, the site administration address. If it changes, e-mails also go to the previous one until you confirm the new one."
-msgstr "По умолчанию – адрес администратора сайта. При смене адреса письма отправляются и на прежний, пока вы не подтвердите новый."
+msgid "All e-mails go to these addresses. By default, the administration address. If it changes, the previous one gets them too until you confirm the new one."
+msgstr "На эти адреса отправляем все письма. По умолчанию – адрес администратора. При смене адреса пишем и на прежний, пока не подтвердите новый."
 
 #: includes/class-notify.php:537
 msgid "How often"
