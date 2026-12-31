@@ -245,11 +245,6 @@ class Setting_Panel {
 	}
 
 	/**
-	 * Settings whose form stands in the first column under the description, not next to it.
-	 */
-	const UNDER = array( 'hsts', 'security_headers' );
-
-	/**
 	 * The panel under the row.
 	 *
 	 * @param Feature  $feature  Setting.
@@ -259,7 +254,7 @@ class Setting_Panel {
 	 */
 	public static function render( Feature $feature, Settings $settings, Status $status ) {
 		$id     = $feature->id();
-		$fields = $feature->fields() && ! in_array( $id, self::UNDER, true );
+		$fields = $feature->fields() && 'hsts' !== $id; // The choice of HSTS stands under its description.
 		printf( '<div class="hag2-set%1$s" id="hag-set-%2$s"%3$s>', $fields ? '' : ' hag2-set-0', esc_attr( str_replace( '_', '-', $id ) ), self::opened() === $id ? '' : ' hidden' );
 		self::render_top( $feature, $status );
 		$what  = sprintf( '<h4>%1$s</h4><p>%2$s</p>', esc_html__( 'Description', 'helloadmin-guard' ), self::text( $feature->what() ) );
@@ -285,7 +280,7 @@ class Setting_Panel {
 			self::render_form( $feature, $settings );
 			echo '<div class="hag2-set-t hag2-set-r">' . $what . $rest . $info . '</div>';
 		} else {
-			// Without fields (and for UNDER) the box with "I do not need this" stands in the first column under the description.
+			// Without fields (and for HSTS) the box with "I do not need this" stands in the first column under the description.
 			echo '<div class="hag2-set-c"><div class="hag2-set-t">' . $what . '</div>';
 			self::render_form( $feature, $settings );
 			echo '</div><div class="hag2-set-t hag2-set-r">' . $rest . $info . '</div>';
