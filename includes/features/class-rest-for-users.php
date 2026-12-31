@@ -222,7 +222,7 @@ class Rest_For_Users extends Feature {
 	 * @return int
 	 */
 	public function priority() {
-		return 66;
+		return 211; // Last in the list: the hardest to understand, 1 point.
 	}
 
 	/**

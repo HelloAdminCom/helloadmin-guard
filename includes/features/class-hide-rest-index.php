@@ -189,7 +189,7 @@ class Hide_Rest_Index extends Feature {
 	 * @return int
 	 */
 	public function priority() {
-		return 65;
+		return 210; // The two REST API settings close the list.
 	}
 
 	/**
