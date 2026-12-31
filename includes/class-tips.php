@@ -410,33 +410,50 @@ class Tips {
 	}
 
 	/**
-	 * How many plugins and themes have an update, and how many updates cannot be installed yet. WordPress itself has
-	 * its own line, see wp_line().
+	 * What stands right above the list: updates that cannot be installed yet, then how many plugins and themes wait.
+	 * WordPress and the active theme have their own lines, see wp_line() and theme_lines().
 	 *
 	 * @param int $blocked See updates_list().
 	 * @return string[] Paragraphs, HTML with <strong> only.
 	 */
 	public static function updates_text( $blocked ) {
 		$out     = array();
-		$parts   = array();
 		$plugins = self::update_count( 'update_plugins' );
 		$themes  = self::update_count( 'update_themes' );
-		if ( $plugins ) {
-			/* translators: %d: number of plugins. */
-			$parts[] = sprintf( _n( 'An update is available for %d plugin.', 'Updates are available for %d plugins.', $plugins, 'helloadmin-guard' ), $plugins );
-		}
-		if ( $themes ) {
-			/* translators: %d: number of themes. */
-			$parts[] = sprintf( _n( 'An update is available for %d theme.', 'Updates are available for %d themes.', $themes, 'helloadmin-guard' ), $themes );
-		}
-		if ( $parts ) {
-			$out[] = '<strong>' . esc_html( implode( ' ', $parts ) ) . '</strong>';
-		}
 		if ( $blocked ) {
 			/* translators: %d: number of updates. */
 			$out[] = esc_html( sprintf( _n( '%d update cannot be installed yet: it needs a newer PHP or WordPress. It stands first in the list.', '%d updates cannot be installed yet: they need a newer PHP or WordPress. They stand first in the list.', $blocked, 'helloadmin-guard' ), $blocked ) );
 		}
+		$text = '';
+		if ( $plugins && $themes ) {
+			/* translators: 1: number of plugins, 2: number of themes. */
+			$text = sprintf( __( 'Updates are available for plugins (%1$d) and themes (%2$d):', 'helloadmin-guard' ), $plugins, $themes );
+		} elseif ( $plugins ) {
+			/* translators: %d: number of plugins. */
+			$text = sprintf( _n( 'An update is available for %d plugin:', 'Updates are available for %d plugins:', $plugins, 'helloadmin-guard' ), $plugins );
+		} elseif ( $themes ) {
+			/* translators: %d: number of themes. */
+			$text = sprintf( _n( 'An update is available for %d theme:', 'Updates are available for %d themes:', $themes, 'helloadmin-guard' ), $themes );
+		}
+		if ( '' !== $text ) {
+			$out[] = '<strong>' . esc_html( $text ) . '</strong>';
+		}
 		return $out;
+	}
+
+	/**
+	 * End of a line about WordPress or a theme.
+	 *
+	 * @param string $next  Newer version, empty when there is none.
+	 * @param bool   $known Whether the last update check looked at this very version.
+	 * @return string HTML, empty when nothing is known.
+	 */
+	private static function update_state( $next, $known ) {
+		if ( '' !== $next ) {
+			/* translators: %s: version. */
+			return ' · ' . sprintf( esc_html__( 'needs an update to version %s', 'helloadmin-guard' ), '<strong>' . esc_html( $next ) . '</strong>' );
+		}
+		return $known ? ' · ' . esc_html__( 'no update needed', 'helloadmin-guard' ) : '';
 	}
 
 	/**
@@ -447,22 +464,37 @@ class Tips {
 	 */
 	public static function wp_line() {
 		$version = (string) get_bloginfo( 'version' );
+		$core    = get_site_transient( 'update_core' );
+		$offer   = is_object( $core ) && ! empty( $core->updates ) ? (array) reset( $core->updates ) : array();
+		$known   = isset( $offer['response'], $core->version_checked ) && 'latest' === $offer['response'] && $version === $core->version_checked;
 		/* translators: %s: WordPress and its version, for example WordPress 7.2. */
-		$parts = array( sprintf( esc_html__( 'The site runs on %s', 'helloadmin-guard' ), '<strong>WordPress ' . esc_html( $version ) . '</strong>' ) );
-		$next  = self::core_update();
-		if ( '' !== $next ) {
-			/* translators: %s: WordPress version. */
-			$parts[] = sprintf( esc_html__( 'version %s is available', 'helloadmin-guard' ), '<strong>' . esc_html( $next ) . '</strong>' );
-			$parts[] = esc_html__( 'only the latest one is actively maintained', 'helloadmin-guard' );
-			return implode( ' · ', $parts );
+		return sprintf( esc_html__( 'The site runs on %s', 'helloadmin-guard' ), '<strong>WordPress ' . esc_html( $version ) . '</strong>' ) . self::update_state( self::core_update(), $known );
+	}
+
+	/**
+	 * A line about the active theme and one about its parent theme. A theme the update check knows nothing about (made
+	 * for this site or sold elsewhere) is shown with its version only.
+	 *
+	 * @return string[] HTML with <strong> only.
+	 */
+	public static function theme_lines() {
+		$updates = get_site_transient( 'update_themes' );
+		$out     = array();
+		foreach ( array_unique( array( get_stylesheet(), get_template() ) ) as $n => $slug ) {
+			$theme = wp_get_theme( $slug );
+			if ( ! $theme->exists() ) {
+				continue;
+			}
+			$version = (string) $theme->get( 'Version' );
+			$new     = is_object( $updates ) && isset( $updates->response[ $slug ] ) ? (array) $updates->response[ $slug ] : array();
+			$known   = is_object( $updates ) && isset( $updates->no_update[ $slug ], $updates->checked[ $slug ] ) && $version === $updates->checked[ $slug ];
+			$name    = html_entity_decode( wp_strip_all_tags( (string) $theme->get( 'Name' ) ), ENT_QUOTES, 'UTF-8' );
+			$name    = '<strong>' . esc_html( trim( $name . ' ' . $version ) ) . '</strong>';
+			/* translators: %s: theme name and version. */
+			$line  = 0 === $n ? sprintf( esc_html__( 'Active theme %s', 'helloadmin-guard' ), $name ) : sprintf( esc_html__( 'Parent theme %s', 'helloadmin-guard' ), $name );
+			$out[] = $line . self::update_state( isset( $new['new_version'] ) ? (string) $new['new_version'] : '', $known );
 		}
-		// Said only when the last update check looked at this very version and found nothing newer.
-		$core  = get_site_transient( 'update_core' );
-		$offer = is_object( $core ) && ! empty( $core->updates ) ? (array) reset( $core->updates ) : array();
-		if ( isset( $offer['response'], $core->version_checked ) && 'latest' === $offer['response'] && $version === $core->version_checked ) {
-			$parts[] = esc_html__( 'this is the latest version', 'helloadmin-guard' );
-		}
-		return implode( ' · ', $parts );
+		return $out;
 	}
 
 	/**
