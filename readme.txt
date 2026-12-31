@@ -87,7 +87,7 @@ Watching
 Status
 
 * A security score from 0 to 100 and a ring for each of the seven groups. Every setting has its points, 1 to 5, and an open gap takes them away from 100, so you see what each switch adds. A gap another plugin or the server already closes counts as closed, a setting you mark "skip" takes nothing.
-* Every setting with one switch and an Undo strip. The few that can lock you out or break a page (custom login address, Allow the REST API only to logged-in users, security headers, HSTS) are marked "!", and after you turn one on the strip says what may break and stays until you close it.
+* Every setting with one switch and an Undo strip. The few that can lock you out or break a page (custom login address, the REST API only for logged-in users, security headers, HSTS) are marked "!", and after you turn one on the strip says what may break and stays until you close it.
 * The steps you do by hand, from the Tips tab.
 * Modern view with ranks, achievements and quotes, or Classic view with only the groups and numbers. Each admin picks one.
 
