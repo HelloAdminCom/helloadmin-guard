@@ -59,7 +59,7 @@ class Block_Inactive_Plugins extends Htaccess_Feature {
 	 * @return string
 	 */
 	public function what() {
-		return __( 'An inactive plugin does not run inside WordPress, but its PHP files still run when someone opens them by their address. Many plugins have files made for that (upload handlers, file managers, AJAX endpoints), and a hole in such a file works whether the plugin is on or off: the file manager hole of 2020 was used this way. The server answers 404 for .php files in the folders of plugins that are not active. When you activate or deactivate a plugin, the list is updated on the next admin page.', 'helloadmin-guard' );
+		return __( 'An inactive plugin does not run inside WordPress, but its PHP files stay on the server and run when someone opens them by their direct address. A hole in such a file can be used even while the plugin is inactive. Sites were hacked this way in 2020 through a file manager plugin. <br>With this setting on, the server answers requests for PHP files in the folders of inactive plugins with a 404 error. When you activate or deactivate a plugin, the list is updated the next time the admin area is opened.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -68,7 +68,7 @@ class Block_Inactive_Plugins extends Htaccess_Feature {
 	 * @return string
 	 */
 	public function may_break() {
-		return __( 'Nothing that works now: these plugins are off. If a plugin is activated with WP-CLI or straight in the database, its own PHP files answer 404 until someone opens an admin page. Better still, delete plugins you do not use: their files stay on the server and need updates too.', 'helloadmin-guard' );
+		return __( 'This does not affect how the site works: only the files of inactive plugins are closed. If a plugin is activated with WP-CLI or straight in the database, its PHP files answer 404 until someone opens the admin area. <br>It is better to delete plugins you do not use: their files stay on the server and need updates too.', 'helloadmin-guard' );
 	}
 
 	/**

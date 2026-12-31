@@ -1214,11 +1214,11 @@ msgstr "Дыры, через которую пишут в папку плаги�
 
 #: includes/class-articles.php:308
 msgid "Attack on a plugin that is off"
-msgstr "Атака на выключенный плагин"
+msgstr "Атака на неактивный плагин"
 
 #: includes/class-articles.php:309
 msgid "An inactive plugin does nothing in WordPress, but its files stay on the server and open by their address."
-msgstr "Выключенный плагин ничего не делает в WordPress, но его файлы остаются на сервере и открываются по прямому адресу."
+msgstr "Неактивный плагин ничего не делает в WordPress, но его файлы остаются на сервере и открываются по прямому адресу."
 
 #: includes/class-articles.php:311
 msgid "Checks for the file"
@@ -1246,11 +1246,11 @@ msgstr "Так было в 2020 году с плагином – файловы�
 
 #: includes/class-articles.php:315
 msgid "A long list of inactive plugins \"for later\", with updates waiting."
-msgstr "Длинный список выключенных плагинов «на потом», которые давно ждут обновления."
+msgstr "Длинный список неактивных плагинов «на потом», которые давно ждут обновления."
 
 #: includes/class-articles.php:316
 msgid "This setting closes the PHP files of inactive plugins. Deleting a plugin you do not need is better still."
-msgstr "Эта настройка закрывает файлы PHP выключенных плагинов. Удалить ненужный плагин ещё лучше."
+msgstr "Эта настройка закрывает файлы PHP неактивных плагинов. Удалить ненужный плагин ещё лучше."
 
 #: includes/class-articles.php:317
 msgid "Holes in active plugins: those have to be updated."
@@ -3250,24 +3250,24 @@ msgid "If someone uploads a malicious file through a hole in a plugin, it cannot
 msgstr "Если через дыру в плагине загрузят вредоносный файл, запустить его из служебных папок не получится."
 
 #: includes/class-status-tab.php:525
-msgid "A plugin that is off can still be attacked by a direct link. Closes access to its PHP files."
-msgstr "Выключенный плагин всё ещё можно атаковать по прямой ссылке. Закрывает доступ к его PHP-файлам."
+msgid "We close direct access to PHP files of inactive plugins: they can be attacked by a link."
+msgstr "Закрываем прямой доступ к PHP-файлам неактивных плагинов: их можно атаковать по ссылке."
 
 #: includes/class-status-tab.php:526
-msgid "Compares files with the originals on WordPress.org and finds changed or incomplete ones."
-msgstr "Сравнивает файлы с оригиналами на WordPress.org и находит подменённые или недокачанные."
+msgid "We warn you about changed and missing files: we compare them with WordPress.org."
+msgstr "Предупреждаем об изменённых и пропавших файлах: сверяем их с оригиналами WordPress.org."
 
 #: includes/class-status-tab.php:527
-msgid "These files run on every page but are not in the usual plugin list. Malicious code likes to hide there."
-msgstr "Эти файлы работают на каждой странице, но не видны в обычном списке плагинов. Там любят прятать вредоносный код."
+msgid "We warn you about new and changed files in mu-plugins: malware is often hidden there."
+msgstr "Предупреждаем о новых и изменённых файлах в mu-plugins: там часто прячут вредоносный код."
 
 #: includes/class-status-tab.php:528
-msgid "If nobody maintains a plugin, its holes will not be fixed. Time to replace it."
-msgstr "Если плагин никто не поддерживает, дыры в нём не исправят. Его пора заменить."
+msgid "We warn you about abandoned plugins: nobody will fix the holes in them."
+msgstr "Предупреждаем о заброшенных плагинах: дыры в них уже никто не исправит."
 
 #: includes/class-status-tab.php:529
-msgid "Finds files that others on the same server can change and tells the right permissions."
-msgstr "Находит файлы, которые могут изменить посторонние на том же сервере, и подсказывает правильные права."
+msgid "We warn you about files that strangers can change and suggest the right permissions."
+msgstr "Предупреждаем о файлах, которые могут изменить посторонние, и подсказываем верные права."
 
 #: includes/class-status-tab.php:530
 msgid "Removes the WordPress version number from the page code. This only slows bots down, you still need to install updates."
@@ -3657,7 +3657,7 @@ msgstr "Большинство взломов идёт через известн
 
 #: includes/class-tips.php:813
 msgid "Delete plugins and themes you have switched off: their files stay on the server and can still be opened directly. Until you delete them, the <strong>Block PHP files of inactive plugins</strong> setting on the Status tab keeps them shut."
-msgstr "Удаляйте выключенные плагины и темы: их файлы остаются на сервере, и их по-прежнему можно открыть напрямую. Пока вы их не удалили, настройка <strong>Закрыть PHP-файлы неактивных плагинов</strong> на вкладке «Состояние» держит их закрытыми."
+msgstr "Удаляйте неактивные плагины и темы: их файлы остаются на сервере, и их по-прежнему можно открыть напрямую. Пока вы их не удалили, настройка <strong>Закрыть PHP-файлы неактивных плагинов</strong> на вкладке «Состояние» держит их закрытыми."
 
 #: includes/class-tips.php:814
 msgid "Never install \"nulled\" copies of paid plugins from unofficial sites. Many of them come with a backdoor already inside."
@@ -4535,12 +4535,12 @@ msgid "Block PHP files of inactive plugins"
 msgstr "Закрыть PHP-файлы неактивных плагинов"
 
 #: includes/features/class-block-inactive-plugins.php:62
-msgid "An inactive plugin does not run inside WordPress, but its PHP files still run when someone opens them by their address. Many plugins have files made for that (upload handlers, file managers, AJAX endpoints), and a hole in such a file works whether the plugin is on or off: the file manager hole of 2020 was used this way. The server answers 404 for .php files in the folders of plugins that are not active. When you activate or deactivate a plugin, the list is updated on the next admin page."
-msgstr "Неактивный плагин не работает внутри WordPress, но его PHP-файлы всё равно выполняются, когда кто-то открывает их по адресу. У многих плагинов есть файлы именно для этого (обработчики загрузок, файловые менеджеры, AJAX-точки), и дыра в таком файле работает, включён плагин или нет – так использовали дыру в файловом менеджере в 2020 году. Сервер отвечает 404 на .php-файлы в папках плагинов, которые не активны. Когда вы включаете или выключаете плагин, список обновляется на следующей странице админки."
+msgid "An inactive plugin does not run inside WordPress, but its PHP files stay on the server and run when someone opens them by their direct address. A hole in such a file can be used even while the plugin is inactive. Sites were hacked this way in 2020 through a file manager plugin. <br>With this setting on, the server answers requests for PHP files in the folders of inactive plugins with a 404 error. When you activate or deactivate a plugin, the list is updated the next time the admin area is opened."
+msgstr "Неактивный плагин не работает внутри WordPress, но его PHP-файлы остаются на сервере и выполняются, если открыть их по прямому адресу. Если в таком файле есть дыра, её можно использовать, даже когда плагин неактивен. Так в 2020 году взламывали сайты через плагин файлового менеджера. <br>После включения этой настройки сервер отвечает ошибкой 404 на запросы к PHP-файлам в папках неактивных плагинов. Когда вы активируете или деактивируете плагин, список обновляется при следующем открытии админки."
 
 #: includes/features/class-block-inactive-plugins.php:71
-msgid "Nothing that works now: these plugins are off. If a plugin is activated with WP-CLI or straight in the database, its own PHP files answer 404 until someone opens an admin page. Better still, delete plugins you do not use: their files stay on the server and need updates too."
-msgstr "Ничего из того, что работает сейчас: эти плагины выключены. Если плагин активировать через WP-CLI или прямо в базе данных, его PHP-файлы будут отвечать 404, пока кто-нибудь не откроет страницу админки. А лучше удалите плагины, которыми не пользуетесь: их файлы остаются на сервере и тоже требуют обновлений."
+msgid "This does not affect how the site works: only the files of inactive plugins are closed. If a plugin is activated with WP-CLI or straight in the database, its PHP files answer 404 until someone opens the admin area. <br>It is better to delete plugins you do not use: their files stay on the server and need updates too."
+msgstr "На работу сайта это не влияет: закрываются только файлы неактивных плагинов. Если активировать плагин через WP-CLI или прямо в базе данных, его PHP-файлы будут отвечать 404, пока кто-нибудь не откроет админку. <br>Плагины, которыми вы не пользуетесь, лучше удалить: их файлы остаются на сервере и тоже требуют обновлений."
 
 #: includes/features/class-block-logs.php:36
 msgid "Block logs and diagnostic pages"

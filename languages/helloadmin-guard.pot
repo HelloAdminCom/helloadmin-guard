@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-31 14:08+0000\n"
+"POT-Creation-Date: 2026-12-31 14:10+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -3238,23 +3238,23 @@ msgid "If someone uploads a malicious file through a hole in a plugin, it cannot
 msgstr ""
 
 #: includes/class-status-tab.php:525
-msgid "A plugin that is off can still be attacked by a direct link. Closes access to its PHP files."
+msgid "We close direct access to PHP files of inactive plugins: they can be attacked by a link."
 msgstr ""
 
 #: includes/class-status-tab.php:526
-msgid "Compares files with the originals on WordPress.org and finds changed or incomplete ones."
+msgid "We warn you about changed and missing files: we compare them with WordPress.org."
 msgstr ""
 
 #: includes/class-status-tab.php:527
-msgid "These files run on every page but are not in the usual plugin list. Malicious code likes to hide there."
+msgid "We warn you about new and changed files in mu-plugins: malware is often hidden there."
 msgstr ""
 
 #: includes/class-status-tab.php:528
-msgid "If nobody maintains a plugin, its holes will not be fixed. Time to replace it."
+msgid "We warn you about abandoned plugins: nobody will fix the holes in them."
 msgstr ""
 
 #: includes/class-status-tab.php:529
-msgid "Finds files that others on the same server can change and tells the right permissions."
+msgid "We warn you about files that strangers can change and suggest the right permissions."
 msgstr ""
 
 #: includes/class-status-tab.php:530
@@ -4516,11 +4516,11 @@ msgid "Block PHP files of inactive plugins"
 msgstr ""
 
 #: includes/features/class-block-inactive-plugins.php:62
-msgid "An inactive plugin does not run inside WordPress, but its PHP files still run when someone opens them by their address. Many plugins have files made for that (upload handlers, file managers, AJAX endpoints), and a hole in such a file works whether the plugin is on or off: the file manager hole of 2020 was used this way. The server answers 404 for .php files in the folders of plugins that are not active. When you activate or deactivate a plugin, the list is updated on the next admin page."
+msgid "An inactive plugin does not run inside WordPress, but its PHP files stay on the server and run when someone opens them by their direct address. A hole in such a file can be used even while the plugin is inactive. Sites were hacked this way in 2020 through a file manager plugin. <br>With this setting on, the server answers requests for PHP files in the folders of inactive plugins with a 404 error. When you activate or deactivate a plugin, the list is updated the next time the admin area is opened."
 msgstr ""
 
 #: includes/features/class-block-inactive-plugins.php:71
-msgid "Nothing that works now: these plugins are off. If a plugin is activated with WP-CLI or straight in the database, its own PHP files answer 404 until someone opens an admin page. Better still, delete plugins you do not use: their files stay on the server and need updates too."
+msgid "This does not affect how the site works: only the files of inactive plugins are closed. If a plugin is activated with WP-CLI or straight in the database, its PHP files answer 404 until someone opens the admin area. <br>It is better to delete plugins you do not use: their files stay on the server and need updates too."
 msgstr ""
 
 #: includes/features/class-block-logs.php:36
