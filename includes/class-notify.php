@@ -536,7 +536,7 @@ class Notify {
 		}
 		printf( '<section class="hag2-sec"><header><h3>%1$s</h3><span class="hag2-hint">%2$s</span></header><div class="hag2-freq">', esc_html__( 'How often', 'helloadmin-guard' ), esc_html__( 'one message per problem – no repeats until you fix it', 'helloadmin-guard' ) );
 		printf( '<div class="hag2-fq"><b>%1$s</b><p>%2$s</p><span class="hag2-fix">%3$s</span></div>', esc_html__( 'Important', 'helloadmin-guard' ), esc_html__( 'A new administrator, a file changed by someone else, an attack on the login, a problem with the SSL certificate', 'helloadmin-guard' ), esc_html__( 'at once, always', 'helloadmin-guard' ) );
-		echo '<div class="hag2-fq"><b>' . esc_html__( 'Digest', 'helloadmin-guard' ) . '</b><p>' . esc_html__( 'What else needs attention, in one message: updates, the end of PHP support, file permissions, abandoned plugins', 'helloadmin-guard' ) . '</p><div class="hag2-ctl">';
+		echo '<div class="hag2-fq"><b>' . esc_html__( 'Digest', 'helloadmin-guard' ) . '</b><p>' . esc_html__( 'Other notifications that need attention', 'helloadmin-guard' ) . '</p><div class="hag2-ctl">';
 		printf( '<label><input type="checkbox" name="digest_on" value="1"%s> %s</label>', checked( $o['digest_on'], true, false ), esc_html__( 'send', 'helloadmin-guard' ) );
 		echo '<select name="digest"><option value="daily"' . selected( $o['digest'], 'daily', false ) . '>' . esc_html__( 'daily', 'helloadmin-guard' ) . '</option><option value="weekly"' . selected( $o['digest'], 'weekly', false ) . '>' . esc_html__( 'weekly', 'helloadmin-guard' ) . '</option></select>';
 		echo '<select name="weekday">';
@@ -547,7 +547,7 @@ class Notify {
 		for ( $h = 0; $h < 24; $h++ ) {
 			printf( '<option value="%1$d"%2$s>%3$02d:00</option>', (int) $h, selected( $o['hour'], $h, false ), (int) $h );
 		}
-		echo '</select></div></div>';
+		echo '</select></div><p class="hag2-fq-note">' . esc_html__( 'In one e-mail: updates, the end of PHP support, file permissions, abandoned plugins.', 'helloadmin-guard' ) . '</p></div>';
 		echo '<div class="hag2-fq"><b>' . esc_html__( 'Monthly report', 'helloadmin-guard' ) . '</b><p>' . esc_html__( 'Score, what is open, what happened', 'helloadmin-guard' ) . '</p><div class="hag2-ctl">';
 		printf( '<label><input type="checkbox" name="report" value="1"%s> %s</label>', checked( $o['report'], true, false ), esc_html__( 'send', 'helloadmin-guard' ) );
 		echo '<select name="day">';

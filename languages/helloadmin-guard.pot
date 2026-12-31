@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-31 20:55+0000\n"
+"POT-Creation-Date: 2026-12-31 20:59+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -2536,7 +2536,7 @@ msgid "Digest"
 msgstr ""
 
 #: includes/class-notify.php:539
-msgid "What else needs attention, in one message: updates, the end of PHP support, file permissions, abandoned plugins"
+msgid "Other notifications that need attention"
 msgstr ""
 
 #: includes/class-notify.php:540 includes/class-notify.php:552
@@ -2549,6 +2549,10 @@ msgstr ""
 
 #: includes/class-notify.php:541
 msgid "weekly"
+msgstr ""
+
+#: includes/class-notify.php:550
+msgid "In one e-mail: updates, the end of PHP support, file permissions, abandoned plugins."
 msgstr ""
 
 #: includes/class-notify.php:551

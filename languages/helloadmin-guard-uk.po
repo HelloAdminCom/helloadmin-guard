@@ -2543,8 +2543,8 @@ msgid "Digest"
 msgstr "Зведення"
 
 #: includes/class-notify.php:539
-msgid "What else needs attention, in one message: updates, the end of PHP support, file permissions, abandoned plugins"
-msgstr "Що ще потребує уваги, одним листом: оновлення, кінець підтримки PHP, права на файли, покинуті плагіни"
+msgid "Other notifications that need attention"
+msgstr "Інші сповіщення, що потребують уваги"
 
 #: includes/class-notify.php:540 includes/class-notify.php:552
 msgid "send"
@@ -2557,6 +2557,10 @@ msgstr "щодня"
 #: includes/class-notify.php:541
 msgid "weekly"
 msgstr "щотижня"
+
+#: includes/class-notify.php:550
+msgid "In one e-mail: updates, the end of PHP support, file permissions, abandoned plugins."
+msgstr "Одним листом: оновлення, кінець підтримки PHP, права на файли, покинуті плагіни."
 
 #: includes/class-notify.php:551
 msgid "Monthly report"
