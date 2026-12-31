@@ -526,7 +526,7 @@ class Notify {
 			esc_attr( $field ),
 			esc_attr__( 'E-mail addresses for notifications', 'helloadmin-guard' ),
 			$save, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
-			esc_html__( 'All e-mails of the plugin go to these addresses. By default it is the administration address from Settings → General. If the address changes, e-mails will also be sent to the previous one until you confirm the new one.', 'helloadmin-guard' )
+			esc_html__( 'By default, the site administration address. If it changes, e-mails also go to the previous one until you confirm the new one.', 'helloadmin-guard' )
 		);
 
 		global $wp_locale;
