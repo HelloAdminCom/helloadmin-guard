@@ -415,6 +415,8 @@ class Setting_Panel {
 				echo '<p class="hag-warning">' . esc_html( $text ) . '</p>';
 			}
 			Setting_Fields::render( $feature, $settings );
+		} elseif ( $need ) {
+			echo '<p class="hag-warning">' . esc_html( $text ) . '</p>';
 		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows the saved address again.
 		if ( $open && 'login_url' === $id && isset( $_GET['address'] ) && $settings->is_enabled( $id ) ) {

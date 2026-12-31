@@ -183,7 +183,7 @@ msgstr[2] "%d відкритих прогалин"
 msgid "Settings"
 msgstr "Налаштування"
 
-#: includes/class-admin-page.php:392 includes/class-notify.php:412 includes/class-setting-panel.php:472
+#: includes/class-admin-page.php:392 includes/class-notify.php:412 includes/class-setting-panel.php:474
 msgid "Settings saved."
 msgstr "Налаштування збережено."
 
@@ -1796,7 +1796,7 @@ msgstr "Короткий опис"
 msgid "No description"
 msgstr "Без опису"
 
-#: includes/class-card-view.php:101 includes/class-setting-fields.php:188 includes/class-setting-panel.php:623
+#: includes/class-card-view.php:101 includes/class-setting-fields.php:188 includes/class-setting-panel.php:625
 msgid "Details"
 msgstr "Докладніше"
 
@@ -2464,7 +2464,7 @@ msgstr "У меню адмінки"
 msgid "Show the number of open gaps next to HeAd Guard"
 msgstr "Показувати кількість відкритих прогалин поруч із HeAd Guard"
 
-#: includes/class-notify.php:473 includes/class-setting-panel.php:448 includes/class-setting-panel.php:452
+#: includes/class-notify.php:473 includes/class-setting-panel.php:450 includes/class-setting-panel.php:454
 msgid "Save"
 msgstr "Зберегти"
 
@@ -2802,7 +2802,7 @@ msgstr "Правила, які треба додати в .htaccess вручну
 msgid "Rules the plugin adds to .htaccess"
 msgstr "Правила, які плагін додає в .htaccess"
 
-#: includes/class-setting-fields.php:515 includes/class-setting-panel.php:516
+#: includes/class-setting-fields.php:515 includes/class-setting-panel.php:518
 msgid "This setting needs Apache, LiteSpeed or Nginx."
 msgstr "Для цього налаштування потрібен Apache, LiteSpeed або Nginx."
 
@@ -2846,141 +2846,141 @@ msgstr "Як повернути"
 msgid "Enter your own login address first, then the setting can be turned on."
 msgstr "Спочатку введіть свою адресу входу, тоді налаштування можна буде ввімкнути."
 
-#: includes/class-setting-panel.php:424
+#: includes/class-setting-panel.php:426
 msgid "Your new login address:"
 msgstr "Ваша нова адреса входу:"
 
-#: includes/class-setting-panel.php:427
+#: includes/class-setting-panel.php:429
 msgid "Bookmark it."
 msgstr "Додайте її в закладки."
 
-#: includes/class-setting-panel.php:439
+#: includes/class-setting-panel.php:441
 msgid "I do not need this on this site"
 msgstr "Мені це не потрібно на цьому сайті"
 
-#: includes/class-setting-panel.php:440
+#: includes/class-setting-panel.php:442
 msgid "It stops counting as an open gap, and its points come back to the score"
 msgstr "Прогалина перестане рахуватися відкритою, бали повернуться в оцінку"
 
-#: includes/class-setting-panel.php:447
+#: includes/class-setting-panel.php:449
 msgid "Save and turn on"
 msgstr "Зберегти та ввімкнути"
 
-#: includes/class-setting-panel.php:459
+#: includes/class-setting-panel.php:461
 msgid "Saved and turned on."
 msgstr "Збережено й увімкнено."
 
-#: includes/class-setting-panel.php:460
+#: includes/class-setting-panel.php:462
 msgid "Marked as not needed."
 msgstr "Позначено як непотрібне."
 
-#: includes/class-setting-panel.php:461
+#: includes/class-setting-panel.php:463
 msgid "Saved, the setting is off."
 msgstr "Збережено, налаштування вимкнено."
 
-#: includes/class-setting-panel.php:466
+#: includes/class-setting-panel.php:468
 msgid "Saved"
 msgstr "Збережено"
 
-#: includes/class-setting-panel.php:511
+#: includes/class-setting-panel.php:513
 msgid "WordPress cannot write the .htaccess file on this site, so this setting cannot be switched on here. Copy the rules below into .htaccess by hand, or ask your host to make the file writable."
 msgstr "На цьому сайті WordPress не може записати файл .htaccess, тому ввімкнути налаштування тут не можна. Скопіюйте правила нижче в .htaccess вручну або попросіть службу підтримки хостингу дозволити запис у файл."
 
-#: includes/class-setting-panel.php:514
+#: includes/class-setting-panel.php:516
 msgid "This site runs on Nginx, which does not read .htaccess files. Copy the rules below into the server block of your site, or send them to your host."
 msgstr "Цей сайт працює на Nginx, а він не читає файли .htaccess. Скопіюйте правила нижче в блок server вашого сайту або надішліть їх хостингу."
 
-#: includes/class-setting-panel.php:530
+#: includes/class-setting-panel.php:532
 msgid "high risk"
 msgstr "високий ризик"
 
-#: includes/class-setting-panel.php:531
+#: includes/class-setting-panel.php:533
 msgid "medium risk"
 msgstr "середній ризик"
 
-#: includes/class-setting-panel.php:532
+#: includes/class-setting-panel.php:534
 msgid "low risk"
 msgstr "низький ризик"
 
-#: includes/class-setting-panel.php:536 includes/class-status-tab.php:318
+#: includes/class-setting-panel.php:538 includes/class-status-tab.php:318
 msgid "Closed by this plugin"
 msgstr "Закрито цим плагіном"
 
-#: includes/class-setting-panel.php:539
+#: includes/class-setting-panel.php:541
 msgid "Not working"
 msgstr "Не працює"
 
-#: includes/class-setting-panel.php:539
+#: includes/class-setting-panel.php:541
 msgid "The setting is on, but the last check still found this gap open. Server rules may not work on this server, or another plugin undoes the setting."
 msgstr "Налаштування ввімкнене, але остання перевірка досі знаходить цю прогалину відкритою. Можливо, серверні правила не працюють на цьому сервері або інший плагін скасовує налаштування."
 
 #. translators: %s: what closes the gap, for example "wp-config.php (DISALLOW_FILE_EDIT)".
-#: includes/class-setting-panel.php:547
+#: includes/class-setting-panel.php:549
 #, php-format
 msgid "Closed by %s. You can leave this off."
 msgstr "Закрито: %s. Це налаштування можна не вмикати."
 
 #. translators: %s: names of active security plugins.
-#: includes/class-setting-panel.php:550
+#: includes/class-setting-panel.php:552
 #, php-format
 msgid "Probably by %s, the theme or the server settings. You can leave this off."
 msgstr "Імовірно, це робить %s, тема або налаштування сервера. Це налаштування можна не вмикати."
 
-#: includes/class-setting-panel.php:552
+#: includes/class-setting-panel.php:554
 msgid "By the theme, the server settings or another plugin. You can leave this off."
 msgstr "Це роблять тема, налаштування сервера або інший плагін. Це налаштування можна не вмикати."
 
-#: includes/class-setting-panel.php:554
+#: includes/class-setting-panel.php:556
 msgid "Already closed"
 msgstr "Уже закрито"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-setting-panel.php:557
+#: includes/class-setting-panel.php:559
 #, php-format
 msgid "Open, %s"
 msgstr "Відкрито, %s"
 
-#: includes/class-setting-panel.php:559
+#: includes/class-setting-panel.php:561
 msgid "Not needed"
 msgstr "Не потрібно"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-setting-panel.php:562
+#: includes/class-setting-panel.php:564
 #, php-format
 msgid "Off, %s"
 msgstr "Вимкнено, %s"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-setting-panel.php:565
+#: includes/class-setting-panel.php:567
 #, php-format
 msgid "Not checked yet, %s"
 msgstr "Ще не перевірено, %s"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-setting-panel.php:565
+#: includes/class-setting-panel.php:567
 #, php-format
 msgid "Cannot be checked, %s"
 msgstr "Не вдається перевірити, %s"
 
-#: includes/class-setting-panel.php:594
+#: includes/class-setting-panel.php:596
 msgid "How to notice it"
 msgstr "Як помітити"
 
-#: includes/class-setting-panel.php:595
+#: includes/class-setting-panel.php:597
 msgid "What stops it"
 msgstr "Що зупиняє"
 
-#: includes/class-setting-panel.php:596
+#: includes/class-setting-panel.php:598
 msgid "What it does not stop"
 msgstr "Від чого не рятує"
 
 #. translators: %s: setting title.
-#: includes/class-setting-panel.php:619
+#: includes/class-setting-panel.php:621
 #, php-format
 msgid "Open the setting \"%s\""
 msgstr "Відкрити налаштування «%s»"
 
-#: includes/class-setting-panel.php:621
+#: includes/class-setting-panel.php:623
 msgid "Learn more"
 msgstr "Докладніше"
 
@@ -3282,8 +3282,8 @@ msgid "Every visitor gets the secure version of the site, even when they use old
 msgstr "Усі відвідувачі потрапляють на захищену версію сайту, навіть користуючись старими посиланнями."
 
 #: includes/class-status-tab.php:533
-msgid "After the first visit the browser opens the site only over HTTPS for a year, even on public Wi-Fi."
-msgstr "Після першого візиту браузер рік відкриває сайт лише через HTTPS, навіть у чужому Wi-Fi."
+msgid "We make browsers open the site only over HTTPS, even on public Wi-Fi."
+msgstr "Змушуємо браузери відкривати сайт лише через HTTPS, навіть у публічному Wi-Fi."
 
 #: includes/class-status-tab.php:534
 msgid "The browser will not let another site embed your pages. When a visitor follows a link to another site, that site sees only your domain, not the full address of the page."
@@ -5230,16 +5230,20 @@ msgid "HTTPS only (HSTS)"
 msgstr "Тільки HTTPS (HSTS)"
 
 #: includes/features/class-hsts.php:49
-msgid "Adds the Strict-Transport-Security header: after the first visit, browsers open your site only over HTTPS for one year, even if someone types http:// or a public Wi-Fi tries to send them to the plain version. Browsers accept it only from pages loaded over HTTPS. Subdomains are not affected."
-msgstr "Додає заголовок Strict-Transport-Security: після першого візиту браузери рік відкривають ваш сайт лише через HTTPS, навіть якщо хтось набере http:// або публічний Wi-Fi спробує підсунути незахищену версію. Браузери приймають його лише від сторінок, завантажених через HTTPS. Піддомени це не зачіпає."
+msgid "The plugin adds the Strict-Transport-Security header. After the first visit the browser opens the site only over HTTPS for a whole year, even if the visitor types the address with http:// or a public Wi-Fi tries to slip in the unprotected version. <br>Subdomains are not affected."
+msgstr "Плагін додає заголовок Strict-Transport-Security. Після першого візиту браузер цілий рік відкриває сайт лише через HTTPS, навіть якщо відвідувач набере адресу з http:// або публічний Wi-Fi спробує підсунути незахищену версію. <br>На піддомени налаштування не впливає."
 
 #: includes/features/class-hsts.php:58
-msgid "If the SSL certificate expires or HTTPS stops working, visitors who have been to the site cannot open it at all, there is no \"continue anyway\" button. Turn this setting on only when HTTPS works on every page and the certificate renews by itself."
-msgstr "Якщо SSL-сертифікат закінчиться або HTTPS перестане працювати, відвідувачі, які вже були на сайті, не зможуть його відкрити взагалі: кнопки «все одно продовжити» не буде. Вмикайте це налаштування, лише коли HTTPS працює на всіх сторінках, а сертифікат оновлюється сам."
+msgid "If the SSL certificate expires or HTTPS stops working, visitors who have been to the site cannot open it: the browser does not show the \"Proceed anyway\" button. <br>Turn this setting on only if HTTPS works on every page and the certificate renews automatically."
+msgstr "Якщо строк SSL-сертифіката закінчиться або HTTPS перестане працювати, відвідувачі, які вже були на сайті, не зможуть його відкрити: кнопки «Усе одно перейти» у браузері не буде. <br>Вмикайте це налаштування, лише якщо HTTPS працює на всіх сторінках, а сертифікат подовжується автоматично."
 
 #: includes/features/class-hsts.php:67
-msgid "Turn this off: the header is no longer sent. Browsers that already got it keep using HTTPS until the year runs out, this cannot be taken back from the site."
-msgstr "Вимкніть це налаштування – заголовок більше не надсилатиметься. Браузери, які вже його отримали, використовуватимуть HTTPS, доки не мине рік; скасувати це з боку сайту неможливо."
+msgid "Turn this off: the plugin stops sending the header. Browsers that already got it will open the site only over HTTPS for up to a year. To make them forget the rule earlier, the site has to send the Strict-Transport-Security header with max-age=0."
+msgstr "Вимкніть це налаштування: плагін перестане надсилати заголовок. Браузери, які вже його отримали, відкриватимуть сайт лише через HTTPS ще до року. Щоб вони забули правило раніше, сайт має надіслати заголовок Strict-Transport-Security з max-age=0."
+
+#: includes/features/class-hsts.php:96
+msgid "The site address starts with http://, so this setting would do nothing. Move the site to HTTPS first, then turn this setting on."
+msgstr "Адреса сайту починається з http://, тому це налаштування не працюватиме. Спочатку переведіть сайт на HTTPS, потім увімкніть його."
 
 #: includes/features/class-https-redirect.php:38
 msgid "Redirect http:// to https://"

@@ -1068,12 +1068,18 @@ document.addEventListener( 'click', function ( event ) {
 		var panel = panelOf( row );
 		var form = panel.querySelector( '.hag2-set-f' );
 		var place = field || form.querySelector( 'h4' );
-		var line = place.nextElementSibling && place.nextElementSibling.matches( '.hag-warning' ) ? place.nextElementSibling : null;
+		// A setting without fields has no heading: the line stands above "I do not need this".
+		var line = place ? place.nextElementSibling : form.querySelector( '.hag-warning' );
+		line = line && line.matches( '.hag-warning' ) ? line : null;
 		if ( ! line ) {
 			line = document.createElement( 'p' );
 			line.className = 'hag-warning';
 			line.setAttribute( 'role', 'alert' );
-			place.after( line );
+			if ( place ) {
+				place.after( line );
+			} else {
+				form.prepend( line );
+			}
 		}
 		line.textContent = text;
 		line.classList.remove( 'hag2-set-msg' );

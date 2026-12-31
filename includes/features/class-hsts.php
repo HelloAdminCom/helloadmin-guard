@@ -46,7 +46,7 @@ class Hsts extends Feature {
 	 * @return string
 	 */
 	public function what() {
-		return __( 'Adds the Strict-Transport-Security header: after the first visit, browsers open your site only over HTTPS for one year, even if someone types http:// or a public Wi-Fi tries to send them to the plain version. Browsers accept it only from pages loaded over HTTPS. Subdomains are not affected.', 'helloadmin-guard' );
+		return __( 'The plugin adds the Strict-Transport-Security header. After the first visit the browser opens the site only over HTTPS for a whole year, even if the visitor types the address with http:// or a public Wi-Fi tries to slip in the unprotected version. <br>Subdomains are not affected.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -55,7 +55,7 @@ class Hsts extends Feature {
 	 * @return string
 	 */
 	public function may_break() {
-		return __( 'If the SSL certificate expires or HTTPS stops working, visitors who have been to the site cannot open it at all, there is no "continue anyway" button. Turn this setting on only when HTTPS works on every page and the certificate renews by itself.', 'helloadmin-guard' );
+		return __( 'If the SSL certificate expires or HTTPS stops working, visitors who have been to the site cannot open it: the browser does not show the "Proceed anyway" button. <br>Turn this setting on only if HTTPS works on every page and the certificate renews automatically.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -64,7 +64,7 @@ class Hsts extends Feature {
 	 * @return string
 	 */
 	public function undo() {
-		return __( 'Turn this off: the header is no longer sent. Browsers that already got it keep using HTTPS until the year runs out, this cannot be taken back from the site.', 'helloadmin-guard' );
+		return __( 'Turn this off: the plugin stops sending the header. Browsers that already got it will open the site only over HTTPS for up to a year. To make them forget the rule earlier, the site has to send the Strict-Transport-Security header with max-age=0.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -86,13 +86,25 @@ class Hsts extends Feature {
 	}
 
 	/**
+	 * Browsers ignore the header on http://, so on such a site the setting cannot be turned on.
+	 *
+	 * @param array<string, mixed> $values Values of the fields.
+	 * @return string
+	 */
+	public function missing( array $values ) {
+		unset( $values );
+		return Https_Redirect::https_site() ? '' : __( 'The site address starts with http://, so this setting would do nothing. Move the site to HTTPS first, then turn this setting on.', 'helloadmin-guard' );
+	}
+
+	/**
 	 * Is the gap closed now, by anyone?
 	 *
 	 * @return bool|null
 	 */
 	public function probe() {
-		if ( 0 !== strpos( home_url(), 'https://' ) ) {
-			return null;
+		if ( ! Https_Redirect::https_site() ) {
+			// Off, it is not a gap this site can close; on, it does nothing and must not look like protection.
+			return \HelloAdmin\Guard\Plugin::instance()->settings()->is_enabled( $this->id() ) ? false : null;
 		}
 		$answer = Probe::request( '/' );
 		return null === $answer ? null : isset( $answer['headers']['strict-transport-security'] );

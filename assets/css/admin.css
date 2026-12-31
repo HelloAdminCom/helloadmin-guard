@@ -944,6 +944,7 @@
 .hag2 .hag2-open[aria-expanded=true] svg{transform:rotate(90deg)}
 .hag2 .hag2-row:has(.hag2-set:not([hidden])){row-gap:0;background:#fff;box-shadow:inset 3px 0 0 #1a73e8}
 .hag2 .hag2-set{flex-basis:100%;min-width:0;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px 32px;margin:14px 0 6px;padding:18px 0 8px;border-top:1px solid #e3e5e8}
+@media (min-width:783px){.hag2 .hag2-row>.hag2-set{margin-left:28px}} /* Under the title: 14px of the mark + 14px of the gap. */
 .hag2 .hag2-set[hidden]{display:none}
 .hag2 .hag2-set-in{animation:hag2-unfold .26s ease-out}
 .hag2 .hag2-set-out{animation:hag2-fold .26s ease-in forwards}

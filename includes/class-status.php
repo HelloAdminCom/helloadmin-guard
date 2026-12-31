@@ -203,7 +203,7 @@ class Status {
 	/**
 	 * What a stored result depends on: the saved values of the setting and, for the forgotten copies, the folders with
 	 * them, so that a copy that appears or goes away is checked on the next page load and not a day later. The same for
-	 * the certificate and a site address that moves between http and https.
+	 * the certificate, HSTS and a site address that moves between http and https.
 	 *
 	 * @param Settings $settings Stored settings.
 	 * @param string   $id       Setting id.
@@ -211,7 +211,7 @@ class Status {
 	 */
 	private static function mark( Settings $settings, $id ) {
 		$mark = $settings->fingerprint( $id );
-		if ( 'ssl_expiry' === $id ) {
+		if ( in_array( $id, array( 'ssl_expiry', 'hsts' ), true ) ) {
 			return $mark . '|' . ( Features\Https_Redirect::https_site() ? 'https' : 'http' );
 		}
 		return 'forgotten_copies' === $id ? $mark . '|' . md5( implode( '/', array_keys( Features\Forgotten_Copies::copies() ) ) ) : $mark;
