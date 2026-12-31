@@ -467,8 +467,7 @@ class Tips {
 		$core    = get_site_transient( 'update_core' );
 		$offer   = is_object( $core ) && ! empty( $core->updates ) ? (array) reset( $core->updates ) : array();
 		$known   = isset( $offer['response'], $core->version_checked ) && 'latest' === $offer['response'] && $version === $core->version_checked;
-		/* translators: %s: WordPress and its version, for example WordPress 7.2. */
-		return sprintf( esc_html__( 'The site runs on %s', 'helloadmin-guard' ), '<strong>WordPress ' . esc_html( $version ) . '</strong>' ) . self::update_state( self::core_update(), $known );
+		return '<strong>WordPress ' . esc_html( $version ) . '</strong>' . self::update_state( self::core_update(), $known );
 	}
 
 	/**
@@ -748,18 +747,20 @@ class Tips {
 	}
 
 	/**
-	 * One line about the PHP of the site for the Status tab.
+	 * One line about the PHP of the site for the Status tab and, without the first words, for the card on Monitoring.
 	 *
+	 * @param bool $bare Whether to start with the version.
 	 * @return string HTML with <strong> only; empty for a PHP version the plugin does not know.
 	 */
-	public static function php_line() {
+	public static function php_line( $bare = false ) {
 		$version = PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION;
 		if ( ! isset( self::PHP_DATES[ $version ] ) ) {
 			return '';
 		}
+		$php    = '<strong>PHP ' . esc_html( self::php_release() ) . '</strong>';
 		$parts  = array(
 			/* translators: %s: PHP and its release, for example PHP 8.4.28. */
-			sprintf( esc_html__( 'The site runs on %s', 'helloadmin-guard' ), '<strong>PHP ' . esc_html( self::php_release() ) . '</strong>' ),
+			$bare ? $php : sprintf( esc_html__( 'The site runs on %s', 'helloadmin-guard' ), $php ),
 			/* translators: %s: date. */
 			sprintf( esc_html__( 'active support until %s', 'helloadmin-guard' ), '<strong>' . esc_html( self::day( self::PHP_DATES[ $version ][1] ) ) . '</strong>' ),
 			/* translators: %s: date. */
