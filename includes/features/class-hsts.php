@@ -48,7 +48,7 @@ class Hsts extends Feature {
 	 * @return string
 	 */
 	public function title() {
-		return __( 'HTTPS only (HSTS)', 'helloadmin-guard' );
+		return __( 'Open the site only over HTTPS (HSTS)', 'helloadmin-guard' );
 	}
 
 	/**

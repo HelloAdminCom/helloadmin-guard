@@ -65,7 +65,7 @@ msgstr "Власними руками"
 msgid "All tips done except \"not for me\""
 msgstr "Усі поради зроблено, крім «не для мене»"
 
-#: includes/class-achievements.php:49 includes/class-status-tab.php:566
+#: includes/class-achievements.php:49 includes/class-status-tab.php:568
 msgid "Citadel"
 msgstr "Цитадель"
 
@@ -3282,8 +3282,8 @@ msgid "Every visitor gets the secure version of the site, even when they use old
 msgstr "Усі відвідувачі потрапляють на захищену версію сайту, навіть користуючись старими посиланнями."
 
 #: includes/class-status-tab.php:533
-msgid "We make browsers open the site only over HTTPS, even on public Wi-Fi."
-msgstr "Змушуємо браузери відкривати сайт лише через HTTPS, навіть у публічному Wi-Fi."
+msgid "The browser remembers this rule for a whole year, and even public Wi-Fi cannot get around it."
+msgstr "Браузер цілий рік пам'ятає це правило, і його не обійти навіть у публічному Wi-Fi."
 
 #: includes/class-status-tab.php:534
 msgid "We keep other sites from embedding your pages and turn off browser features you do not need."
@@ -3301,15 +3301,15 @@ msgstr "Налагоджувальні запити, які сайту не по
 msgid "Shows which plugin contacts which server and how often. Blocks nothing."
 msgstr "Показує, який плагін куди і як часто звертається. Нічого не блокує."
 
-#: includes/class-status-tab.php:561
+#: includes/class-status-tab.php:563
 msgid "Open door"
 msgstr "Відчинені двері"
 
-#: includes/class-status-tab.php:564
+#: includes/class-status-tab.php:566
 msgid "Under lock"
 msgstr "Під замком"
 
-#: includes/class-status-tab.php:566
+#: includes/class-status-tab.php:568
 msgid "Fortress"
 msgstr "Фортеця"
 
@@ -5226,8 +5226,8 @@ msgid "Turn this off. If a page looks broken right after that, clear the page ca
 msgstr "Вимкніть це налаштування. Якщо одразу після цього сторінка виглядає зламаною, один раз очистьте кеш сторінок."
 
 #: includes/features/class-hsts.php:51
-msgid "HTTPS only (HSTS)"
-msgstr "Тільки HTTPS (HSTS)"
+msgid "Open the site only over HTTPS (HSTS)"
+msgstr "Відкривати сайт лише через HTTPS (HSTS)"
 
 #: includes/features/class-hsts.php:60
 msgid "The plugin adds the Strict-Transport-Security header. After the first visit the browser opens the site only over HTTPS for a whole year, even if the visitor types the address with http:// or a public Wi-Fi tries to slip in the unprotected version. <br>Subdomains are not affected."
