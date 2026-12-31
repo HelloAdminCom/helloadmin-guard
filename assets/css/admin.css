@@ -954,7 +954,7 @@
 .hag2 .hag2-set-r{display:flex;flex-direction:column}
 .hag2 .hag2-set-r .hag2-set-info{margin:auto 0 0;text-align:right}
 /* On phones the box goes below the texts, the server rules stay last. */
-@media (max-width:782px){.hag2 .hag2-set-c{display:contents}.hag2 .hag2-set-c>.hag2-set-f{order:1}.hag2 .hag2-set-0>.hag2-set-r~.hag2-set-w{order:2}}
+@media (max-width:782px){.hag2 .hag2-set-c{display:contents}.hag2 .hag2-set-c>.hag2-set-f:not(:has(.hag2-fld)){order:1}.hag2 .hag2-set-0>.hag2-set-r~.hag2-set-w{order:2}}
 .hag2 .hag2-set-l{list-style:disc;margin:0 0 14px;padding-left:18px;color:#3c434a;line-height:1.55}
 .hag2 .hag2-set-l li{margin:0 0 8px}
 .hag2 .hag2-set-w{grid-column:1/-1;min-width:0}
@@ -967,9 +967,9 @@
 /* Last line of every form: "I do not need this" on the left, Save on the right, its message before the button. */
 .hag2 .hag2-set-b{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 /* Cards without values: the box and "Saved" stay on one line, a long label wraps. */
-.hag2 .hag2-set-c .hag2-set-b{flex-wrap:nowrap}
+.hag2 .hag2-set-c>.hag2-set-f:not(:has(.hag2-fld)) .hag2-set-b{flex-wrap:nowrap}
 .hag2 .hag2-set-c .hag2-set-save{white-space:nowrap}
-.hag2 .hag2-row:has(.hag2-tg-on) .hag2-set-skip,.hag2 .hag2-row:has(.hag2-tg-on) .hag2-set-c>.hag2-set-f{display:none}
+.hag2 .hag2-row:has(.hag2-tg-on) .hag2-set-skip,.hag2 .hag2-row:has(.hag2-tg-on) .hag2-set-c>.hag2-set-f:not(:has(.hag2-fld)){display:none}
 .hag2 .hag2-fld{margin:0 0 16px}
 .hag2 .hag2-fld[hidden]{display:none}
 .hag2 .hag2-fld>label{display:inline-block}
@@ -1013,8 +1013,8 @@
 .hag2 .hag2-set-f:has(.hag2-address) .hag2-hint-link{display:none}
 .hag2 .hag2-set-f .hag2-address{margin:0 0 14px;padding:10px 12px;border:1px solid #9fd8b5;border-radius:6px;background:#edfaef;color:#1d2327;overflow-wrap:anywhere}
 .hag2 .hag2-save{display:none}
-.hag2 .hag2-row:has(.hag2-tg-on) .hag2-save,.hag2 .hag2-set-b:has(.hag2-set-skip input:checked) .hag2-save{display:inline}
-.hag2 .hag2-row:has(.hag2-tg-on) .hag2-save-on,.hag2 .hag2-set-b:has(.hag2-set-skip input:checked) .hag2-save-on{display:none}
+.hag2 .hag2-row:has(.hag2-tg-on) .hag2-save,.hag2 .hag2-set-b:has(.hag2-set-skip input:checked) .hag2-save,.hag2 .hag2-set-f:has([data-hag-off]:checked) .hag2-save{display:inline}
+.hag2 .hag2-row:has(.hag2-tg-on) .hag2-save-on,.hag2 .hag2-set-b:has(.hag2-set-skip input:checked) .hag2-save-on,.hag2 .hag2-set-f:has([data-hag-off]:checked) .hag2-save-on{display:none}
 .hag2 .hag2-set .hag-warning,.hag2 .hag2-set .hag-note{margin:0 0 12px}
 /* Under a field: as far from it as from the text below. */
 .hag2 .hag2-set .hag2-fld input+.hag-warning{margin:10px 0}

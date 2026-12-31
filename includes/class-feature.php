@@ -648,6 +648,7 @@ abstract class Feature {
 	 * array( radio field => value ) to show the group only while that option is chosen. A checkbox may have
 	 * 'description_checked': its note while ticked (the note switches at once on a click), and 'label_strong': a bold
 	 * name shown before the label, which then goes in brackets.
+	 * A radio field may have 'off' => value of the option that turns the setting off when it is saved.
 	 * A checkbox saves '1' or '0'. Checkboxes that follow each other are shown as one group under 'group' of the first.
 	 * A radio field also has 'options' => array( value => label ) and saves the chosen value.
 	 * A text or radio field may have 'show_when' too: it shows only while that option of the other radio is chosen,
@@ -657,6 +658,16 @@ abstract class Feature {
 	 */
 	public function fields() {
 		return array();
+	}
+
+	/**
+	 * Whether the setting has work to do while it is off (HSTS: tells browsers to forget the rule). enable() and the
+	 * server rules run then too, the setting still counts as off.
+	 *
+	 * @return bool
+	 */
+	public function runs_while_off() {
+		return false;
 	}
 
 	/**

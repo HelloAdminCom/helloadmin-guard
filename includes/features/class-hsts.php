@@ -23,6 +23,17 @@ class Hsts extends Feature {
 	const VALUE = 'max-age=31536000';
 
 	/**
+	 * Tells browsers to forget the rule.
+	 */
+	const FORGET = 'max-age=0';
+
+	/**
+	 * Choices: send the rule, or take it back. Taking it back is not protection, so it works while the setting is off.
+	 */
+	const MODE_YEAR   = 'year';
+	const MODE_CANCEL = 'cancel';
+
+	/**
 	 * Setting key.
 	 *
 	 * @return string
@@ -64,7 +75,62 @@ class Hsts extends Feature {
 	 * @return string
 	 */
 	public function undo() {
-		return __( 'Turn this off: the plugin stops sending the header. Browsers that already got it will open the site only over HTTPS for up to a year. To make them forget the rule earlier, the site has to send the Strict-Transport-Security header with max-age=0.', 'helloadmin-guard' );
+		return __( 'Choose "Cancel the rule" and save. The browser forgets the rule the next time the visitor opens the site over HTTPS. If you only turn this setting off, browsers remember the rule for up to a year. Cancel it while HTTPS still works: without HTTPS the browser does not get the header.', 'helloadmin-guard' );
+	}
+
+	/**
+	 * Extra field: what the header says.
+	 *
+	 * @return array<string, array<string, mixed>>
+	 */
+	public function fields() {
+		return array(
+			'mode' => array(
+				'label'   => __( 'What to tell browsers', 'helloadmin-guard' ),
+				'type'    => 'radio',
+				'default' => self::MODE_YEAR,
+				'options' => array(
+					self::MODE_YEAR   => __( 'Open the site only over HTTPS', 'helloadmin-guard' ),
+					self::MODE_CANCEL => __( 'Cancel the rule', 'helloadmin-guard' ),
+				),
+				'notes'   => array(
+					self::MODE_YEAR   => __( 'Sends the header with max-age=31536000: the browser remembers the rule for a year.', 'helloadmin-guard' ),
+					self::MODE_CANCEL => __( 'Sends Strict-Transport-Security with max-age=0: the browser forgets the rule at the next visit. The setting itself turns off.', 'helloadmin-guard' ),
+				),
+				'off'     => self::MODE_CANCEL,
+			),
+		);
+	}
+
+	/**
+	 * Keeps only a known mode.
+	 *
+	 * @param string $field Field name.
+	 * @param mixed  $value Raw value.
+	 * @return string
+	 */
+	public function sanitize_field( $field, $value ) {
+		unset( $field );
+		return self::MODE_CANCEL === $value ? self::MODE_CANCEL : self::MODE_YEAR;
+	}
+
+	/**
+	 * Whether the rule is being taken back: max-age=0 is sent while the setting is off.
+	 *
+	 * @return bool
+	 */
+	public function runs_while_off() {
+		// Read without fields(): the rules are also built before translations load.
+		return self::MODE_CANCEL === $this->saved_value( 'mode', self::MODE_YEAR );
+	}
+
+	/**
+	 * Value of the header for the chosen mode.
+	 *
+	 * @return string
+	 */
+	private function header_value() {
+		return $this->runs_while_off() ? self::FORGET : self::VALUE;
 	}
 
 	/**
@@ -107,7 +173,12 @@ class Hsts extends Feature {
 			return \HelloAdmin\Guard\Plugin::instance()->settings()->is_enabled( $this->id() ) ? false : null;
 		}
 		$answer = Probe::request( '/' );
-		return null === $answer ? null : isset( $answer['headers']['strict-transport-security'] );
+		if ( null === $answer ) {
+			return null;
+		}
+		// max-age=0 takes the rule back, so it is not protection.
+		$header = isset( $answer['headers']['strict-transport-security'] ) ? $answer['headers']['strict-transport-security'] : '';
+		return 1 === preg_match( '/max-age\s*=\s*"?0*[1-9]/i', implode( ',', (array) $header ) );
 	}
 
 	/**
@@ -118,7 +189,7 @@ class Hsts extends Feature {
 	public function apache_rules() {
 		return array(
 			'<IfModule mod_headers.c>',
-			'Header set Strict-Transport-Security "' . self::VALUE . '"',
+			'Header set Strict-Transport-Security "' . $this->header_value() . '"',
 			'RequestHeader set ' . \HelloAdmin\Guard\Htaccess::flag_header( $this->id() ) . ' 1',
 			'</IfModule>',
 		);
@@ -131,7 +202,7 @@ class Hsts extends Feature {
 	 */
 	public function nginx_rules() {
 		return array(
-			'add_header Strict-Transport-Security "' . self::VALUE . '" always;',
+			'add_header Strict-Transport-Security "' . $this->header_value() . '" always;',
 		);
 	}
 
@@ -175,7 +246,7 @@ class Hsts extends Feature {
 	}
 
 	/**
-	 * Adds the header over HTTPS, unless the server or another plugin already set it.
+	 * Adds the header (the rule, or max-age=0 that takes it back) over HTTPS, unless the server or another plugin already set it.
 	 *
 	 * @return void
 	 */
@@ -191,6 +262,6 @@ class Hsts extends Feature {
 				return;
 			}
 		}
-		header( 'Strict-Transport-Security: ' . self::VALUE );
+		header( 'Strict-Transport-Security: ' . $this->header_value() );
 	}
 }

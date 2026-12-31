@@ -120,7 +120,7 @@ class Setting_Fields {
 			}
 			foreach ( isset( $args['options'] ) ? (array) $args['options'] : array() as $option => $label ) {
 				$note = isset( $args['notes'][ $option ] ) ? '<small>' . esc_html( (string) $args['notes'][ $option ] ) . '</small>' : '';
-				printf( '<label class="hag-radio"><input type="radio" name="%1$s" value="%2$s"%3$s> %4$s</label>', esc_attr( $name ), esc_attr( (string) $option ), checked( $value, (string) $option, false ), '' !== $note ? '<span>' . esc_html( (string) $label ) . $note . '</span>' : esc_html( (string) $label ) );
+				printf( '<label class="hag-radio"><input type="radio" name="%1$s" value="%2$s"%3$s%5$s> %4$s</label>', esc_attr( $name ), esc_attr( (string) $option ), checked( $value, (string) $option, false ), '' !== $note ? '<span>' . esc_html( (string) $label ) . $note . '</span>' : esc_html( (string) $label ), isset( $args['off'] ) && $args['off'] === $option ? ' data-hag-off' : '' );
 			}
 			if ( '' !== $inner ) {
 				$text = $feature->fields()[ $inner ];

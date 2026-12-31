@@ -1128,7 +1128,9 @@ document.addEventListener( 'click', function ( event ) {
 	/* Sends the form of a setting: its Save button, or the switch while something is changed and not saved. */
 	function save( row, form, bySwitch ) {
 		var skip = form.querySelector( '.hag2-set-skip input' );
-		var turnOn = ! isOn( row ) && form.querySelector( '[name="turn_on"]' ) && ! ( skip && skip.checked );
+		// An option that turns the setting off ("Cancel the rule"), unless the switch was pressed to turn it on.
+		var turnOff = ! bySwitch && form.querySelector( '[data-hag-off]:checked' );
+		var turnOn = ! turnOff && ! isOn( row ) && form.querySelector( '[name="turn_on"]' ) && ! ( skip && skip.checked );
 		if ( turnOn && row.getAttribute( 'data-hag-need' ) && ! given( form ) ) {
 			refuse( row, row.getAttribute( 'data-hag-need' ) );
 			return;
@@ -1147,6 +1149,8 @@ document.addEventListener( 'click', function ( event ) {
 		row.setAttribute( 'aria-busy', 'true' );
 		if ( turnOn ) {
 			move( row, true );
+		} else if ( turnOff ) {
+			move( row, false );
 		}
 		queue.push( { row: row.id, url: form.getAttribute( 'action' ), body: body, sent: sent, on: turnOn } );
 		next();

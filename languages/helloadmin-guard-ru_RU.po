@@ -179,11 +179,11 @@ msgstr[0] "%d открытая лазейка"
 msgstr[1] "%d открытые лазейки"
 msgstr[2] "%d открытых лазеек"
 
-#: includes/class-admin-page.php:373 includes/class-setting-panel.php:413
+#: includes/class-admin-page.php:373 includes/class-setting-panel.php:418
 msgid "Settings"
 msgstr "Настройки"
 
-#: includes/class-admin-page.php:392 includes/class-notify.php:412 includes/class-setting-panel.php:474
+#: includes/class-admin-page.php:392 includes/class-notify.php:412 includes/class-setting-panel.php:479
 msgid "Settings saved."
 msgstr "Настройки сохранены."
 
@@ -1796,7 +1796,7 @@ msgstr "Краткое описание"
 msgid "No description"
 msgstr "Без описания"
 
-#: includes/class-card-view.php:101 includes/class-setting-fields.php:188 includes/class-setting-panel.php:625
+#: includes/class-card-view.php:101 includes/class-setting-fields.php:188 includes/class-setting-panel.php:630
 msgid "Details"
 msgstr "Подробнее"
 
@@ -2464,7 +2464,7 @@ msgstr "В меню админки"
 msgid "Show the number of open gaps next to HeAd Guard"
 msgstr "Показывать число открытых лазеек рядом с HeAd Guard"
 
-#: includes/class-notify.php:473 includes/class-setting-panel.php:450 includes/class-setting-panel.php:454
+#: includes/class-notify.php:473 includes/class-setting-panel.php:455 includes/class-setting-panel.php:459
 msgid "Save"
 msgstr "Сохранить"
 
@@ -2802,7 +2802,7 @@ msgstr "Правила, которые нужно добавить в .htaccess 
 msgid "Rules the plugin adds to .htaccess"
 msgstr "Правила, которые плагин добавляет в .htaccess"
 
-#: includes/class-setting-fields.php:515 includes/class-setting-panel.php:518
+#: includes/class-setting-fields.php:515 includes/class-setting-panel.php:523
 msgid "This setting needs Apache, LiteSpeed or Nginx."
 msgstr "Для этой настройки нужен Apache, LiteSpeed или Nginx."
 
@@ -2811,212 +2811,212 @@ msgid "Before every change the plugin keeps a copy of the file and then opens yo
 msgstr "Перед каждым изменением плагин сохраняет копию файла, а потом открывает главную страницу. Если она отвечает ошибкой сервера, старый файл возвращается на место."
 
 #. translators: 1: setting title, 2: what was entered and refused, comma-separated.
-#: includes/class-setting-panel.php:208
+#: includes/class-setting-panel.php:213
 msgid "Settings saved, but in \"%1$s\" these are not e-mail addresses and were not saved: %2$s. Separate the addresses with commas."
 msgstr "Настройки сохранены, но в «%1$s» это не адреса почты, и они не сохранены: %2$s. Разделяйте адреса запятыми."
 
 #. translators: 1: setting title, 2: the most addresses, 3: addresses not saved, comma-separated.
-#: includes/class-setting-panel.php:217
+#: includes/class-setting-panel.php:222
 msgid "Settings saved, but \"%1$s\" keeps up to %2$d addresses. Not saved: %3$s."
 msgstr "Настройки сохранены, но «%1$s» хранит до %2$d адресов. Не сохранены: %3$s."
 
 #. translators: %s: setting title.
-#: includes/class-setting-panel.php:237
+#: includes/class-setting-panel.php:242
 #, php-format
 msgid "Settings and details: %s"
 msgstr "Настройка и подробности: %s"
 
-#: includes/class-setting-panel.php:255
+#: includes/class-setting-panel.php:260
 msgid "Description"
 msgstr "Описание"
 
-#: includes/class-setting-panel.php:259
+#: includes/class-setting-panel.php:264
 msgid "What will change"
 msgstr "Что изменится"
 
-#: includes/class-setting-panel.php:260
+#: includes/class-setting-panel.php:265
 msgid "Downsides"
 msgstr "Риски"
 
-#: includes/class-setting-panel.php:261
+#: includes/class-setting-panel.php:266
 msgid "How to undo"
 msgstr "Как вернуть"
 
-#: includes/class-setting-panel.php:388
+#: includes/class-setting-panel.php:393
 msgid "Enter your own login address first, then the setting can be turned on."
 msgstr "Сначала введите свой адрес входа, тогда настройку можно будет включить."
 
-#: includes/class-setting-panel.php:426
+#: includes/class-setting-panel.php:431
 msgid "Your new login address:"
 msgstr "Ваш новый адрес входа:"
 
-#: includes/class-setting-panel.php:429
+#: includes/class-setting-panel.php:434
 msgid "Bookmark it."
 msgstr "Добавьте его в закладки."
 
-#: includes/class-setting-panel.php:441
+#: includes/class-setting-panel.php:446
 msgid "I do not need this on this site"
 msgstr "Мне это не нужно на этом сайте"
 
-#: includes/class-setting-panel.php:442
+#: includes/class-setting-panel.php:447
 msgid "It stops counting as an open gap, and its points come back to the score"
 msgstr "Лазейка перестанет считаться открытой, баллы вернутся в оценку"
 
-#: includes/class-setting-panel.php:449
+#: includes/class-setting-panel.php:454
 msgid "Save and turn on"
 msgstr "Сохранить и включить"
 
-#: includes/class-setting-panel.php:461
+#: includes/class-setting-panel.php:466
 msgid "Saved and turned on."
 msgstr "Сохранено и включено."
 
-#: includes/class-setting-panel.php:462
+#: includes/class-setting-panel.php:467
 msgid "Marked as not needed."
 msgstr "Отмечено как ненужное."
 
-#: includes/class-setting-panel.php:463
+#: includes/class-setting-panel.php:468
 msgid "Saved, the setting is off."
 msgstr "Сохранено, настройка выключена."
 
-#: includes/class-setting-panel.php:468
+#: includes/class-setting-panel.php:473
 msgid "Saved"
 msgstr "Сохранено"
 
-#: includes/class-setting-panel.php:513
+#: includes/class-setting-panel.php:518
 msgid "WordPress cannot write the .htaccess file on this site, so this setting cannot be switched on here. Copy the rules below into .htaccess by hand, or ask your host to make the file writable."
 msgstr "На этом сайте WordPress не может записать файл .htaccess, поэтому включить настройку здесь нельзя. Скопируйте правила ниже в .htaccess вручную или попросите службу поддержки хостинга разрешить запись в файл."
 
-#: includes/class-setting-panel.php:516
+#: includes/class-setting-panel.php:521
 msgid "This site runs on Nginx, which does not read .htaccess files. Copy the rules below into the server block of your site, or send them to your host."
 msgstr "Этот сайт работает на Nginx, а он не читает файлы .htaccess. Скопируйте правила ниже в блок server вашего сайта или отправьте их хостингу."
 
-#: includes/class-setting-panel.php:532
+#: includes/class-setting-panel.php:537
 msgid "high risk"
 msgstr "высокий риск"
 
-#: includes/class-setting-panel.php:533
+#: includes/class-setting-panel.php:538
 msgid "medium risk"
 msgstr "средний риск"
 
-#: includes/class-setting-panel.php:534
+#: includes/class-setting-panel.php:539
 msgid "low risk"
 msgstr "низкий риск"
 
-#: includes/class-setting-panel.php:538 includes/class-status-tab.php:318
+#: includes/class-setting-panel.php:543 includes/class-status-tab.php:318
 msgid "Closed by this plugin"
 msgstr "Закрыто этим плагином"
 
-#: includes/class-setting-panel.php:541
+#: includes/class-setting-panel.php:546
 msgid "Not working"
 msgstr "Не работает"
 
-#: includes/class-setting-panel.php:541
+#: includes/class-setting-panel.php:546
 msgid "The setting is on, but the last check still found this gap open. Server rules may not work on this server, or another plugin undoes the setting."
 msgstr "Настройка включена, но последняя проверка всё ещё находит эту лазейку открытой. Возможно, серверные правила не работают на этом сервере или другой плагин отменяет настройку."
 
 #. translators: %s: what closes the gap, for example "wp-config.php (DISALLOW_FILE_EDIT)".
-#: includes/class-setting-panel.php:549
+#: includes/class-setting-panel.php:554
 #, php-format
 msgid "Closed by %s. You can leave this off."
 msgstr "Закрыто: %s. Эту настройку можно не включать."
 
 #. translators: %s: names of active security plugins.
-#: includes/class-setting-panel.php:552
+#: includes/class-setting-panel.php:557
 #, php-format
 msgid "Probably by %s, the theme or the server settings. You can leave this off."
 msgstr "Вероятно, это делает %s, тема или настройки сервера. Эту настройку можно не включать."
 
-#: includes/class-setting-panel.php:554
+#: includes/class-setting-panel.php:559
 msgid "By the theme, the server settings or another plugin. You can leave this off."
 msgstr "Это делают тема, настройки сервера или другой плагин. Эту настройку можно не включать."
 
-#: includes/class-setting-panel.php:556
+#: includes/class-setting-panel.php:561
 msgid "Already closed"
 msgstr "Уже закрыто"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-setting-panel.php:559
+#: includes/class-setting-panel.php:564
 #, php-format
 msgid "Open, %s"
 msgstr "Открыто, %s"
 
-#: includes/class-setting-panel.php:561
+#: includes/class-setting-panel.php:566
 msgid "Not needed"
 msgstr "Не нужно"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-setting-panel.php:564
+#: includes/class-setting-panel.php:569
 #, php-format
 msgid "Off, %s"
 msgstr "Выключено, %s"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-setting-panel.php:567
+#: includes/class-setting-panel.php:572
 #, php-format
 msgid "Not checked yet, %s"
 msgstr "Ещё не проверено, %s"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-setting-panel.php:567
+#: includes/class-setting-panel.php:572
 #, php-format
 msgid "Cannot be checked, %s"
 msgstr "Не удаётся проверить, %s"
 
-#: includes/class-setting-panel.php:596
+#: includes/class-setting-panel.php:601
 msgid "How to notice it"
 msgstr "Как заметить"
 
-#: includes/class-setting-panel.php:597
+#: includes/class-setting-panel.php:602
 msgid "What stops it"
 msgstr "Что останавливает"
 
-#: includes/class-setting-panel.php:598
+#: includes/class-setting-panel.php:603
 msgid "What it does not stop"
 msgstr "От чего не спасает"
 
 #. translators: %s: setting title.
-#: includes/class-setting-panel.php:621
+#: includes/class-setting-panel.php:626
 #, php-format
 msgid "Open the setting \"%s\""
 msgstr "Открыть настройку «%s»"
 
-#: includes/class-setting-panel.php:623
+#: includes/class-setting-panel.php:628
 msgid "Learn more"
 msgstr "Подробнее"
 
-#: includes/class-settings-apply.php:238
+#: includes/class-settings-apply.php:240
 msgid "Server rules were not saved: this server is not Apache or LiteSpeed, so the plugin cannot write them. Open each setting with server rules on the Status tab and copy the rules into your server configuration instead."
 msgstr "Серверные правила не сохранены: это не Apache и не LiteSpeed, поэтому плагин не может их записать. Откройте на вкладке «Состояние» каждую настройку с серверными правилами и скопируйте правила в конфигурацию сервера."
 
-#: includes/class-settings-apply.php:239
+#: includes/class-settings-apply.php:241
 msgid "Server rules were not saved: WordPress cannot write the .htaccess file. Open each setting with server rules on the Status tab and copy the rules into .htaccess by hand, or ask your host to make the file writable."
 msgstr "Серверные правила не сохранены: WordPress не может записать файл .htaccess. Откройте на вкладке «Состояние» каждую настройку с серверными правилами и скопируйте правила в .htaccess вручную или попросите службу поддержки хостинга разрешить запись в файл."
 
-#: includes/class-settings-apply.php:240
+#: includes/class-settings-apply.php:242
 msgid "Server rules were not saved: writing the .htaccess file failed, so the file was not changed. The other settings were saved."
 msgstr "Серверные правила не сохранены: записать файл .htaccess не удалось, поэтому файл не изменён. Остальные настройки сохранены."
 
-#: includes/class-settings-apply.php:241
+#: includes/class-settings-apply.php:243
 msgid "Server rules were not saved: after writing them the home page answered with a server error, so the old .htaccess file was put back. The server may not support one of the rules."
 msgstr "Серверные правила не сохранены: после записи главная страница ответила ошибкой сервера, поэтому старый файл .htaccess возвращён. Возможно, сервер не поддерживает одно из правил."
 
-#: includes/class-settings-apply.php:242
+#: includes/class-settings-apply.php:244
 msgid "After writing the server rules the home page answered with a server error, and the old .htaccess file could not be written back. Open .htaccess in the site root over SFTP or in the hosting file manager and delete everything between \"# BEGIN HelloAdmin Guard\" and \"# END HelloAdmin Guard\"."
 msgstr "После записи серверных правил главная страница ответила ошибкой сервера, и старый файл .htaccess не удалось записать обратно. Откройте .htaccess в корне сайта через SFTP или файловый менеджер хостинга и удалите всё между \"# BEGIN HelloAdmin Guard\" и \"# END HelloAdmin Guard\"."
 
-#: includes/class-settings-apply.php:243
+#: includes/class-settings-apply.php:245
 msgid "Server rules were saved, but the plugin could not open your home page to check them (some hosts block such requests). Open the site in a new tab to make sure it works."
 msgstr "Серверные правила сохранены, но плагин не смог открыть главную страницу, чтобы их проверить (некоторые хостинги блокируют такие запросы). Откройте сайт в новой вкладке и убедитесь, что он работает."
 
-#: includes/class-settings-apply.php:244
+#: includes/class-settings-apply.php:246
 msgid "Server rules were not saved: another request was writing the .htaccess file at the same time, so the file was not changed. The other settings were saved; save again to write the server rules."
 msgstr "Серверные правила не сохранены: другой запрос в это время записывал файл .htaccess, поэтому файл не изменён. Остальные настройки сохранены; сохраните ещё раз, чтобы записать серверные правила."
 
-#: includes/class-settings-apply.php:245
+#: includes/class-settings-apply.php:247
 msgid "Nothing was changed: WordPress is installing updates right now. Try again in a minute."
 msgstr "Ничего не изменено: WordPress сейчас устанавливает обновления. Попробуйте ещё раз через минуту."
 
-#: includes/class-settings-apply.php:246
+#: includes/class-settings-apply.php:248
 msgid "Settings saved. The plugin is paused, so they start working after Resume (the \"Something broke?\" tab)."
 msgstr "Настройки сохранены. Плагин на паузе, поэтому они заработают после снятия паузы (вкладка «Что-то сломалось?»)."
 
@@ -5225,23 +5225,43 @@ msgstr "На самом сайте ничего не изменится. Онл�
 msgid "Turn this off. If a page looks broken right after that, clear the page cache once."
 msgstr "Выключите эту настройку. Если сразу после этого страница выглядит сломанной, один раз очистите кеш страниц."
 
-#: includes/features/class-hsts.php:40
+#: includes/features/class-hsts.php:51
 msgid "HTTPS only (HSTS)"
 msgstr "Только HTTPS (HSTS)"
 
-#: includes/features/class-hsts.php:49
+#: includes/features/class-hsts.php:60
 msgid "The plugin adds the Strict-Transport-Security header. After the first visit the browser opens the site only over HTTPS for a whole year, even if the visitor types the address with http:// or a public Wi-Fi tries to slip in the unprotected version. <br>Subdomains are not affected."
 msgstr "Плагин добавляет заголовок Strict-Transport-Security. После первого визита браузер целый год открывает сайт только по HTTPS, даже если посетитель наберёт адрес с http:// или публичный Wi-Fi попробует подсунуть незащищённую версию. <br>На поддомены настройка не влияет."
 
-#: includes/features/class-hsts.php:58
+#: includes/features/class-hsts.php:69
 msgid "If the SSL certificate expires or HTTPS stops working, visitors who have been to the site cannot open it: the browser does not show the \"Proceed anyway\" button. <br>Turn this setting on only if HTTPS works on every page and the certificate renews automatically."
 msgstr "Если SSL-сертификат истечёт или HTTPS перестанет работать, посетители, которые уже были на сайте, не смогут его открыть: кнопки «Всё равно перейти» в браузере не будет. <br>Включайте эту настройку, только если HTTPS работает на всех страницах, а сертификат продлевается автоматически."
 
-#: includes/features/class-hsts.php:67
-msgid "Turn this off: the plugin stops sending the header. Browsers that already got it will open the site only over HTTPS for up to a year. To make them forget the rule earlier, the site has to send the Strict-Transport-Security header with max-age=0."
-msgstr "Выключите эту настройку: плагин перестанет отправлять заголовок. Браузеры, которые уже его получили, будут открывать сайт только по HTTPS ещё до года. Чтобы они забыли правило раньше, сайт должен отправить заголовок Strict-Transport-Security с max-age=0."
+#: includes/features/class-hsts.php:78
+msgid "Choose \"Cancel the rule\" and save. The browser forgets the rule the next time the visitor opens the site over HTTPS. If you only turn this setting off, browsers remember the rule for up to a year. Cancel it while HTTPS still works: without HTTPS the browser does not get the header."
+msgstr "Выберите «Отменить правило» и сохраните. Браузер забудет правило, когда посетитель снова откроет сайт по HTTPS. Если просто выключить эту настройку, браузеры будут помнить правило ещё до года. Отменяйте его, пока HTTPS работает: без HTTPS браузер не получит заголовок."
 
-#: includes/features/class-hsts.php:96
+#: includes/features/class-hsts.php:89
+msgid "What to tell browsers"
+msgstr "Что сообщать браузерам"
+
+#: includes/features/class-hsts.php:93
+msgid "Open the site only over HTTPS"
+msgstr "Открывать сайт только по HTTPS"
+
+#: includes/features/class-hsts.php:94
+msgid "Cancel the rule"
+msgstr "Отменить правило"
+
+#: includes/features/class-hsts.php:97
+msgid "Sends the header with max-age=31536000: the browser remembers the rule for a year."
+msgstr "Отправляем заголовок с max-age=31536000: браузер помнит правило год."
+
+#: includes/features/class-hsts.php:98
+msgid "Sends Strict-Transport-Security with max-age=0: the browser forgets the rule at the next visit. The setting itself turns off."
+msgstr "Отправляем Strict-Transport-Security с max-age=0: браузер забывает правило при следующем визите. Сама настройка выключится."
+
+#: includes/features/class-hsts.php:162
 msgid "The site address starts with http://, so this setting would do nothing. Move the site to HTTPS first, then turn this setting on."
 msgstr "Адрес сайта начинается с http://, поэтому эта настройка не будет работать. Сначала переведите сайт на HTTPS, затем включите её."
 

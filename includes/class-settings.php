@@ -148,7 +148,21 @@ class Settings {
 		if ( ! empty( $clean['enabled']['login_url'] ) && isset( $clean['fields']['login_url']['slug'] ) && '' === $clean['fields']['login_url']['slug'] ) {
 			unset( $clean['enabled']['login_url'] );
 		}
-		return $clean;
+		return self::on_means_rule( $clean );
+	}
+
+	/**
+	 * HSTS that is on sends the rule: "Cancel the rule" belongs to the setting that is off, so turning it on in any way
+	 * (switch, WP-CLI, import) takes the cancellation back.
+	 *
+	 * @param array<string, mixed> $settings Settings with enabled and fields.
+	 * @return array<string, mixed>
+	 */
+	public static function on_means_rule( array $settings ) {
+		if ( ! empty( $settings['enabled']['hsts'] ) && isset( $settings['fields']['hsts']['mode'] ) ) {
+			$settings['fields']['hsts']['mode'] = Features\Hsts::MODE_YEAR;
+		}
+		return $settings;
 	}
 
 	/**

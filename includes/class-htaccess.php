@@ -145,7 +145,9 @@ class Htaccess {
 	private static function remember( array $features ) {
 		$ids = array();
 		foreach ( $features as $feature ) {
-			$ids[] = $feature->id();
+			if ( ! $feature->runs_while_off() ) {
+				$ids[] = $feature->id(); // Rules of a setting that is off must not turn it on in settle().
+			}
 		}
 		update_option( self::WRITTEN_OPTION, $ids, true );
 	}

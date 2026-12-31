@@ -72,7 +72,7 @@ final class Plugin {
 		$paused = Pause::active();
 		foreach ( $this->features as $id => $feature ) {
 			$feature->set_values( $this->settings->fields_of( $id ) );
-			if ( ! $paused && $this->settings->is_enabled( $id ) ) {
+			if ( ! $paused && ( $this->settings->is_enabled( $id ) || $feature->runs_while_off() ) ) {
 				$feature->enable( $this->settings );
 			}
 		}
@@ -208,7 +208,7 @@ final class Plugin {
 		}
 		$want = array();
 		foreach ( $this->features as $id => $feature ) {
-			if ( $feature->apache_rules() && $this->settings->is_enabled( $id ) ) {
+			if ( ( $this->settings->is_enabled( $id ) || $feature->runs_while_off() ) && $feature->apache_rules() ) {
 				$want[] = $feature;
 			}
 		}
@@ -254,7 +254,7 @@ final class Plugin {
 	public function sync_htaccess( $remove = false, $wait = 15 ) {
 		$on = array();
 		foreach ( $this->features as $id => $feature ) {
-			if ( ! $remove && $feature->apache_rules() && $this->settings->is_enabled( $id ) ) {
+			if ( ! $remove && ( $this->settings->is_enabled( $id ) || $feature->runs_while_off() ) && $feature->apache_rules() ) {
 				$on[] = $feature;
 			}
 		}

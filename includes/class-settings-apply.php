@@ -80,6 +80,7 @@ class Settings_Apply {
 			return $this->refuse_maintenance( $key, (string) $context['source'] );
 		}
 
+		$settings = Settings::on_means_rule( $settings );
 		$messages = array();
 		$enabled  = isset( $settings['enabled'] ) && is_array( $settings['enabled'] ) ? $settings['enabled'] : array();
 		$fields   = isset( $settings['fields'] ) && is_array( $settings['fields'] ) ? $settings['fields'] : array();
@@ -91,12 +92,12 @@ class Settings_Apply {
 		// headers) need no file: trying to write their extra rules would only report an error on every save.
 		$no_file = in_array( Htaccess::server(), array( 'nginx', 'other' ), true );
 		foreach ( $this->features as $id => $feature ) {
-			if ( empty( $enabled[ $id ] ) || ( $no_file && ! $feature instanceof Htaccess_Feature ) ) {
+			if ( $no_file && ! $feature instanceof Htaccess_Feature ) {
 				continue;
 			}
 			$copy = clone $feature;
 			$copy->set_values( isset( $fields[ $id ] ) && is_array( $fields[ $id ] ) ? $fields[ $id ] : array() );
-			if ( $copy->apache_rules() ) {
+			if ( ( ! empty( $enabled[ $id ] ) || $copy->runs_while_off() ) && $copy->apache_rules() ) {
 				$rules[ $id ] = $copy;
 			}
 		}
@@ -149,6 +150,7 @@ class Settings_Apply {
 		}
 
 		$settings['enabled'] = $enabled;
+		$settings            = Settings::on_means_rule( $settings ); // A setting kept on by settle() still sends its rule.
 		$out                 = array(
 			'settings'          => $settings,
 			'rolled_back'       => $rolled,

@@ -127,7 +127,12 @@ class Setting_Panel {
 			$before                  = isset( $option['fields'][ $id ] ) && is_array( $option['fields'][ $id ] ) ? $option['fields'][ $id ] : array();
 			$option['fields'][ $id ] = array_merge( $before, $fields );
 		}
-		$was_on  = ! empty( $option['enabled'][ $id ] );
+		$was_on = ! empty( $option['enabled'][ $id ] );
+		// "Cancel the rule" of HSTS turns the setting off. Not when the switch sent the form: that click turns it on.
+		$cancel = 'hsts' === $id && isset( $fields['mode'] ) && Features\Hsts::MODE_CANCEL === $fields['mode'] && ( $was_on || empty( $_POST['strip'] ) );
+		if ( $cancel ) {
+			unset( $option['enabled'][ $id ] );
+		}
 		$slug    = 'login_url' === $id && $was_on ? self::login_slug( get_option( Settings::OPTION, array() ) ) : '';
 		$missing = '' === $problem && '' !== $features[ $id ]->missing( isset( $option['fields'][ $id ] ) && is_array( $option['fields'][ $id ] ) ? $option['fields'][ $id ] : array() );
 		if ( $missing ) {
@@ -137,10 +142,10 @@ class Setting_Panel {
 		// not turn on with an address other than the one just typed.
 		$refused = 'login_url' === $id && isset( $fields['slug'] ) && '' !== Features\Login_Url::slug_problem( Features\Login_Url::clean_slug( $fields['slug'] ) );
 		$refused = $refused || '' !== $problem;
-		if ( ! $missing && ! $refused && ! empty( $_POST['turn_on'] ) && empty( $input['skip'][ $id ] ) && ! self::manual( $features[ $id ] ) ) {
+		if ( ! $missing && ! $refused && ! $cancel && ! empty( $_POST['turn_on'] ) && empty( $input['skip'][ $id ] ) && ! self::manual( $features[ $id ] ) ) {
 			$option['enabled'][ $id ] = true; // "Save and turn on": the setting was off.
 			unset( $option['skip'][ $id ] );
-		} elseif ( ! $was_on || $missing ) {
+		} elseif ( ! $was_on || $missing || $cancel ) {
 			if ( empty( $input['skip'][ $id ] ) ) {
 				unset( $option['skip'][ $id ] );
 			} else {
@@ -170,7 +175,7 @@ class Setting_Panel {
 			} else {
 				$args['saved'] = empty( $saved['skip'][ $id ] ) ? 'off' : 'skip';
 				// Asks to tick something only when the setting was to be on, not after a click on "I do not need this".
-				if ( $missing && 'off' === $args['saved'] && ( $was_on || ! empty( $_POST['turn_on'] ) ) ) {
+				if ( $missing && ! $cancel && 'off' === $args['saved'] && ( $was_on || ! empty( $_POST['turn_on'] ) ) ) {
 					$args['need'] = 1;
 				}
 			}
@@ -249,7 +254,7 @@ class Setting_Panel {
 	 */
 	public static function render( Feature $feature, Settings $settings, Status $status ) {
 		$id     = $feature->id();
-		$fields = (bool) $feature->fields();
+		$fields = $feature->fields() && 'hsts' !== $id; // The choice of HSTS stands under its description.
 		printf( '<div class="hag2-set%1$s" id="hag-set-%2$s"%3$s>', $fields ? '' : ' hag2-set-0', esc_attr( str_replace( '_', '-', $id ) ), self::opened() === $id ? '' : ' hidden' );
 		self::render_top( $feature, $status );
 		$what  = sprintf( '<h4>%1$s</h4><p>%2$s</p>', esc_html__( 'Description', 'helloadmin-guard' ), self::text( $feature->what() ) );
@@ -275,7 +280,7 @@ class Setting_Panel {
 			self::render_form( $feature, $settings );
 			echo '<div class="hag2-set-t hag2-set-r">' . $what . $rest . $info . '</div>';
 		} else {
-			// Without fields the box with "I do not need this" stands in the first column under the description.
+			// Without fields (and for HSTS) the box with "I do not need this" stands in the first column under the description.
 			echo '<div class="hag2-set-c"><div class="hag2-set-t">' . $what . '</div>';
 			self::render_form( $feature, $settings );
 			echo '</div><div class="hag2-set-t hag2-set-r">' . $rest . $info . '</div>';
