@@ -3753,8 +3753,8 @@ msgid "What to do by hand"
 msgstr "Що зробити руками"
 
 #: includes/class-tips.php:822
-msgid "Some protection cannot be a switch in a plugin: it lives in your hosting, your DNS or your habits. What the site can see, the plugin checks; tick the rest yourself. Each tip says what it protects against and what it does not."
-msgstr "Частина захисту не може бути перемикачем у плагіні: вона в хостингу, у DNS або у звичках. Що видно із сайту, плагін перевірить сам, решту позначте. Кожна порада каже, від чого захищає і від чого ні."
+msgid "Part of the protection of a site cannot be a switch in a plugin: it takes hosting settings, DNS and good habits. What the site can see, the plugin checks; tick the rest yourself. Each tip says what it protects against and what it does not."
+msgstr "Частину захисту сайту неможливо зробити перемикачем у плагіні: вона реалізується через налаштування хостингу, DNS і розвиток звичок. Що видно із сайту, плагін перевірить сам, решту позначте. Кожна порада каже, від чого захищає і від чого ні."
 
 #. translators: %d: number of tips done.
 #: includes/class-tips.php:828

@@ -819,7 +819,7 @@ class Tips {
 		$pct   = $base ? (int) round( 100 * $count['done'] / $base ) : 100;
 
 		echo '<div class="hag2-card hag2-tips-hero"><div><h2>' . esc_html__( 'What to do by hand', 'helloadmin-guard' ) . '</h2>';
-		echo '<p>' . esc_html__( 'Some protection cannot be a switch in a plugin: it lives in your hosting, your DNS or your habits. What the site can see, the plugin checks; tick the rest yourself. Each tip says what it protects against and what it does not.', 'helloadmin-guard' ) . '</p>';
+		echo '<p>' . esc_html__( 'Part of the protection of a site cannot be a switch in a plugin: it takes hosting settings, DNS and good habits. What the site can see, the plugin checks; tick the rest yourself. Each tip says what it protects against and what it does not.', 'helloadmin-guard' ) . '</p>';
 		printf( '<div class="hag2-pb"><i style="width:%d%%"></i></div>', (int) $pct );
 		printf(
 			'<p class="hag2-pills"><span class="hag2-pl hag2-pl-done">%1$s %2$s</span><span class="hag2-pl hag2-pl-todo">%3$s %4$s</span><span class="hag2-pl hag2-pl-skip">%5$s %6$s</span></p></div>',

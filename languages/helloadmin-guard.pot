@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-31 21:07+0000\n"
+"POT-Creation-Date: 2026-12-31 21:09+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -3734,7 +3734,7 @@ msgid "What to do by hand"
 msgstr ""
 
 #: includes/class-tips.php:822
-msgid "Some protection cannot be a switch in a plugin: it lives in your hosting, your DNS or your habits. What the site can see, the plugin checks; tick the rest yourself. Each tip says what it protects against and what it does not."
+msgid "Part of the protection of a site cannot be a switch in a plugin: it takes hosting settings, DNS and good habits. What the site can see, the plugin checks; tick the rest yourself. Each tip says what it protects against and what it does not."
 msgstr ""
 
 #. translators: %d: number of tips done.
