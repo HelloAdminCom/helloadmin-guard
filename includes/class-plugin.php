@@ -229,6 +229,13 @@ final class Plugin {
 		if ( Htaccess::known_broken( $want ) ) {
 			return;
 		}
+		// Rules that could not be checked were deleted by hand: an hour without them, so that the admin can log in and turn
+		// the setting off. After that they are written again, as after any other loss of the block.
+		if ( Htaccess::removed_unchecked( $want ) ) {
+			delete_option( Htaccess::UNCHECKED_OPTION );
+			set_transient( self::HEAL_WAIT, 1, HOUR_IN_SECONDS );
+			return;
+		}
 		// Taken before writing, so the next page views do not try again at once.
 		set_transient( self::HEAL_WAIT, 1, 2 * MINUTE_IN_SECONDS );
 		// No waiting: if another request is writing the file right now (settings saved, a parallel login page), this

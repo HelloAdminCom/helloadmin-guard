@@ -42,7 +42,7 @@ class Block_Core_Internals extends Htaccess_Feature {
 	 * @return string
 	 */
 	public function what() {
-		return __( 'The server answers 404 when someone opens PHP files from wp-admin/includes, wp-includes (top level), wp-includes/theme-compat or the TinyMCE language files directly. WordPress only loads them from inside; opened from the browser, some print errors with full server paths. These are the rules from the WordPress hardening guide. Where PHP runs inside the web server (mod_php, LiteSpeed), PHP errors are also hidden from visitors.', 'helloadmin-guard' );
+		return __( 'The plugin closes direct access to the service files of WordPress: the folders wp-admin/includes and wp-includes/theme-compat, the PHP files in the wp-includes folder itself (not in its subfolders) and the language files of the TinyMCE editor.<br>• If someone opens such a file in the browser, the server answers 404. WordPress works as before: it loads these files by itself.<br>• Outsiders do not see the paths to folders on the server, which often get into error messages.<br>• On servers with mod_php and LiteSpeed the plugin also hides PHP errors from visitors.<br>This is a recommendation from the official WordPress hardening guide.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -51,7 +51,7 @@ class Block_Core_Internals extends Htaccess_Feature {
 	 * @return string
 	 */
 	public function may_break() {
-		return __( 'If you run a Multisite network created before WordPress 3.5 that still serves uploads through wp-includes/ms-files.php, those files stop opening. Normal sites and newer networks are not affected.', 'helloadmin-guard' );
+		return __( '<br>• Normal sites and modern Multisite networks are not affected.<br>• In old Multisite networks created before WordPress 3.5 uploads may stop opening if they are served through wp-includes/ms-files.php.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -71,7 +71,7 @@ class Block_Core_Internals extends Htaccess_Feature {
 	public function warnings() {
 		$value = strtolower( (string) get_cfg_var( 'display_errors' ) );
 		if ( in_array( $value, array( '1', 'on', 'yes', 'true', 'stdout' ), true ) ) {
-			return array( __( 'PHP on this server shows errors to visitors (display_errors is on in php.ini). The rules below turn it off where the server allows it; otherwise ask the host to turn it off.', 'helloadmin-guard' ) );
+			return array( __( 'The PHP settings of this server let visitors see errors (display_errors). The plugin turns this off if the server allows it. If not, ask your host\'s support to do it.', 'helloadmin-guard' ) );
 		}
 		return array();
 	}

@@ -42,6 +42,24 @@ class Htaccess {
 	const BROKEN_OPTION = 'helloadmin_guard_rules_broken';
 
 	/**
+	 * Option with the MD5 of the rule lines that were written but could not be checked (the host blocks requests from
+	 * the site to itself). Nobody knows whether they work, so see removed_unchecked().
+	 */
+	const UNCHECKED_OPTION = 'helloadmin_guard_rules_unchecked';
+
+	/**
+	 * Whether the block with rules that were never checked is gone from the file: probably the admin deleted it by hand
+	 * because the site stopped opening.
+	 *
+	 * @param Feature[] $features Features whose rules the file should hold.
+	 * @return bool
+	 */
+	public static function removed_unchecked( array $features ) {
+		$lines = self::lines( array_filter( $features, array( __CLASS__, 'safe_rules' ) ) );
+		return $lines && get_option( self::UNCHECKED_OPTION ) === md5( implode( "\n", $lines ) ) && ! self::ids_in_file();
+	}
+
+	/**
 	 * Whether these rules broke the home page the last time they were written.
 	 *
 	 * @param Feature[] $features Features whose rules would be written.
@@ -481,6 +499,11 @@ class Htaccess {
 		}
 		self::remember( $features );
 		delete_option( self::BROKEN_OPTION );
+		if ( null === $check ) {
+			update_option( self::UNCHECKED_OPTION, md5( implode( "\n", $lines ) ), false );
+		} else {
+			delete_option( self::UNCHECKED_OPTION );
+		}
 		return null === $check ? new \WP_Error( 'not_checked' ) : true;
 	}
 

@@ -1953,7 +1953,7 @@ msgstr "Если это не вы и не ваша команда, у кого-�
 msgid "Everyone was logged out"
 msgstr "Все сессии завершены"
 
-#: includes/class-emergency.php:179 includes/class-notify.php:267 includes/class-notify.php:312 includes/class-notify.php:373 includes/class-pause.php:470 includes/class-pause.php:493 includes/class-plugin.php:383
+#: includes/class-emergency.php:179 includes/class-notify.php:267 includes/class-notify.php:312 includes/class-notify.php:373 includes/class-pause.php:470 includes/class-pause.php:493 includes/class-plugin.php:390
 msgid "This e-mail was sent by the HelloAdmin Guard plugin."
 msgstr "Данное письмо отправлено плагином HelloAdmin Guard."
 
@@ -2149,8 +2149,8 @@ msgid "This e-mail was sent by the HelloAdmin Guard plugin. To stop these e-mail
 msgstr "Данное письмо отправлено плагином HelloAdmin Guard. Чтобы больше не получать эти письма, выключите «**%s**» в настройках плагина HelloAdmin Guard."
 
 #: includes/class-htaccess-feature.php:63
-msgid "Turn this setting off: the plugin puts everything back by itself. If the site suddenly stopped opening, go to your hosting account (through the file manager or SFTP), open the .htaccess file and delete the block of code between the lines # BEGIN HelloAdmin Guard and # END HelloAdmin Guard."
-msgstr "Выключите эту настройку: плагин сам всё вернёт. Если сайт вдруг перестал открываться, зайдите на хостинг (через файловый менеджер или SFTP), откройте файл .htaccess и удалите блок кода между строками # BEGIN HelloAdmin Guard и # END HelloAdmin Guard."
+msgid "Turn this setting off: the plugin puts everything back by itself. <br>If the site stopped opening, go to your hosting account through the file manager or SFTP, open the .htaccess file in the site root and delete everything between the lines # BEGIN HelloAdmin Guard and # END HelloAdmin Guard. After that log in to the admin area and turn this setting off at once."
+msgstr "Выключите эту настройку: плагин сам вернёт всё как было. <br>Если сайт перестал открываться, зайдите на хостинг через файловый менеджер или SFTP, откройте файл .htaccess в корне сайта и удалите всё между строками # BEGIN HelloAdmin Guard и # END HelloAdmin Guard. После этого войдите в админку и сразу выключите эту настройку."
 
 #: includes/class-monitor.php:197
 msgid "Unpin"
@@ -2673,33 +2673,33 @@ msgid "HelloAdmin Guard protection is on again"
 msgstr "Защита HelloAdmin Guard снова включена"
 
 #. translators: %s: site name and address.
-#: includes/class-plugin.php:353
+#: includes/class-plugin.php:360
 #, php-format
 msgid "On the site %s, the WordPress salts in **wp-config.php** changed, or the database was moved to a site with other salts."
 msgstr "На сайте %s изменились соли WordPress в **wp-config.php** или базу данных перенесли на сайт с другими солями."
 
 #. translators: %s: site name and address.
-#: includes/class-plugin.php:354
+#: includes/class-plugin.php:361
 msgid "The HelloAdmin Guard plugin signs the lists it watches with the salts, so it saved them again with the new salts. Changes made at the same moment as the new salts cannot be told apart, so here is everything the alerts watch now."
 msgstr "Плагин HelloAdmin Guard подписывает солями списки, за которыми следит, поэтому сохранил их заново с новыми солями. Изменения, сделанные в тот же момент, что и новые соли, от них не отличить, поэтому вот всё, за чем сейчас следят уведомления."
 
-#: includes/class-plugin.php:371
+#: includes/class-plugin.php:378
 msgid "If you changed the salts or moved the database, nothing to do."
 msgstr "Если вы сменили соли или перенесли базу данных, ничего делать не нужно."
 
-#: includes/class-plugin.php:372
+#: includes/class-plugin.php:379
 msgid "**If not:** someone changed wp-config.php or the records of the plugin in the database. Check the lists above, change the passwords of all administrators and of the hosting."
 msgstr "**Если нет:** кто-то изменил wp-config.php или записи плагина в базе данных. Проверьте списки выше, смените пароли всех администраторов и хостинга."
 
-#: includes/class-plugin.php:377 includes/features/class-admin-alert.php:499 includes/features/class-admin-alert.php:791 includes/features/class-admin-alert.php:935
+#: includes/class-plugin.php:384 includes/features/class-admin-alert.php:499 includes/features/class-admin-alert.php:791 includes/features/class-admin-alert.php:935
 msgid "Users → Administrators"
 msgstr "Пользователи → Администраторы"
 
-#: includes/class-plugin.php:380 includes/features/class-mu-plugins-watch.php:565
+#: includes/class-plugin.php:387 includes/features/class-mu-plugins-watch.php:565
 msgid "Plugins → Must-Use"
 msgstr "Плагины → Must-Use"
 
-#: includes/class-plugin.php:383
+#: includes/class-plugin.php:390
 msgid "The WordPress salts changed"
 msgstr "Изменились соли WordPress"
 
@@ -3238,8 +3238,8 @@ msgid "composer.json and similar files list the libraries of the site with exact
 msgstr "composer.json и похожие файлы перечисляют библиотеки сайта с точными версиями."
 
 #: includes/class-status-tab.php:522
-msgid "Service PHP files cannot be opened directly to read server paths in their errors."
-msgstr "Служебные PHP-файлы нельзя открыть напрямую и увидеть в ошибках пути сервера."
+msgid "We keep service PHP files from being opened directly: their errors show server paths."
+msgstr "Запрещаем открывать служебные PHP-файлы напрямую: в их ошибках видны пути сервера."
 
 #: includes/class-status-tab.php:523
 msgid "Removes code editing from the admin area. It is harder for someone with a stolen admin password to add their own code."
@@ -4495,16 +4495,16 @@ msgid "Close internal WordPress folders"
 msgstr "Закрыть внутренние папки WordPress"
 
 #: includes/features/class-block-core-internals.php:45
-msgid "The server answers 404 when someone opens PHP files from wp-admin/includes, wp-includes (top level), wp-includes/theme-compat or the TinyMCE language files directly. WordPress only loads them from inside; opened from the browser, some print errors with full server paths. These are the rules from the WordPress hardening guide. Where PHP runs inside the web server (mod_php, LiteSpeed), PHP errors are also hidden from visitors."
-msgstr "Сервер отвечает 404, когда кто-то напрямую открывает PHP-файлы из wp-admin/includes, wp-includes (верхний уровень), wp-includes/theme-compat или языковые файлы TinyMCE. WordPress загружает их только изнутри; открытые из браузера, некоторые из них показывают ошибки с полными путями на сервере. Это правила из руководства WordPress по защите сайта. Там, где PHP работает внутри веб-сервера (mod_php, LiteSpeed), ошибки PHP тоже скрываются от посетителей."
+msgid "The plugin closes direct access to the service files of WordPress: the folders wp-admin/includes and wp-includes/theme-compat, the PHP files in the wp-includes folder itself (not in its subfolders) and the language files of the TinyMCE editor.<br>• If someone opens such a file in the browser, the server answers 404. WordPress works as before: it loads these files by itself.<br>• Outsiders do not see the paths to folders on the server, which often get into error messages.<br>• On servers with mod_php and LiteSpeed the plugin also hides PHP errors from visitors.<br>This is a recommendation from the official WordPress hardening guide."
+msgstr "Плагин закрывает прямой доступ к служебным файлам WordPress: папкам wp-admin/includes и wp-includes/theme-compat, PHP-файлам в самой папке wp-includes (без вложенных) и языковым файлам редактора TinyMCE.<br>• Если открыть такой файл в браузере, сервер ответит 404. WordPress работает как раньше: он подключает эти файлы сам.<br>• Посторонние не увидят пути к папкам на сервере, которые часто попадают в тексты ошибок.<br>• На серверах с mod_php и LiteSpeed плагин также скрывает от посетителей ошибки PHP.<br>Это рекомендация из официального руководства по безопасности WordPress."
 
 #: includes/features/class-block-core-internals.php:54
-msgid "If you run a Multisite network created before WordPress 3.5 that still serves uploads through wp-includes/ms-files.php, those files stop opening. Normal sites and newer networks are not affected."
-msgstr "Если у вас сеть Multisite, созданная до WordPress 3.5, и она до сих пор отдаёт загрузки через wp-includes/ms-files.php, эти файлы перестанут открываться. Обычных сайтов и новых сетей это не касается."
+msgid "<br>• Normal sites and modern Multisite networks are not affected.<br>• In old Multisite networks created before WordPress 3.5 uploads may stop opening if they are served through wp-includes/ms-files.php."
+msgstr "<br>• Обычных сайтов и современных сетей Multisite это не касается.<br>• В старых сетях Multisite, созданных до WordPress 3.5, могут перестать открываться загрузки, если они отдаются через wp-includes/ms-files.php."
 
 #: includes/features/class-block-core-internals.php:74
-msgid "PHP on this server shows errors to visitors (display_errors is on in php.ini). The rules below turn it off where the server allows it; otherwise ask the host to turn it off."
-msgstr "PHP на этом сервере показывает ошибки посетителям (display_errors включён в php.ini). Правила ниже выключают это там, где сервер позволяет; иначе попросите службу поддержки хостинга выключить display_errors."
+msgid "The PHP settings of this server let visitors see errors (display_errors). The plugin turns this off if the server allows it. If not, ask your host's support to do it."
+msgstr "В настройках PHP на этом сервере включён показ ошибок посетителям (display_errors). Плагин отключит его, если сервер позволяет. Если нет, попросите об этом службу поддержки хостинга."
 
 #: includes/features/class-block-dev-files.php:36
 msgid "Block developer and build files"
@@ -5271,7 +5271,7 @@ msgstr "Адрес сайта начинается с http://, поэтому э
 
 #: includes/features/class-https-redirect.php:38
 msgid "Redirect http:// to https://"
-msgstr "Редирект с http:// на https://"
+msgstr "Перенаправлять с http:// на https://"
 
 #: includes/features/class-https-redirect.php:47
 msgid "The server answers every plain http:// request with a permanent redirect to the same https:// address, before WordPress starts: pages, images, files and old links. Behind Cloudflare or another proxy the address the visitor typed counts, so there is no redirect loop. SSL certificate checks (/.well-known/, cPanel AutoSSL files) stay on http, so certificates keep renewing."
@@ -5578,7 +5578,7 @@ msgstr "%1$s, изменён %2$s"
 
 #: includes/features/class-no-php-in-uploads.php:72
 msgid "Block PHP execution in service folders"
-msgstr "Запрет выполнения PHP в служебных папках"
+msgstr "Запретить выполнение PHP в служебных папках"
 
 #: includes/features/class-no-php-in-uploads.php:81
 msgid "Blocks PHP files (also disguised ones like shell.php.jpg) from running in the folders for uploads, cache, translations and updates: opened directly, they get a 404 from the server. Protects from break-ins through holes in forms and plugins. WordPress, themes and plugins read these folders as before."

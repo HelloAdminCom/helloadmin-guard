@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-31 15:17+0000\n"
+"POT-Creation-Date: 2026-12-31 15:30+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -1953,7 +1953,7 @@ msgstr ""
 msgid "Everyone was logged out"
 msgstr ""
 
-#: includes/class-emergency.php:179 includes/class-notify.php:267 includes/class-notify.php:312 includes/class-notify.php:373 includes/class-pause.php:470 includes/class-pause.php:493 includes/class-plugin.php:383
+#: includes/class-emergency.php:179 includes/class-notify.php:267 includes/class-notify.php:312 includes/class-notify.php:373 includes/class-pause.php:470 includes/class-pause.php:493 includes/class-plugin.php:390
 msgid "This e-mail was sent by the HelloAdmin Guard plugin."
 msgstr ""
 
@@ -2148,7 +2148,7 @@ msgid "This e-mail was sent by the HelloAdmin Guard plugin. To stop these e-mail
 msgstr ""
 
 #: includes/class-htaccess-feature.php:63
-msgid "Turn this setting off: the plugin puts everything back by itself. If the site suddenly stopped opening, go to your hosting account (through the file manager or SFTP), open the .htaccess file and delete the block of code between the lines # BEGIN HelloAdmin Guard and # END HelloAdmin Guard."
+msgid "Turn this setting off: the plugin puts everything back by itself. <br>If the site stopped opening, go to your hosting account through the file manager or SFTP, open the .htaccess file in the site root and delete everything between the lines # BEGIN HelloAdmin Guard and # END HelloAdmin Guard. After that log in to the admin area and turn this setting off at once."
 msgstr ""
 
 #: includes/class-monitor.php:197
@@ -2666,33 +2666,33 @@ msgid "HelloAdmin Guard protection is on again"
 msgstr ""
 
 #. translators: %s: site name and address.
-#: includes/class-plugin.php:353
+#: includes/class-plugin.php:360
 #, php-format
 msgid "On the site %s, the WordPress salts in **wp-config.php** changed, or the database was moved to a site with other salts."
 msgstr ""
 
 #. translators: %s: site name and address.
-#: includes/class-plugin.php:354
+#: includes/class-plugin.php:361
 msgid "The HelloAdmin Guard plugin signs the lists it watches with the salts, so it saved them again with the new salts. Changes made at the same moment as the new salts cannot be told apart, so here is everything the alerts watch now."
 msgstr ""
 
-#: includes/class-plugin.php:371
+#: includes/class-plugin.php:378
 msgid "If you changed the salts or moved the database, nothing to do."
 msgstr ""
 
-#: includes/class-plugin.php:372
+#: includes/class-plugin.php:379
 msgid "**If not:** someone changed wp-config.php or the records of the plugin in the database. Check the lists above, change the passwords of all administrators and of the hosting."
 msgstr ""
 
-#: includes/class-plugin.php:377 includes/features/class-admin-alert.php:499 includes/features/class-admin-alert.php:791 includes/features/class-admin-alert.php:935
+#: includes/class-plugin.php:384 includes/features/class-admin-alert.php:499 includes/features/class-admin-alert.php:791 includes/features/class-admin-alert.php:935
 msgid "Users → Administrators"
 msgstr ""
 
-#: includes/class-plugin.php:380 includes/features/class-mu-plugins-watch.php:565
+#: includes/class-plugin.php:387 includes/features/class-mu-plugins-watch.php:565
 msgid "Plugins → Must-Use"
 msgstr ""
 
-#: includes/class-plugin.php:383
+#: includes/class-plugin.php:390
 msgid "The WordPress salts changed"
 msgstr ""
 
@@ -3226,7 +3226,7 @@ msgid "composer.json and similar files list the libraries of the site with exact
 msgstr ""
 
 #: includes/class-status-tab.php:522
-msgid "Service PHP files cannot be opened directly to read server paths in their errors."
+msgid "We keep service PHP files from being opened directly: their errors show server paths."
 msgstr ""
 
 #: includes/class-status-tab.php:523
@@ -4476,15 +4476,15 @@ msgid "Close internal WordPress folders"
 msgstr ""
 
 #: includes/features/class-block-core-internals.php:45
-msgid "The server answers 404 when someone opens PHP files from wp-admin/includes, wp-includes (top level), wp-includes/theme-compat or the TinyMCE language files directly. WordPress only loads them from inside; opened from the browser, some print errors with full server paths. These are the rules from the WordPress hardening guide. Where PHP runs inside the web server (mod_php, LiteSpeed), PHP errors are also hidden from visitors."
+msgid "The plugin closes direct access to the service files of WordPress: the folders wp-admin/includes and wp-includes/theme-compat, the PHP files in the wp-includes folder itself (not in its subfolders) and the language files of the TinyMCE editor.<br>• If someone opens such a file in the browser, the server answers 404. WordPress works as before: it loads these files by itself.<br>• Outsiders do not see the paths to folders on the server, which often get into error messages.<br>• On servers with mod_php and LiteSpeed the plugin also hides PHP errors from visitors.<br>This is a recommendation from the official WordPress hardening guide."
 msgstr ""
 
 #: includes/features/class-block-core-internals.php:54
-msgid "If you run a Multisite network created before WordPress 3.5 that still serves uploads through wp-includes/ms-files.php, those files stop opening. Normal sites and newer networks are not affected."
+msgid "<br>• Normal sites and modern Multisite networks are not affected.<br>• In old Multisite networks created before WordPress 3.5 uploads may stop opening if they are served through wp-includes/ms-files.php."
 msgstr ""
 
 #: includes/features/class-block-core-internals.php:74
-msgid "PHP on this server shows errors to visitors (display_errors is on in php.ini). The rules below turn it off where the server allows it; otherwise ask the host to turn it off."
+msgid "The PHP settings of this server let visitors see errors (display_errors). The plugin turns this off if the server allows it. If not, ask your host's support to do it."
 msgstr ""
 
 #: includes/features/class-block-dev-files.php:36

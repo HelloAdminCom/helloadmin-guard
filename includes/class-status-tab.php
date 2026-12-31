@@ -519,7 +519,7 @@ class Status_Tab {
 			'block_logs'             => __( 'debug.log and phpinfo show paths, versions and errors of the server. Strangers do not need them.', 'helloadmin-guard' ),
 			'disable_listing'        => __( 'Without this, the server may show a list of all uploaded files.', 'helloadmin-guard' ),
 			'block_dev_files'        => __( 'composer.json and similar files list the libraries of the site with exact versions.', 'helloadmin-guard' ),
-			'block_core_internals'   => __( 'Service PHP files cannot be opened directly to read server paths in their errors.', 'helloadmin-guard' ),
+			'block_core_internals'   => __( 'We keep service PHP files from being opened directly: their errors show server paths.', 'helloadmin-guard' ),
 			'disable_file_editor'    => __( 'Removes code editing from the admin area. It is harder for someone with a stolen admin password to add their own code.', 'helloadmin-guard' ),
 			'no_php_in_uploads'      => __( 'If someone uploads a malicious file through a hole in a plugin, it cannot be run from the service folders.', 'helloadmin-guard' ),
 			'block_inactive_plugins' => __( 'We close PHP files of inactive plugins, so that nobody attacks them by a direct link.', 'helloadmin-guard' ),

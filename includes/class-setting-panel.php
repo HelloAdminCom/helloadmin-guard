@@ -263,7 +263,7 @@ class Setting_Panel {
 		$rest  = $modes
 			? sprintf( '<h4>%1$s</h4><ul class="hag2-set-l"><li>%2$s</li></ul>', esc_html__( 'What will change', 'helloadmin-guard' ), implode( '</li><li>', array_map( array( __CLASS__, 'text' ), $modes ) ) )
 			: sprintf( '<h4>%1$s</h4><p>%2$s</p>', esc_html__( 'Downsides', 'helloadmin-guard' ), self::text( $feature->may_break() ) );
-		$rest .= sprintf( '<h4>%1$s</h4><p>%2$s</p>', esc_html__( 'How to undo', 'helloadmin-guard' ), esc_html( $feature->undo() ) );
+		$rest .= sprintf( '<h4>%1$s</h4><p>%2$s</p>', esc_html__( 'How to undo', 'helloadmin-guard' ), self::text( $feature->undo() ) );
 		$rules = '';
 		if ( $feature->apache_rules() ) {
 			ob_start();
