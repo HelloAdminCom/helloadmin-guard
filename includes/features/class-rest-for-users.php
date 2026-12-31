@@ -275,13 +275,12 @@ class Rest_For_Users extends Feature {
 			}
 			$reason = $known ? self::known_reason( strtolower( $namespace ) ) : null;
 			if ( $first ) {
-				$field['group']       = __( 'Plugins to keep open', 'helloadmin-guard' );
+				$field['group']       = self::with_total( __( 'Plugins to keep open', 'helloadmin-guard' ), self::candidates() );
 				$field['show_when']   = array( 'mode' => self::MODE_ALL );
 				$field['group_hint']  = __( 'Tick the plugins that visitors or outside services need.', 'helloadmin-guard' );
 				$field['group_after'] = array(
 					array( __( 'Ticked:', 'helloadmin-guard' ), __( 'open in full.', 'helloadmin-guard' ) ),
 					array( __( 'Unticked:', 'helloadmin-guard' ), __( 'only the routes that the plugin made public itself are open.', 'helloadmin-guard' ) ),
-					self::total_line( self::candidates() ),
 				);
 				$field['rows_more']   = 5;
 				$first                = false;
@@ -475,13 +474,14 @@ class Rest_For_Users extends Feature {
 	}
 
 	/**
-	 * "In total: 5 plugins, 320 routes." for a list of namespaces: plugins counted by name (a namespace with no
-	 * known owner counts on its own), routes summed.
+	 * Heading of a list with its size: "The rest will close (5 plugins, 320 routes)". Plugins are counted by name (a
+	 * namespace with no known owner counts on its own), routes summed.
 	 *
+	 * @param string                                                                    $title Heading.
 	 * @param array<string, array{owner: string, public: int, total: int, offer: bool}> $namespaces Namespaces.
-	 * @return array{0: string, 1: string} Bold label and text.
+	 * @return string
 	 */
-	private static function total_line( array $namespaces ) {
+	private static function with_total( $title, array $namespaces ) {
 		$names  = array();
 		$routes = 0;
 		foreach ( $namespaces as $namespace => $found ) {
@@ -490,16 +490,14 @@ class Rest_For_Users extends Feature {
 			$routes += $found['total'];
 		}
 		$plugins = count( array_unique( $names ) );
-		return array(
-			__( 'In total:', 'helloadmin-guard' ),
-			sprintf(
-				/* translators: 1: number of plugins with the word, for example "5 plugins"; 2: number of routes with the word, for example "320 routes". */
-				__( '%1$s, %2$s.', 'helloadmin-guard' ),
-				/* translators: %d: number of plugins. */
-				sprintf( _n( '%d plugin', '%d plugins', $plugins, 'helloadmin-guard' ), $plugins ),
-				/* translators: %d: number of REST API routes. */
-				sprintf( _n( '%d route', '%d routes', $routes, 'helloadmin-guard' ), $routes )
-			),
+		return sprintf(
+			/* translators: 1: heading of a list, 2: number of plugins with the word, for example "5 plugins"; 3: number of routes with the word, for example "320 routes". */
+			__( '%1$s (%2$s, %3$s)', 'helloadmin-guard' ),
+			$title,
+			/* translators: %d: number of plugins. */
+			sprintf( _n( '%d plugin', '%d plugins', $plugins, 'helloadmin-guard' ), $plugins ),
+			/* translators: %d: number of REST API routes. */
+			sprintf( _n( '%d route', '%d routes', $routes, 'helloadmin-guard' ), $routes )
 		);
 	}
 
@@ -534,11 +532,10 @@ class Rest_For_Users extends Feature {
 					__( 'If the site needs one of them, add its address to the "Open for visitors" field, for example %s.', 'helloadmin-guard' ),
 					'/' . $rows[0]['label']
 				),
-				self::total_line( self::closing() ),
 			);
 		}
 		return array(
-			'label'      => __( 'The rest will close', 'helloadmin-guard' ),
+			'label'      => $rows ? self::with_total( __( 'The rest will close', 'helloadmin-guard' ), self::closing() ) : __( 'The rest will close', 'helloadmin-guard' ),
 			'type'       => 'info',
 			'show_when'  => array( 'mode' => self::MODE_ALL ),
 			'group_hint' => $hint,
