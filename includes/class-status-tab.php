@@ -178,6 +178,17 @@ class Status_Tab {
 	}
 
 	/**
+	 * Colour of a score written without its ring. The dark orange of COLORS looks almost like the red one there.
+	 *
+	 * @param int $score 0-100.
+	 * @return string
+	 */
+	private static function text_color( $score ) {
+		$band = Score::band( $score );
+		return 'mid' === $band ? '#b35900' : self::COLORS[ $band ][1];
+	}
+
+	/**
 	 * Classic view: no rings, ranks or quotes; a table of every setting by group.
 	 *
 	 * @param Score $score Score.
@@ -189,7 +200,7 @@ class Status_Tab {
 		printf(
 			'<div class="hag2-card hag2-classic-sum"><b>%1$s</b> <span style="color:%2$s;font-weight:700">%3$d / 100</span></div>',
 			esc_html__( 'Site security', 'helloadmin-guard' ),
-			esc_attr( self::COLORS[ Score::band( $total ) ][1] ),
+			esc_attr( self::text_color( $total ) ),
 			(int) $total
 		);
 		Notify::render_failed();
@@ -209,10 +220,11 @@ class Status_Tab {
 				continue;
 			}
 			printf(
-				'<details class="hag2-sec" open><summary><h3>%1$s</h3><span class="hag2-sub-t">%2$s</span><span class="hag2-cnt">%3$s</span></summary>',
+				'<details class="hag2-sec" open><summary><h3>%1$s</h3><span class="hag2-sub-t">%2$s</span><span class="hag2-cnt"%4$s>%3$s</span></summary>',
 				esc_html( $group[0] ),
 				esc_html( $group[1] ),
-				$score->counted( $key ) ? (int) $score->of_group( $key ) . '%' : '–'
+				$score->counted( $key ) ? (int) $score->of_group( $key ) . '%' : '–',
+				$score->counted( $key ) ? ' style="color:' . esc_attr( self::text_color( $score->of_group( $key ) ) ) . ';font-weight:600"' : ''
 			);
 			foreach ( $ids as $id ) {
 				$this->render_row( $id );
@@ -272,7 +284,7 @@ class Status_Tab {
 			Icons::svg( $rank[1], 18, self::COLORS[ $band ][0] ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 			esc_html( $rank[0] )
 		);
-		echo '<p>' . esc_html__( 'Every open gap takes its points away from the perfect 100.', 'helloadmin-guard' ) . '<br>' . esc_html__( '"Skipped by you" and "done by hand" take nothing.', 'helloadmin-guard' ) . '</p>';
+		echo '<p>' . esc_html__( 'Every open gap takes its points away from the perfect 100.', 'helloadmin-guard' ) . '<br>' . esc_html__( 'What you skipped and what is done by hand takes nothing.', 'helloadmin-guard' ) . '</p>';
 		// Gaps closed by the server or other plugins count too: without this line a score above zero with every switch
 		// off looks like a mistake.
 		$covered = 0;

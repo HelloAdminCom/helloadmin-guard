@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-31 17:25+0000\n"
+"POT-Creation-Date: 2026-12-31 17:32+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -68,7 +68,7 @@ msgstr ""
 msgid "All tips done except \"not for me\""
 msgstr ""
 
-#: includes/class-achievements.php:49 includes/class-status-tab.php:568
+#: includes/class-achievements.php:49 includes/class-status-tab.php:580
 msgid "Citadel"
 msgstr ""
 
@@ -213,7 +213,7 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: includes/class-admin-page.php:543 includes/class-status-tab.php:315
+#: includes/class-admin-page.php:543 includes/class-status-tab.php:327
 msgid "Not protected"
 msgstr ""
 
@@ -2895,7 +2895,7 @@ msgstr ""
 msgid "low risk"
 msgstr ""
 
-#: includes/class-setting-panel.php:565 includes/class-status-tab.php:318
+#: includes/class-setting-panel.php:565 includes/class-status-tab.php:330
 msgid "Closed by this plugin"
 msgstr ""
 
@@ -3057,62 +3057,62 @@ msgstr ""
 msgid "Classic"
 msgstr ""
 
-#: includes/class-status-tab.php:191 includes/class-status-tab.php:269
+#: includes/class-status-tab.php:202 includes/class-status-tab.php:281
 msgid "Site security"
 msgstr ""
 
-#: includes/class-status-tab.php:265
+#: includes/class-status-tab.php:277
 msgid "point"
 msgid_plural "points"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-status-tab.php:275
+#: includes/class-status-tab.php:287
 msgid "Every open gap takes its points away from the perfect 100."
 msgstr ""
 
-#: includes/class-status-tab.php:275
-msgid "\"Skipped by you\" and \"done by hand\" take nothing."
+#: includes/class-status-tab.php:287
+msgid "What you skipped and what is done by hand takes nothing."
 msgstr ""
 
 #. translators: %d: number of settings closed by the server or other plugins.
-#: includes/class-status-tab.php:284
+#: includes/class-status-tab.php:296
 #, php-format
 msgid "%d setting is already closed by the server or other plugins: this one does count in the score."
 msgid_plural "%d settings are already closed by the server or other plugins: these do count in the score."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-status-tab.php:288
+#: includes/class-status-tab.php:300
 msgid "100 – all basic attack vectors are closed. But do not relax."
 msgstr ""
 
-#: includes/class-status-tab.php:316
+#: includes/class-status-tab.php:328
 msgid "Done by hand"
 msgstr ""
 
-#: includes/class-status-tab.php:317
+#: includes/class-status-tab.php:329
 msgid "Skipped or closed by another"
 msgstr ""
 
-#: includes/class-status-tab.php:359
+#: includes/class-status-tab.php:371
 msgid "Closed by another"
 msgstr ""
 
-#: includes/class-status-tab.php:361
+#: includes/class-status-tab.php:373
 msgid "Skipped by you"
 msgstr ""
 
-#: includes/class-status-tab.php:363
+#: includes/class-status-tab.php:375
 msgid "Alert off"
 msgstr ""
 
-#: includes/class-status-tab.php:365
+#: includes/class-status-tab.php:377
 msgid "On, but not working"
 msgstr ""
 
 #. translators: %d: number of points, 1-5.
-#: includes/class-status-tab.php:421
+#: includes/class-status-tab.php:433
 #, php-format
 msgid "Close this gap and the site score grows by %d point"
 msgid_plural "Close this gap and the site score grows by %d points"
@@ -3120,188 +3120,188 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of points, 1-5.
-#: includes/class-status-tab.php:424
+#: includes/class-status-tab.php:436
 #, php-format
 msgid "%d point in the site score"
 msgid_plural "%d points in the site score"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-status-tab.php:455
+#: includes/class-status-tab.php:467
 msgid "Turned on."
 msgstr ""
 
-#: includes/class-status-tab.php:455
+#: includes/class-status-tab.php:467
 msgid "Turned off."
 msgstr ""
 
-#: includes/class-status-tab.php:462 includes/class-tips.php:735
+#: includes/class-status-tab.php:474 includes/class-tips.php:735
 msgid "Undo"
 msgstr ""
 
-#: includes/class-status-tab.php:463
+#: includes/class-status-tab.php:475
 msgid "Close"
 msgstr ""
 
-#: includes/class-status-tab.php:475
+#: includes/class-status-tab.php:487
 msgid "Two-factor login for every admin"
 msgstr ""
 
-#: includes/class-status-tab.php:475
+#: includes/class-status-tab.php:487
 msgid "This plugin does not do it, it is a separate step"
 msgstr ""
 
-#: includes/class-status-tab.php:476 includes/class-tips.php:875
+#: includes/class-status-tab.php:488 includes/class-tips.php:875
 msgid "A PHP version that still gets security fixes"
 msgstr ""
 
-#: includes/class-status-tab.php:476
+#: includes/class-status-tab.php:488
 msgid "Changed in the hosting panel"
 msgstr ""
 
 #. translators: %s: title of a step done by hand.
-#: includes/class-status-tab.php:492
+#: includes/class-status-tab.php:504
 #, php-format
 msgid "How to do it: %s"
 msgstr ""
 
-#: includes/class-status-tab.php:494 includes/class-tips.php:680
+#: includes/class-status-tab.php:506 includes/class-tips.php:680
 msgid "Done"
 msgstr ""
 
-#: includes/class-status-tab.php:507
+#: includes/class-status-tab.php:519
 msgid "After several wrong passwords, login from that IP address is closed for a while."
 msgstr ""
 
-#: includes/class-status-tab.php:508
+#: includes/class-status-tab.php:520
 msgid "Bots start guessing with the most common user names, for example admin. Logging in with a user name no longer works."
 msgstr ""
 
-#: includes/class-status-tab.php:509
+#: includes/class-status-tab.php:521
 msgid "Changes the standard login address /wp-login.php, which bots use to break into a site by guessing passwords (brute force)."
 msgstr ""
 
-#: includes/class-status-tab.php:510
+#: includes/class-status-tab.php:522
 msgid "Unless this setting is on, user names are easy to find out, and a bot only has to guess the password."
 msgstr ""
 
-#: includes/class-status-tab.php:511
+#: includes/class-status-tab.php:523
 msgid "We warn you about a new administrator and a changed administrator e-mail or password."
 msgstr ""
 
-#: includes/class-status-tab.php:512
+#: includes/class-status-tab.php:524
 msgid "An old way of remote access that bots use to guess passwords. Do not turn it off if you use Jetpack or the WordPress app."
 msgstr ""
 
-#: includes/class-status-tab.php:513
+#: includes/class-status-tab.php:525
 msgid "We turn off application passwords: they give access past two-factor authentication."
 msgstr ""
 
-#: includes/class-status-tab.php:514
+#: includes/class-status-tab.php:526
 msgid "We hide the list of API routes that tells bots which plugins are installed."
 msgstr ""
 
-#: includes/class-status-tab.php:515
+#: includes/class-status-tab.php:527
 msgid "We close the lists of posts and uploaded files to strangers."
 msgstr ""
 
-#: includes/class-status-tab.php:516
+#: includes/class-status-tab.php:528
 msgid "They may hold passwords, keys and the whole code of the site. Nobody can open them by a direct link."
 msgstr ""
 
-#: includes/class-status-tab.php:517
+#: includes/class-status-tab.php:529
 msgid "One forgotten copy of the site or a database dump gives away all the code and data of the site. They can no longer be downloaded by a direct link."
 msgstr ""
 
-#: includes/class-status-tab.php:518
+#: includes/class-status-tab.php:530
 msgid "Nobody updates old copies in folders like /old/ and /test/, and the main site gets hacked through them."
 msgstr ""
 
-#: includes/class-status-tab.php:519
+#: includes/class-status-tab.php:531
 msgid "debug.log and phpinfo show paths, versions and errors of the server. Strangers do not need them."
 msgstr ""
 
-#: includes/class-status-tab.php:520
+#: includes/class-status-tab.php:532
 msgid "Without this, the server may show a list of all uploaded files."
 msgstr ""
 
-#: includes/class-status-tab.php:521
+#: includes/class-status-tab.php:533
 msgid "We close composer.json and other files that show the libraries of the site."
 msgstr ""
 
-#: includes/class-status-tab.php:522
+#: includes/class-status-tab.php:534
 msgid "We keep service PHP files from being opened directly: their errors show server paths."
 msgstr ""
 
-#: includes/class-status-tab.php:523
+#: includes/class-status-tab.php:535
 msgid "Removes code editing from the admin area. It is harder for someone with a stolen admin password to add their own code."
 msgstr ""
 
-#: includes/class-status-tab.php:524
+#: includes/class-status-tab.php:536
 msgid "If someone uploads a malicious file through a hole in a plugin, it cannot be run from the service folders."
 msgstr ""
 
-#: includes/class-status-tab.php:525
+#: includes/class-status-tab.php:537
 msgid "We close PHP files of inactive plugins, so that nobody attacks them by a direct link."
 msgstr ""
 
-#: includes/class-status-tab.php:526
+#: includes/class-status-tab.php:538
 msgid "We warn you about changed and missing files: we compare them with WordPress.org."
 msgstr ""
 
-#: includes/class-status-tab.php:527
+#: includes/class-status-tab.php:539
 msgid "We warn you about new and changed files in mu-plugins: malware is often hidden there."
 msgstr ""
 
-#: includes/class-status-tab.php:528
+#: includes/class-status-tab.php:540
 msgid "We warn you about abandoned plugins: nobody will fix the holes in them."
 msgstr ""
 
-#: includes/class-status-tab.php:529
+#: includes/class-status-tab.php:541
 msgid "We warn you about files that strangers can change and suggest the right permissions."
 msgstr ""
 
-#: includes/class-status-tab.php:530
+#: includes/class-status-tab.php:542
 msgid "We remove the WordPress version from the page code. This does not replace updates."
 msgstr ""
 
-#: includes/class-status-tab.php:531
+#: includes/class-status-tab.php:543
 msgid "We close readme.html and other files that tell bots the versions."
 msgstr ""
 
-#: includes/class-status-tab.php:532
+#: includes/class-status-tab.php:544
 msgid "Every visitor gets the secure version of the site, even when they use old links."
 msgstr ""
 
-#: includes/class-status-tab.php:533
+#: includes/class-status-tab.php:545
 msgid "The browser remembers this rule for a whole year, and even public Wi-Fi cannot get around it."
 msgstr ""
 
-#: includes/class-status-tab.php:534
+#: includes/class-status-tab.php:546
 msgid "We keep other sites from embedding your pages and turn off browser features you do not need."
 msgstr ""
 
-#: includes/class-status-tab.php:535
+#: includes/class-status-tab.php:547
 msgid "We remind you to renew the certificate in advance: 14, 7, 3 and 1 day before it expires."
 msgstr ""
 
-#: includes/class-status-tab.php:536
+#: includes/class-status-tab.php:548
 msgid "Debugging requests the site does not need. Security scanners often point them out."
 msgstr ""
 
-#: includes/class-status-tab.php:537
+#: includes/class-status-tab.php:549
 msgid "Shows which plugin contacts which server and how often. Blocks nothing."
 msgstr ""
 
-#: includes/class-status-tab.php:563
+#: includes/class-status-tab.php:575
 msgid "Open door"
 msgstr ""
 
-#: includes/class-status-tab.php:566
+#: includes/class-status-tab.php:578
 msgid "Under lock"
 msgstr ""
 
-#: includes/class-status-tab.php:568
+#: includes/class-status-tab.php:580
 msgid "Fortress"
 msgstr ""
 

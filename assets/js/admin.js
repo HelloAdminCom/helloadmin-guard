@@ -1009,6 +1009,7 @@ document.addEventListener( 'click', function ( event ) {
 				var then = same && same.querySelector( 'summary ' + selector );
 				if ( now ) {
 					now.textContent = then ? then.textContent : '0';
+					now.style.cssText = then ? then.style.cssText : ''; // The colour of the level in the classic view.
 				}
 			} );
 		} );
