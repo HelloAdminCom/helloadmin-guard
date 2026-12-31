@@ -949,6 +949,7 @@
 .hag2 .hag2-set-out{animation:hag2-fold .26s ease-in forwards}
 .hag2 .hag2-set h4{margin:0 0 6px;font-size:13px}
 .hag2 .hag2-set-t p{margin:0 0 14px;color:#3c434a;line-height:1.55}
+.hag2 .hag2-li{display:block;padding-left:22px;text-indent:-9.5px}
 .hag2 .hag2-set-r{display:flex;flex-direction:column}
 .hag2 .hag2-set-r .hag2-set-info{margin:auto 0 0;text-align:right}
 /* On phones the box goes below the texts, the server rules stay last. */

@@ -295,7 +295,9 @@ class Setting_Panel {
 	 * @return string HTML.
 	 */
 	private static function text( $text ) {
-		return str_replace( array( '&lt;strong&gt;', '&lt;/strong&gt;', '&lt;br&gt;' ), array( '<strong>', '</strong>', '<br>' ), esc_html( $text ) );
+		$html = str_replace( array( '&lt;strong&gt;', '&lt;/strong&gt;', '&lt;br&gt;' ), array( '<strong>', '</strong>', '<br>' ), esc_html( $text ) );
+		// Lines that start with "• " are a list: moved to the right, a second line stands under the text and not the dot.
+		return (string) preg_replace( '/<br>\s*(•\s(?:(?!<br>).)*)(?:<br>(?!\s*•))?/us', '<span class="hag2-li">$1</span>', $html );
 	}
 
 	/**
