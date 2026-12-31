@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-31 20:29+0000\n"
+"POT-Creation-Date: 2026-12-31 20:36+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -28,7 +28,7 @@ msgstr ""
 msgid "Turned on the first protection"
 msgstr ""
 
-#: includes/class-achievements.php:44 includes/class-notify.php:556
+#: includes/class-achievements.php:44
 msgid "Fire drill"
 msgstr ""
 
@@ -2279,7 +2279,7 @@ msgid_plural "%d of them without verified HTTPS."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-monitor.php:426 includes/class-notify.php:344
+#: includes/class-monitor.php:426 includes/class-notify.php:344 includes/class-notify.php:623
 msgid "Nothing found"
 msgstr ""
 
@@ -2432,7 +2432,7 @@ msgid "HelloAdmin Guard monthly report"
 msgstr ""
 
 #: includes/class-notify.php:416
-msgid "Fire drill: a test message"
+msgid "Test message"
 msgstr ""
 
 #. translators: %s: site name and address.
@@ -2470,7 +2470,7 @@ msgid "Settings saved, but \"%1$s\" keeps up to %2$d addresses. Not saved: %3$s.
 msgstr ""
 
 #: includes/class-notify.php:488
-msgid "Fire drill sent. Check the inbox (and the spam folder) of every address."
+msgid "Test message sent. Check the inbox (and the spam folder) of every address."
 msgstr ""
 
 #: includes/class-notify.php:488
@@ -2504,7 +2504,7 @@ msgid "Important"
 msgstr ""
 
 #: includes/class-notify.php:516
-msgid "Admin, foreign file, attack, SSL"
+msgid "A new administrator, a file changed by someone else, an attack on the login, a problem with the SSL certificate"
 msgstr ""
 
 #: includes/class-notify.php:516
@@ -2558,7 +2558,7 @@ msgid "System cron: working"
 msgstr ""
 
 #: includes/class-notify.php:541
-msgid "The time is not exact: WP-Cron runs only when someone visits the site."
+msgid "Notifications are not sent at an exact time: WP-Cron runs only when someone visits the site."
 msgstr ""
 
 #: includes/class-notify.php:542
@@ -2578,27 +2578,65 @@ msgid "Show the number of open gaps next to HeAd Guard"
 msgstr ""
 
 #: includes/class-notify.php:555
-msgid "Check that alerts reach you: a test e-mail to every address."
+msgid "Test the notifications"
 msgstr ""
 
-#: includes/class-notify.php:560
+#: includes/class-notify.php:556
+msgid "Check that notifications reach you: a test e-mail to every address."
+msgstr ""
+
+#: includes/class-notify.php:557
+msgid "Test"
+msgstr ""
+
+#: includes/class-notify.php:574
 msgid "Recent notifications"
 msgstr ""
 
-#: includes/class-notify.php:560
-msgid "kept 90 days"
+#: includes/class-notify.php:574
+msgid "the last 50, kept 90 days"
 msgstr ""
 
-#: includes/class-notify.php:562
+#: includes/class-notify.php:576
 msgid "No e-mails yet."
 msgstr ""
 
-#: includes/class-notify.php:572
-msgid "delivered to the mail server"
+#: includes/class-notify.php:579
+msgid "sent"
 msgstr ""
 
-#: includes/class-notify.php:572
+#: includes/class-notify.php:580
 msgid "not sent"
+msgstr ""
+
+#: includes/class-notify.php:585
+msgid "Subject or address"
+msgstr ""
+
+#: includes/class-notify.php:586 includes/class-notify.php:597
+msgid "Result"
+msgstr ""
+
+#: includes/class-notify.php:587
+msgid "Any result"
+msgstr ""
+
+#: includes/class-notify.php:594
+msgid "When"
+msgstr ""
+
+#: includes/class-notify.php:595
+msgid "Subject"
+msgstr ""
+
+#: includes/class-notify.php:596
+msgid "To"
+msgstr ""
+
+#. translators: %d: number of e-mails.
+#: includes/class-notify.php:625
+#, php-format
+msgid "Show all (%d)"
 msgstr ""
 
 #: includes/class-pause.php:273 includes/class-pause.php:342

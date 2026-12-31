@@ -745,7 +745,7 @@ abstract class Feature {
 			return $out;
 		}
 		if ( preg_match( '/[\x00-\x1F\x7F]/', $value ) ) {
-			$out['bad'][] = trim( (string) preg_replace( '/[\x00-\x1F\x7F]+/', ' ', $value ) );
+			$out['bad'][] = self::brief( trim( (string) preg_replace( '/[\x00-\x1F\x7F]+/', ' ', $value ) ), 60 );
 			return $out;
 		}
 		$seen = array();
@@ -755,8 +755,8 @@ abstract class Feature {
 				continue;
 			}
 			$email = sanitize_email( $part );
-			if ( preg_match( '/\s/', $part ) || $email !== $part || ! is_email( $email ) ) {
-				$out['bad'][] = $part;
+			if ( preg_match( '/\s/', $part ) || $email !== $part || ! self::can_send_to( $email ) ) {
+				$out['bad'][] = self::brief( $part, 60 );
 				continue;
 			}
 			if ( isset( $seen[ strtolower( $email ) ] ) ) {
@@ -770,6 +770,33 @@ abstract class Feature {
 			$out['good'][] = $email;
 		}
 		return $out;
+	}
+
+	/**
+	 * Whether WordPress can send to this address. is_email() has no upper limit, but the mailer of WordPress skips an
+	 * address longer than the standard allows (64 characters before the @, 254 in all) without an error: the e-mail
+	 * would never go out.
+	 *
+	 * @param string $email Address.
+	 * @return bool
+	 */
+	public static function can_send_to( $email ) {
+		return is_email( $email ) && strlen( $email ) <= 254 && (int) strrpos( $email, '@' ) <= 64;
+	}
+
+	/**
+	 * Long text with the middle left out: the start and the end stay.
+	 *
+	 * @param string $text Text.
+	 * @param int    $max  The most characters.
+	 * @return string
+	 */
+	public static function brief( $text, $max ) {
+		if ( mb_strlen( $text ) <= $max ) {
+			return $text;
+		}
+		$end = (int) floor( ( $max - 1 ) / 2 );
+		return rtrim( mb_substr( $text, 0, $max - 1 - $end ), '.' ) . '…' . ltrim( mb_substr( $text, -$end ), '.' );
 	}
 
 	/**

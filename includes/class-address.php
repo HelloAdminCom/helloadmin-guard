@@ -119,7 +119,7 @@ class Address {
 	private static function valid( array $emails ) {
 		$out = array();
 		foreach ( $emails as $email ) {
-			if ( is_string( $email ) && is_email( $email ) ) {
+			if ( is_string( $email ) && Feature::can_send_to( $email ) ) {
 				$out += array( strtolower( $email ) => $email );
 			}
 		}

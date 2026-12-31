@@ -895,11 +895,21 @@
 .hag2 .hag2-fix{display:inline-block;background:#ffedeb;color:#cc0000;border-radius:10px;padding:1px 9px;font-weight:600;font-size:12px}
 .hag2 .hag2-cron{display:flex;gap:12px;align-items:center;margin:0 0 16px;padding:10px 14px;background:#fff8e1;border:1px solid #ffe08a;border-radius:6px;font-size:12.5px}
 .hag2 .hag2-cron .button{margin-left:auto}
-.hag2 .hag2-drill{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:12px 18px;margin:16px 0}
 .hag2 .hag2-notify>.hag2-sec:first-of-type{margin-top:0}
-.hag2 .hag2-drill .button{margin-left:auto}
 .hag2 .hag2-log{width:100%;border-collapse:collapse}
-.hag2 .hag2-log td{padding:8px 18px;border-bottom:1px solid #f0f0f1}
+.hag2 .hag2-log td,.hag2 .hag2-log th{padding:8px 18px;border-bottom:1px solid #f0f0f1;text-align:left}
+.hag2 .hag2-log th{background:#f8f9fa;font-weight:600}
+.hag2 .hag2-log td:first-child{white-space:nowrap}
+.hag2 .hag2-log-tool{display:flex;flex-wrap:wrap;gap:8px}
+.hag2 .hag2-log-tool[hidden]{display:none}
+.hag2 .hag2-log-to{font-size:12.5px}
+.hag2 .hag2-log td:last-child{white-space:nowrap}
+@media (min-width:1280px){.hag2 .hag2-log td:not(:first-child),.hag2 .hag2-log th:not(:first-child){padding-left:6px}.hag2 .hag2-log td:not(:last-child),.hag2 .hag2-log th:not(:last-child){padding-right:6px}.hag2 .hag2-log-to{white-space:nowrap}}
+.hag2 .hag2-log-to span{position:relative;display:inline-block}
+.hag2 .hag2-log-to [data-tip]{cursor:help}
+.hag2 .hag2-log-to [data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:0;z-index:10;padding:6px 10px;border-radius:4px;background:#1d2327;color:#fff;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;width:max-content;max-width:min(420px,70vw);opacity:0;visibility:hidden;pointer-events:none}
+.hag2 .hag2-log-to [data-tip]:hover::after,.hag2 .hag2-log-to [data-tip]:focus-visible::after{opacity:1;visibility:visible}
+@media (max-width:782px){.hag2 .hag2-log thead{display:none}.hag2 .hag2-log tr:not([hidden]){display:block;padding:8px 18px;border-bottom:1px solid #f0f0f1}.hag2 .hag2-log td{display:block;padding:1px 0;border:0}}
 .hag2 .hag2-warnb{display:flex;gap:12px;align-items:center;margin-top:16px;padding:12px 18px;background:#ffedeb;border:1px solid #ffb4ad;border-left:4px solid #ff4e42;border-radius:8px}
 .hag2 .hag2-warnb .button{margin-left:auto}
 .hag2 form.hag2-warnb{margin-bottom:16px}
@@ -956,7 +966,7 @@
 .hag2 .hag2-classic-sum{display:flex;align-items:center;gap:12px;font-size:15px}
 .hag2 details.hag2-sec>summary .hag2-cnt{margin-left:auto;color:#646970}
 .hag2 .hag2-classic-wrap .hag2-chip{display:none}
-.hag2 .hag2-toast{display:flex;align-items:center;gap:8px}.hag2 .hag2-pin{display:inline-flex}.hag2 .hag2-drill .button{display:inline-flex;align-items:center;gap:6px}
+.hag2 .hag2-toast{display:flex;align-items:center;gap:8px}.hag2 .hag2-pin{display:inline-flex}
 
 /* ---- A setting opened under its row on the Status tab, and its article on the Info tab ---- */
 .hag2 .hag2-open{align-items:center;justify-content:center;width:28px;height:28px;margin:-4px -6px;border-radius:50%;cursor:pointer}

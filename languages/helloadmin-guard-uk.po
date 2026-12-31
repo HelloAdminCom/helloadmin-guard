@@ -25,7 +25,7 @@ msgstr "Перший щит"
 msgid "Turned on the first protection"
 msgstr "Увімкнули перший захист"
 
-#: includes/class-achievements.php:44 includes/class-notify.php:556
+#: includes/class-achievements.php:44
 msgid "Fire drill"
 msgstr "Навчальна тривога"
 
@@ -2282,7 +2282,7 @@ msgstr[0] "З них без перевіреного HTTPS: %d."
 msgstr[1] "З них без перевіреного HTTPS: %d."
 msgstr[2] "З них без перевіреного HTTPS: %d."
 
-#: includes/class-monitor.php:426 includes/class-notify.php:344
+#: includes/class-monitor.php:426 includes/class-notify.php:344 includes/class-notify.php:623
 msgid "Nothing found"
 msgstr "Нічого не знайдено"
 
@@ -2439,8 +2439,8 @@ msgid "HelloAdmin Guard monthly report"
 msgstr "Звіт HelloAdmin Guard за місяць"
 
 #: includes/class-notify.php:416
-msgid "Fire drill: a test message"
-msgstr "Навчальна тривога: тестове повідомлення"
+msgid "Test message"
+msgstr "Тестове повідомлення"
 
 #. translators: %s: site name and address.
 #: includes/class-notify.php:419
@@ -2477,8 +2477,8 @@ msgid "Settings saved, but \"%1$s\" keeps up to %2$d addresses. Not saved: %3$s.
 msgstr "Налаштування збережено, але «%1$s» зберігає до %2$d адрес. Не збережено: %3$s."
 
 #: includes/class-notify.php:488
-msgid "Fire drill sent. Check the inbox (and the spam folder) of every address."
-msgstr "Навчальну тривогу надіслано. Перевірте вхідні (і теку «Спам») на кожній адресі."
+msgid "Test message sent. Check the inbox (and the spam folder) of every address."
+msgstr "Тестовий лист надіслано. Перевірте вхідні (і папку «Спам») на кожній адресі."
 
 #: includes/class-notify.php:488
 msgid "The test e-mail could not be sent: the site cannot send e-mail. Set up SMTP or ask your hosting provider."
@@ -2511,8 +2511,8 @@ msgid "Important"
 msgstr "Важливе"
 
 #: includes/class-notify.php:516
-msgid "Admin, foreign file, attack, SSL"
-msgstr "Адмін, чужий файл, атака, SSL"
+msgid "A new administrator, a file changed by someone else, an attack on the login, a problem with the SSL certificate"
+msgstr "З'явився новий адміністратор, хтось змінив файли, сайт атакують, проблема з SSL-сертифікатом"
 
 #: includes/class-notify.php:516
 msgid "at once, always"
@@ -2565,8 +2565,8 @@ msgid "System cron: working"
 msgstr "Системний cron: працює"
 
 #: includes/class-notify.php:541
-msgid "The time is not exact: WP-Cron runs only when someone visits the site."
-msgstr "Час не точний: WP-Cron спрацьовує лише під час відвідувань сайту."
+msgid "Notifications are not sent at an exact time: WP-Cron runs only when someone visits the site."
+msgstr "Час надсилання сповіщень неточний: WP-Cron спрацьовує лише під час відвідувань сайту."
 
 #: includes/class-notify.php:542
 msgid "On a quiet site the digest may come hours late. A system cron fixes it."
@@ -2585,28 +2585,66 @@ msgid "Show the number of open gaps next to HeAd Guard"
 msgstr "Показувати кількість відкритих прогалин поруч із HeAd Guard"
 
 #: includes/class-notify.php:555
-msgid "Check that alerts reach you: a test e-mail to every address."
+msgid "Test the notifications"
+msgstr "Тестування надсилання сповіщень"
+
+#: includes/class-notify.php:556
+msgid "Check that notifications reach you: a test e-mail to every address."
 msgstr "Перевірте, що сповіщення доходять: тестовий лист на кожну адресу."
 
-#: includes/class-notify.php:560
+#: includes/class-notify.php:557
+msgid "Test"
+msgstr "Перевірити"
+
+#: includes/class-notify.php:574
 msgid "Recent notifications"
 msgstr "Останні сповіщення"
 
-#: includes/class-notify.php:560
-msgid "kept 90 days"
-msgstr "зберігаються 90 днів"
+#: includes/class-notify.php:574
+msgid "the last 50, kept 90 days"
+msgstr "останні 50, зберігаються 90 днів"
 
-#: includes/class-notify.php:562
+#: includes/class-notify.php:576
 msgid "No e-mails yet."
 msgstr "Листів поки не було."
 
-#: includes/class-notify.php:572
-msgid "delivered to the mail server"
-msgstr "передано поштовому серверу"
+#: includes/class-notify.php:579
+msgid "sent"
+msgstr "надіслано"
 
-#: includes/class-notify.php:572
+#: includes/class-notify.php:580
 msgid "not sent"
 msgstr "не надіслано"
+
+#: includes/class-notify.php:585
+msgid "Subject or address"
+msgstr "Тема або адреса"
+
+#: includes/class-notify.php:586 includes/class-notify.php:597
+msgid "Result"
+msgstr "Результат"
+
+#: includes/class-notify.php:587
+msgid "Any result"
+msgstr "Будь-який результат"
+
+#: includes/class-notify.php:594
+msgid "When"
+msgstr "Коли"
+
+#: includes/class-notify.php:595
+msgid "Subject"
+msgstr "Тема"
+
+#: includes/class-notify.php:596
+msgid "To"
+msgstr "Кому"
+
+#. translators: %d: number of e-mails.
+#: includes/class-notify.php:625
+#, php-format
+msgid "Show all (%d)"
+msgstr "Показати всі (%d)"
 
 #: includes/class-pause.php:273 includes/class-pause.php:342
 msgid "To resume, remove the line define( 'HELLOADMIN_GUARD_PAUSE', true ); from wp-config.php."

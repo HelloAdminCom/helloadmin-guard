@@ -1368,6 +1368,43 @@ document.querySelectorAll( '.hag2 .hag2-ring' ).forEach( function ( svg ) {
 	}
 }() );
 
+/* Notifications tab: filter of the log. At first only the newest rows are shown; the filter looks through all. */
+( function () {
+	var box = document.querySelector( '.hag2-logs' );
+	var table = box && box.querySelector( '.hag2-log' );
+	if ( ! table ) {
+		return;
+	}
+	var tool = box.querySelector( '.hag2-log-tool' );
+	var find = tool.querySelector( 'input' );
+	var result = tool.querySelector( 'select' );
+	var more = box.querySelector( '.hag2-log-more' );
+	var none = box.querySelector( '.hag2-log-none' );
+	var rows = Array.prototype.slice.call( table.tBodies[ 0 ].rows );
+	var limit = Number( table.dataset.rows );
+	var fit = function () {
+		var text = find.value.trim().toLowerCase();
+		var on = '' !== text || '' !== result.value;
+		var shown = 0;
+		rows.forEach( function ( row ) {
+			var ok = ( ! text || -1 !== row.dataset.text.indexOf( text ) ) && ( ! result.value || row.dataset.ok === result.value );
+			row.hidden = ! ok || ( ! on && shown >= limit );
+			shown += row.hidden ? 0 : 1;
+		} );
+		table.hidden = 0 === shown;
+		none.hidden = 0 !== shown;
+		more.hidden = on || rows.length <= limit;
+	};
+	find.addEventListener( 'input', fit );
+	result.addEventListener( 'change', fit );
+	more.querySelector( 'button' ).addEventListener( 'click', function () {
+		limit = rows.length;
+		fit();
+	} );
+	tool.hidden = false;
+	fit();
+}() );
+
 /* Status tab: the arrow opens the setting under its row. Without JavaScript the arrow is a link that opens it. */
 ( function () {
 	function toggle( link ) {

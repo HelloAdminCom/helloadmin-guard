@@ -402,7 +402,7 @@ class Notify {
 	}
 
 	/**
-	 * Fire drill: a test e-mail to every address.
+	 * A test e-mail to every address.
 	 *
 	 * @return void
 	 */
@@ -413,7 +413,7 @@ class Notify {
 		check_admin_referer( self::TEST );
 		$ok = Mail::send(
 			array( (string) get_option( 'admin_email' ) ),
-			__( 'Fire drill: a test message', 'helloadmin-guard' ),
+			__( 'Test message', 'helloadmin-guard' ),
 			array(
 				/* translators: %s: site name and address. */
 				sprintf( __( 'This is a test message from HelloAdmin Guard on the site %s. If you read it, alerts reach you.', 'helloadmin-guard' ), Mail::site() ),
@@ -485,7 +485,7 @@ class Notify {
 		self::render_refused();
 		if ( isset( $_GET['drill'] ) ) {
 			$ok = 'ok' === $_GET['drill'];
-			wp_admin_notice( esc_html( $ok ? __( 'Fire drill sent. Check the inbox (and the spam folder) of every address.', 'helloadmin-guard' ) : __( 'The test e-mail could not be sent: the site cannot send e-mail. Set up SMTP or ask your hosting provider.', 'helloadmin-guard' ) ), array( 'type' => $ok ? 'success' : 'error', 'dismissible' => true ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- short.
+			wp_admin_notice( esc_html( $ok ? __( 'Test message sent. Check the inbox (and the spam folder) of every address.', 'helloadmin-guard' ) : __( 'The test e-mail could not be sent: the site cannot send e-mail. Set up SMTP or ask your hosting provider.', 'helloadmin-guard' ) ), array( 'type' => $ok ? 'success' : 'error', 'dismissible' => true ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- short.
 		}
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
@@ -497,7 +497,7 @@ class Notify {
 		// One form for the three blocks: each has its own button, any of them saves all.
 		$save = '<button type="submit" class="button button-primary">' . esc_html__( 'Save', 'helloadmin-guard' ) . '</button>';
 		printf(
-			'<section class="hag2-sec"><header><h3>%1$s</h3><span class="hag2-hint">%2$s</span></header><div class="hag2-pad"><div class="hag2-mails"><input type="text" name="emails" value="%3$s" aria-label="%4$s" aria-describedby="hag-notify-help">%5$s</div><p class="description" id="hag-notify-help">%6$s</p></div></section>',
+			'<section class="hag2-sec"><header><h3>%1$s</h3><span class="hag2-hint">%2$s</span></header><div class="hag2-pad"><div class="hag2-mails"><input type="text" name="emails" maxlength="1400" value="%3$s" aria-label="%4$s" aria-describedby="hag-notify-help">%5$s</div><p class="description" id="hag-notify-help">%6$s</p></div></section>',
 			esc_html__( 'Where to notify', 'helloadmin-guard' ),
 			/* translators: %d: the most addresses. */
 			esc_html( sprintf( __( 'up to %d addresses, separated by commas', 'helloadmin-guard' ), Feature::MAX_EMAILS ) ),
@@ -513,7 +513,7 @@ class Notify {
 			$days[ $d ] = $wp_locale->get_weekday( $d % 7 ); // WordPress counts from 0 = Sunday.
 		}
 		printf( '<section class="hag2-sec"><header><h3>%1$s</h3><span class="hag2-hint">%2$s</span></header><div class="hag2-freq">', esc_html__( 'How often', 'helloadmin-guard' ), esc_html__( 'one message per problem – no repeats until you fix it', 'helloadmin-guard' ) );
-		printf( '<div class="hag2-fq"><b>%1$s</b><p>%2$s</p><span class="hag2-fix">%3$s</span></div>', esc_html__( 'Important', 'helloadmin-guard' ), esc_html__( 'Admin, foreign file, attack, SSL', 'helloadmin-guard' ), esc_html__( 'at once, always', 'helloadmin-guard' ) );
+		printf( '<div class="hag2-fq"><b>%1$s</b><p>%2$s</p><span class="hag2-fix">%3$s</span></div>', esc_html__( 'Important', 'helloadmin-guard' ), esc_html__( 'A new administrator, a file changed by someone else, an attack on the login, a problem with the SSL certificate', 'helloadmin-guard' ), esc_html__( 'at once, always', 'helloadmin-guard' ) );
 		echo '<div class="hag2-fq"><b>' . esc_html__( 'Digest', 'helloadmin-guard' ) . '</b><p>' . esc_html__( 'Everything else in one message', 'helloadmin-guard' ) . '</p><div class="hag2-ctl">';
 		echo '<select name="digest"><option value="daily"' . selected( $o['digest'], 'daily', false ) . '>' . esc_html__( 'daily', 'helloadmin-guard' ) . '</option><option value="weekly"' . selected( $o['digest'], 'weekly', false ) . '>' . esc_html__( 'weekly', 'helloadmin-guard' ) . '</option></select>';
 		echo '<select name="weekday">';
@@ -538,7 +538,7 @@ class Notify {
 		printf(
 			'<div class="hag2-cron">%1$s<div><b>%2$s</b> %3$s</div><a class="button" href="%4$s">%5$s</a></div>',
 			Status_Tab::shape( $cron_off ? 'on' : 'mid' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
-			esc_html( $cron_off ? __( 'System cron: working', 'helloadmin-guard' ) : __( 'The time is not exact: WP-Cron runs only when someone visits the site.', 'helloadmin-guard' ) ),
+			esc_html( $cron_off ? __( 'System cron: working', 'helloadmin-guard' ) : __( 'Notifications are not sent at an exact time: WP-Cron runs only when someone visits the site.', 'helloadmin-guard' ) ),
 			esc_html( $cron_off ? '' : __( 'On a quiet site the digest may come hours late. A system cron fixes it.', 'helloadmin-guard' ) ),
 			esc_url( Admin_Page::url( 'tips' ) . '#hag-tip-cron' ),
 			esc_html__( 'How to set it up →', 'helloadmin-guard' )
@@ -548,32 +548,81 @@ class Notify {
 		echo '</form>';
 
 		printf(
-			'<form method="post" action="%1$s" class="hag2-drill"><input type="hidden" name="action" value="%2$s">%3$s<span>%4$s</span><button type="submit" class="button">%5$s</button></form>',
+			'<form method="post" action="%1$s"><input type="hidden" name="action" value="%2$s">%3$s<section class="hag2-sec"><header><h3>%4$s</h3></header><div class="hag2-pad hag2-notify-menu"><span>%5$s</span><button type="submit" class="button button-primary">%6$s</button></div></section></form>',
 			esc_url( admin_url( 'admin-post.php' ) ),
 			esc_attr( self::TEST ),
 			wp_nonce_field( self::TEST, '_wpnonce', true, false ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core nonce field markup.
-			esc_html__( 'Check that alerts reach you: a test e-mail to every address.', 'helloadmin-guard' ),
-			Icons::svg( 'bell', 14, 'currentColor' ) . ' ' . esc_html__( 'Fire drill', 'helloadmin-guard' ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+			esc_html__( 'Test the notifications', 'helloadmin-guard' ),
+			esc_html__( 'Check that notifications reach you: a test e-mail to every address.', 'helloadmin-guard' ),
+			esc_html__( 'Test', 'helloadmin-guard' )
 		);
+		self::render_log();
+	}
 
+	/**
+	 * Rows of the log shown at first; the rest open with the button or when the filter is used.
+	 */
+	const LOG_ROWS = 20;
+
+	/**
+	 * The log of sent e-mails, with a filter.
+	 *
+	 * @return void
+	 */
+	private static function render_log() {
 		$log = array_reverse( (array) get_option( self::LOG, array() ) );
-		printf( '<section class="hag2-sec"><header><h3>%1$s</h3><span class="hag2-hint">%2$s</span></header>', esc_html__( 'Recent notifications', 'helloadmin-guard' ), esc_html__( 'kept 90 days', 'helloadmin-guard' ) );
+		printf( '<section class="hag2-sec hag2-logs"><header><h3>%1$s</h3><span class="hag2-hint">%2$s</span></header>', esc_html__( 'Recent notifications', 'helloadmin-guard' ), esc_html__( 'the last 50, kept 90 days', 'helloadmin-guard' ) );
 		if ( ! $log ) {
-			echo '<p class="hag2-pad hag2-mut">' . esc_html__( 'No e-mails yet.', 'helloadmin-guard' ) . '</p>';
-		} else {
-			echo '<table class="hag2-log">';
-			foreach ( array_slice( $log, 0, 20 ) as $row ) {
-				printf(
-					'<tr><td class="hag2-mut">%1$s</td><td>%2$s</td><td class="hag2-mut">%3$s</td><td class="%4$s">%5$s</td></tr>',
-					esc_html( Monitor::when( (int) $row['time'] ) ),
-					esc_html( (string) $row['subject'] ),
-					esc_html( (string) $row['to'] ),
-					$row['ok'] ? 'hag2-ok' : 'hag2-no',
-					esc_html( $row['ok'] ? __( 'delivered to the mail server', 'helloadmin-guard' ) : __( 'not sent', 'helloadmin-guard' ) )
-				);
-			}
-			echo '</table>';
+			echo '<p class="hag2-pad hag2-mut">' . esc_html__( 'No e-mails yet.', 'helloadmin-guard' ) . '</p></section>';
+			return;
 		}
-		echo '</section>';
+		$yes = __( 'sent', 'helloadmin-guard' );
+		$no  = __( 'not sent', 'helloadmin-guard' );
+		// The filter works in the browser: without JavaScript it stays hidden and every row is shown.
+		printf(
+			'<div class="hag2-pad hag2-log-tool" hidden><label class="hag2-search">%1$s<input type="search" placeholder="%2$s" aria-label="%2$s"></label><select aria-label="%3$s"><option value="">%4$s</option><option value="1">%5$s</option><option value="0">%6$s</option></select></div>',
+			Icons::svg( 'search', 15, '#8c8f94' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+			esc_attr__( 'Subject or address', 'helloadmin-guard' ),
+			esc_attr__( 'Result', 'helloadmin-guard' ),
+			esc_html__( 'Any result', 'helloadmin-guard' ),
+			esc_html( $yes ),
+			esc_html( $no )
+		);
+		printf(
+			'<table class="hag2-log" data-rows="%1$d"><thead><tr><th scope="col">%2$s</th><th scope="col">%3$s</th><th scope="col">%4$s</th><th scope="col">%5$s</th></tr></thead><tbody>',
+			(int) self::LOG_ROWS,
+			esc_html__( 'When', 'helloadmin-guard' ),
+			esc_html__( 'Subject', 'helloadmin-guard' ),
+			esc_html__( 'To', 'helloadmin-guard' ),
+			esc_html__( 'Result', 'helloadmin-guard' )
+		);
+		foreach ( $log as $row ) {
+			$to = array_values( array_filter( explode( ', ', (string) $row['to'] ) ) );
+			// The more addresses, the shorter each one, so they stay in one line; all of them in full in the tooltip.
+			$max   = count( $to ) < 2 ? 34 : ( count( $to ) < 3 ? 26 : ( count( $to ) < 5 ? 15 : 13 ) );
+			$short = array();
+			foreach ( $to as $email ) {
+				$short[] = Feature::brief( $email, $max );
+			}
+			$text = implode( ', ', $short );
+			$cut  = implode( ', ', $to ) !== $text;
+			printf(
+				'<tr data-ok="%1$d" data-text="%2$s"><td class="hag2-mut">%3$s</td><td>%4$s</td><td class="hag2-mut hag2-log-to"><span%5$s>%6$s</span></td><td class="%7$s">%8$s</td></tr>',
+				$row['ok'] ? 1 : 0,
+				esc_attr( mb_strtolower( $row['subject'] . ' ' . $row['to'] ) ),
+				esc_html( Monitor::when( (int) $row['time'] ) ),
+				esc_html( (string) $row['subject'] ),
+				$cut ? ' tabindex="0" data-tip="' . esc_attr( implode( "\n", $to ) ) . '" aria-label="' . esc_attr( implode( ', ', $to ) ) . '"' : '', // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped here.
+				esc_html( $text ),
+				$row['ok'] ? 'hag2-ok' : 'hag2-no',
+				esc_html( $row['ok'] ? $yes : $no )
+			);
+		}
+		printf(
+			'</tbody></table><p class="hag2-pad hag2-mut hag2-log-none" hidden>%1$s</p><p class="hag2-pad hag2-log-more" hidden><button type="button" class="button">%2$s</button></p></section>',
+			esc_html__( 'Nothing found', 'helloadmin-guard' ),
+			/* translators: %d: number of e-mails. */
+			esc_html( sprintf( __( 'Show all (%d)', 'helloadmin-guard' ), count( $log ) ) )
+		);
 	}
 }
