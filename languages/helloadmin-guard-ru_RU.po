@@ -3203,7 +3203,7 @@ msgstr "Старый способ удалённого доступа, чере�
 
 #: includes/class-status-tab.php:513
 msgid "We turn off application passwords: they give access past two-factor authentication."
-msgstr "Отключаем пароли приложений: они предоставляют доступ, минуя двухфакторную аутентификацию."
+msgstr "Отключаем пароли приложений: они дают доступ, минуя двухфакторную аутентификацию."
 
 #: includes/class-status-tab.php:514
 msgid "The list of API routes makes it easy to see which plugins are installed. When it is hidden, the API itself keeps working."
