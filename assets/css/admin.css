@@ -940,6 +940,9 @@
 /* ---- A setting opened under its row on the Status tab, and its article on the Info tab ---- */
 .hag2 .hag2-open{align-items:center;justify-content:center;width:28px;height:28px;margin:-4px -6px;border-radius:50%;cursor:pointer}
 .hag2 .hag2-open:hover{background:#e9ecef}
+/* The focus stays on the arrow, its ring shows only to those who use the keyboard. */
+.hag2 .hag2-open:focus{box-shadow:none;outline:0}
+.hag2 .hag2-open:focus-visible{outline:2px solid #1a73e8;outline-offset:2px}
 .hag2 .hag2-open svg{transition:transform .25s ease}
 .hag2 .hag2-open[aria-expanded=true] svg{transform:rotate(90deg)}
 .hag2 .hag2-row:has(.hag2-set:not([hidden])){row-gap:0;background:#fff;box-shadow:inset 3px 0 0 #1a73e8}
