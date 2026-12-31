@@ -110,16 +110,14 @@ class Admin_Alert extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function what() {
-		return __( 'When an account becomes an administrator, the addresses entered here get a message with the user name, the e-mail of the account and who made the change. The plugin also compares the administrators in the database with the list it saw last time: after every login, on admin pages and at least once an hour while the site gets visits, without WP-Cron. So an account added straight into the database, or hidden from the Users screen, is reported too, at the latest when someone logs in with it. Hacked sites often get an extra admin with a random name like "a3f9c2".', 'helloadmin-guard' )
-			. ' ' . __( 'Taking over an existing administrator is reported too: an e-mail goes out when the e-mail address or the password of any administrator changes, and when the site e-mail address changes (then to the old address as well, because the alerts would go to the new one).', 'helloadmin-guard' )
-			. ' ' . __( 'You also get an e-mail when anyone becomes able to register on the site, or when the role for new users changes while registration is open. A known attack through a plugin hole turns on "Anyone can register" with Administrator as the new user role, then simply registers.', 'helloadmin-guard' );
+		return __( 'When an account becomes an administrator, the plugin sends an e-mail to the addresses entered here with its login, its e-mail address and the login of the user who made the change. If the change was made past WordPress, for example straight in the database, the e-mail says so. <br>The plugin also sends an e-mail when: <br>• the e-mail address or password of any administrator changes; <br>• the e-mail address of the site changes (the e-mail goes to the old address too); <br>• registration is opened on the site, or the role for new users changes while registration is open. <br>The plugin compares the list of administrators after every login, on admin pages and at least once an hour while the site gets visits, so accounts hidden from the Users screen are noticed too.', 'helloadmin-guard' );
 	}
 
 	/**
 	 * {@inheritDoc}
 	 */
 	public function may_break() {
-		return __( 'Nothing stops working. You also get the e-mail when you add an administrator yourself. If e-mail from this site does not arrive, the alert does not arrive either, so check that the site can send mail.', 'helloadmin-guard' );
+		return __( 'Nothing stops working. The plugin also sends an e-mail when you add an administrator yourself. Check that the site can send mail: if mail is not set up on it, the alert may not arrive.', 'helloadmin-guard' );
 	}
 
 	/**

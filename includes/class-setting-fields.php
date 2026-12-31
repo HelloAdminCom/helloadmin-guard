@@ -198,11 +198,25 @@ class Setting_Fields {
 	}
 
 	/**
+	 * Puts the first occurrence of a part of an escaped text in bold.
+	 *
+	 * @param string $text Escaped text.
+	 * @param string $part Escaped part of it.
+	 * @return string
+	 */
+	private static function embolden( $text, $part ) {
+		$at = '' === $part ? false : strpos( $text, $part );
+		return false === $at ? $text : substr_replace( $text, '<strong>' . $part . '</strong>', $at, strlen( $part ) );
+	}
+
+	/**
 	 * A field that only shows text: the label, hint lines and a numbered list under it.
 	 * 'rows' => list of array( 'strong' => name in bold, 'label' => text in brackets after it, 'note' => short note
 	 * after the row, 'more' => true for another row of the name above: it goes into the same list item).
 	 * 'empty' => line shown when there are no rows. 'rows_more' => N: only the first N list items show; a "Full list"
 	 * link under the list opens the rest. The link is printed only when something is hidden.
+	 * 'label_bold' => true: the label itself in bold; 'note_bold' => list of parts of the note to show in
+	 * bold.
 	 * A row may also have 'note_class' (CSS class of the note, red 'hag-closes' by default), 'action' => array(
 	 * 'route' => route, 'target' => name of a text field): a "Keep open" button that adds the route to that field
 	 * (admin.js), and 'done' => short text shown instead of the button. 'links' => list of array( 'url', 'text',
@@ -237,6 +251,12 @@ class Setting_Fields {
 			$label = ! empty( $args['files'] ) ? self::file_name( $label ) : esc_html( $label );
 			if ( ! empty( $row['strong'] ) ) {
 				$label = '<strong>' . esc_html( (string) $row['strong'] ) . '</strong> (' . $label . ')';
+			} elseif ( ! empty( $row['label_bold'] ) ) {
+				$label = '<strong>' . $label . '</strong>';
+			}
+			$note = isset( $row['note'] ) ? esc_html( (string) $row['note'] ) : '';
+			foreach ( ! empty( $row['note_bold'] ) ? (array) $row['note_bold'] : array() as $bold ) {
+				$note = self::embolden( $note, esc_html( (string) $bold ) );
 			}
 			$more = ! empty( $row['more'] ) && $items;
 			$tail = '';
@@ -257,7 +277,7 @@ class Setting_Fields {
 				$more ? 'hag-check-field hag-check-more' : 'hag-check-field',
 				$label,
 				$tail,
-				! empty( $row['note'] ) ? ' <span class="' . esc_attr( ! empty( $row['note_class'] ) ? (string) $row['note_class'] : 'hag-closes' ) . '">' . esc_html( (string) $row['note'] ) . '</span>' : ''
+				'' !== $note ? ' <span class="' . esc_attr( ! empty( $row['note_class'] ) ? (string) $row['note_class'] : 'hag-closes' ) . '">' . $note . '</span>' : ''
 			);
 			if ( $more ) {
 				$items[ count( $items ) - 1 ] .= $line;

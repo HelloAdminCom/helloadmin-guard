@@ -144,11 +144,15 @@ class Ssl_Expiry extends Feature {
 		$result = self::stored();
 		$rows   = array();
 		if ( $result && ! empty( $result['end'] ) ) {
+			$date   = wp_date( (string) get_option( 'date_format' ), (int) $result['end'] );
+			$days   = self::days_text( (int) $result['end'] );
 			$rows[] = array(
 				'strong'     => '',
 				'label'      => self::names_text( (array) $result['names'] ),
+				'label_bold' => true,
 				/* translators: 1: date, 2: number of days, 3: issuer, for example "Let's Encrypt R11". */
-				'note'       => sprintf( __( 'valid until %1$s (%2$s) · issued by %3$s', 'helloadmin-guard' ), wp_date( (string) get_option( 'date_format' ), (int) $result['end'] ), self::days_text( (int) $result['end'] ), '' !== $result['issuer'] ? $result['issuer'] : '?' ),
+				'note'       => sprintf( __( 'valid until %1$s (%2$s) · issued by %3$s', 'helloadmin-guard' ), $date, $days, '' !== $result['issuer'] ? $result['issuer'] : '?' ),
+				'note_bold'  => array( $date, $days ),
 				'note_class' => 'hag-log-note',
 			);
 		}

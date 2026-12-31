@@ -125,13 +125,13 @@ class Articles {
 					'name'  => __( 'A hidden administrator', 'helloadmin-guard' ),
 					'lead'  => __( 'The first thing done after a break-in is an own administrator account. The owner changes the password, and the stranger still gets in.', 'helloadmin-guard' ),
 					'steps' => array(
-						array( __( 'Gets in once', 'helloadmin-guard' ), __( 'Through a hole in a plugin or a guessed password.', 'helloadmin-guard' ) ),
-						array( __( 'Adds an account', 'helloadmin-guard' ), __( 'With a random name, or with one that looks like part of the system: wp_support, backup.', 'helloadmin-guard' ) ),
+						array( __( 'Gets in once', 'helloadmin-guard' ), __( 'Through a guessed password or a hole in a plugin. One known attack turns on "Anyone can register" with the Administrator role for new users, then simply registers.', 'helloadmin-guard' ) ),
+						array( __( 'Adds an account', 'helloadmin-guard' ), __( 'With a random name like a3f9c2, or with one that looks like part of the system: wp_support, backup.', 'helloadmin-guard' ) ),
 						array( __( 'Hides it', 'helloadmin-guard' ), __( 'Malware can remove the account from the Users screen, or write it straight into the database.', 'helloadmin-guard' ) ),
 						array( __( 'Comes back any time', 'helloadmin-guard' ), __( 'Even after an update and a clean-up of the files.', 'helloadmin-guard' ) ),
 					),
 					'signs' => __( 'An administrator nobody on the team knows. A letter about a changed e-mail address you did not change.', 'helloadmin-guard' ),
-					'stops' => __( 'The letter comes at once, so there are hours and not months to react. Hidden accounts are found too: the plugin compares the database itself.', 'helloadmin-guard' ),
+					'stops' => __( 'The letter is sent as soon as the plugin notices the change, so there are hours and not months to react. Hidden accounts are found too: the plugin compares the database itself.', 'helloadmin-guard' ),
 					'limit' => __( 'The break-in itself: this is an alarm, not a lock. The hole still has to be found, see the If hacked tab.', 'helloadmin-guard' ),
 				);
 			case 'disable_xmlrpc':
