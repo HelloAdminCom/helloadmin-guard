@@ -272,7 +272,7 @@ class Status_Tab {
 			Icons::svg( $rank[1], 18, self::COLORS[ $band ][0] ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 			esc_html( $rank[0] )
 		);
-		echo '<p>' . esc_html__( 'Every open gap takes its points away from 100. "Skipped by you" and "done by hand" take nothing.', 'helloadmin-guard' ) . '</p>';
+		echo '<p>' . esc_html__( 'Every open gap takes its points away from the perfect 100.', 'helloadmin-guard' ) . '<br>' . esc_html__( '"Skipped by you" and "done by hand" take nothing.', 'helloadmin-guard' ) . '</p>';
 		// Gaps closed by the server or other plugins count too: without this line a score above zero with every switch
 		// off looks like a mistake.
 		$covered = 0;

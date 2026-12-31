@@ -3077,8 +3077,12 @@ msgstr[1] "бали"
 msgstr[2] "балів"
 
 #: includes/class-status-tab.php:275
-msgid "Every open gap takes its points away from 100. \"Skipped by you\" and \"done by hand\" take nothing."
-msgstr "Кожна відкрита прогалина віднімає свої бали від 100. «Пропущено вами» та «вручну» нічого не віднімають."
+msgid "Every open gap takes its points away from the perfect 100."
+msgstr "Кожна відкрита прогалина віднімає свої бали від еталонних 100."
+
+#: includes/class-status-tab.php:275
+msgid "\"Skipped by you\" and \"done by hand\" take nothing."
+msgstr "«Пропущено вами» та «вручну» нічого не віднімають."
 
 #. translators: %d: number of settings closed by the server or other plugins.
 #: includes/class-status-tab.php:284
