@@ -411,7 +411,7 @@ class Transfer {
 	 * The result of "Check the file": what changes, and the Import / Cancel buttons.
 	 *
 	 * @param array<string, mixed> $pending Kept check.
-	 * @param string               $form    Opening of a form (printf pattern, see render_block()).
+	 * @param string               $form    Opening of a form, see render_block().
 	 * @return void
 	 */
 	private static function render_check( array $pending, $form ) {
@@ -460,7 +460,7 @@ class Transfer {
 				(int) $after
 			);
 		}
-		printf( $form, '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts in render_block().
+		echo $form; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts in render_block().
 		echo '<input type="hidden" name="hag_do" value="apply">';
 		echo '<p><label><input type="checkbox" name="hag_confirm" value="1" required> ' . esc_html__( 'I understand that the settings of this site are replaced by the ones in the file.', 'helloadmin-guard' ) . '</label></p>';
 		echo '<p class="hag-import-buttons"><button type="submit" class="button button-primary">' . esc_html__( 'Import settings', 'helloadmin-guard' ) . '</button> ';
@@ -503,7 +503,10 @@ class Transfer {
 		if ( ! self::allowed() ) {
 			return;
 		}
-		$form = '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"%s><input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '">' . wp_nonce_field( self::ACTION, '_wpnonce', true, false );
+		// Not a printf() pattern: the nonce field holds the address of this page, and a "%" in it would break the pattern.
+		$open  = '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"';
+		$inner = '><input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '">' . wp_nonce_field( self::ACTION, '_wpnonce', true, false );
+		$form  = $open . $inner;
 		echo '<div class="hag2-card hag-transfer" id="hag-transfer">';
 		echo '<h2>' . esc_html__( 'Copy the settings to another site', 'helloadmin-guard' ) . '</h2>';
 		/* translators: keep the ** around the button name: it is shown in bold. */
@@ -516,12 +519,12 @@ class Transfer {
 		if ( is_array( $pending ) ) {
 			self::render_check( $pending, $form );
 		}
-		printf( $form, '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
+		echo $form; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
 		echo '<input type="hidden" name="hag_do" value="export">';
 		echo '<p><label><input type="checkbox" name="hag_with_login" value="1"> ' . esc_html__( 'Add the custom login URL to the export file. This option speeds up setting up a site: the settings move in two clicks, for example from a local copy to the live website.', 'helloadmin-guard' ) . ' <strong>' . esc_html__( 'Careful:', 'helloadmin-guard' ) . '</strong> ' . esc_html__( 'keeping the custom login URL in a file is not safe: whoever gets the file learns where the login page of the site is.', 'helloadmin-guard' ) . '</label></p>';
 		echo '<p><button type="submit" class="button">' . esc_html__( 'Export settings', 'helloadmin-guard' ) . '</button></p>';
 		echo '</form>';
-		printf( $form, ' enctype="multipart/form-data"' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
+		echo $open . ' enctype="multipart/form-data"' . $inner; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
 		echo '<input type="hidden" name="hag_do" value="check">';
 		echo '<p><input type="file" name="hag_file" accept=".json,application/json" required></p>';
 		printf(

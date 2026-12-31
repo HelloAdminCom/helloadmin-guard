@@ -37,17 +37,9 @@ python3 tools/check-points.py "$BRANCH" || fail "points of the score"
 echo "ok"
 [ "$PUSH" = "--check" ] && exit 0
 
-say "main -> $BRANCH, signed tag v$VER"
-git switch -q main
-git merge --ff-only -q "$BRANCH"
-git tag -s "v$VER" -m "HelloAdmin Guard $VER"
-git tag -v "v$VER" 2>&1 | grep -q "Good" || fail "tag signature not good"
-git switch -q "$BRANCH"
-echo "main = $(git rev-parse --short main), tag signed"
-
 say "Zip"
 mkdir -p "$OUT"
-git archive --format=zip --prefix="$SLUG/" -o "$ZIP" "v$VER"
+git archive --format=zip --prefix="$SLUG/" -o "$ZIP" "$BRANCH"
 ( cd "$OUT" && shasum -a 256 "$(basename "$ZIP")" > "$(basename "$ZIP").sha256" )
 unzip -p "$ZIP" "$SLUG/$SLUG.php" | grep -q "Version: *$VER" || fail "zip has another version"
 echo "$(unzip -l "$ZIP" | tail -1 | awk '{print $2}') files, sha256 $(cut -d' ' -f1 "$ZIP.sha256")"
@@ -60,7 +52,15 @@ cp "$ZIP" "$CHECK_SITE/.release-check.zip"
   || fail "zip not installed in $CHECK_SITE"
 CHECK="$(cd "$CHECK_SITE" && ddev wp plugin check "$SLUG" 2>&1)"
 echo "$CHECK" | tail -3
-echo "$CHECK" | grep -q "No errors found" || fail "Plugin Check found problems (tag and zip are made, fix and re-tag by hand)"
+echo "$CHECK" | grep -q "No errors found" || { rm -f "$ZIP" "$ZIP.sha256"; fail "Plugin Check found problems (zip removed, no tag made)"; }
+
+say "main -> $BRANCH, signed tag v$VER"
+git switch -q main
+git merge --ff-only -q "$BRANCH"
+git tag -s "v$VER" -m "HelloAdmin Guard $VER"
+git tag -v "v$VER" 2>&1 | grep -q "Good" || fail "tag signature not good"
+git switch -q "$BRANCH"
+echo "main = $(git rev-parse --short main), tag signed"
 
 say "SVN: trunk + tags/$VER"
 [ -d "$SVN/.svn" ] || fail "no SVN working copy in $SVN"
