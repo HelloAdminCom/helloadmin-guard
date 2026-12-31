@@ -289,7 +289,7 @@ class Status_Tab {
 		printf(
 			'<p class="hag2-legend"><span>%1$s 0–49</span><span>%2$s 50–89</span><span>%3$s 90–100</span></p>',
 			self::shape( 'off' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
-			self::shape( 'mid' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+			self::shape( 'half' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 			self::shape( 'on' ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 		);
 		echo '</div></div></div>';
@@ -569,10 +569,10 @@ class Status_Tab {
 	}
 
 	/**
-	 * Shape of a state, readable without colour: triangle, diamond, square, circle. The orange circle (mid) stands only in
-	 * the legend of the score, next to its numbers.
+	 * Shape of a state, readable without colour: triangle, diamond, square, circle. The orange circle (half) stands only in
+	 * the legend of the score, next to its numbers; Monitoring and Notifications use the orange square (mid).
 	 *
-	 * @param string $state off, manual, skip, mid or on.
+	 * @param string $state off, manual, skip, mid, half or on.
 	 * @return string SVG.
 	 */
 	public static function shape( $state ) {
@@ -580,7 +580,8 @@ class Status_Tab {
 			'off'    => '<path d="M7 1 13 13H1z" fill="#ff4e42"/>',
 			'manual' => '<path d="M7 1 13 7 7 13 1 7z" fill="#ffa400"/>',
 			'skip'   => '<rect x="2" y="2" width="10" height="10" fill="#6c757d"/>',
-			'mid'    => '<circle cx="7" cy="7" r="6" fill="#ffa400"/>',
+			'mid'    => '<rect x="2" y="2" width="10" height="10" fill="#ffa400"/>',
+			'half'   => '<circle cx="7" cy="7" r="6" fill="#ffa400"/>',
 			'on'     => '<circle cx="7" cy="7" r="6" fill="#0cce6b"/>',
 		);
 		return '<svg class="hag2-shape" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">' . ( isset( $shapes[ $state ] ) ? $shapes[ $state ] : $shapes['off'] ) . '</svg>';
