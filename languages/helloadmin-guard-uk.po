@@ -3194,8 +3194,8 @@ msgid "Unless this setting is on, user names are easy to find out, and a bot onl
 msgstr "Без увімкнення цього налаштування логіни користувачів легко дізнатися, а боту залишається лише підібрати пароль."
 
 #: includes/class-status-tab.php:511
-msgid "We e-mail you about a new administrator and a changed administrator e-mail or password."
-msgstr "Надсилаємо лист про призначення адміністратора, зміну його пошти або пароля."
+msgid "We warn you about a new administrator and a changed administrator e-mail or password."
+msgstr "Попереджаємо про призначення адміністратора, зміну його пошти або пароля."
 
 #: includes/class-status-tab.php:512
 msgid "An old way of remote access that bots use to guess passwords. Do not turn it off if you use Jetpack or the WordPress app."
