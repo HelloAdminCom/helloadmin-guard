@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-31 14:37+0000\n"
+"POT-Creation-Date: 2026-12-31 14:44+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -5209,31 +5209,35 @@ msgstr ""
 msgid "If the SSL certificate expires or HTTPS stops working, visitors who have been to the site cannot open it: the browser does not show the \"Proceed anyway\" button. <br>Turn this setting on only if HTTPS works on every page and the certificate renews automatically."
 msgstr ""
 
-#: includes/features/class-hsts.php:78
-msgid "Choose \"Cancel the rule\" and save. The browser forgets the rule the next time the visitor opens the site over HTTPS. If you only turn this setting off, browsers remember the rule for up to a year. Cancel it while HTTPS still works: without HTTPS the browser does not get the header."
+#: includes/features/class-hsts.php:71
+msgid "On Nginx, cached pages may be sent without this header. Copy the rule below into the server config or ask your host's support to do it."
 msgstr ""
 
-#: includes/features/class-hsts.php:89
+#: includes/features/class-hsts.php:80
+msgid "Choose \"Cancel the rule\" and save. Do not deactivate or delete the plugin right after that: browsers of those who have not visited the site yet will remember the rule for up to a year. The browser forgets the rule the next time the visitor opens the site over HTTPS. If you only turn this setting off, browsers remember the rule for up to a year. Cancel it while HTTPS still works: without HTTPS the browser does not get the header."
+msgstr ""
+
+#: includes/features/class-hsts.php:91
 msgid "What to tell browsers"
 msgstr ""
 
-#: includes/features/class-hsts.php:93
+#: includes/features/class-hsts.php:95
 msgid "Open the site only over HTTPS"
 msgstr ""
 
-#: includes/features/class-hsts.php:94
+#: includes/features/class-hsts.php:96
 msgid "Cancel the rule"
 msgstr ""
 
-#: includes/features/class-hsts.php:97
+#: includes/features/class-hsts.php:99
 msgid "Sends the header with max-age=31536000: the browser remembers the rule for a year."
 msgstr ""
 
-#: includes/features/class-hsts.php:98
+#: includes/features/class-hsts.php:100
 msgid "Sends Strict-Transport-Security with max-age=0: the browser forgets the rule at the next visit. The setting itself turns off."
 msgstr ""
 
-#: includes/features/class-hsts.php:162
+#: includes/features/class-hsts.php:164
 msgid "The site address starts with http://, so this setting would do nothing. Move the site to HTTPS first, then turn this setting on."
 msgstr ""
 

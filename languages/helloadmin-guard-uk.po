@@ -5237,31 +5237,35 @@ msgstr "Плагін додає заголовок Strict-Transport-Security. П
 msgid "If the SSL certificate expires or HTTPS stops working, visitors who have been to the site cannot open it: the browser does not show the \"Proceed anyway\" button. <br>Turn this setting on only if HTTPS works on every page and the certificate renews automatically."
 msgstr "Якщо строк SSL-сертифіката закінчиться або HTTPS перестане працювати, відвідувачі, які вже були на сайті, не зможуть його відкрити: кнопки «Усе одно перейти» у браузері не буде. <br>Вмикайте це налаштування, лише якщо HTTPS працює на всіх сторінках, а сертифікат подовжується автоматично."
 
-#: includes/features/class-hsts.php:78
-msgid "Choose \"Cancel the rule\" and save. The browser forgets the rule the next time the visitor opens the site over HTTPS. If you only turn this setting off, browsers remember the rule for up to a year. Cancel it while HTTPS still works: without HTTPS the browser does not get the header."
-msgstr "Виберіть «Скасувати правило» і збережіть. Браузер забуде правило, коли відвідувач знову відкриє сайт через HTTPS. Якщо просто вимкнути це налаштування, браузери пам'ятатимуть правило ще до року. Скасовуйте його, поки HTTPS працює: без HTTPS браузер не отримає заголовок."
+#: includes/features/class-hsts.php:71
+msgid "On Nginx, cached pages may be sent without this header. Copy the rule below into the server config or ask your host's support to do it."
+msgstr "На Nginx сторінки з кешу можуть віддаватися без цього заголовка. Скопіюйте правило нижче в конфігурацію сервера або попросіть службу підтримки хостингу."
 
-#: includes/features/class-hsts.php:89
+#: includes/features/class-hsts.php:80
+msgid "Choose \"Cancel the rule\" and save. Do not deactivate or delete the plugin right after that: browsers of those who have not visited the site yet will remember the rule for up to a year. The browser forgets the rule the next time the visitor opens the site over HTTPS. If you only turn this setting off, browsers remember the rule for up to a year. Cancel it while HTTPS still works: without HTTPS the browser does not get the header."
+msgstr "Виберіть «Скасувати правило» і збережіть. Не вимикайте й не видаляйте плагін одразу після цього: браузери тих, хто ще не зайшов на сайт, пам'ятатимуть правило до року. Браузер забуде правило, коли відвідувач знову відкриє сайт через HTTPS. Якщо просто вимкнути це налаштування, браузери пам'ятатимуть правило ще до року. Скасовуйте його, поки HTTPS працює: без HTTPS браузер не отримає заголовок."
+
+#: includes/features/class-hsts.php:91
 msgid "What to tell browsers"
 msgstr "Що повідомляти браузерам"
 
-#: includes/features/class-hsts.php:93
+#: includes/features/class-hsts.php:95
 msgid "Open the site only over HTTPS"
 msgstr "Відкривати сайт лише через HTTPS"
 
-#: includes/features/class-hsts.php:94
+#: includes/features/class-hsts.php:96
 msgid "Cancel the rule"
 msgstr "Скасувати правило"
 
-#: includes/features/class-hsts.php:97
+#: includes/features/class-hsts.php:99
 msgid "Sends the header with max-age=31536000: the browser remembers the rule for a year."
 msgstr "Надсилаємо заголовок з max-age=31536000: браузер пам'ятає правило рік."
 
-#: includes/features/class-hsts.php:98
+#: includes/features/class-hsts.php:100
 msgid "Sends Strict-Transport-Security with max-age=0: the browser forgets the rule at the next visit. The setting itself turns off."
 msgstr "Надсилаємо Strict-Transport-Security з max-age=0: браузер забуває правило під час наступного візиту. Саме налаштування вимкнеться."
 
-#: includes/features/class-hsts.php:162
+#: includes/features/class-hsts.php:164
 msgid "The site address starts with http://, so this setting would do nothing. Move the site to HTTPS first, then turn this setting on."
 msgstr "Адреса сайту починається з http://, тому це налаштування не працюватиме. Спочатку переведіть сайт на HTTPS, потім увімкніть його."
 
