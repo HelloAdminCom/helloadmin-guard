@@ -48,6 +48,16 @@ class Notify {
 	const REFUSED = 'helloadmin_guard_notify_refused_';
 
 	/**
+	 * Day of the monthly report that means the last day of any month.
+	 */
+	const LAST_DAY = 32;
+
+	/**
+	 * For how many days a report missed on a quiet site is still sent.
+	 */
+	const LATE = 7;
+
+	/**
 	 * Form actions.
 	 */
 	const SAVE = 'helloadmin_guard_notify_save';
@@ -85,12 +95,12 @@ class Notify {
 		$o = get_option( self::OPTION, array() );
 		$o = is_array( $o ) ? $o : array();
 		return array(
-			'emails'  => isset( $o['emails'] ) && is_array( $o['emails'] ) && $o['emails'] ? array_values( $o['emails'] ) : array( (string) get_option( 'admin_email' ) ),
+			'emails'  => Address::all(),
 			'digest'  => isset( $o['digest'] ) && in_array( $o['digest'], array( 'daily', 'weekly' ), true ) ? $o['digest'] : 'daily',
 			'hour'    => isset( $o['hour'] ) ? min( 23, max( 0, (int) $o['hour'] ) ) : 9,
 			'weekday' => isset( $o['weekday'] ) ? min( 7, max( 1, (int) $o['weekday'] ) ) : 1,
 			'report'  => ! isset( $o['report'] ) || (bool) $o['report'],
-			'day'     => isset( $o['day'] ) ? min( 28, max( 1, (int) $o['day'] ) ) : 1,
+			'day'     => isset( $o['day'] ) ? min( self::LAST_DAY, max( 1, (int) $o['day'] ) ) : 1,
 		);
 	}
 
@@ -171,6 +181,7 @@ class Notify {
 	 * @return void
 	 */
 	public static function tick() {
+		Address::check();
 		$o    = self::get();
 		$hour = (int) wp_date( 'G' );
 		if ( $hour < $o['hour'] ) {
@@ -181,9 +192,30 @@ class Notify {
 		if ( ( 'daily' === $o['digest'] || (int) wp_date( 'N' ) === $o['weekday'] ) && self::claim( 'digest', $today ) && ! self::send_digest( $plugin ) ) {
 			self::failed( 'digest', $today );
 		}
-		if ( $o['report'] && (int) wp_date( 'j' ) >= $o['day'] && self::claim( 'report', wp_date( 'Y-m' ) ) && ! self::send_report( $plugin ) ) {
-			self::failed( 'report', wp_date( 'Y-m' ) );
+		$month = $o['report'] ? self::report_month( current_datetime(), $o['day'], (string) Atomic::read( 'helloadmin_guard_sent_report' ) ) : '';
+		if ( '' !== $month && self::claim( 'report', $month ) && ! self::send_report( $plugin ) ) {
+			self::failed( 'report', $month );
 		}
+	}
+
+	/**
+	 * Month whose report is due now. A month without the chosen day (31 in April, 30 in February) gets it on its last
+	 * day. After the last days of a month nobody may visit the site until the next one: then the report of the month
+	 * before is still sent for a few days, if an earlier one was sent already.
+	 *
+	 * @param \DateTimeImmutable $now  Now, in the time zone of the site.
+	 * @param int                $day  Chosen day, LAST_DAY for the last one.
+	 * @param string             $sent Record of the last report, see claim().
+	 * @return string Year and month, empty when nothing is due.
+	 */
+	public static function report_month( \DateTimeImmutable $now, $day, $sent ) {
+		if ( (int) $now->format( 'j' ) >= min( $day, (int) $now->format( 't' ) ) ) {
+			return $now->format( 'Y-m' );
+		}
+		$before = $now->modify( 'last day of previous month' );
+		$late   = (int) $before->format( 't' ) - min( $day, (int) $before->format( 't' ) ) + (int) $now->format( 'j' );
+		$last   = explode( '|', $sent )[0];
+		return $late <= self::LATE && '' !== $last && $last <= $before->format( 'Y-m' ) ? $before->format( 'Y-m' ) : '';
 	}
 
 	/**
@@ -329,18 +361,32 @@ class Notify {
 		check_admin_referer( self::SAVE );
 		$raw   = isset( $_POST['emails'] ) && is_string( $_POST['emails'] ) ? wp_unslash( $_POST['emails'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- split_emails() keeps only valid addresses.
 		$split = Feature::split_emails( $raw );
+		$typed = array_merge( $split['good'], $split['over'] );
+		$saved = get_option( self::OPTION, array() );
+		$saved = is_array( $saved ) && isset( $saved['emails'] ) ? (array) $saved['emails'] : array();
+		// An untouched field changes nothing: it shows the administration address too, and saving that address would
+		// cut the link with "Settings → General". Nor does it confirm a change made by somebody else.
+		$same = $typed && Address::same( $typed, Address::all() );
+		if ( $same ) {
+			$split['over'] = array();
+		} else {
+			$saved = Address::same( $typed, array( (string) get_option( 'admin_email' ) ) ) ? array() : $split['good'];
+		}
 		update_option(
 			self::OPTION,
 			array(
-				'emails'  => $split['good'],
+				'emails'  => $saved,
 				'digest'  => isset( $_POST['digest'] ) && 'weekly' === $_POST['digest'] ? 'weekly' : 'daily',
 				'hour'    => isset( $_POST['hour'] ) ? min( 23, absint( $_POST['hour'] ) ) : 9,
 				'weekday' => isset( $_POST['weekday'] ) ? min( 7, max( 1, absint( $_POST['weekday'] ) ) ) : 1,
 				'report'  => ! empty( $_POST['report'] ),
-				'day'     => isset( $_POST['day'] ) ? min( 28, max( 1, absint( $_POST['day'] ) ) ) : 1,
+				'day'     => isset( $_POST['day'] ) ? min( self::LAST_DAY, max( 1, absint( $_POST['day'] ) ) ) : 1,
 			),
 			false
 		);
+		if ( ! $same ) {
+			Address::accept();
+		}
 		$option = get_option( Settings::OPTION, array() );
 		$option = is_array( $option ) ? $option : array();
 		$count  = ! empty( $_POST['menu_count'] );
@@ -387,6 +433,7 @@ class Notify {
 	 * @return void
 	 */
 	public static function render_failed() {
+		Address::render();
 		$failed = get_option( self::FAILED );
 		if ( ! is_array( $failed ) || empty( $failed['time'] ) ) {
 			return;
@@ -442,6 +489,7 @@ class Notify {
 		}
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
+		Address::render();
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="hag2-notify">';
 		echo '<input type="hidden" name="action" value="' . esc_attr( self::SAVE ) . '">';
 		wp_nonce_field( self::SAVE );
@@ -456,7 +504,7 @@ class Notify {
 			esc_attr( implode( ', ', $o['emails'] ) . ( count( $o['emails'] ) < Feature::MAX_EMAILS ? ', ' : '' ) ),
 			esc_attr__( 'E-mail addresses for notifications', 'helloadmin-guard' ),
 			$save, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
-			esc_html__( 'All e-mails of the plugin go to these addresses. By default it is the administration address from Settings → General.', 'helloadmin-guard' )
+			esc_html__( 'All e-mails of the plugin go to these addresses. By default it is the administration address from Settings → General. If the address changes, e-mails are also sent to the previous one until you confirm the new one.', 'helloadmin-guard' )
 		);
 
 		global $wp_locale;
@@ -480,11 +528,12 @@ class Notify {
 		echo '<div class="hag2-fq"><b>' . esc_html__( 'Monthly report', 'helloadmin-guard' ) . '</b><p>' . esc_html__( 'Score, what is open, what happened', 'helloadmin-guard' ) . '</p><div class="hag2-ctl">';
 		printf( '<label><input type="checkbox" name="report" value="1"%s> %s</label>', checked( $o['report'], true, false ), esc_html__( 'send', 'helloadmin-guard' ) );
 		echo '<select name="day">';
-		for ( $d = 1; $d <= 28; $d++ ) {
+		for ( $d = 1; $d <= 31; $d++ ) {
 			/* translators: %d: day of the month. */
 			printf( '<option value="%1$d"%2$s>%3$s</option>', (int) $d, selected( $o['day'], $d, false ), esc_html( sprintf( __( 'day %d', 'helloadmin-guard' ), $d ) ) );
 		}
-		echo '</select></div></div></div>';
+		printf( '<option value="%1$d"%2$s>%3$s</option>', (int) self::LAST_DAY, selected( $o['day'], self::LAST_DAY, false ), esc_html__( 'last day of the month', 'helloadmin-guard' ) );
+		echo '</select></div><p class="hag2-fq-note">' . esc_html__( 'If a month has no such day, the report is sent on its last day.', 'helloadmin-guard' ) . '</p></div></div>';
 		$cron_off = defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON;
 		printf(
 			'<div class="hag2-cron">%1$s<div><b>%2$s</b> %3$s</div><a class="button" href="%4$s">%5$s</a></div>',

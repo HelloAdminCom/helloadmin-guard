@@ -28,10 +28,11 @@ class Mail {
 	 * @param string                                   $subject Subject without the site name (it is added in brackets).
 	 * @param array<int, string|array<string, string>> $lines   Lines, see the class comment.
 	 * @param string                                   $footer  Small text at the end.
+	 * @param bool                                     $exact   Only these addresses, without the list of the Notifications tab.
 	 * @return bool Whether wp_mail() accepted the message.
 	 */
-	public static function send( array $to, $subject, array $lines, $footer ) {
-		$to   = Notify::recipients( $to );
+	public static function send( array $to, $subject, array $lines, $footer, $exact = false ) {
+		$to   = $exact ? $to : Notify::recipients( $to );
 		$text = implode( "\n", array_map( array( __CLASS__, 'plain' ), $lines ) ) . "\n\n\n" . self::plain( $footer );
 		$alt  = static function ( $mailer ) use ( $text ) {
 			$mailer->AltBody = $text; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- PHPMailer property.

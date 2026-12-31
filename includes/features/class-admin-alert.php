@@ -53,11 +53,6 @@ class Admin_Alert extends Feature {
 	const CREDS_OPTION = 'helloadmin_guard_admin_creds';
 
 	/**
-	 * Option with the site e-mail address seen last time.
-	 */
-	const SITE_EMAIL_OPTION = 'helloadmin_guard_site_email';
-
-	/**
 	 * True once the account check is queued for the end of this request.
 	 *
 	 * @var bool
@@ -255,7 +250,6 @@ class Admin_Alert extends Feature {
 		add_action( 'profile_update', array( $this, 'queue_creds_check' ) );
 		add_action( 'after_password_reset', array( $this, 'queue_creds_check' ) );
 		add_action( 'wp_set_password', array( $this, 'on_set_password' ), 10, 3 );
-		add_action( 'update_option_admin_email', array( $this, 'queue_creds_check' ) );
 		foreach ( array( 'users_can_register', 'default_role' ) as $name ) {
 			add_action( 'add_option_' . $name, array( $this, 'queue_registration_check' ) );
 			add_action( 'update_option_' . $name, array( $this, 'queue_registration_check' ) );
@@ -277,7 +271,6 @@ class Admin_Alert extends Feature {
 		self::save_list( self::SNAPSHOT_OPTION, self::admin_ids() );
 		update_option( self::REGISTRATION_OPTION, self::registration_key(), false );
 		self::save_list( self::CREDS_OPTION, self::creds() );
-		update_option( self::SITE_EMAIL_OPTION, strtolower( (string) get_option( 'admin_email' ) ), false );
 	}
 
 	/**
@@ -469,13 +462,11 @@ class Admin_Alert extends Feature {
 	}
 
 	/**
-	 * Sends an e-mail when the e-mail address or the password of an administrator changed, or the site e-mail
-	 * address. New administrators are only recorded: the new administrator alert reports them.
+	 * Sends an e-mail when the e-mail address or the password of an administrator changed. New administrators are only recorded: the new administrator alert reports them.
 	 *
 	 * @return void
 	 */
 	public function check_creds() {
-		$this->check_site_email();
 		$now                 = self::creds();
 		list( $known, $bad ) = self::load_list( self::CREDS_OPTION );
 		// No record at all is a first run only while the administrator list is not kept either: the setting writes
@@ -558,43 +549,6 @@ class Admin_Alert extends Feature {
 			: sprintf( __( 'Administrator password changed: %s', 'helloadmin-guard' ), $user->user_login );
 		// The old address gets it too: after a takeover the new one belongs to the intruder.
 		$this->send_alert_mail( $subject, $lines, $email ? array( $before['e'] ) : array() );
-	}
-
-	/**
-	 * E-mail when the site e-mail address (Settings → General) changes, to the old and the new address: all alerts
-	 * go to this address, so an intruder would change it first.
-	 *
-	 * @return void
-	 */
-	private function check_site_email() {
-		$now  = strtolower( (string) get_option( 'admin_email' ) );
-		$seen = get_option( self::SITE_EMAIL_OPTION, null );
-		$seen = is_string( $seen ) ? strtolower( $seen ) : $seen; // Stored as it was by early 0.6 builds.
-		if ( $now === $seen ) {
-			return;
-		}
-		if ( ! Atomic::set( self::SITE_EMAIL_OPTION, $now ) ) {
-			return;
-		}
-		if ( ! is_string( $seen ) || '' === $seen ) {
-			return;
-		}
-		$lines = array(
-			/* translators: 1: old e-mail address, 2: new e-mail address. */
-			sprintf( __( 'On the site %1$s, the site e-mail address in "**Settings → General**" changed: it was %2$s, now it is %3$s. Security alerts and password reset links for the site go to this address.', 'helloadmin-guard' ), \HelloAdmin\Guard\Mail::site(), \HelloAdmin\Guard\Mail::b( $seen ), \HelloAdmin\Guard\Mail::b( $now ) ),
-			/* translators: %s: user name or a short explanation. */
-			sprintf( __( '**Changed by:** %s', 'helloadmin-guard' ), $this->changed_by() ),
-		);
-		$ip    = $this->request_ip();
-		if ( $ip ) {
-			/* translators: %s: IP address. */
-			$lines[] = sprintf( __( '**From IP address:** %s', 'helloadmin-guard' ), $ip );
-		}
-		$lines[] = '';
-		$lines[] = __( 'If you did not make this change, set your address back in "**Settings → General**" and check the administrators.', 'helloadmin-guard' );
-		$lines[] = '';
-		$lines[] = \HelloAdmin\Guard\Mail::link( __( 'Settings → General', 'helloadmin-guard' ), admin_url( 'options-general.php' ) );
-		$this->send_alert_mail( __( 'The site e-mail address changed', 'helloadmin-guard' ), $lines, array( $seen ) );
 	}
 
 	/**
