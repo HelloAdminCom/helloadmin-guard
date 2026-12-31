@@ -51,7 +51,7 @@ class Block_Core_Internals extends Htaccess_Feature {
 	 * @return string
 	 */
 	public function may_break() {
-		return __( '<br>• Normal sites and modern Multisite networks are not affected.<br>• In old Multisite networks created before WordPress 3.5 uploads may stop opening if they are served through wp-includes/ms-files.php.', 'helloadmin-guard' );
+		return __( 'Normal sites and modern Multisite networks are not affected. <br>In old Multisite networks created before WordPress 3.5 uploads may stop opening if they are served through wp-includes/ms-files.php.', 'helloadmin-guard' );
 	}
 
 	/**

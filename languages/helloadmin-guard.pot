@@ -4480,7 +4480,7 @@ msgid "The plugin closes direct access to the service files of WordPress: the fo
 msgstr ""
 
 #: includes/features/class-block-core-internals.php:54
-msgid "<br>• Normal sites and modern Multisite networks are not affected.<br>• In old Multisite networks created before WordPress 3.5 uploads may stop opening if they are served through wp-includes/ms-files.php."
+msgid "Normal sites and modern Multisite networks are not affected. <br>In old Multisite networks created before WordPress 3.5 uploads may stop opening if they are served through wp-includes/ms-files.php."
 msgstr ""
 
 #: includes/features/class-block-core-internals.php:74

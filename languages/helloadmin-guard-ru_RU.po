@@ -4499,8 +4499,8 @@ msgid "The plugin closes direct access to the service files of WordPress: the fo
 msgstr "Плагин закрывает прямой доступ к служебным файлам WordPress: папкам wp-admin/includes и wp-includes/theme-compat, PHP-файлам в самой папке wp-includes (без вложенных) и языковым файлам редактора TinyMCE.<br>• Если открыть такой файл в браузере, сервер ответит 404. WordPress работает как раньше: он подключает эти файлы сам.<br>• Посторонние не увидят пути к папкам на сервере, которые часто попадают в тексты ошибок.<br>• На серверах с mod_php и LiteSpeed плагин также скрывает от посетителей ошибки PHP."
 
 #: includes/features/class-block-core-internals.php:54
-msgid "<br>• Normal sites and modern Multisite networks are not affected.<br>• In old Multisite networks created before WordPress 3.5 uploads may stop opening if they are served through wp-includes/ms-files.php."
-msgstr "<br>• Обычных сайтов и современных сетей Multisite это не касается.<br>• В старых сетях Multisite, созданных до WordPress 3.5, могут перестать открываться загрузки, если они отдаются через wp-includes/ms-files.php."
+msgid "Normal sites and modern Multisite networks are not affected. <br>In old Multisite networks created before WordPress 3.5 uploads may stop opening if they are served through wp-includes/ms-files.php."
+msgstr "Обычных сайтов и современных сетей Multisite это не касается. <br>В старых сетях Multisite, созданных до WordPress 3.5, могут перестать открываться загрузки, если они отдаются через wp-includes/ms-files.php."
 
 #: includes/features/class-block-core-internals.php:74
 msgid "The PHP settings of this server let visitors see errors (display_errors). The plugin turns this off if the server allows it. If not, ask your host's support to do it."
