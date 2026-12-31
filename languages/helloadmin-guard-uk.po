@@ -3206,8 +3206,8 @@ msgid "We turn off application passwords: they give access past two-factor authe
 msgstr "Вимикаємо паролі застосунків: вони дають доступ без двофакторної автентифікації."
 
 #: includes/class-status-tab.php:514
-msgid "The list of API routes makes it easy to see which plugins are installed. When it is hidden, the API itself keeps working."
-msgstr "За списком маршрутів API легко дізнатися, які плагіни встановлено. Після приховування сам API працює далі."
+msgid "We hide the list of API routes that tells bots which plugins are installed."
+msgstr "Ховаємо список маршрутів API, за яким боти дізнаються про встановлені плагіни."
 
 #: includes/class-status-tab.php:515
 msgid "Strangers cannot get the lists of posts and of all uploaded files. In the first mode forms and the shop keep working."
@@ -5166,16 +5166,16 @@ msgid "Hide the REST API index"
 msgstr "Сховати корінь REST API"
 
 #: includes/features/class-hide-rest-index.php:53
-msgid "For visitors who are not logged in, /wp-json/ no longer lists the namespaces and routes of the REST API. That list names most installed plugins (yoast/v1, wc/v3, contact-form-7/v1). Namespace roots like /wp-json/yoast/v1 answer 404, the same as for a plugin that is not installed, so a bot cannot test plugin names one by one. The Link header and the <link> tag that point to the API are removed too. The API itself keeps working. A bot that knows an exact route of a plugin still gets its answer, and plugin names stay visible in the page source (/wp-content/plugins/...): this removes the easy list, not the plugins. What really matters is the plugin version, see \"Hide files that show versions\"."
-msgstr "Неавторизовані користувачі більше не бачать у /wp-json/ список namespace і маршрутів REST API. За цим списком видно більшість установлених плагінів (yoast/v1, wc/v3, contact-form-7/v1). Корені namespace на кшталт /wp-json/yoast/v1 відповідають 404 так само, як для невстановленого плагіна, тому бот не може перевіряти назви плагінів по одній. Заголовок Link і тег <link>, що вказують на API, теж прибираються. Сам API працює як раніше. Бот, який знає точний маршрут плагіна, усе одно отримає відповідь, а назви плагінів залишаються видимими в коді сторінки (/wp-content/plugins/...): налаштування прибирає готовий список, а не самі плагіни. Найважливіше сховати версію плагіна, див. «Сховати файли, що видають версії»."
+msgid "The plugin hides the common list of the REST API at /wp-json/ from outsiders:<br>• This list easily tells bots which plugins are installed, for example yoast/v1, wc/v3, contact-form-7/v1.<br>• The addresses of the plugins themselves, like /wp-json/yoast/v1, answer 404, as if there were no such plugin. Testing names one by one gives nothing.<br>• The hints where to look for the API disappear from the page source and the server answers: the <link> tag and the Link header.<br>The API itself works as before. Plugin names still show in the page source (/wp-content/plugins/...). The files that tell their versions are closed by the setting \"Hide files that show versions\"."
+msgstr "Плагін прибирає для сторонніх загальний список REST API за адресою /wp-json/:<br>• За цим списком боти легко визначають встановлені плагіни, наприклад yoast/v1, wc/v3, contact-form-7/v1.<br>• Адреси самих плагінів на зразок /wp-json/yoast/v1 відповідають 404, ніби такого плагіна немає. Перебирати назви по одній марно.<br>• З коду сторінок і відповідей сервера зникають підказки, де шукати API: тег <link> і заголовок Link.<br>Сам API працює як раніше. Назви плагінів усе одно видно в коді сторінки (/wp-content/plugins/...). Файли, за якими дізнаються їхні версії, закриває налаштування «Сховати файли, що видають версії»."
 
 #: includes/features/class-hide-rest-index.php:62
-msgid "If you use tools that discover the API through the /wp-json/ root or the Link header without logging in, for example some headless front ends or API explorers, they stop working. Forms, shops, the block editor and the mobile app use the routes directly and keep working."
-msgstr "Якщо ви користуєтеся інструментами, які шукають API через корінь /wp-json/ або заголовок Link без авторизації, наприклад деякими headless-фронтендами чи оглядачами API, вони перестануть працювати. Форми, магазини, редактор блоків і мобільний застосунок звертаються до маршрутів напряму й далі працюватимуть."
+msgid "Forms, shops and the block editor keep working: they use their routes directly. What may stop working is outside services that look for the API through /wp-json/ or the Link header without logging in: some headless sites, API explorers and a new login in the WordPress mobile app."
+msgstr "Форми, магазин і редактор блоків працюватимуть далі: вони звертаються до своїх маршрутів напряму. Перестати працювати можуть зовнішні сервіси, які шукають API через /wp-json/ або заголовок Link без авторизації: деякі headless-сайти, інспектори API та новий вхід у мобільний застосунок WordPress."
 
 #: includes/features/class-hide-rest-index.php:71
-msgid "Turn this off. The index and the links come back at once."
-msgstr "Вимкніть це налаштування. Корінь API та посилання одразу повернуться."
+msgid "Turn this setting off: the API index and the links to it come back at once."
+msgstr "Вимкніть це налаштування: корінь API і посилання на нього одразу повернуться."
 
 #: includes/features/class-hide-rest-index.php:139
 msgid "unknown file"

@@ -50,7 +50,7 @@ class Hide_Rest_Index extends Feature {
 	 * @return string
 	 */
 	public function what() {
-		return __( 'For visitors who are not logged in, /wp-json/ no longer lists the namespaces and routes of the REST API. That list names most installed plugins (yoast/v1, wc/v3, contact-form-7/v1). Namespace roots like /wp-json/yoast/v1 answer 404, the same as for a plugin that is not installed, so a bot cannot test plugin names one by one. The Link header and the <link> tag that point to the API are removed too. The API itself keeps working. A bot that knows an exact route of a plugin still gets its answer, and plugin names stay visible in the page source (/wp-content/plugins/...): this removes the easy list, not the plugins. What really matters is the plugin version, see "Hide files that show versions".', 'helloadmin-guard' );
+		return __( 'The plugin hides the common list of the REST API at /wp-json/ from outsiders:<br>• This list easily tells bots which plugins are installed, for example yoast/v1, wc/v3, contact-form-7/v1.<br>• The addresses of the plugins themselves, like /wp-json/yoast/v1, answer 404, as if there were no such plugin. Testing names one by one gives nothing.<br>• The hints where to look for the API disappear from the page source and the server answers: the <link> tag and the Link header.<br>The API itself works as before. Plugin names still show in the page source (/wp-content/plugins/...). The files that tell their versions are closed by the setting "Hide files that show versions".', 'helloadmin-guard' );
 	}
 
 	/**
@@ -59,7 +59,7 @@ class Hide_Rest_Index extends Feature {
 	 * @return string
 	 */
 	public function may_break() {
-		return __( 'If you use tools that discover the API through the /wp-json/ root or the Link header without logging in, for example some headless front ends or API explorers, they stop working. Forms, shops, the block editor and the mobile app use the routes directly and keep working.', 'helloadmin-guard' );
+		return __( 'Forms, shops and the block editor keep working: they use their routes directly. What may stop working is outside services that look for the API through /wp-json/ or the Link header without logging in: some headless sites, API explorers and a new login in the WordPress mobile app.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -68,7 +68,7 @@ class Hide_Rest_Index extends Feature {
 	 * @return string
 	 */
 	public function undo() {
-		return __( 'Turn this off. The index and the links come back at once.', 'helloadmin-guard' );
+		return __( 'Turn this setting off: the API index and the links to it come back at once.', 'helloadmin-guard' );
 	}
 
 	/**
