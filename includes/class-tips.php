@@ -329,6 +329,60 @@ class Tips {
 	}
 
 	/**
+	 * The waiting updates one by one, with the version on the site and the new one: WordPress, active plugins, the
+	 * active theme, then what is not active.
+	 *
+	 * @return string[] HTML lines: the name in <strong>.
+	 */
+	public static function updates_list() {
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+		$core   = self::core_update();
+		$active = '' !== $core ? array( self::update_line( 'WordPress', (string) get_bloginfo( 'version' ), $core, '' ) ) : array();
+		$rest   = array();
+		$have   = get_plugins();
+		$themes = array_unique( array( get_stylesheet(), get_template() ) );
+		foreach ( array( 'update_plugins', 'update_themes' ) as $name ) {
+			$updates = get_site_transient( $name );
+			foreach ( self::update_names( $name ) as $key ) {
+				// Plugins are stored as objects, themes as arrays.
+				$new = (array) $updates->response[ $key ];
+				$new = isset( $new['new_version'] ) ? (string) $new['new_version'] : '';
+				if ( 'update_plugins' === $name ) {
+					$on   = is_plugin_active( $key );
+					$line = self::update_line( isset( $have[ $key ] ) ? $have[ $key ]['Name'] : $key, isset( $have[ $key ] ) ? $have[ $key ]['Version'] : '', $new, $on ? '' : __( 'inactive plugin', 'helloadmin-guard' ) );
+				} else {
+					$on    = in_array( $key, $themes, true );
+					$theme = wp_get_theme( $key );
+					$line  = self::update_line( $theme->exists() ? (string) $theme->get( 'Name' ) : $key, (string) $theme->get( 'Version' ), $new, $on ? '' : __( 'inactive theme', 'helloadmin-guard' ) );
+				}
+				if ( $on ) {
+					$active[] = $line;
+				} else {
+					$rest[] = $line;
+				}
+			}
+		}
+		return array_merge( $active, $rest );
+	}
+
+	/**
+	 * One waiting update as a line.
+	 *
+	 * @param string $name Name.
+	 * @param string $old  Version on the site, may be empty.
+	 * @param string $next New version.
+	 * @param string $note What to add, empty for what is in use.
+	 * @return string HTML.
+	 */
+	private static function update_line( $name, $old, $next, $note ) {
+		$name = html_entity_decode( wp_strip_all_tags( $name ), ENT_QUOTES, 'UTF-8' );
+		$line = '<strong>' . esc_html( $name ) . '</strong> ' . esc_html( trim( $old . ' → ' . $next ) );
+		return '' === $note ? $line : $line . ' · ' . esc_html( $note );
+	}
+
+	/**
 	 * Updates in a stored WordPress update check.
 	 *
 	 * @param string $name update_plugins or update_themes.

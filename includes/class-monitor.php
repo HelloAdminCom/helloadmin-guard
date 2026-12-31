@@ -244,6 +244,9 @@ class Monitor {
 	 * @return bool
 	 */
 	private function says_more( $id, array $m ) {
+		if ( 'deadlines' === $id ) {
+			return true; // The updates by name.
+		}
 		$found = isset( $this->features[ $id ] ) ? $this->findings( $id ) : array();
 		return $found && array( $m['line'] ) !== $found;
 	}
@@ -270,6 +273,15 @@ class Monitor {
 				printf( '<div><span>%1$d</span><i style="height:%2$dpx"></i><small>%3$s</small></div>', (int) $n, (int) round( 70 * $n / $max ) + 2, esc_html( substr( $day, 8, 2 ) . '.' . substr( $day, 5, 2 ) ) );
 			}
 			echo '</div><p class="hag2-mut">' . esc_html( $m['line'] ) . '</p>';
+			return;
+		}
+		if ( 'deadlines' === $id ) {
+			$php  = Tips::check( 'php' );
+			$line = Tips::php_line();
+			if ( '' !== $line ) {
+				printf( '<p class="%1$s">%2$s</p>', $php && ! $php['done'] ? 'hag-warning' : 'hag2-php', wp_kses( $line, array( 'strong' => array() ) ) );
+			}
+			Setting_Panel::print_warnings( $id, Tips::updates_list() );
 			return;
 		}
 		// Drawn like in the setting itself: commands on their own lines, a long list folded.
