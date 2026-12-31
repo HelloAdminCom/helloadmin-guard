@@ -3202,8 +3202,8 @@ msgid "An old way of remote access that bots use to guess passwords. Do not turn
 msgstr "Старый способ удалённого доступа, через который боты подбирают пароли. Не отключайте, если пользуетесь Jetpack или приложением WordPress."
 
 #: includes/class-status-tab.php:513
-msgid "We turn off application passwords, which give access to the site past the login page and two-factor authentication."
-msgstr "Отключаем пароли приложений, которые дают доступ к сайту, минуя страницу входа и двухфакторную аутентификацию."
+msgid "We turn off application passwords: they give access past two-factor authentication."
+msgstr "Отключаем пароли приложений: они предоставляют доступ, минуя двухфакторную аутентификацию."
 
 #: includes/class-status-tab.php:514
 msgid "The list of API routes makes it easy to see which plugins are installed. When it is hidden, the API itself keeps working."
