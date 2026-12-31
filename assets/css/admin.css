@@ -462,7 +462,8 @@
 .hag .hag-radio { margin: 0 0 6px; }
 .hag .hag-radio + br { display: none; }
 .hag .hag-check-field { margin: 0 0 6px; }
-.hag .hag-check-more { margin-left: 24px; } /* More namespaces of the plugin in the row above. */
+.hag .hag-check-more { margin-left: 24px; } /* Namespaces of the plugin named in the line above. */
+.hag .hag-check-name { margin: 0 0 6px; }
 .hag .hag-radio input,
 .hag .hag-pref input,
 .hag .hag-skip input,

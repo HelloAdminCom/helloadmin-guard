@@ -247,6 +247,7 @@ class Rest_For_Users extends Feature {
 			),
 		);
 		$first  = true;
+		$groups = self::groups_of( self::candidates() );
 		$owner  = null;
 		$reason = null;
 		foreach ( self::candidates() as $namespace => $found ) {
@@ -262,28 +263,31 @@ class Rest_For_Users extends Feature {
 			if ( ! $known ) {
 				$field['description_checked'] = self::open_count( $found, true );
 			}
-			// More namespaces of the same plugin (wc/store and wc/store/v1, jetpack/v4 and wpcom/v2): the name and
-			// a note equal to the one above are shown once, the next rows carry only the namespace, indented.
-			$same_owner = '' !== $field['label_strong'] && $owner === $field['label_strong'];
-			$owner      = $field['label_strong'];
-			if ( $same_owner ) {
+			// Several namespaces of one plugin (wc/store and wc/store/v1, jetpack/v4 and wpcom/v2) are equal, none of
+			// them stands for the whole plugin: the name is a line of its own, the boxes stand under it. A note equal to
+			// the one above is shown once.
+			$name = $field['label_strong'];
+			if ( '' !== $name && $groups[ $name ] > 1 ) {
 				$field['label_strong'] = '';
-				$field['more']         = true;
-				if ( $known && $reason === $field['description'] ) {
+				$field['under']        = $name;
+				if ( $owner !== $name ) {
+					$field['heading'] = $name;
+				} elseif ( $known && $reason === $field['description'] ) {
 					$field['description'] = '';
 				}
 			}
+			$owner  = $name;
 			$reason = $known ? self::known_reason( strtolower( $namespace ) ) : null;
 			if ( $first ) {
-				$field['group']       = self::with_total( __( 'Plugins to keep open', 'helloadmin-guard' ), self::candidates() );
-				$field['show_when']   = array( 'mode' => self::MODE_ALL );
-				$field['group_hint']  = __( 'Tick the plugins that visitors or outside services need.', 'helloadmin-guard' );
-				$field['group_after'] = array(
+				$field['group']      = self::with_total( __( 'Plugins to keep open', 'helloadmin-guard' ), self::candidates() );
+				$field['show_when']  = array( 'mode' => self::MODE_ALL );
+				$field['group_hint'] = array(
+					__( 'Tick the plugins that visitors or outside services need.', 'helloadmin-guard' ),
 					array( __( 'Ticked:', 'helloadmin-guard' ), __( 'open in full.', 'helloadmin-guard' ) ),
 					array( __( 'Unticked:', 'helloadmin-guard' ), __( 'only the routes that the plugin made public itself are open.', 'helloadmin-guard' ) ),
 				);
-				$field['rows_more']   = 5;
-				$first                = false;
+				$field['rows_more']  = 5;
+				$first               = false;
 			}
 			$fields[ self::field_name( $namespace ) ] = $field;
 		}
@@ -474,6 +478,16 @@ class Rest_For_Users extends Feature {
 	}
 
 	/**
+	 * How many namespaces of a list belong to each plugin name.
+	 *
+	 * @param array<string, array{owner: string, public: int, total: int, offer: bool}> $namespaces Namespaces.
+	 * @return array<string, int>
+	 */
+	private static function groups_of( array $namespaces ) {
+		return array_count_values( array_map( array( __CLASS__, 'short_name' ), array_column( $namespaces, 'owner' ) ) );
+	}
+
+	/**
 	 * Heading of a list with its size: "The rest will close (5 plugins, 320 routes)". Plugins are counted by name (a
 	 * namespace with no known owner counts on its own), routes summed.
 	 *
@@ -508,18 +522,21 @@ class Rest_For_Users extends Feature {
 	 * @return array<string, mixed>
 	 */
 	private static function closes_field() {
-		$rows  = array();
-		$owner = null;
+		$rows   = array();
+		$groups = self::groups_of( self::closing() );
+		$owner  = null;
 		foreach ( self::closing() as $namespace => $found ) {
-			$name   = self::short_name( $found['owner'] );
-			$more   = '' !== $name && $owner === $name;
-			$owner  = $name;
-			$rows[] = array(
-				'strong' => $more ? '' : $name,
-				'label'  => $namespace,
+			$name    = self::short_name( $found['owner'] );
+			$several = '' !== $name && $groups[ $name ] > 1;
+			$more    = $several && $owner === $name;
+			$owner   = $name;
+			$rows[]  = array(
+				'strong'  => $several ? '' : $name,
+				'heading' => $several && ! $more ? $name : '',
+				'label'   => $namespace,
 				/* translators: 1: number of routes closed for visitors, 2: number of all routes of the plugin namespace. */
-				'note'   => sprintf( __( 'closed routes: %1$d of %2$d', 'helloadmin-guard' ), $found['total'], $found['total'] ),
-				'more'   => $more,
+				'note'    => sprintf( __( 'closed routes: %1$d of %2$d', 'helloadmin-guard' ), $found['total'], $found['total'] ),
+				'more'    => $more,
 			);
 		}
 		$hint  = array();

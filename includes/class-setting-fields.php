@@ -230,7 +230,8 @@ class Setting_Fields {
 	/**
 	 * A field that only shows text: the label, hint lines and a numbered list under it.
 	 * 'rows' => list of array( 'strong' => name in bold, 'label' => text in brackets after it, 'note' => short note
-	 * after the row, 'more' => true for another row of the name above: it goes into the same list item).
+	 * after the row, 'heading' => a name on a line of its own above the row, 'more' => true for another row under that
+	 * name: it goes into the same list item).
 	 * 'empty' => line shown when there are no rows. 'rows_more' => N: only the first N rows show, also when that cuts a name
 	 * with many rows in two; a "Full list"
 	 * link under the list opens the rest. The link is printed only when something is hidden.
@@ -272,6 +273,7 @@ class Setting_Fields {
 				$note = self::embolden( $note, esc_html( (string) $bold ) );
 			}
 			$more = ! empty( $row['more'] ) && $items;
+			$head = ! empty( $row['heading'] ) ? '<p class="hag-check-name"><strong>' . esc_html( (string) $row['heading'] ) . '</strong></p>' : '';
 			$tail = '';
 			if ( ! empty( $row['action']['route'] ) && ! empty( $row['action']['target'] ) ) {
 				$tail = sprintf(
@@ -287,7 +289,7 @@ class Setting_Fields {
 			}
 			$line = sprintf(
 				'<p class="%s"><span class="hag-info-name">%s%s</span>%s</p>',
-				$more ? 'hag-check-field hag-check-more' : 'hag-check-field',
+				$more || $head ? 'hag-check-field hag-check-more' : 'hag-check-field',
 				$label,
 				$tail,
 				'' !== $note ? ' <span class="' . esc_attr( ! empty( $row['note_class'] ) ? (string) $row['note_class'] : 'hag-closes' ) . '">' . $note . '</span>' : ''
@@ -295,7 +297,7 @@ class Setting_Fields {
 			if ( $more ) {
 				$items[ count( $items ) - 1 ][] = $line;
 			} else {
-				$items[] = array( $line );
+				$items[] = array( $head . $line ); // A name counts with the row under it.
 			}
 		}
 		if ( ! $items ) {
@@ -420,6 +422,10 @@ class Setting_Fields {
 				printf( '<div class="hag-help-more" id="%s">', esc_attr( $more_id ) );
 				echo $files ? '<div class="hag-check-files">' : '';
 			}
+			if ( ! empty( $args['heading'] ) ) {
+				// A name with several boxes under it. For screen readers each box says the name itself.
+				echo '<p class="hag-check-name" aria-hidden="true"><strong>' . esc_html( (string) $args['heading'] ) . '</strong></p>';
+			}
 			$name     = Settings::OPTION . '[fields][' . $id . '][' . $field . ']';
 			$field_id = $html . '-' . str_replace( '_', '-', $field );
 			$has_hint = ! empty( $args['description'] );
@@ -427,6 +433,8 @@ class Setting_Fields {
 			$label    = $files ? self::file_name( (string) $args['label'] ) : esc_html( $args['label'] );
 			if ( ! empty( $args['label_strong'] ) ) {
 				$label = '<strong>' . esc_html( (string) $args['label_strong'] ) . '</strong> (' . $label . ')';
+			} elseif ( ! empty( $args['under'] ) ) {
+				$label = '<span class="screen-reader-text">' . esc_html( (string) $args['under'] ) . ' </span>' . $label;
 			} elseif ( ! empty( $args['label_bold'] ) ) {
 				$label = '<strong>' . esc_html( (string) $args['label_bold'] ) . '</strong> ' . $label; // The start of the label in bold.
 			}
@@ -437,7 +445,7 @@ class Setting_Fields {
 				checked( $is_on, true, false ),
 				$has_hint ? ' aria-describedby="' . esc_attr( $field_id . '-help' ) . '"' : '',
 				$label, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- both parts escaped above.
-				empty( $args['more'] ) ? 'hag-check-field' : 'hag-check-field hag-check-more' // 'more': another namespace of the plugin above.
+				empty( $args['under'] ) ? 'hag-check-field' : 'hag-check-field hag-check-more' // 'under': one of several boxes under the name.
 			);
 			if ( $has_hint ) {
 				// 'description_checked': the note for the ticked box; admin.js swaps the two notes on a click.
