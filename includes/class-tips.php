@@ -761,10 +761,8 @@ class Tips {
 		$parts  = array(
 			/* translators: %s: PHP and its release, for example PHP 8.4.28. */
 			$bare ? $php : sprintf( esc_html__( 'The site runs on %s', 'helloadmin-guard' ), $php ),
-			/* translators: %s: date. */
-			sprintf( esc_html__( 'active support until %s', 'helloadmin-guard' ), '<strong>' . esc_html( self::day( self::PHP_DATES[ $version ][1] ) ) . '</strong>' ),
-			/* translators: %s: date. */
-			sprintf( esc_html__( 'security support (EOL) until %s', 'helloadmin-guard' ), '<strong>' . esc_html( self::day( self::PHP_DATES[ $version ][2] ) ) . '</strong>' ),
+			self::php_support( self::PHP_DATES[ $version ][1], false, time() ),
+			self::php_support( self::PHP_DATES[ $version ][2], true, time() ),
 		);
 		$latest = self::php_latest();
 		if ( '' !== $latest ) {
@@ -772,6 +770,24 @@ class Tips {
 			$parts[] = sprintf( esc_html__( 'latest release %s', 'helloadmin-guard' ), '<strong>' . esc_html( $latest ) . '</strong>' );
 		}
 		return implode( ' · ', $parts );
+	}
+
+	/**
+	 * Until when a kind of PHP support lasts, or when it ended. The last day still counts, like in check().
+	 *
+	 * @param string $end      Y-m-d.
+	 * @param bool   $security Security support, otherwise active support.
+	 * @param int    $now      Time.
+	 * @return string HTML with <strong> only.
+	 */
+	private static function php_support( $end, $security, $now ) {
+		$day = '<strong>' . esc_html( self::day( $end ) ) . '</strong>';
+		if ( strtotime( $end . ' 23:59:59 UTC' ) > $now ) {
+			/* translators: %s: date. */
+			return $security ? sprintf( esc_html__( 'security support (EOL) until %s', 'helloadmin-guard' ), $day ) : sprintf( esc_html__( 'active support until %s', 'helloadmin-guard' ), $day );
+		}
+		/* translators: %s: date. */
+		return $security ? sprintf( esc_html__( 'security support ended on %s (EOL)', 'helloadmin-guard' ), $day ) : sprintf( esc_html__( 'active support ended on %s', 'helloadmin-guard' ), $day );
 	}
 
 	/**
