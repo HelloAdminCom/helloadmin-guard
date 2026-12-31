@@ -460,21 +460,66 @@ class Tips {
 	 * One line about the WordPress of the site. WordPress versions have no end dates like PHP: wordpress.org names
 	 * only the newest one as actively maintained.
 	 *
-	 * @return string HTML with <strong> only.
+	 * @return string HTML with <strong> and <span>.
 	 */
 	public static function wp_line() {
 		$version = (string) get_bloginfo( 'version' );
 		$core    = get_site_transient( 'update_core' );
 		$offer   = is_object( $core ) && ! empty( $core->updates ) ? (array) reset( $core->updates ) : array();
 		$known   = isset( $offer['response'], $core->version_checked ) && 'latest' === $offer['response'] && $version === $core->version_checked;
-		return '<strong>WordPress ' . esc_html( $version ) . '</strong>' . self::update_state( self::core_update(), $known );
+		$next    = self::core_update();
+		$level   = '' !== $next ? 'mid' : ( $known ? 'ok' : '' );
+		// Red: a fix release of the same branch is not installed (7.2 when 7.2.1 is out). WordPress offers it next to
+		// the newest version and normally installs it by itself. A step to 7.3 or 8.0 is an ordinary update.
+		foreach ( is_object( $core ) && ! empty( $core->updates ) ? (array) $core->updates : array() as $offer ) {
+			if ( isset( $offer->current ) && self::branch( $version ) === self::branch( (string) $offer->current ) && version_compare( (string) $offer->current, $version, '>' ) ) {
+				$level = 'low';
+			}
+		}
+		return '<strong>WordPress ' . self::version_html( $version, $level ) . '</strong>' . self::update_state( $next, $known );
+	}
+
+	/**
+	 * Branch of a WordPress version: 7.2 for 7.2.1.
+	 *
+	 * @param string $version Version.
+	 * @return string
+	 */
+	private static function branch( $version ) {
+		return implode( '.', array_slice( explode( '.', $version ), 0, 2 ) );
+	}
+
+	/**
+	 * A version in the colour of its state; the words next to it say the same.
+	 *
+	 * @param string $version Version.
+	 * @param string $level   Either ok, mid, low, or empty when nothing is known.
+	 * @return string HTML.
+	 */
+	private static function version_html( $version, $level ) {
+		return '' === $level ? esc_html( $version ) : '<span class="hag2-v-' . esc_attr( $level ) . '">' . esc_html( $version ) . '</span>';
+	}
+
+	/**
+	 * State of a PHP version by the end of its security support: red after it, yellow in the last six months.
+	 *
+	 * @param string $end Y-m-d.
+	 * @param int    $now Time.
+	 * @return string
+	 */
+	private static function php_level( $end, $now ) {
+		$end = $end . ' 23:59:59 UTC';
+		if ( strtotime( $end ) <= $now ) {
+			return 'low';
+		}
+		return strtotime( $end . ' -6 months' ) <= $now ? 'mid' : 'ok';
 	}
 
 	/**
 	 * A line about the active theme and one about its parent theme. A theme the update check knows nothing about (made
 	 * for this site or sold elsewhere) is shown with its version only.
 	 *
-	 * @return string[] HTML with <strong> only.
+	 * @return string[] HTML with <strong> and <span>.
 	 */
 	public static function theme_lines() {
 		$updates = get_site_transient( 'update_themes' );
@@ -488,10 +533,13 @@ class Tips {
 			$new     = is_object( $updates ) && isset( $updates->response[ $slug ] ) ? (array) $updates->response[ $slug ] : array();
 			$known   = is_object( $updates ) && isset( $updates->no_update[ $slug ], $updates->checked[ $slug ] ) && $version === $updates->checked[ $slug ];
 			$name    = html_entity_decode( wp_strip_all_tags( (string) $theme->get( 'Name' ) ), ENT_QUOTES, 'UTF-8' );
-			$name    = '<strong>' . esc_html( trim( $name . ' ' . $version ) ) . '</strong>';
+			$next    = isset( $new['new_version'] ) ? (string) $new['new_version'] : '';
+			// No red: WordPress does not say whether a theme update closes a security hole.
+			$level = '' !== $next ? 'mid' : ( $known ? 'ok' : '' );
+			$name  = '<strong>' . esc_html( $name ) . ( '' !== $version ? ' ' . self::version_html( $version, $level ) : '' ) . '</strong>';
 			/* translators: %s: theme name and version. */
 			$line  = 0 === $n ? sprintf( esc_html__( 'Active theme %s', 'helloadmin-guard' ), $name ) : sprintf( esc_html__( 'Parent theme %s', 'helloadmin-guard' ), $name );
-			$out[] = $line . self::update_state( isset( $new['new_version'] ) ? (string) $new['new_version'] : '', $known );
+			$out[] = $line . self::update_state( $next, $known );
 		}
 		return $out;
 	}
@@ -749,7 +797,7 @@ class Tips {
 	/**
 	 * One line about the PHP of the site for the Status tab and, without the first words, for the card on Monitoring.
 	 *
-	 * @param bool $bare Whether to start with the version.
+	 * @param bool $bare Whether to start with the version, in the colour of its state.
 	 * @return string HTML with <strong> only; empty for a PHP version the plugin does not know.
 	 */
 	public static function php_line( $bare = false ) {
@@ -757,7 +805,8 @@ class Tips {
 		if ( ! isset( self::PHP_DATES[ $version ] ) ) {
 			return '';
 		}
-		$php    = '<strong>PHP ' . esc_html( self::php_release() ) . '</strong>';
+		$level  = $bare ? self::php_level( self::PHP_DATES[ $version ][2], time() ) : '';
+		$php    = '<strong>PHP ' . self::version_html( self::php_release(), $level ) . '</strong>';
 		$parts  = array(
 			/* translators: %s: PHP and its release, for example PHP 8.4.28. */
 			$bare ? $php : sprintf( esc_html__( 'The site runs on %s', 'helloadmin-guard' ), $php ),

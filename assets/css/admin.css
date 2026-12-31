@@ -937,6 +937,8 @@
 .hag2 .hag2-pin{border:0;background:none;font-size:18px;color:#adb5bd;cursor:pointer;line-height:1}
 .hag2 .hag2-pin.on{color:#f5b800}
 .hag2 .hag2-pbody .hag2-php{margin:0 0 10px}
+/* Versions in the card of PHP and updates: the text colours of the percents on Status. */
+.hag2 .hag2-v-ok{color:#018642}.hag2 .hag2-v-mid{color:#b35900}.hag2 .hag2-v-low{color:#cc0000}
 .hag2 .hag2-pbody .hag-warning{margin:0 0 10px;overflow-wrap:anywhere}
 .hag2 .hag2-chart{display:flex;align-items:flex-end;gap:10px;height:110px;border-bottom:1px solid #dee2e6;padding:0 4px}
 .hag2 .hag2-chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;font-size:11px;color:#6c757d}

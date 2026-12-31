@@ -276,14 +276,18 @@ class Monitor {
 			return;
 		}
 		if ( 'deadlines' === $id ) {
+			$tags = array(
+				'strong' => array(),
+				'span'   => array( 'class' => true ),
+			);
 			$php  = Tips::check( 'php' );
 			$line = Tips::php_line( true );
 			if ( '' !== $line ) {
-				printf( '<p class="%1$s">%2$s</p>', $php && ! $php['done'] ? 'hag-warning' : 'hag2-php', wp_kses( $line, array( 'strong' => array() ) ) );
+				printf( '<p class="%1$s">%2$s</p>', $php && ! $php['done'] ? 'hag-warning' : 'hag2-php', wp_kses( $line, $tags ) );
 			}
 			$list = Tips::updates_list();
 			foreach ( array_merge( array( Tips::wp_line() ), Tips::theme_lines(), Tips::updates_text( $list['blocked'] ) ) as $text ) {
-				printf( '<p class="hag2-php">%s</p>', wp_kses( $text, array( 'strong' => array() ) ) );
+				printf( '<p class="hag2-php">%s</p>', wp_kses( $text, $tags ) );
 			}
 			Setting_Panel::print_warnings( $id, $list['lines'] );
 			echo '<p class="hag2-mut">' . esc_html__( 'New versions fix errors and often close security holes. Before you update, we recommend making a backup and checking the updates on a test copy of the site.', 'helloadmin-guard' ) . '</p>';
