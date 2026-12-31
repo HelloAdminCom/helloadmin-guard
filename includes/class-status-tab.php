@@ -569,7 +569,8 @@ class Status_Tab {
 	}
 
 	/**
-	 * Shape of a state, readable without colour: triangle, diamond, square, circle.
+	 * Shape of a state, readable without colour: triangle, diamond, square, circle. The orange circle (mid) stands only in
+	 * the legend of the score, next to its numbers.
 	 *
 	 * @param string $state off, manual, skip, mid or on.
 	 * @return string SVG.
@@ -579,7 +580,7 @@ class Status_Tab {
 			'off'    => '<path d="M7 1 13 13H1z" fill="#ff4e42"/>',
 			'manual' => '<path d="M7 1 13 7 7 13 1 7z" fill="#ffa400"/>',
 			'skip'   => '<rect x="2" y="2" width="10" height="10" fill="#6c757d"/>',
-			'mid'    => '<rect x="2" y="2" width="10" height="10" fill="#ffa400"/>',
+			'mid'    => '<circle cx="7" cy="7" r="6" fill="#ffa400"/>',
 			'on'     => '<circle cx="7" cy="7" r="6" fill="#0cce6b"/>',
 		);
 		return '<svg class="hag2-shape" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">' . ( isset( $shapes[ $state ] ) ? $shapes[ $state ] : $shapes['off'] ) . '</svg>';
