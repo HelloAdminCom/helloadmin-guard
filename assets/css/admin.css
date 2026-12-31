@@ -900,11 +900,8 @@
 .hag2 .hag2-log td,.hag2 .hag2-log th{padding:8px 18px;border-bottom:1px solid #f0f0f1;text-align:left}
 .hag2 .hag2-log th{background:#f8f9fa;font-weight:600}
 .hag2 .hag2-log td:first-child{white-space:nowrap}
-.hag2 .hag2-test p{margin:0 0 10px}
-.hag2 .hag2-test-to{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
-.hag2 .hag2-test-to input[type=email]{width:260px;max-width:100%;margin:0}
-.hag2 .hag2-test-to .button{margin-left:auto}
 .hag2 .hag2-log-tool{display:flex;flex-wrap:wrap;gap:8px}
+.hag2 .hag2-log-tool select{min-width:190px}
 .hag2 .hag2-log-tool[hidden]{display:none}
 .hag2 .hag2-log-to{font-size:12.5px}
 .hag2 .hag2-log td:last-child{white-space:nowrap}
@@ -920,6 +917,7 @@
 .hag2 form.hag2-warnb{margin-bottom:16px}
 .hag2 form.hag2-warnb .button{flex-shrink:0}
 @media (max-width:600px){.hag2 form.hag2-warnb{flex-wrap:wrap}.hag2 form.hag2-warnb div{flex:1 0 calc(100% - 40px);max-width:calc(100% - 40px);overflow-wrap:break-word}.hag2 form.hag2-warnb .button{width:100%}}
+@media (max-width:1600px){.hag2 .hag2-ctl label{flex-basis:100%}}
 @media (max-width:960px){.hag2 .hag2-freq{grid-template-columns:1fr}}
 .hag2 .hag2-sec .hag2-cron{margin:0 18px 14px}.hag2 .hag2-cron .button{margin-left:auto}
 

@@ -1368,6 +1368,24 @@ document.querySelectorAll( '.hag2 .hag2-ring' ).forEach( function ( svg ) {
 	}
 }() );
 
+/* Notifications tab: the test field repeats what is typed in the address field, until it is changed itself. */
+( function () {
+	var from = document.querySelector( '.hag2-notify input[name="emails"]' );
+	var to = document.querySelector( '.hag2-test input[name="to"]' );
+	if ( ! from || ! to ) {
+		return;
+	}
+	var own = false;
+	from.addEventListener( 'input', function () {
+		if ( ! own ) {
+			to.value = from.value;
+		}
+	} );
+	to.addEventListener( 'input', function () {
+		own = '' !== to.value.trim();
+	} );
+}() );
+
 /* Notifications tab: filter of the log. At first only the newest rows are shown; the filter looks through all. */
 ( function () {
 	var box = document.querySelector( '.hag2-logs' );
