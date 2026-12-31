@@ -40,14 +40,14 @@ class Hide_Wp_Version extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function what() {
-		return __( 'The plugin removes the version numbers that bots use to pick known vulnerabilities:<br>• The WordPress version from the generator tag in the page code and RSS feeds.<br>• The same version from the links to core scripts and styles: the number in ?ver= is replaced with a short code.<br>• The PHP version from the X-Powered-By header.<br>• The server version from error pages on Apache and LiteSpeed.<br>The files that also tell the version are closed by the setting "Hide files that show versions".', 'helloadmin-guard' );
+		return __( 'The plugin removes the version numbers that bots use to pick known vulnerabilities:<br>• The WordPress version from the generator tag in the page code and RSS feeds.<br>• The WordPress version from the links to core scripts and styles: the number in ?ver= is replaced with a short code.<br>• The PHP version from the X-Powered-By header.<br>• The server version from error pages on Apache and LiteSpeed.<br>The files that also tell the version are closed by the setting "Hide files that show versions".', 'helloadmin-guard' );
 	}
 
 	/**
 	 * {@inheritDoc}
 	 */
 	public function may_break() {
-		return __( 'This does not affect how the site works. Online scanners and some SEO tools may stop showing the WordPress version.<br>Plugin versions in the links to their files and the server version in the Server header stay visible.', 'helloadmin-guard' );
+		return __( '<br>• This does not affect how the site works.<br>• Online scanners and some SEO tools may stop showing the WordPress version.<br>• Plugin versions stay visible in the links to their files.<br>• The server version stays visible in the Server header.', 'helloadmin-guard' );
 	}
 
 	/**

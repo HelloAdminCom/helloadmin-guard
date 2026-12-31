@@ -42,7 +42,7 @@ class Block_Dev_Files extends Htaccess_Feature {
 	 * @return string
 	 */
 	public function what() {
-		return __( 'The server answers 404 for package and build files (composer.json, composer.lock, package.json, package-lock.json, yarn.lock, gulpfile.js, webpack and Vite configs), deploy files (Dockerfile, docker-compose.yml, wp-cli.yml, deploy.php, Makefile), php.ini copies, source maps (.map) and text files of plugins, themes and translations (.md, .txt, .po, .mo, .pot, .yml, .lock) inside the content folder, plus .md, .yml and .sh files in the site root. They list exact versions of libraries with known holes and describe the server.', 'helloadmin-guard' );
+		return __( 'The plugin closes the files that show which libraries the site uses and how the server is set up. The server answers 404 for them:<br>• <strong>Packages and build:</strong> composer.json, composer.lock, package.json, package-lock.json, yarn.lock, gulpfile.js, webpack and Vite configs.<br>• <strong>Deploy and server:</strong> Dockerfile, docker-compose.yml, wp-cli.yml, deploy.php, Makefile, php.ini copies.<br>• <strong>Sources:</strong> source map files (.map).<br>• <strong>Texts of plugins, themes and translations:</strong> .md, .txt, .po, .mo, .pot, .yml and .lock in the wp-content folder.<br>• <strong>In the site root:</strong> .md, .yml and .sh files.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -51,7 +51,7 @@ class Block_Dev_Files extends Htaccess_Feature {
 	 * @return string
 	 */
 	public function may_break() {
-		return __( 'Browser developer tools no longer show the source code of minified scripts. Uploads are not affected. robots.txt, ads.txt and other .txt files in the site root stay open. The .txt and .md files inside plugin and theme folders answer 404 too: a plugin that opens its own text file in the browser, for example a changelog in a pop-up, no longer shows it.', 'helloadmin-guard' );
+		return __( '<br>• Browser developer tools no longer show the source code of minified scripts.<br>• If a plugin opens its own .txt or .md file in the browser, for example a changelog, the file does not open.<br>• robots.txt, ads.txt and other .txt files in the site root stay open, and so do .txt and .md files in the uploads folder.', 'helloadmin-guard' );
 	}
 
 	/**

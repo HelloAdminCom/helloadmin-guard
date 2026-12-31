@@ -3234,8 +3234,8 @@ msgid "Without this, the server may show a list of all uploaded files."
 msgstr "Без настройки сервер может показать список всех загруженных файлов."
 
 #: includes/class-status-tab.php:521
-msgid "composer.json and similar files list the libraries of the site with exact versions."
-msgstr "composer.json и похожие файлы перечисляют библиотеки сайта с точными версиями."
+msgid "We close composer.json and other files that show the libraries of the site."
+msgstr "Закрываем composer.json и другие файлы, которые выдают библиотеки сайта."
 
 #: includes/class-status-tab.php:522
 msgid "We keep service PHP files from being opened directly: their errors show server paths."
@@ -3274,8 +3274,8 @@ msgid "We remove the WordPress version from the page code. This does not replace
 msgstr "Убираем версию WordPress из кода страниц. Обновления это не заменит."
 
 #: includes/class-status-tab.php:531
-msgid "The files readme.html and readme.txt let bots find sites with known holes."
-msgstr "Файлы readme.html и readme.txt позволяют ботам находить сайты с известными дырами."
+msgid "We close readme.html and other files that tell bots the versions."
+msgstr "Закрываем readme.html и другие файлы, по которым боты узнают версии."
 
 #: includes/class-status-tab.php:532
 msgid "Every visitor gets the secure version of the site, even when they use old links."
@@ -4511,12 +4511,12 @@ msgid "Block developer and build files"
 msgstr "Закрыть файлы разработки и сборки"
 
 #: includes/features/class-block-dev-files.php:45
-msgid "The server answers 404 for package and build files (composer.json, composer.lock, package.json, package-lock.json, yarn.lock, gulpfile.js, webpack and Vite configs), deploy files (Dockerfile, docker-compose.yml, wp-cli.yml, deploy.php, Makefile), php.ini copies, source maps (.map) and text files of plugins, themes and translations (.md, .txt, .po, .mo, .pot, .yml, .lock) inside the content folder, plus .md, .yml and .sh files in the site root. They list exact versions of libraries with known holes and describe the server."
-msgstr "Сервер отвечает 404 на файлы пакетов и сборки (composer.json, composer.lock, package.json, package-lock.json, yarn.lock, gulpfile.js, конфиги webpack и Vite), файлы деплоя (Dockerfile, docker-compose.yml, wp-cli.yml, deploy.php, Makefile), копии php.ini, source maps (.map) и текстовые файлы плагинов, тем и переводов (.md, .txt, .po, .mo, .pot, .yml, .lock) в папке контента, а также на файлы .md, .yml и .sh в корне сайта. В них видны точные версии библиотек с известными дырами и описание сервера."
+msgid "The plugin closes the files that show which libraries the site uses and how the server is set up. The server answers 404 for them:<br>• <strong>Packages and build:</strong> composer.json, composer.lock, package.json, package-lock.json, yarn.lock, gulpfile.js, webpack and Vite configs.<br>• <strong>Deploy and server:</strong> Dockerfile, docker-compose.yml, wp-cli.yml, deploy.php, Makefile, php.ini copies.<br>• <strong>Sources:</strong> source map files (.map).<br>• <strong>Texts of plugins, themes and translations:</strong> .md, .txt, .po, .mo, .pot, .yml and .lock in the wp-content folder.<br>• <strong>In the site root:</strong> .md, .yml and .sh files."
+msgstr "Плагин закрывает файлы, по которым видно, какие библиотеки стоят на сайте и как настроен сервер. Сервер отвечает на них 404:<br>• <strong>Пакеты и сборка:</strong> composer.json, composer.lock, package.json, package-lock.json, yarn.lock, gulpfile.js, конфиги webpack и Vite.<br>• <strong>Развёртывание и сервер:</strong> Dockerfile, docker-compose.yml, wp-cli.yml, deploy.php, Makefile, копии php.ini.<br>• <strong>Исходники:</strong> файлы source maps (.map).<br>• <strong>Тексты плагинов, тем и переводов:</strong> .md, .txt, .po, .mo, .pot, .yml и .lock в папке wp-content.<br>• <strong>В корне сайта:</strong> файлы .md, .yml и .sh."
 
 #: includes/features/class-block-dev-files.php:54
-msgid "Browser developer tools no longer show the source code of minified scripts. Uploads are not affected. robots.txt, ads.txt and other .txt files in the site root stay open. The .txt and .md files inside plugin and theme folders answer 404 too: a plugin that opens its own text file in the browser, for example a changelog in a pop-up, no longer shows it."
-msgstr "Инструменты разработчика в браузере перестанут показывать исходный код минифицированных скриптов. Загрузок это не касается. robots.txt, ads.txt и другие файлы .txt в корне сайта останутся открытыми. Файлы .txt и .md в папках плагинов и тем тоже будут отвечать 404 – плагин, который открывает свой текстовый файл в браузере, например список изменений во всплывающем окне, больше его не покажет."
+msgid "<br>• Browser developer tools no longer show the source code of minified scripts.<br>• If a plugin opens its own .txt or .md file in the browser, for example a changelog, the file does not open.<br>• robots.txt, ads.txt and other .txt files in the site root stay open, and so do .txt and .md files in the uploads folder."
+msgstr "<br>• Инструменты разработчика в браузере перестанут показывать исходный код минифицированных скриптов.<br>• Если плагин открывает в браузере свой файл .txt или .md, например список изменений, он не откроется.<br>• Файлы robots.txt, ads.txt и другие .txt в корне сайта остаются открытыми, как и .txt и .md в папке загрузок."
 
 #: includes/features/class-block-hidden-files.php:36
 msgid "Block hidden files (.git, .env)"
@@ -5196,12 +5196,12 @@ msgid "Hide files that show versions"
 msgstr "Скрыть файлы, которые выдают версии"
 
 #: includes/features/class-hide-version-files.php:48
-msgid "The server answers 404 for readme.html, license.txt, wp-config-sample.php and wp-links-opml.php in the site root, for readme, changelog and license files inside plugin and theme folders, and for wp-admin/install.php, setup-config.php and upgrade.php. WordPress does not load plugins on the install and upgrade pages, so they show the version even when it is hidden elsewhere. upgrade.php stays open for logged-in users and whenever a database update is due; for this the plugin keeps a small file in wp-content/mu-plugins while the setting is on. Bots read all these files to find sites with known holes. Online scanners that guess plugin versions from readme.txt see less."
-msgstr "Сервер отвечает 404 на readme.html, license.txt, wp-config-sample.php и wp-links-opml.php в корне сайта, на файлы readme, changelog и license в папках плагинов и тем, а также на wp-admin/install.php, setup-config.php и upgrade.php. На страницах установки и обновления WordPress не загружает плагины, поэтому они показывают версию, даже когда она скрыта в других местах. upgrade.php остаётся открытым для авторизованных пользователей и всякий раз, когда нужно обновление базы данных; для этого, пока настройка включена, плагин держит небольшой файл в wp-content/mu-plugins. Боты читают все эти файлы, чтобы находить сайты с известными дырами. Онлайн-сканеры, которые угадывают версии плагинов по readme.txt, видят меньше."
+msgid "The plugin closes direct access to the files that bots use to find sites with known vulnerabilities. The server answers 404 for them:<br>• In the site root: readme.html, license.txt, wp-config-sample.php and wp-links-opml.php.<br>• In plugin and theme folders: readme, changelog and license.<br>• In wp-admin: install.php, setup-config.php and upgrade.php. They show the WordPress version even when it is hidden elsewhere.<br>upgrade.php stays open for logged-in users and when the database needs an update. For this the plugin keeps a small file in wp-content/mu-plugins."
+msgstr "Плагин закрывает прямой доступ к файлам, по которым боты находят сайты с известными уязвимостями. Сервер отвечает на них 404:<br>• В корне сайта: readme.html, license.txt, wp-config-sample.php и wp-links-opml.php.<br>• В папках плагинов и тем: readme, changelog и license.<br>• В wp-admin: install.php, setup-config.php и upgrade.php. Они показывают версию WordPress, даже если она скрыта в других местах.<br>Файл upgrade.php остаётся доступен авторизованным пользователям и когда нужно обновить базу данных. Для этого плагин держит небольшой файл в wp-content/mu-plugins."
 
 #: includes/features/class-hide-version-files.php:57
-msgid "Nothing breaks on the site itself: WordPress and browsers do not need these files. To install WordPress again over this site, turn the setting off first."
-msgstr "На самом сайте ничего не сломается: WordPress и браузерам эти файлы не нужны. Чтобы установить WordPress заново поверх этого сайта, настройку нужно будет выключить."
+msgid "<br>• This does not affect how the site works: neither WordPress nor browsers need these files.<br>• To install WordPress again over this site, turn the setting off for that time.<br>• Online scanners that tell plugin versions by readme.txt will see less."
+msgstr "<br>• На работе сайта это не отразится: ни WordPress, ни браузерам эти файлы не нужны.<br>• Чтобы переустановить WordPress поверх этого сайта, настройку нужно будет временно выключить.<br>• Онлайн-сканеры, которые определяют версии плагинов по readme.txt, увидят меньше."
 
 #. translators: %s: folder path.
 #: includes/features/class-hide-version-files.php:70
@@ -5214,12 +5214,12 @@ msgid "Hide the WordPress version"
 msgstr "Скрыть версию WordPress"
 
 #: includes/features/class-hide-wp-version.php:43
-msgid "The plugin removes the version numbers that bots use to pick known vulnerabilities:<br>• The WordPress version from the generator tag in the page code and RSS feeds.<br>• The same version from the links to core scripts and styles: the number in ?ver= is replaced with a short code.<br>• The PHP version from the X-Powered-By header.<br>• The server version from error pages on Apache and LiteSpeed.<br>The files that also tell the version are closed by the setting \"Hide files that show versions\"."
-msgstr "Плагин убирает номера версий, по которым боты подбирают известные уязвимости:<br>• Версию WordPress – из тега generator в коде страниц и RSS-лентах.<br>• Её же – из ссылок на скрипты и стили ядра: номер в ?ver= заменяется коротким кодом.<br>• Версию PHP – из заголовка X-Powered-By.<br>• Версию сервера – со страниц ошибок на Apache и LiteSpeed.<br>Файлы, по которым тоже узнают версию, закрывает настройка «Скрыть файлы, которые выдают версии»."
+msgid "The plugin removes the version numbers that bots use to pick known vulnerabilities:<br>• The WordPress version from the generator tag in the page code and RSS feeds.<br>• The WordPress version from the links to core scripts and styles: the number in ?ver= is replaced with a short code.<br>• The PHP version from the X-Powered-By header.<br>• The server version from error pages on Apache and LiteSpeed.<br>The files that also tell the version are closed by the setting \"Hide files that show versions\"."
+msgstr "Плагин убирает номера версий, по которым боты подбирают известные уязвимости:<br>• Версию WordPress – из тега generator в коде страниц и RSS-лентах.<br>• Версию WordPress – из ссылок на скрипты и стили ядра: номер в ?ver= заменяется коротким кодом.<br>• Версию PHP – из заголовка X-Powered-By.<br>• Версию сервера – со страниц ошибок на Apache и LiteSpeed.<br>Файлы, по которым тоже узнают версию, закрывает настройка «Скрыть файлы, которые выдают версии»."
 
 #: includes/features/class-hide-wp-version.php:50
-msgid "This does not affect how the site works. Online scanners and some SEO tools may stop showing the WordPress version.<br>Plugin versions in the links to their files and the server version in the Server header stay visible."
-msgstr "На работе сайта это не отразится. Онлайн-сканеры и некоторые SEO-инструменты могут перестать показывать версию WordPress.<br>Версии плагинов в ссылках на их файлы и версия сервера в заголовке Server остаются видны."
+msgid "<br>• This does not affect how the site works.<br>• Online scanners and some SEO tools may stop showing the WordPress version.<br>• Plugin versions stay visible in the links to their files.<br>• The server version stays visible in the Server header."
+msgstr "<br>• На работе сайта это не отразится.<br>• Онлайн-сканеры и некоторые SEO-инструменты могут перестать показывать версию WordPress.<br>• Версии плагинов остаются видны в ссылках на их файлы.<br>• Версия сервера остаётся видна в заголовке Server."
 
 #: includes/features/class-hide-wp-version.php:57
 msgid "Turn this setting off. If a page looks broken right after that, clear the site cache once."

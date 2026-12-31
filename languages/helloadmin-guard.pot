@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-31 17:13+0000\n"
+"POT-Creation-Date: 2026-12-31 17:18+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -3222,7 +3222,7 @@ msgid "Without this, the server may show a list of all uploaded files."
 msgstr ""
 
 #: includes/class-status-tab.php:521
-msgid "composer.json and similar files list the libraries of the site with exact versions."
+msgid "We close composer.json and other files that show the libraries of the site."
 msgstr ""
 
 #: includes/class-status-tab.php:522
@@ -3262,7 +3262,7 @@ msgid "We remove the WordPress version from the page code. This does not replace
 msgstr ""
 
 #: includes/class-status-tab.php:531
-msgid "The files readme.html and readme.txt let bots find sites with known holes."
+msgid "We close readme.html and other files that tell bots the versions."
 msgstr ""
 
 #: includes/class-status-tab.php:532
@@ -4492,11 +4492,11 @@ msgid "Block developer and build files"
 msgstr ""
 
 #: includes/features/class-block-dev-files.php:45
-msgid "The server answers 404 for package and build files (composer.json, composer.lock, package.json, package-lock.json, yarn.lock, gulpfile.js, webpack and Vite configs), deploy files (Dockerfile, docker-compose.yml, wp-cli.yml, deploy.php, Makefile), php.ini copies, source maps (.map) and text files of plugins, themes and translations (.md, .txt, .po, .mo, .pot, .yml, .lock) inside the content folder, plus .md, .yml and .sh files in the site root. They list exact versions of libraries with known holes and describe the server."
+msgid "The plugin closes the files that show which libraries the site uses and how the server is set up. The server answers 404 for them:<br>• <strong>Packages and build:</strong> composer.json, composer.lock, package.json, package-lock.json, yarn.lock, gulpfile.js, webpack and Vite configs.<br>• <strong>Deploy and server:</strong> Dockerfile, docker-compose.yml, wp-cli.yml, deploy.php, Makefile, php.ini copies.<br>• <strong>Sources:</strong> source map files (.map).<br>• <strong>Texts of plugins, themes and translations:</strong> .md, .txt, .po, .mo, .pot, .yml and .lock in the wp-content folder.<br>• <strong>In the site root:</strong> .md, .yml and .sh files."
 msgstr ""
 
 #: includes/features/class-block-dev-files.php:54
-msgid "Browser developer tools no longer show the source code of minified scripts. Uploads are not affected. robots.txt, ads.txt and other .txt files in the site root stay open. The .txt and .md files inside plugin and theme folders answer 404 too: a plugin that opens its own text file in the browser, for example a changelog in a pop-up, no longer shows it."
+msgid "<br>• Browser developer tools no longer show the source code of minified scripts.<br>• If a plugin opens its own .txt or .md file in the browser, for example a changelog, the file does not open.<br>• robots.txt, ads.txt and other .txt files in the site root stay open, and so do .txt and .md files in the uploads folder."
 msgstr ""
 
 #: includes/features/class-block-hidden-files.php:36
@@ -5168,11 +5168,11 @@ msgid "Hide files that show versions"
 msgstr ""
 
 #: includes/features/class-hide-version-files.php:48
-msgid "The server answers 404 for readme.html, license.txt, wp-config-sample.php and wp-links-opml.php in the site root, for readme, changelog and license files inside plugin and theme folders, and for wp-admin/install.php, setup-config.php and upgrade.php. WordPress does not load plugins on the install and upgrade pages, so they show the version even when it is hidden elsewhere. upgrade.php stays open for logged-in users and whenever a database update is due; for this the plugin keeps a small file in wp-content/mu-plugins while the setting is on. Bots read all these files to find sites with known holes. Online scanners that guess plugin versions from readme.txt see less."
+msgid "The plugin closes direct access to the files that bots use to find sites with known vulnerabilities. The server answers 404 for them:<br>• In the site root: readme.html, license.txt, wp-config-sample.php and wp-links-opml.php.<br>• In plugin and theme folders: readme, changelog and license.<br>• In wp-admin: install.php, setup-config.php and upgrade.php. They show the WordPress version even when it is hidden elsewhere.<br>upgrade.php stays open for logged-in users and when the database needs an update. For this the plugin keeps a small file in wp-content/mu-plugins."
 msgstr ""
 
 #: includes/features/class-hide-version-files.php:57
-msgid "Nothing breaks on the site itself: WordPress and browsers do not need these files. To install WordPress again over this site, turn the setting off first."
+msgid "<br>• This does not affect how the site works: neither WordPress nor browsers need these files.<br>• To install WordPress again over this site, turn the setting off for that time.<br>• Online scanners that tell plugin versions by readme.txt will see less."
 msgstr ""
 
 #. translators: %s: folder path.
@@ -5186,11 +5186,11 @@ msgid "Hide the WordPress version"
 msgstr ""
 
 #: includes/features/class-hide-wp-version.php:43
-msgid "The plugin removes the version numbers that bots use to pick known vulnerabilities:<br>• The WordPress version from the generator tag in the page code and RSS feeds.<br>• The same version from the links to core scripts and styles: the number in ?ver= is replaced with a short code.<br>• The PHP version from the X-Powered-By header.<br>• The server version from error pages on Apache and LiteSpeed.<br>The files that also tell the version are closed by the setting \"Hide files that show versions\"."
+msgid "The plugin removes the version numbers that bots use to pick known vulnerabilities:<br>• The WordPress version from the generator tag in the page code and RSS feeds.<br>• The WordPress version from the links to core scripts and styles: the number in ?ver= is replaced with a short code.<br>• The PHP version from the X-Powered-By header.<br>• The server version from error pages on Apache and LiteSpeed.<br>The files that also tell the version are closed by the setting \"Hide files that show versions\"."
 msgstr ""
 
 #: includes/features/class-hide-wp-version.php:50
-msgid "This does not affect how the site works. Online scanners and some SEO tools may stop showing the WordPress version.<br>Plugin versions in the links to their files and the server version in the Server header stay visible."
+msgid "<br>• This does not affect how the site works.<br>• Online scanners and some SEO tools may stop showing the WordPress version.<br>• Plugin versions stay visible in the links to their files.<br>• The server version stays visible in the Server header."
 msgstr ""
 
 #: includes/features/class-hide-wp-version.php:57

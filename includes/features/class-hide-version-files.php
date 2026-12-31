@@ -45,7 +45,7 @@ class Hide_Version_Files extends Htaccess_Feature {
 	 * @return string
 	 */
 	public function what() {
-		return __( 'The server answers 404 for readme.html, license.txt, wp-config-sample.php and wp-links-opml.php in the site root, for readme, changelog and license files inside plugin and theme folders, and for wp-admin/install.php, setup-config.php and upgrade.php. WordPress does not load plugins on the install and upgrade pages, so they show the version even when it is hidden elsewhere. upgrade.php stays open for logged-in users and whenever a database update is due; for this the plugin keeps a small file in wp-content/mu-plugins while the setting is on. Bots read all these files to find sites with known holes. Online scanners that guess plugin versions from readme.txt see less.', 'helloadmin-guard' );
+		return __( 'The plugin closes direct access to the files that bots use to find sites with known vulnerabilities. The server answers 404 for them:<br>• In the site root: readme.html, license.txt, wp-config-sample.php and wp-links-opml.php.<br>• In plugin and theme folders: readme, changelog and license.<br>• In wp-admin: install.php, setup-config.php and upgrade.php. They show the WordPress version even when it is hidden elsewhere.<br>upgrade.php stays open for logged-in users and when the database needs an update. For this the plugin keeps a small file in wp-content/mu-plugins.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -54,7 +54,7 @@ class Hide_Version_Files extends Htaccess_Feature {
 	 * @return string
 	 */
 	public function may_break() {
-		return __( 'Nothing breaks on the site itself: WordPress and browsers do not need these files. To install WordPress again over this site, turn the setting off first.', 'helloadmin-guard' );
+		return __( '<br>• This does not affect how the site works: neither WordPress nor browsers need these files.<br>• To install WordPress again over this site, turn the setting off for that time.<br>• Online scanners that tell plugin versions by readme.txt will see less.', 'helloadmin-guard' );
 	}
 
 	/**
