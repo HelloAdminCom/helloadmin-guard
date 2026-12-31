@@ -567,8 +567,50 @@ document.addEventListener( 'change', function ( event ) {
 	var note = 'checkbox' === event.target.type && document.getElementById( event.target.getAttribute( 'aria-describedby' ) );
 	if ( note && note.hasAttribute( 'data-hag-on' ) ) {
 		note.textContent = note.getAttribute( event.target.checked ? 'data-hag-on' : 'data-hag-off' );
+		if ( note.hasAttribute( 'data-hag-tone' ) ) {
+			note.classList.toggle( note.getAttribute( 'data-hag-tone' ), ! event.target.checked );
+		}
 	}
 } );
+/* A plugin with several boxes: the box at its name ticks or clears them all and shows a dash while only some are on. */
+( function () {
+	function under( all ) {
+		return Array.prototype.filter.call( all.closest( 'fieldset' ).querySelectorAll( '[data-hag-under]' ), function ( box ) {
+			return box.getAttribute( 'data-hag-under' ) === all.getAttribute( 'data-hag-all' );
+		} );
+	}
+	function show( all ) {
+		var boxes = under( all );
+		var on = boxes.filter( function ( box ) {
+			return box.checked;
+		} ).length;
+		all.checked = on === boxes.length;
+		all.indeterminate = on > 0 && on < boxes.length;
+	}
+	function showAll( root ) {
+		Array.prototype.forEach.call( root.querySelectorAll( '[data-hag-all]' ), show );
+	}
+	document.addEventListener( 'change', function ( event ) {
+		var box = event.target;
+		if ( box.hasAttribute( 'data-hag-under' ) ) {
+			showAll( box.closest( 'fieldset' ) );
+		} else if ( box.hasAttribute( 'data-hag-all' ) ) {
+			var on = box.checked;
+			under( box ).forEach( function ( one ) {
+				var fold = one.closest( '.hag-help-more:not(.is-open)' );
+				var link = fold && document.querySelector( '[aria-controls="' + fold.id + '"]' );
+				if ( link && one.checked !== on ) {
+					link.click(); // What changes must be seen.
+				}
+				if ( one.checked !== on ) {
+					one.checked = on;
+					one.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+				}
+			} );
+		}
+	} );
+	hagEach( showAll );
+}() );
 document.addEventListener( 'input', function ( event ) {
 	// The line under a field that asked for another value has done its work.
 	var line = event.target.nextElementSibling;

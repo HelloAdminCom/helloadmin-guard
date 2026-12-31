@@ -297,7 +297,7 @@ class Setting_Fields {
 			if ( $more ) {
 				$items[ count( $items ) - 1 ][] = $line;
 			} else {
-				$items[] = array( $head . $line ); // A name counts with the row under it.
+				$items[] = $head ? array( $head, $line ) : array( $line );
 			}
 		}
 		if ( ! $items ) {
@@ -313,6 +313,7 @@ class Setting_Fields {
 		$count = 0;
 		foreach ( $items as $index => $lines ) {
 			$fits = $limit ? max( 0, min( count( $lines ), $limit - $count ) ) : count( $lines );
+			$fits = 1 === $fits && count( $lines ) > 1 ? 0 : $fits; // A name does not stay without its rows.
 			$rest = array_slice( $lines, $fits );
 			if ( $fits ) {
 				$parts[0] .= '<li>' . implode( '', array_slice( $lines, 0, $fits ) ) . '</li>';
@@ -415,16 +416,27 @@ class Setting_Fields {
 			if ( $files && $field === $first ) {
 				echo '<div class="hag-check-files">';
 			}
-			++$boxes;
-			if ( $fold_at && $boxes === $fold_at + 1 ) {
+			// A name with a box of its own counts too and does not stay without the first box under it.
+			$boxes += empty( $args['heading'] ) ? 1 : 2;
+			if ( $fold_at && ! $folded && $boxes > $fold_at ) {
 				$folded = true;
 				echo $files ? '</div>' : '';
 				printf( '<div class="hag-help-more" id="%s">', esc_attr( $more_id ) );
 				echo $files ? '<div class="hag-check-files">' : '';
 			}
 			if ( ! empty( $args['heading'] ) ) {
-				// A name with several boxes under it. For screen readers each box says the name itself.
-				echo '<p class="hag-check-name" aria-hidden="true"><strong>' . esc_html( (string) $args['heading'] ) . '</strong></p>';
+				// A name with several boxes under it: its box ticks or clears them all (admin.js) and is not saved itself.
+				$all = true;
+				foreach ( $fields as $other => $other_args ) {
+					if ( isset( $other_args['under'] ) && $other_args['under'] === $args['heading'] ) {
+						$all = $all && '1' === $settings->field( $id, $other, $other_args['default'] );
+					}
+				}
+				printf(
+					'<p class="hag-check-field hag-check-name"><label><input type="checkbox" class="hide-if-no-js" data-hag-all="%1$s"%2$s> <strong>%1$s</strong></label></p>',
+					esc_attr( (string) $args['heading'] ),
+					checked( $all, true, false )
+				);
 			}
 			$name     = Settings::OPTION . '[fields][' . $id . '][' . $field . ']';
 			$field_id = $html . '-' . str_replace( '_', '-', $field );
@@ -439,19 +451,24 @@ class Setting_Fields {
 				$label = '<strong>' . esc_html( (string) $args['label_bold'] ) . '</strong> ' . $label; // The start of the label in bold.
 			}
 			printf(
-				'<p class="%6$s"><input type="hidden" name="%1$s" value="0"><label for="%2$s"><input type="checkbox" id="%2$s" name="%1$s" value="1"%3$s%4$s> %5$s</label>',
+				'<p class="%6$s"><input type="hidden" name="%1$s" value="0"><label for="%2$s"><input type="checkbox" id="%2$s" name="%1$s" value="1"%3$s%4$s%7$s> %5$s</label>',
 				esc_attr( $name ),
 				esc_attr( $field_id ),
 				checked( $is_on, true, false ),
 				$has_hint ? ' aria-describedby="' . esc_attr( $field_id . '-help' ) . '"' : '',
 				$label, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- both parts escaped above.
-				empty( $args['under'] ) ? 'hag-check-field' : 'hag-check-field hag-check-more' // 'under': one of several boxes under the name.
+				empty( $args['under'] ) ? 'hag-check-field' : 'hag-check-field hag-check-more', // 'under': one of several boxes under the name.
+				empty( $args['under'] ) ? '' : ' data-hag-under="' . esc_attr( (string) $args['under'] ) . '"'
 			);
 			if ( $has_hint ) {
 				// 'description_checked': the note for the ticked box; admin.js swaps the two notes on a click.
 				$swap = '';
 				if ( isset( $args['description_checked'] ) ) {
 					$swap = sprintf( ' data-hag-on="%s" data-hag-off="%s"', esc_attr( (string) $args['description_checked'] ), esc_attr( (string) $args['description'] ) );
+				}
+				if ( ! empty( $args['tone_off'] ) ) {
+					$swap        .= ' data-hag-tone="hag-tone-' . esc_attr( (string) $args['tone_off'] ) . '"';
+					$args['tone'] = $is_on ? null : $args['tone_off'];
 				}
 				printf(
 					' <span class="hag-found%4$s" id="%1$s"%2$s>%3$s</span>',

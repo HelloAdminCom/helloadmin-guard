@@ -648,7 +648,8 @@ abstract class Feature {
 	 * array( radio field => value ) to show the group only while that option is chosen. A checkbox may have
 	 * 'description_checked': its note while ticked (the note switches at once on a click), and 'label_strong': a bold
 	 * name shown before the label, which then goes in brackets. Several boxes of one name: 'under' => name on each,
-	 * 'heading' => name on the first, it is shown on a line of its own above them.
+	 * 'heading' => name on the first, it is shown above them with a box that ticks or clears them all.
+	 * 'tone_off' => tone of the note while unticked ('warn', 'bad').
 	 * A radio field may have 'off' => value of the option that turns the setting off when it is saved.
 	 * A checkbox saves '1' or '0'. Checkboxes that follow each other are shown as one group under 'group' of the first.
 	 * A radio field also has 'options' => array( value => label ) and saves the chosen value.

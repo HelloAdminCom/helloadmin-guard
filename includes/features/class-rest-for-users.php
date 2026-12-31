@@ -252,17 +252,17 @@ class Rest_For_Users extends Feature {
 		$reason = null;
 		foreach ( self::candidates() as $namespace => $found ) {
 			// KNOWN keys are lowercase, like the cache in keeps_open(); routes are read with the registered case.
-			$known = isset( self::KNOWN[ strtolower( $namespace ) ] );
-			$field = array(
+			$known  = isset( self::KNOWN[ strtolower( $namespace ) ] );
+			$field  = array(
 				'label'        => $namespace,
 				'label_strong' => self::short_name( $found['owner'] ),
 				'type'         => 'checkbox',
 				'default'      => $known ? '1' : '0',
-				'description'  => $known ? self::known_reason( strtolower( $namespace ) ) : self::open_count( $found, false ),
 			);
-			if ( ! $known ) {
-				$field['description_checked'] = self::open_count( $found, true );
-			}
+			$field += $known ? self::known_notes( $namespace, $found ) : array(
+				'description'         => self::open_count( $found, false ),
+				'description_checked' => self::open_count( $found, true ),
+			);
 			// Several namespaces of one plugin (wc/store and wc/store/v1, jetpack/v4 and wpcom/v2) are equal, none of
 			// them stands for the whole plugin: the name is a line of its own, the boxes stand under it. A note equal to
 			// the one above is shown once.
@@ -272,8 +272,8 @@ class Rest_For_Users extends Feature {
 				$field['under']        = $name;
 				if ( $owner !== $name ) {
 					$field['heading'] = $name;
-				} elseif ( $known && $reason === $field['description'] ) {
-					$field['description'] = '';
+				} elseif ( $known && $reason === $field['description_checked'] ) {
+					$field['description_checked'] = '';
 				}
 			}
 			$owner  = $name;
@@ -340,11 +340,11 @@ class Rest_For_Users extends Feature {
 		$key = isset( self::KNOWN[ $rest_ns ] ) ? self::KNOWN[ $rest_ns ] : '';
 		if ( 0 === strpos( $key, 'connects:' ) ) {
 			/* translators: %s: name of an outside service, for example WordPress.com or PayPal. */
-			return sprintf( __( '%s connects to the site', 'helloadmin-guard' ), substr( $key, 9 ) );
+			return sprintf( __( 'connection with %s', 'helloadmin-guard' ), substr( $key, 9 ) );
 		}
 		$reasons = array(
 			'embedding your posts on other sites'     => __( 'embedding your posts on other sites', 'helloadmin-guard' ),
-			'form submit'                             => __( 'sends the form', 'helloadmin-guard' ),
+			'form submit'                             => __( 'sending the form', 'helloadmin-guard' ),
 			'cart and checkout'                       => __( 'cart and checkout', 'helloadmin-guard' ),
 			'calendar navigation'                     => __( 'calendar navigation', 'helloadmin-guard' ),
 			'PayPal payment notifications'            => __( 'PayPal payment notifications', 'helloadmin-guard' ),
@@ -353,6 +353,36 @@ class Rest_For_Users extends Feature {
 			'Microsoft sign-in for Outlook'           => __( 'Microsoft sign-in when connecting Outlook', 'helloadmin-guard' ),
 		);
 		return isset( $reasons[ $key ] ) ? $reasons[ $key ] : '';
+	}
+
+	/**
+	 * Notes of a known namespace. Ticked: what it is for. Unticked: what stops, by the facts: the routes that the plugin
+	 * made public itself stay open (the form of Contact Form 7 still sends), so "will close" stands only where
+	 * none is public.
+	 *
+	 * @param string                                                     $rest_ns Namespace.
+	 * @param array{owner: string, public: int, total: int, offer: bool} $found   Entry from candidates().
+	 * @return array<string, string>
+	 */
+	private static function known_notes( $rest_ns, array $found ) {
+		$reason = self::known_reason( strtolower( $rest_ns ) );
+		if ( ! $found['total'] ) {
+			// Its routes are not there in wp-admin (the WooCommerce cart), so they cannot be counted.
+			$off  = $reason . ' · ' . __( 'only public routes are open', 'helloadmin-guard' );
+			$tone = 'warn';
+		} elseif ( $found['public'] ) {
+			$off  = $reason . ' · ' . self::open_count( $found, false );
+			$tone = $found['public'] < $found['total'] ? 'warn' : '';
+		} else {
+			/* translators: %s: what the closed routes are for, for example "calendar navigation". */
+			$off  = sprintf( __( 'will close: %s', 'helloadmin-guard' ), $reason );
+			$tone = 'bad';
+		}
+		return array(
+			'description'         => $off,
+			'description_checked' => $reason,
+			'tone_off'            => $tone,
+		);
 	}
 
 	/**

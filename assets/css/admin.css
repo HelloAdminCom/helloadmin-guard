@@ -463,7 +463,10 @@
 .hag .hag-radio + br { display: none; }
 .hag .hag-check-field { margin: 0 0 6px; }
 .hag .hag-check-more { margin-left: 24px; } /* Namespaces of the plugin named in the line above. */
-.hag .hag-check-name { margin: 0 0 6px; }
+.hag .hag-info-list .hag-check-name { margin: 0 0 6px; }
+/* Only some boxes of the plugin are on: a dash (WordPress shows such a box empty). */
+.hag .hag-check-name input:indeterminate { position: relative; border-color: var(--wp-admin-theme-color, #3858e9); background: var(--wp-admin-theme-color, #3858e9); }
+.hag .hag-check-name input:indeterminate::before { content: ""; position: absolute; top: 50%; left: 50%; float: none; width: 50%; height: 2px; margin: 0; background: #fff; transform: translate(-50%, -50%); }
 .hag .hag-radio input,
 .hag .hag-pref input,
 .hag .hag-skip input,
