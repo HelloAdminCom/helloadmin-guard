@@ -508,7 +508,7 @@ class Status_Tab {
 			'risky_logins'           => __( 'Bots start guessing with the most common user names, for example admin. Logging in with a user name no longer works.', 'helloadmin-guard' ),
 			'login_url'              => __( 'Changes the standard login address /wp-login.php, which bots use to break into a site by guessing passwords (brute force).', 'helloadmin-guard' ),
 			'user_enumeration'       => __( 'Unless this setting is on, user names are easy to find out, and a bot only has to guess the password.', 'helloadmin-guard' ),
-			'admin_alert'            => __( 'A new administrator is a common sign of a hack. We send an e-mail when the e-mail address or password of an administrator changes.', 'helloadmin-guard' ),
+			'admin_alert'            => __( 'We e-mail you about a new administrator and a changed administrator e-mail or password.', 'helloadmin-guard' ),
 			'disable_xmlrpc'         => __( 'An old way of remote access that bots use to guess passwords. Do not turn it off if you use Jetpack or the WordPress app.', 'helloadmin-guard' ),
 			'disable_app_passwords'  => __( 'With application passwords someone can log in to the site past the standard login page and working two-factor login. Turn them off if you do not use them.', 'helloadmin-guard' ),
 			'hide_rest_index'        => __( 'The list of API routes makes it easy to see which plugins are installed. When it is hidden, the API itself keeps working.', 'helloadmin-guard' ),

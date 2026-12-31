@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-31 13:57+0000\n"
+"POT-Creation-Date: 2026-12-31 14:05+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -3182,7 +3182,7 @@ msgid "Unless this setting is on, user names are easy to find out, and a bot onl
 msgstr ""
 
 #: includes/class-status-tab.php:511
-msgid "A new administrator is a common sign of a hack. We send an e-mail when the e-mail address or password of an administrator changes."
+msgid "We e-mail you about a new administrator and a changed administrator e-mail or password."
 msgstr ""
 
 #: includes/class-status-tab.php:512
@@ -4222,7 +4222,7 @@ msgid "E-mail me about new administrators"
 msgstr ""
 
 #: includes/features/class-admin-alert.php:113
-msgid "When an account becomes an administrator, the plugin sends an e-mail to the addresses entered here with its login, its e-mail address and the login of the user who made the change. If the change was made past WordPress, for example straight in the database, the e-mail says so. <br>The plugin also sends an e-mail when: <br>• the e-mail address or password of any administrator changes; <br>• the e-mail address of the site changes (the e-mail goes to the old address too); <br>• registration is opened on the site, or the role for new users changes while registration is open. <br>The plugin compares the list of administrators after every login, on admin pages and at least once an hour while the site gets visits, so accounts hidden from the Users screen are noticed too."
+msgid "A new administrator you did not add is a common sign of a hack. When an account gets administrator rights, the plugin sends an e-mail to the addresses entered here with its login, its e-mail address and the login of the user who made the change. If the change was made past WordPress, for example straight in the database, the e-mail says so. <br>The plugin also sends an e-mail when: <br>• the e-mail address or password of any administrator changes; <br>• the e-mail address of the site changes (the e-mail goes to the old address too); <br>• registration is opened on the site, or the role for new users changes while registration is open. <br>The plugin compares the list of administrators after every login, while you work in the admin area and once an hour when the site gets visits, so it notices accounts hidden from the Users screen too. If the site gets few visits, set up a system cron: then the check runs every hour without them. The Tips tab shows how."
 msgstr ""
 
 #: includes/features/class-admin-alert.php:120
