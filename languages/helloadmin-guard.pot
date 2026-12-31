@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-31 16:37+0000\n"
+"POT-Creation-Date: 2026-12-31 16:41+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -2753,53 +2753,53 @@ msgid "What the site does by itself"
 msgstr ""
 
 #. translators: %s: a route, for example /fluentform/v1/submit.
-#: includes/class-setting-fields.php:281
+#: includes/class-setting-fields.php:282
 #, php-format
 msgid "%s is added to \"Open for visitors\": press Save"
 msgstr ""
 
 #. translators: %s: a route, for example /fluentform/v1/submit.
-#: includes/class-setting-fields.php:282
+#: includes/class-setting-fields.php:283
 msgid "Keep open"
 msgstr ""
 
-#: includes/class-setting-fields.php:486
+#: includes/class-setting-fields.php:492
 msgid "Full list"
 msgstr ""
 
-#: includes/class-setting-fields.php:487
+#: includes/class-setting-fields.php:493
 msgid "Collapse the list"
 msgstr ""
 
-#: includes/class-setting-fields.php:504
+#: includes/class-setting-fields.php:510
 msgid "Optional: the same for Nginx, to add to the server block"
 msgstr ""
 
-#: includes/class-setting-fields.php:504
+#: includes/class-setting-fields.php:510
 msgid "Rules to add to the server block, above the PHP location"
 msgstr ""
 
-#: includes/class-setting-fields.php:508
+#: includes/class-setting-fields.php:514
 msgid "Also added to .htaccess, so the server answers before PHP starts"
 msgstr ""
 
-#: includes/class-setting-fields.php:508
+#: includes/class-setting-fields.php:514
 msgid "Optional: the same in .htaccess, to add by hand"
 msgstr ""
 
-#: includes/class-setting-fields.php:510
+#: includes/class-setting-fields.php:516
 msgid "Rules to add to .htaccess by hand"
 msgstr ""
 
-#: includes/class-setting-fields.php:510
+#: includes/class-setting-fields.php:516
 msgid "Rules the plugin adds to .htaccess"
 msgstr ""
 
-#: includes/class-setting-fields.php:515 includes/class-setting-panel.php:545
+#: includes/class-setting-fields.php:521 includes/class-setting-panel.php:545
 msgid "This setting needs Apache, LiteSpeed or Nginx."
 msgstr ""
 
-#: includes/class-setting-fields.php:526
+#: includes/class-setting-fields.php:532
 msgid "Before every change the plugin keeps a copy of the file and then opens your home page; if the page answers with a server error, the old file is put back."
 msgstr ""
 

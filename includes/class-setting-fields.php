@@ -231,7 +231,8 @@ class Setting_Fields {
 	 * A field that only shows text: the label, hint lines and a numbered list under it.
 	 * 'rows' => list of array( 'strong' => name in bold, 'label' => text in brackets after it, 'note' => short note
 	 * after the row, 'more' => true for another row of the name above: it goes into the same list item).
-	 * 'empty' => line shown when there are no rows. 'rows_more' => N: only the first N list items show; a "Full list"
+	 * 'empty' => line shown when there are no rows. 'rows_more' => N: only the first N rows show, also when that cuts a name
+	 * with many rows in two; a "Full list"
 	 * link under the list opens the rest. The link is printed only when something is hidden.
 	 * 'label_bold' => true: the label itself in bold; 'note_bold' => list of parts of the note to show in
 	 * bold.
@@ -292,9 +293,9 @@ class Setting_Fields {
 				'' !== $note ? ' <span class="' . esc_attr( ! empty( $row['note_class'] ) ? (string) $row['note_class'] : 'hag-closes' ) . '">' . $note . '</span>' : ''
 			);
 			if ( $more ) {
-				$items[ count( $items ) - 1 ] .= $line;
+				$items[ count( $items ) - 1 ][] = $line;
 			} else {
-				$items[] = $line;
+				$items[] = array( $line );
 			}
 		}
 		if ( ! $items ) {
@@ -304,21 +305,28 @@ class Setting_Fields {
 			echo '</div></div>';
 			return;
 		}
-		$shown = isset( $args['rows_more'] ) ? max( 1, (int) $args['rows_more'] ) : count( $items );
-		$parts = array( array_slice( $items, 0, $shown ), array_slice( $items, $shown ) );
-		$class = ! empty( $args['files'] ) ? 'hag-info-list hag-info-files' : 'hag-info-list';
-		printf( '<ol class="%s">', esc_attr( $class ) );
-		foreach ( $parts[0] as $item ) {
-			echo '<li>' . $item . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
+		$limit = isset( $args['rows_more'] ) ? max( 1, (int) $args['rows_more'] ) : 0;
+		$parts = array( '', '' );
+		$start = 0;
+		$count = 0;
+		foreach ( $items as $index => $lines ) {
+			$fits = $limit ? max( 0, min( count( $lines ), $limit - $count ) ) : count( $lines );
+			$rest = array_slice( $lines, $fits );
+			if ( $fits ) {
+				$parts[0] .= '<li>' . implode( '', array_slice( $lines, 0, $fits ) ) . '</li>';
+			}
+			if ( $rest ) {
+				// The rest of a name that is cut in two goes on without a second number.
+				$parts[1] .= ( $fits ? '<li class="hag-info-cont">' : '<li>' ) . implode( '', $rest ) . '</li>';
+				$start     = $start ? $start : $index + 1;
+			}
+			$count += count( $lines );
 		}
-		echo '</ol>';
+		$class = ! empty( $args['files'] ) ? 'hag-info-list hag-info-files' : 'hag-info-list';
+		printf( '<ol class="%s">%s</ol>', esc_attr( $class ), $parts[0] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
 		if ( $parts[1] ) {
 			// Without JavaScript the rest shows and the link is hidden.
-			printf( '<div class="hag-help-more" id="%s"><ol class="%s" start="%d">', esc_attr( $field_id . '-more' ), esc_attr( $class ), (int) $shown + 1 );
-			foreach ( $parts[1] as $item ) {
-				echo '<li>' . $item . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
-			}
-			echo '</ol></div>';
+			printf( '<div class="hag-help-more" id="%s"><ol class="%s" start="%d">%s</ol></div>', esc_attr( $field_id . '-more' ), esc_attr( $class ), (int) $start, $parts[1] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
 		}
 		// The line under the list: "Full list" (only when something is hidden) and the links of the field.
 		$controls = array();
@@ -378,10 +386,10 @@ class Setting_Fields {
 		$started = false;
 		// 'files' => true on the first field: the labels are folders, shown in two columns, a long one cut in the middle.
 		$files = ! empty( $fields[ $first ]['files'] );
-		// 'rows_more' => N on the first field: only the first N names show (rows marked 'more' belong to the name
-		// above), a "Full list" link under the group opens the rest. Printed only when something is hidden.
+		// 'rows_more' => N on the first field: only the first N boxes show, a "Full list" link under the group
+		// opens the rest. Printed only when something is hidden.
 		$fold_at = 0;
-		$names   = 0;
+		$boxes   = 0;
 		$folded  = false;
 		$more_id = $html . '-' . str_replace( '_', '-', $first ) . '-more';
 		$after   = isset( $fields[ $first ]['group_after'] ) ? $fields[ $first ]['group_after'] : array();
@@ -405,14 +413,12 @@ class Setting_Fields {
 			if ( $files && $field === $first ) {
 				echo '<div class="hag-check-files">';
 			}
-			if ( empty( $args['more'] ) ) {
-				++$names;
-				if ( $fold_at && $names === $fold_at + 1 ) {
-					$folded = true;
-					echo $files ? '</div>' : '';
-					printf( '<div class="hag-help-more" id="%s">', esc_attr( $more_id ) );
-					echo $files ? '<div class="hag-check-files">' : '';
-				}
+			++$boxes;
+			if ( $fold_at && $boxes === $fold_at + 1 ) {
+				$folded = true;
+				echo $files ? '</div>' : '';
+				printf( '<div class="hag-help-more" id="%s">', esc_attr( $more_id ) );
+				echo $files ? '<div class="hag-check-files">' : '';
 			}
 			$name     = Settings::OPTION . '[fields][' . $id . '][' . $field . ']';
 			$field_id = $html . '-' . str_replace( '_', '-', $field );

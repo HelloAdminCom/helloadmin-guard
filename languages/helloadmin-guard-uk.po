@@ -2760,53 +2760,53 @@ msgid "What the site does by itself"
 msgstr "Що сайт робить сам"
 
 #. translators: %s: a route, for example /fluentform/v1/submit.
-#: includes/class-setting-fields.php:281
+#: includes/class-setting-fields.php:282
 #, php-format
 msgid "%s is added to \"Open for visitors\": press Save"
 msgstr "%s додано в «Відкрити для відвідувачів»: натисніть «Зберегти»"
 
 #. translators: %s: a route, for example /fluentform/v1/submit.
-#: includes/class-setting-fields.php:282
+#: includes/class-setting-fields.php:283
 msgid "Keep open"
 msgstr "Лишити відкритим"
 
-#: includes/class-setting-fields.php:486
+#: includes/class-setting-fields.php:492
 msgid "Full list"
 msgstr "Повний список"
 
-#: includes/class-setting-fields.php:487
+#: includes/class-setting-fields.php:493
 msgid "Collapse the list"
 msgstr "Згорнути список"
 
-#: includes/class-setting-fields.php:504
+#: includes/class-setting-fields.php:510
 msgid "Optional: the same for Nginx, to add to the server block"
 msgstr "Необов’язково: те саме для Nginx, додати в блок server"
 
-#: includes/class-setting-fields.php:504
+#: includes/class-setting-fields.php:510
 msgid "Rules to add to the server block, above the PHP location"
 msgstr "Правила для блоку server, над location для PHP"
 
-#: includes/class-setting-fields.php:508
+#: includes/class-setting-fields.php:514
 msgid "Also added to .htaccess, so the server answers before PHP starts"
 msgstr "Також додається в .htaccess, щоб сервер відповідав ще до запуску PHP"
 
-#: includes/class-setting-fields.php:508
+#: includes/class-setting-fields.php:514
 msgid "Optional: the same in .htaccess, to add by hand"
 msgstr "Необов’язково: те саме в .htaccess, додати вручну"
 
-#: includes/class-setting-fields.php:510
+#: includes/class-setting-fields.php:516
 msgid "Rules to add to .htaccess by hand"
 msgstr "Правила, які треба додати в .htaccess вручну"
 
-#: includes/class-setting-fields.php:510
+#: includes/class-setting-fields.php:516
 msgid "Rules the plugin adds to .htaccess"
 msgstr "Правила, які плагін додає в .htaccess"
 
-#: includes/class-setting-fields.php:515 includes/class-setting-panel.php:545
+#: includes/class-setting-fields.php:521 includes/class-setting-panel.php:545
 msgid "This setting needs Apache, LiteSpeed or Nginx."
 msgstr "Для цього налаштування потрібен Apache, LiteSpeed або Nginx."
 
-#: includes/class-setting-fields.php:526
+#: includes/class-setting-fields.php:532
 msgid "Before every change the plugin keeps a copy of the file and then opens your home page; if the page answers with a server error, the old file is put back."
 msgstr "Перед кожною зміною плагін зберігає копію файлу, а потім відкриває головну сторінку. Якщо вона відповідає помилкою сервера, старий файл повертається на місце."
 
