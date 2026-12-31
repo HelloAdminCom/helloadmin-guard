@@ -33,7 +33,7 @@ Everything is off until you turn it on. No paid version, no locked features, no 
 | Group | Settings |
 | --- | --- |
 | Login and accounts | Limit login attempts · Log in with the e-mail address only (+ rename easy logins) · Change the default login address · Hide user names · E-mail me about new administrators |
-| API and remote access | Turn off or limit XML-RPC · Turn off Application Passwords · Hide the REST API index · REST API only for logged-in users |
+| API and remote access | Turn off or limit XML-RPC · Turn off Application Passwords · Hide the REST API index · Allow the REST API only to logged-in users |
 | File leaks (server rules) | Block hidden files (.git, .env) · Block backups and database dumps · Close forgotten copies of the site · Block logs and diagnostic pages · Turn off folder listings · Block developer and build files · Close internal WordPress folders |
 | Site code and files | Turn off the file editor · Block PHP execution in service folders · Block PHP files of inactive plugins · Check WordPress and plugin files after updates · E-mail me about changed must-use plugins and site files · E-mail me about abandoned and closed plugins · E-mail me about unsafe file and folder permissions |
 | Hide WordPress traces | Hide the WordPress version · Hide files that show versions |

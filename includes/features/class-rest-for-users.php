@@ -168,7 +168,7 @@ class Rest_For_Users extends Feature {
 	 * @return string
 	 */
 	public function title() {
-		return __( 'REST API only for logged-in users', 'helloadmin-guard' );
+		return __( 'Allow the REST API only to logged-in users', 'helloadmin-guard' );
 	}
 
 	/**

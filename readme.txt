@@ -43,7 +43,7 @@ API and remote access
 * Turn off or limit XML-RPC. Off: /xmlrpc.php answers 403. Or keep it for Jetpack and the mobile apps and only turn off pingbacks, which bots use to flood other sites.
 * Turn off Application Passwords. They stop working for everyone; existing passwords are kept and work again when you turn the setting off.
 * Hide the REST API index. /wp-json/ no longer lists installed plugins to visitors, and the setting warns about random-looking REST routes.
-* REST API only for logged-in users. Posts, pages, media and the other core routes answer only logged-in users; plugin routes stay open. A second mode closes plugin routes too, except the ones visitors and outside services need. "Open for visitors" keeps a route you need open, "Close for visitors" closes a route in either mode, also one a plugin made public: for the days between a hole found in a plugin route and its fixed version. Before you save the second mode, the card lists the plugins whose routes will all close; once it is on, a log shows the blocked requests (no IP addresses kept) with a "Keep open" button per route.
+* Allow the REST API only to logged-in users. Posts, pages, media and the other core routes answer only logged-in users; plugin routes stay open. A second mode closes plugin routes too, except the ones visitors and outside services need. "Open for visitors" keeps a route you need open, "Close for visitors" closes a route in either mode, also one a plugin made public: for the days between a hole found in a plugin route and its fixed version. Before you save the second mode, the card lists the plugins whose routes will all close; once it is on, a log shows the blocked requests (no IP addresses kept) with a "Keep open" button per route.
 
 File leaks (server rules)
 
@@ -87,7 +87,7 @@ Watching
 Status
 
 * A security score from 0 to 100 and a ring for each of the seven groups. Every setting has its points, 1 to 5, and an open gap takes them away from 100, so you see what each switch adds. A gap another plugin or the server already closes counts as closed, a setting you mark "skip" takes nothing.
-* Every setting with one switch and an Undo strip. The few that can lock you out or break a page (custom login address, REST API only for logged-in users, security headers, HSTS) are marked "!", and after you turn one on the strip says what may break and stays until you close it.
+* Every setting with one switch and an Undo strip. The few that can lock you out or break a page (custom login address, Allow the REST API only to logged-in users, security headers, HSTS) are marked "!", and after you turn one on the strip says what may break and stays until you close it.
 * The steps you do by hand, from the Tips tab.
 * Modern view with ranks, achievements and quotes, or Classic view with only the groups and numbers. Each admin picks one.
 
@@ -195,7 +195,7 @@ The normal limit counts failed logins per IP address. Botnets guess from thousan
 
 PHP sees the address of whatever connected to it. Behind a proxy that does not pass the visitor address (Nginx in front of Apache on the same server, a load balancer, a CDN other than Cloudflare) every visitor looks the same, and one bot could lock everyone out, so the card warns about it. The best fix is on the server: ask the host to turn on mod_remoteip or the Nginx real IP module. Behind Cloudflare the plugin reads CF-Connecting-IP itself, but only from Cloudflare's own addresses. Developers who know where their server puts the real address can return it from the helloadmin_guard_client_ip filter.
 
-= Which routes does "REST API only for logged-in users" close? =
+= Which routes does "Allow the REST API only to logged-in users" close? =
 
 In the first mode (the default): the core namespaces wp/v2 (posts, pages, media, categories, search, users), wp-site-health/v1, wp-block-editor/v1 and wp-abilities/v1, for visitors who are not logged in, also inside batch calls. oEmbed and the routes of plugins (forms, shops, statistics) stay open. If a theme or a headless front end reads posts through the API without logging in, add its route to the "Open for visitors" field, for example /wp/v2/posts.
 
