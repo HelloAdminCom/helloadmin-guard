@@ -904,7 +904,7 @@
 .hag2 .hag2-warnb .button{margin-left:auto}
 .hag2 form.hag2-warnb{margin-bottom:16px}
 .hag2 form.hag2-warnb .button{flex-shrink:0}
-@media (max-width:600px){.hag2 form.hag2-warnb{flex-wrap:wrap}.hag2 form.hag2-warnb div{flex:1;min-width:0;overflow-wrap:anywhere}}
+@media (max-width:600px){.hag2 form.hag2-warnb{flex-wrap:wrap}.hag2 form.hag2-warnb div{flex:1 0 calc(100% - 40px);max-width:calc(100% - 40px);overflow-wrap:break-word}.hag2 form.hag2-warnb .button{width:100%}}
 @media (max-width:960px){.hag2 .hag2-freq{grid-template-columns:1fr}}
 .hag2 .hag2-sec .hag2-cron{margin:0 18px 14px}.hag2 .hag2-cron .button{margin-left:auto}
 
