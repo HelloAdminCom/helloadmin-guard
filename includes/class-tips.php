@@ -498,7 +498,7 @@ class Tips {
 	}
 
 	/**
-	 * The versions of the site in one line for the list of monitors: PHP, WordPress, the active theme, what waits.
+	 * The versions of the site in one line for the list of monitors: PHP, WordPress, the theme, what waits.
 	 *
 	 * @return string HTML with <strong> and <span>.
 	 */
@@ -508,7 +508,8 @@ class Tips {
 			'PHP <strong>' . self::version_html( self::php_release(), self::php_state() ) . '</strong>',
 			'WordPress <strong>' . $wp['version'] . '</strong>',
 		);
-		$theme = self::theme_state( get_stylesheet() );
+		// With a child theme its parent: the updates come out for the parent, the child is the developer's own.
+		$theme = self::theme_state( get_template() );
 		if ( $theme ) {
 			$parts[] = esc_html( $theme['name'] ) . ' <strong>' . $theme['version'] . '</strong>';
 		}
