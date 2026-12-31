@@ -532,7 +532,7 @@ class Status_Tab {
 			'https_redirect'         => __( 'Every visitor gets the secure version of the site, even when they use old links.', 'helloadmin-guard' ),
 			'hsts'                   => __( 'After the first visit the browser opens the site only over HTTPS for a year, even on public Wi-Fi.', 'helloadmin-guard' ),
 			'security_headers'       => __( 'The browser will not let another site embed your pages. When a visitor follows a link to another site, that site sees only your domain, not the full address of the page.', 'helloadmin-guard' ),
-			'ssl_expiry'             => __( 'E-mails 14, 7, 3 and 1 day before the end, so visitors do not see a browser warning.', 'helloadmin-guard' ),
+			'ssl_expiry'             => __( 'The plugin sends e-mails 14, 7, 3 and 1 day before the end, so that you can renew the certificate before visitors see a browser warning.', 'helloadmin-guard' ),
 			'block_trace'            => __( 'Debugging requests the site does not need. Security scanners often point them out.', 'helloadmin-guard' ),
 			'outgoing'               => __( 'Shows which plugin contacts which server and how often. Blocks nothing.', 'helloadmin-guard' ),
 		);

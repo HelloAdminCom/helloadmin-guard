@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-30 18:25+0000\n"
+"POT-Creation-Date: 2026-12-31 13:29+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -3278,7 +3278,7 @@ msgid "The browser will not let another site embed your pages. When a visitor fo
 msgstr ""
 
 #: includes/class-status-tab.php:535
-msgid "E-mails 14, 7, 3 and 1 day before the end, so visitors do not see a browser warning."
+msgid "The plugin sends e-mails 14, 7, 3 and 1 day before the end, so that you can renew the certificate before visitors see a browser warning."
 msgstr ""
 
 #: includes/class-status-tab.php:536
@@ -5749,7 +5749,7 @@ msgid "Require verified HTTPS for outside servers"
 msgstr ""
 
 #: includes/features/class-outgoing.php:215
-msgid "All outgoing requests to outside servers are switched to the protected https:// protocol, and the SSL certificate is always checked, even if a plugin or theme turned the check off in its code. If the remote server does not support HTTPS or has an invalid certificate, the connection is blocked – because of this such a plugin may stop getting updates or news, or checking its licence."
+msgid "All outgoing requests to outside servers are switched to the protected HTTPS protocol, and the SSL certificate is always checked, even if a plugin or theme turned the check off in its code. If the remote server does not support HTTPS or has an invalid certificate, the connection is blocked – because of this such a plugin may stop getting updates or news, or checking its licence."
 msgstr ""
 
 #: includes/features/class-outgoing.php:215
@@ -6289,7 +6289,7 @@ msgid "E-mail me before the SSL certificate expires"
 msgstr ""
 
 #: includes/features/class-ssl-expiry.php:87
-msgid "Twice a day the site connects to its own address over HTTPS, the way a visitor's browser does, and reads the certificate: the addresses it covers, who issued it and when it ends. The addresses entered here get an e-mail 14, 7, 3 and 1 day before the end, and at once when the certificate has ended, does not cover the site address or is not trusted by browsers. Automatic renewal (Let's Encrypt, AutoSSL in cPanel) fails quietly more often than it seems: a domain left in the excluded list of the hosting panel, a DNS change, a failed domain check. No outside service is used: the site asks itself."
+msgid "Twice a day the site connects to its own address over HTTPS, the way a visitor's browser does, and checks the SSL certificate. No outside services are used. <br>The plugin sends e-mails to the addresses entered here 14, 7, 3 and 1 day before the certificate ends, so that you have time to renew it before visitors see a browser warning. If the certificate has already ended, does not cover the site address or is not trusted by browsers, the plugin sends an e-mail right after the check. <br>Automatic renewal (Let's Encrypt, AutoSSL in cPanel) sometimes stops working unnoticed: the domain got into the excluded list at the hosting provider, the DNS changed, or the domain check failed."
 msgstr ""
 
 #: includes/features/class-ssl-expiry.php:94
@@ -6394,7 +6394,7 @@ msgid "Everything is fine now."
 msgstr ""
 
 #: includes/features/class-ssl-expiry.php:675
-msgid "You will get an e-mail 14, 7, 3 and 1 day before the end if the certificate is not renewed by then, and at once if it stops matching the site."
+msgid "The plugin will send an e-mail 14, 7, 3 and 1 day before the end if the certificate is not renewed by then, and right after the check if it stops matching the site."
 msgstr ""
 
 #: includes/features/class-ssl-expiry.php:679

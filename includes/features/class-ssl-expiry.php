@@ -84,7 +84,7 @@ class Ssl_Expiry extends Feature {
 	 * {@inheritDoc}
 	 */
 	public function what() {
-		return __( 'Twice a day the site connects to its own address over HTTPS, the way a visitor\'s browser does, and reads the certificate: the addresses it covers, who issued it and when it ends. The addresses entered here get an e-mail 14, 7, 3 and 1 day before the end, and at once when the certificate has ended, does not cover the site address or is not trusted by browsers. Automatic renewal (Let\'s Encrypt, AutoSSL in cPanel) fails quietly more often than it seems: a domain left in the excluded list of the hosting panel, a DNS change, a failed domain check. No outside service is used: the site asks itself.', 'helloadmin-guard' );
+		return __( 'Twice a day the site connects to its own address over HTTPS, the way a visitor\'s browser does, and checks the SSL certificate. No outside services are used. <br>The plugin sends e-mails to the addresses entered here 14, 7, 3 and 1 day before the certificate ends, so that you have time to renew it before visitors see a browser warning. If the certificate has already ended, does not cover the site address or is not trusted by browsers, the plugin sends an e-mail right after the check. <br>Automatic renewal (Let\'s Encrypt, AutoSSL in cPanel) sometimes stops working unnoticed: the domain got into the excluded list at the hosting provider, the DNS changed, or the domain check failed.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -672,7 +672,7 @@ class Ssl_Expiry extends Feature {
 		$lines[] = '' !== $problem ? $problem : __( 'Everything is fine now.', 'helloadmin-guard' );
 		if ( $first ) {
 			$lines[] = '';
-			$lines[] = __( 'You will get an e-mail 14, 7, 3 and 1 day before the end if the certificate is not renewed by then, and at once if it stops matching the site.', 'helloadmin-guard' );
+			$lines[] = __( 'The plugin will send an e-mail 14, 7, 3 and 1 day before the end if the certificate is not renewed by then, and right after the check if it stops matching the site.', 'helloadmin-guard' );
 		}
 		switch ( $result['state'] ) {
 			case 'expired':

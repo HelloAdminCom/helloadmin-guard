@@ -212,7 +212,7 @@ class Outgoing extends Feature {
 				'label'       => __( 'Require verified HTTPS for outside servers', 'helloadmin-guard' ),
 				'type'        => 'checkbox',
 				'default'     => '0',
-				'description' => __( 'All outgoing requests to outside servers are switched to the protected https:// protocol, and the SSL certificate is always checked, even if a plugin or theme turned the check off in its code. If the remote server does not support HTTPS or has an invalid certificate, the connection is blocked – because of this such a plugin may stop getting updates or news, or checking its licence.', 'helloadmin-guard' ) . "\n" . __( 'Requests to this site, localhost and local network addresses work as before.', 'helloadmin-guard' ) . "\n" . sprintf( /* translators: %d: number of rows in the list. */ _n( 'Rows in the list above that this setting affects: %d.', 'Rows in the list above that this setting affects: %d.', $unsafe, 'helloadmin-guard' ), $unsafe ),
+				'description' => __( 'All outgoing requests to outside servers are switched to the protected HTTPS protocol, and the SSL certificate is always checked, even if a plugin or theme turned the check off in its code. If the remote server does not support HTTPS or has an invalid certificate, the connection is blocked – because of this such a plugin may stop getting updates or news, or checking its licence.', 'helloadmin-guard' ) . "\n" . __( 'Requests to this site, localhost and local network addresses work as before.', 'helloadmin-guard' ) . "\n" . sprintf( /* translators: %d: number of rows in the list. */ _n( 'Rows in the list above that this setting affects: %d.', 'Rows in the list above that this setting affects: %d.', $unsafe, 'helloadmin-guard' ), $unsafe ),
 			),
 		);
 	}

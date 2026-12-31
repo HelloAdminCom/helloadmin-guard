@@ -2368,7 +2368,7 @@ msgstr "Учебная тревога отправлена. Проверьте �
 
 #: includes/class-notify.php:416
 msgid "The test e-mail could not be sent: the site cannot send e-mail. Set up SMTP or ask your hosting provider."
-msgstr "Тестовое письмо не ушло: сайт не может отправлять почту. Настройте SMTP или спросите у хостинга."
+msgstr "Тестовое письмо не ушло: сайт не может отправлять почту. Настройте SMTP или спросите у службы поддержки хостинга."
 
 #: includes/class-notify.php:424
 msgid "Where to notify"
@@ -2884,7 +2884,7 @@ msgstr "Сохранено"
 
 #: includes/class-setting-panel.php:506
 msgid "WordPress cannot write the .htaccess file on this site, so this setting cannot be switched on here. Copy the rules below into .htaccess by hand, or ask your host to make the file writable."
-msgstr "На этом сайте WordPress не может записать файл .htaccess, поэтому включить настройку здесь нельзя. Скопируйте правила ниже в .htaccess вручную или попросите хостинг-провайдера разрешить запись в файл."
+msgstr "На этом сайте WordPress не может записать файл .htaccess, поэтому включить настройку здесь нельзя. Скопируйте правила ниже в .htaccess вручную или попросите службу поддержки хостинга разрешить запись в файл."
 
 #: includes/class-setting-panel.php:509
 msgid "This site runs on Nginx, which does not read .htaccess files. Copy the rules below into the server block of your site, or send them to your host."
@@ -2990,7 +2990,7 @@ msgstr "Серверные правила не сохранены: это не A
 
 #: includes/class-settings-apply.php:239
 msgid "Server rules were not saved: WordPress cannot write the .htaccess file. Open each setting with server rules on the Status tab and copy the rules into .htaccess by hand, or ask your host to make the file writable."
-msgstr "Серверные правила не сохранены: WordPress не может записать файл .htaccess. Откройте на вкладке «Состояние» каждую настройку с серверными правилами и скопируйте правила в .htaccess вручную или попросите хостинг-провайдера разрешить запись в файл."
+msgstr "Серверные правила не сохранены: WordPress не может записать файл .htaccess. Откройте на вкладке «Состояние» каждую настройку с серверными правилами и скопируйте правила в .htaccess вручную или попросите службу поддержки хостинга разрешить запись в файл."
 
 #: includes/class-settings-apply.php:240
 msgid "Server rules were not saved: writing the .htaccess file failed, so the file was not changed. The other settings were saved."
@@ -3290,8 +3290,8 @@ msgid "The browser will not let another site embed your pages. When a visitor fo
 msgstr "Браузер не даст встроить страницы вашего сайта в чужой. При переходе по ссылке на другой сайт тот увидит только ваш домен, а не полный адрес страницы."
 
 #: includes/class-status-tab.php:535
-msgid "E-mails 14, 7, 3 and 1 day before the end, so visitors do not see a browser warning."
-msgstr "Письма за 14, 7, 3 и 1 день, чтобы посетители не увидели предупреждение браузера."
+msgid "The plugin sends e-mails 14, 7, 3 and 1 day before the end, so that you can renew the certificate before visitors see a browser warning."
+msgstr "Плагин отправляет письма за 14, 7, 3 и 1 день до окончания, чтобы вы успели продлить сертификат до предупреждения в браузере посетителей."
 
 #: includes/class-status-tab.php:536
 msgid "Debugging requests the site does not need. Security scanners often point them out."
@@ -3572,7 +3572,7 @@ msgstr "Проверить актуальный релиз на php.net"
 #: includes/class-tips.php:642
 #, php-format
 msgid "Your current release is %s. We recommend updating it yourself or asking the support of your host."
-msgstr "Ваш текущий релиз %s. Рекомендуем выполнить обновление самостоятельно или обратившись в поддержку хостинга."
+msgstr "Ваш текущий релиз %s. Рекомендуем выполнить обновление самостоятельно или обратившись в службу поддержки хостинга."
 
 #: includes/class-tips.php:681
 msgid "To do"
@@ -3749,7 +3749,7 @@ msgstr "Когда несколько сайтов работают под од�
 
 #: includes/class-tips.php:864
 msgid "Ask your host for a separate user, or at least a separate PHP pool, for each site."
-msgstr "Попросите хостинг-провайдера об отдельном пользователе или хотя бы отдельном PHP-пуле для каждого сайта."
+msgstr "Попросите службу поддержки хостинга об отдельном пользователе или хотя бы отдельном PHP-пуле для каждого сайта."
 
 #: includes/class-tips.php:868
 msgid "A firewall in front of the site"
@@ -4512,7 +4512,7 @@ msgstr "Если у вас сеть Multisite, созданная до WordPress
 
 #: includes/features/class-block-core-internals.php:74
 msgid "PHP on this server shows errors to visitors (display_errors is on in php.ini). The rules below turn it off where the server allows it; otherwise ask the host to turn it off."
-msgstr "PHP на этом сервере показывает ошибки посетителям (display_errors включён в php.ini). Правила ниже выключают это там, где сервер позволяет; иначе попросите хостинг-провайдера выключить display_errors."
+msgstr "PHP на этом сервере показывает ошибки посетителям (display_errors включён в php.ini). Правила ниже выключают это там, где сервер позволяет; иначе попросите службу поддержки хостинга выключить display_errors."
 
 #: includes/features/class-block-dev-files.php:36
 msgid "Block developer and build files"
@@ -5027,7 +5027,7 @@ msgstr "Проверяет права на wp-config.php, .htaccess, PHP-фай�
 
 #: includes/features/class-file-permissions.php:76
 msgid "Nothing stops working: the plugin changes no permissions, it only shows them. Change them yourself over SFTP or in the hosting file manager; if the site stops opening after a change, set the old value back and ask your hosting provider which value it needs."
-msgstr "Ничего не перестанет работать: плагин не меняет права, он их только показывает. Меняйте их сами по SFTP или в файловом менеджере хостинга; если после изменения сайт перестал открываться, верните старое значение и спросите у хостинга, какое ему нужно."
+msgstr "Ничего не перестанет работать: плагин не меняет права, он их только показывает. Меняйте их сами по SFTP или в файловом менеджере хостинга; если после изменения сайт перестал открываться, верните старое значение и спросите у службы поддержки хостинга, какое значение нужно."
 
 #: includes/features/class-file-permissions.php:148
 msgid "This server runs Windows: file permissions work differently there and are not checked."
@@ -5035,7 +5035,7 @@ msgstr "Этот сервер работает на Windows: права на ф�
 
 #: includes/features/class-file-permissions.php:444
 msgid "Permissions look wrong across the whole site. PHP on this server runs as another user than the owner of the files, so the right values depend on the hosting: ask your hosting provider to fix them."
-msgstr "Права выглядят неправильно по всему сайту. PHP на этом сервере работает от другого пользователя, чем владелец файлов, поэтому верные значения зависят от хостинга: попросите хостинг их исправить."
+msgstr "Права выглядят неправильно по всему сайту. PHP на этом сервере работает от другого пользователя, чем владелец файлов, поэтому верные значения зависят от хостинга: попросите службу поддержки хостинга их исправить."
 
 #: includes/features/class-file-permissions.php:447
 msgid "Permissions look wrong across the whole site. To fix them all at once, log in over SSH, then run these commands in the root of your site:"
@@ -5059,7 +5059,7 @@ msgstr "права %s: пароль от базы данных в нём мож�
 
 #: includes/features/class-file-permissions.php:489
 msgid "Ask your hosting provider which value it needs: PHP on this server runs as another user than the owner of the files."
-msgstr "Спросите у хостинга, какое значение ему нужно: PHP на этом сервере работает от другого пользователя, чем владелец файлов."
+msgstr "Спросите у службы поддержки хостинга, какое значение нужно: PHP на этом сервере работает от другого пользователя, чем владелец файлов."
 
 #. translators: 1: permissions to set, for example 600; 2: command; 3: permissions to set again (file manager).
 #: includes/features/class-file-permissions.php:492
@@ -5094,7 +5094,7 @@ msgstr "Важно!"
 
 #: includes/features/class-file-permissions.php:534
 msgid "The plugin changes no permissions. Change them over SFTP or in the hosting file manager; if the site stops opening after a change, set the old value back and ask your hosting provider which value it needs."
-msgstr "Плагин не меняет права. Меняйте их по SFTP или в файловом менеджере хостинга; если после изменения сайт перестал открываться, верните старое значение и спросите у хостинга, какое ему нужно."
+msgstr "Плагин не меняет права. Меняйте их по SFTP или в файловом менеджере хостинга; если после изменения сайт перестал открываться, верните старое значение и спросите у службы поддержки хостинга, какое значение нужно."
 
 #: includes/features/class-file-permissions.php:538
 msgid "File permissions check is on: nothing found"
@@ -5239,7 +5239,7 @@ msgstr "Только HTTPS (HSTS)"
 
 #: includes/features/class-hsts.php:49
 msgid "Adds the Strict-Transport-Security header: after the first visit, browsers open your site only over HTTPS for one year, even if someone types http:// or a public Wi-Fi tries to send them to the plain version. Browsers accept it only from pages loaded over HTTPS. Subdomains are not affected."
-msgstr "Добавляет заголовок Strict-Transport-Security: после первого визита браузеры год открывают ваш сайт только через HTTPS, даже если кто-то наберёт http:// или публичный Wi-Fi попробует подсунуть незащищённую версию. Браузеры принимают его только от страниц, загруженных через HTTPS. Поддомены это не затрагивает."
+msgstr "Добавляет заголовок Strict-Transport-Security: после первого визита браузеры год открывают ваш сайт только по HTTPS, даже если кто-то наберёт http:// или публичный Wi-Fi попробует подсунуть незащищённую версию. Браузеры принимают его только от страниц, загруженных по HTTPS. Поддомены это не затрагивает."
 
 #: includes/features/class-hsts.php:58
 msgid "If the SSL certificate expires or HTTPS stops working, visitors who have been to the site cannot open it at all, there is no \"continue anyway\" button. Turn this setting on only when HTTPS works on every page and the certificate renews by itself."
@@ -5283,7 +5283,7 @@ msgstr "при всплеске ошибок со множества разны�
 
 #: includes/features/class-limit-login.php:127
 msgid "You can lock yourself out for a while by mistyping the password. If the site is behind a proxy or CDN that the host does not unwrap, all visitors share one address and one bot can lock everyone out: then leave this off or ask the host to pass the real visitor IP."
-msgstr "Вы можете на время заблокировать себя, если несколько раз ошибётесь в пароле. Если сайт стоит за прокси или CDN, а хостинг не передаёт настоящий адрес посетителя, у всех посетителей один адрес, и один бот может заблокировать всех. Тогда не включайте эту настройку или попросите хостинг-провайдера передавать настоящий IP."
+msgstr "Вы можете на время заблокировать себя, если несколько раз ошибётесь в пароле. Если сайт стоит за прокси или CDN, а хостинг не передаёт настоящий адрес посетителя, у всех посетителей один адрес, и один бот может заблокировать всех. Тогда не включайте эту настройку или попросите службу поддержки хостинга передавать настоящий IP."
 
 #: includes/features/class-limit-login.php:136
 msgid "Turn this off: lockouts end at once. If you are locked out yourself, wait until the time runs out, or rename the folder wp-content/plugins/helloadmin-guard over SFTP or in the hosting file manager."
@@ -5337,13 +5337,13 @@ msgstr "Количество неудачных входов со всех ад�
 #: includes/features/class-limit-login.php:294
 #, php-format
 msgid "The site sees your address as %s, an address inside the server or its network. A proxy in front of the site (for example Nginx in front of Apache) does not pass the real visitor address, so all visitors share it and one bot can lock everyone out. Ask the host to pass the real visitor IP (mod_remoteip or the real IP module), or leave this setting off until then. Developers can also set the address with the helloadmin_guard_client_ip filter."
-msgstr "Сайт видит ваш адрес как %s, а это адрес внутри сервера или его сети. Прокси перед сайтом (например, Nginx перед Apache) не передаёт настоящий адрес посетителя, поэтому все посетители делят его, и один бот может заблокировать всех. Попросите хостинг-провайдера передавать настоящий IP-адрес посетителя (mod_remoteip или модуль real IP) или пока не включайте эту настройку. Разработчики также могут задать адрес фильтром helloadmin_guard_client_ip."
+msgstr "Сайт видит ваш адрес как %s, а это адрес внутри сервера или его сети. Прокси перед сайтом (например, Nginx перед Apache) не передаёт настоящий адрес посетителя, поэтому все посетители делят его, и один бот может заблокировать всех. Попросите службу поддержки хостинга передавать настоящий IP-адрес посетителя (mod_remoteip или модуль real IP) или пока не включайте эту настройку. Разработчики также могут задать адрес фильтром helloadmin_guard_client_ip."
 
 #. translators: %s: IP address.
 #: includes/features/class-limit-login.php:301
 #, php-format
 msgid "The site sees your address as %s, which belongs to Cloudflare, and the CF-Connecting-IP header with the real visitor address does not reach WordPress. Then all visitors share a few Cloudflare addresses and one bot can lock everyone out. Ask the host why the header is removed, or leave this setting off until then."
-msgstr "Сайт видит ваш адрес как %s, а он принадлежит Cloudflare, и заголовок CF-Connecting-IP с настоящим адресом посетителя не доходит до WordPress. Тогда все посетители делят несколько адресов Cloudflare, и один бот может заблокировать всех. Спросите хостинг-провайдера, почему заголовок убирается, или пока не включайте эту настройку."
+msgstr "Сайт видит ваш адрес как %s, а он принадлежит Cloudflare, и заголовок CF-Connecting-IP с настоящим адресом посетителя не доходит до WordPress. Тогда все посетители делят несколько адресов Cloudflare, и один бот может заблокировать всех. Спросите службу поддержки хостинга, почему заголовок убирается, или пока не включайте эту настройку."
 
 #: includes/features/class-limit-login.php:431
 msgid "Logins from new devices are paused for a while because of many failed attempts. If this is your site, use \"Lost your password?\": the reset link lets this browser in."
@@ -5781,8 +5781,8 @@ msgid "Require verified HTTPS for outside servers"
 msgstr "Требовать проверенный HTTPS для внешних серверов"
 
 #: includes/features/class-outgoing.php:215
-msgid "All outgoing requests to outside servers are switched to the protected https:// protocol, and the SSL certificate is always checked, even if a plugin or theme turned the check off in its code. If the remote server does not support HTTPS or has an invalid certificate, the connection is blocked – because of this such a plugin may stop getting updates or news, or checking its licence."
-msgstr "Все исходящие запросы к внешним серверам переводятся на защищённый протокол https:// с обязательной проверкой SSL-сертификата, даже если плагин или тема принудительно отключили её в коде. Если удалённый сервер не поддерживает HTTPS или использует недействительный сертификат, соединение блокируется – из-за этого такой плагин может перестать получать обновления, новости или проверять лицензию."
+msgid "All outgoing requests to outside servers are switched to the protected HTTPS protocol, and the SSL certificate is always checked, even if a plugin or theme turned the check off in its code. If the remote server does not support HTTPS or has an invalid certificate, the connection is blocked – because of this such a plugin may stop getting updates or news, or checking its licence."
+msgstr "Все исходящие запросы к внешним серверам переводятся на защищённый протокол HTTPS с обязательной проверкой SSL-сертификата, даже если плагин или тема принудительно отключили её в коде. Если удалённый сервер не поддерживает HTTPS или использует недействительный сертификат, соединение блокируется – из-за этого такой плагин может перестать получать обновления, новости или проверять лицензию."
 
 #: includes/features/class-outgoing.php:215
 msgid "Requests to this site, localhost and local network addresses work as before."
@@ -6330,12 +6330,12 @@ msgid "E-mail me before the SSL certificate expires"
 msgstr "Сообщать на почту перед окончанием SSL-сертификата"
 
 #: includes/features/class-ssl-expiry.php:87
-msgid "Twice a day the site connects to its own address over HTTPS, the way a visitor's browser does, and reads the certificate: the addresses it covers, who issued it and when it ends. The addresses entered here get an e-mail 14, 7, 3 and 1 day before the end, and at once when the certificate has ended, does not cover the site address or is not trusted by browsers. Automatic renewal (Let's Encrypt, AutoSSL in cPanel) fails quietly more often than it seems: a domain left in the excluded list of the hosting panel, a DNS change, a failed domain check. No outside service is used: the site asks itself."
-msgstr "Дважды в сутки сайт подключается к своему адресу по HTTPS, как браузер посетителя, и читает сертификат: какие адреса он покрывает, кто его выдал и когда он заканчивается. На указанные адреса приходит письмо за 14, 7, 3 и 1 день до окончания и сразу, если сертификат закончился, не подходит к адресу сайта или браузеры ему не доверяют. Автопродление (Let's Encrypt, AutoSSL в cPanel) тихо ломается чаще, чем кажется: домен остался в списке исключений панели хостинга, поменялся DNS, не прошла проверка домена. Внешний сервис не нужен: сайт спрашивает сам себя."
+msgid "Twice a day the site connects to its own address over HTTPS, the way a visitor's browser does, and checks the SSL certificate. No outside services are used. <br>The plugin sends e-mails to the addresses entered here 14, 7, 3 and 1 day before the certificate ends, so that you have time to renew it before visitors see a browser warning. If the certificate has already ended, does not cover the site address or is not trusted by browsers, the plugin sends an e-mail right after the check. <br>Automatic renewal (Let's Encrypt, AutoSSL in cPanel) sometimes stops working unnoticed: the domain got into the excluded list at the hosting provider, the DNS changed, or the domain check failed."
+msgstr "Дважды в сутки сайт подключается к своему адресу по HTTPS, как браузер посетителя, и проверяет SSL-сертификат. Внешние сервисы не используются. <br>Плагин отправляет письма на указанные адреса за 14, 7, 3 и 1 день до окончания сертификата, чтобы вы успели продлить его до того, как посетители увидят предупреждение браузера. Если сертификат уже закончился, не подходит к адресу сайта или браузеры ему не доверяют, плагин отправит письмо сразу после проверки. <br>Автопродление (Let's Encrypt, AutoSSL в cPanel) иногда перестаёт работать незаметно: домен попал в исключения на хостинге, изменился DNS или не прошла проверка домена."
 
 #: includes/features/class-ssl-expiry.php:94
 msgid "Nothing stops working: the plugin only reads the certificate, it does not renew or change it. Renew it in the hosting panel (SSL/TLS Status → Run AutoSSL in cPanel) or ask your hosting provider."
-msgstr "Ничего не перестанет работать: плагин только читает сертификат, он его не продлевает и не меняет. Продлите его в панели хостинга (SSL/TLS Status → Run AutoSSL в cPanel) или попросите хостинг."
+msgstr "Ничего не перестанет работать: плагин только читает сертификат, он его не продлевает и не меняет. Продлите его в панели хостинга (SSL/TLS Status → Run AutoSSL в cPanel) или попросите службу поддержки хостинга."
 
 #: includes/features/class-ssl-expiry.php:101
 msgid "Turn this off."
@@ -6379,16 +6379,16 @@ msgstr[2] "осталось %d дней"
 #: includes/features/class-ssl-expiry.php:622
 #, php-format
 msgid "The certificate ended on %s: browsers show visitors a warning instead of the site. Renew it in the hosting panel or ask your hosting provider."
-msgstr "Сертификат закончился %s: браузеры показывают посетителям предупреждение вместо сайта. Продлите его в панели хостинга или попросите хостинг."
+msgstr "Сертификат закончился %s: браузеры показывают посетителям предупреждение вместо сайта. Продлите его в панели хостинга или попросите службу поддержки хостинга."
 
 #. translators: 1: host of the site, 2: names in the certificate.
 #: includes/features/class-ssl-expiry.php:625
 msgid "The certificate does not cover %1$s (it is for %2$s): browsers show visitors a warning. Ask your hosting provider to issue one for this address."
-msgstr "Сертификат не покрывает %1$s (он выдан для %2$s): браузеры показывают посетителям предупреждение. Попросите хостинг выпустить сертификат для этого адреса."
+msgstr "Сертификат не покрывает %1$s (он выдан для %2$s): браузеры показывают посетителям предупреждение. Попросите службу поддержки хостинга выпустить сертификат для этого адреса."
 
 #: includes/features/class-ssl-expiry.php:627
 msgid "Browsers do not trust this certificate (self-signed, or the chain of the issuer is missing on the server). On a local copy this is normal; on the live site ask your hosting provider."
-msgstr "Браузеры не доверяют этому сертификату (самоподписанный, или на сервере нет цепочки издателя). На локальной копии это нормально; на рабочем сайте спросите хостинг."
+msgstr "Браузеры не доверяют этому сертификату (самоподписанный, или на сервере нет цепочки издателя). На локальной копии это нормально; на рабочем сайте спросите службу поддержки хостинга."
 
 #: includes/features/class-ssl-expiry.php:629
 msgid "The site address (Settings → General) starts with http://, so there is no certificate to check."
@@ -6436,8 +6436,8 @@ msgid "Everything is fine now."
 msgstr "Сейчас всё в порядке."
 
 #: includes/features/class-ssl-expiry.php:675
-msgid "You will get an e-mail 14, 7, 3 and 1 day before the end if the certificate is not renewed by then, and at once if it stops matching the site."
-msgstr "Вы получите письмо за 14, 7, 3 и 1 день до окончания, если к тому времени сертификат не продлят, и сразу, если он перестанет подходить к сайту."
+msgid "The plugin will send an e-mail 14, 7, 3 and 1 day before the end if the certificate is not renewed by then, and right after the check if it stops matching the site."
+msgstr "Плагин отправит письмо за 14, 7, 3 и 1 день до окончания, если к тому времени сертификат не продлят, и сразу после проверки, если он перестанет подходить к сайту."
 
 #: includes/features/class-ssl-expiry.php:679
 msgid "The SSL certificate has ended"
