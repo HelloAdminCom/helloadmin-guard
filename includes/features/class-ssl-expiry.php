@@ -143,7 +143,7 @@ class Ssl_Expiry extends Feature {
 	public function fields() {
 		$result = self::stored();
 		$rows   = array();
-		if ( $result && ! empty( $result['end'] ) ) {
+		if ( $result && ! empty( $result['end'] ) && Https_Redirect::https_site() ) {
 			$date   = wp_date( (string) get_option( 'date_format' ), (int) $result['end'] );
 			$days   = self::days_text( (int) $result['end'] );
 			$rows[] = array(
@@ -181,6 +181,36 @@ class Ssl_Expiry extends Feature {
 	}
 
 	/**
+	 * A site on http:// has no certificate: the setting cannot be turned on, and it does not count as protection when
+	 * the site went back to http later.
+	 *
+	 * @param array<string, mixed> $values Values of the fields.
+	 * @return string
+	 */
+	public function missing( array $values ) {
+		unset( $values );
+		return Https_Redirect::https_site() ? '' : self::http_text();
+	}
+
+	/**
+	 * False on a site with http://, otherwise nothing to check from outside.
+	 *
+	 * @return bool|null
+	 */
+	public function probe() {
+		return Https_Redirect::https_site() ? null : false;
+	}
+
+	/**
+	 * Why there is nothing to check on a site with http://.
+	 *
+	 * @return string
+	 */
+	private static function http_text() {
+		return __( 'The site address starts with http://, so there is nothing to check. Move the site to HTTPS first, then turn this setting on.', 'helloadmin-guard' );
+	}
+
+	/**
 	 * What is wrong with the certificate now, as lines on the card.
 	 *
 	 * @return string[]
@@ -189,6 +219,12 @@ class Ssl_Expiry extends Feature {
 		$result = self::stored();
 		if ( ! $result ) {
 			return array();
+		}
+		if ( ! Https_Redirect::https_site() ) {
+			return array( esc_html( self::http_text() ) );
+		}
+		if ( 'http' === $result['state'] ) {
+			return array(); // The site has just moved to https: the next check reads the certificate.
 		}
 		$line = self::problem_text( $result );
 		return '' === $line ? array() : array( esc_html( $line ) );
@@ -210,7 +246,7 @@ class Ssl_Expiry extends Feature {
 			function () {
 				// No reading at all (the setting came on without the first check, WP-Cron off) or an old one.
 				$last = self::stored();
-				if ( ! $last || time() - (int) $last['checked'] > 2 * self::EVERY * HOUR_IN_SECONDS ) {
+				if ( ! $last || time() - (int) $last['checked'] > 2 * self::EVERY * HOUR_IN_SECONDS || self::moved( $last ) ) {
 					add_action( 'shutdown', array( $this, 'check' ) );
 				}
 			}
@@ -252,8 +288,10 @@ class Ssl_Expiry extends Feature {
 			delete_option( self::SENT_OPTION );
 			$result = self::read();
 			update_option( self::RESULT_OPTION, $result, true );
-			$this->send( $result, true );
-			self::mark_sent( $result );
+			if ( 'http' !== $result['state'] ) {
+				$this->send( $result, true );
+				self::mark_sent( $result );
+			}
 		} finally {
 			Atomic::release( self::LOCK_OPTION, $until );
 		}
@@ -266,7 +304,7 @@ class Ssl_Expiry extends Feature {
 	 */
 	public function check() {
 		$last = self::stored();
-		if ( $last && time() - (int) $last['checked'] < self::EVERY * HOUR_IN_SECONDS ) {
+		if ( $last && time() - (int) $last['checked'] < self::EVERY * HOUR_IN_SECONDS && ! self::moved( $last ) ) {
 			return;
 		}
 		// One check at a time: two requests at the same moment would both connect and send the same e-mail.
@@ -286,6 +324,16 @@ class Ssl_Expiry extends Feature {
 		} finally {
 			Atomic::release( self::LOCK_OPTION, $until );
 		}
+	}
+
+	/**
+	 * Has the site moved to https since this result? Then the certificate is read at once.
+	 *
+	 * @param array<string, mixed> $result Result of read().
+	 * @return bool
+	 */
+	private static function moved( array $result ) {
+		return 'http' === $result['state'] && Https_Redirect::https_site();
 	}
 
 	/**
@@ -327,7 +375,8 @@ class Ssl_Expiry extends Feature {
 		);
 		$url  = home_url( '/' );
 		$host = self::host();
-		if ( 'https' !== wp_parse_url( $url, PHP_URL_SCHEME ) ) {
+		// Not the scheme of home_url(): in an admin opened over https it says https for a site with http:// too.
+		if ( ! Https_Redirect::https_site() ) {
 			$out['state'] = 'http';
 			return $out;
 		}
@@ -630,7 +679,7 @@ class Ssl_Expiry extends Feature {
 			case 'untrusted':
 				return __( 'Browsers do not trust this certificate (self-signed, or the chain of the issuer is missing on the server). On a local copy this is normal; on the live site ask your hosting provider.', 'helloadmin-guard' );
 			case 'http':
-				return __( 'The site address (Settings → General) starts with http://, so there is no certificate to check.', 'helloadmin-guard' );
+				return self::http_text();
 			case 'unknown':
 				if ( 'openssl' === $result['error'] ) {
 					return __( 'PHP on this server has no OpenSSL extension, so the certificate cannot be read.', 'helloadmin-guard' );

@@ -332,6 +332,9 @@ class Setting_Panel {
 			if ( self::WARNINGS_SHOWN === $n ) {
 				printf( '<div class="hag-help-more" id="%s">', esc_attr( $more ) );
 			}
+			if ( '' !== $note && esc_html( $note ) === $warning ) {
+				continue; // The same line stands above.
+			}
 			// Warnings may put names in bold, commands in code and break lines; any other markup is removed.
 			$tags = array(
 				'strong' => array(),

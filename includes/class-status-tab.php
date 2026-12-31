@@ -352,7 +352,7 @@ class Status_Tab {
 		$feature = $this->features[ $id ];
 		$state   = $this->status->of( $id );
 		$on      = $this->settings->is_enabled( $id );
-		$shape   = $on ? 'on' : ( in_array( $state, array( 'skipped', 'covered' ), true ) ? 'skip' : 'off' );
+		$shape   = 'on' === $state ? 'on' : ( in_array( $state, array( 'skipped', 'covered' ), true ) ? 'skip' : 'off' );
 		$note    = '';
 		if ( 'covered' === $state ) {
 			$by   = $feature->covered_by();

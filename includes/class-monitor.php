@@ -280,7 +280,12 @@ class Monitor {
 		foreach ( array( 'enabled', 'skip' ) as $key ) {
 			$option[ $key ] = isset( $option[ $key ] ) && is_array( $option[ $key ] ) ? $option[ $key ] : array();
 		}
+		$features = Plugin::instance()->features();
+		$settings = Plugin::instance()->settings();
 		foreach ( array_merge( array_keys( self::ALERTS ), array( 'limit_login' ) ) as $id ) {
+			if ( isset( $features[ $id ] ) && '' !== Setting_Panel::need( $features[ $id ], $settings ) ) {
+				continue; // It has nothing to watch here (the certificate of a site with http://).
+			}
 			$option['enabled'][ $id ] = true;
 			unset( $option['skip'][ $id ] );
 		}

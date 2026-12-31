@@ -70,7 +70,7 @@ class Https_Redirect extends Htaccess_Feature {
 	 *
 	 * @return bool
 	 */
-	private static function https_site() {
+	public static function https_site() {
 		return 0 === strpos( (string) get_option( 'home' ), 'https://' );
 	}
 

@@ -287,6 +287,7 @@ class Cli {
 		foreach ( $on ? $ids : array() as $id ) {
 			if ( '' !== $this->features[ $id ]->missing( isset( $option['fields'][ $id ] ) && is_array( $option['fields'][ $id ] ) ? $option['fields'][ $id ] : array() ) ) {
 				$why = 'user_enumeration' === $id ? ' leads author pages to an address that is not entered. Enter it on the Status tab first.' : ' has no folder ticked, so it would close nothing. Tick one on the Status tab first.';
+				$why = 'ssl_expiry' === $id ? ' has nothing to check: the site address starts with http://. Move the site to HTTPS first.' : $why;
 				\WP_CLI::error( $id . $why . ' Nothing changed.' );
 			}
 		}
