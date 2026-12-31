@@ -177,7 +177,7 @@ class Rest_For_Users extends Feature {
 	 * @return string
 	 */
 	public function what() {
-		return __( 'Visitors who are not logged in get "You are not currently logged in" from the core REST API routes (/wp-json/wp/v2/...). Without this anyone can read the list of posts, pages and categories through the API, and /wp-json/wp/v2/media lists the address of every uploaded file, also files that no page links to, like a PDF you uploaded but never published. Fewer open routes also means fewer places where the next core bug can be used. In the first mode oEmbed and the routes of plugins stay open: forms, shops and statistics keep working. Logged-in users, the block editor and application passwords are not affected.', 'helloadmin-guard' ) . ' ' . __( 'The second mode closes the routes of plugins too, except the ones you tick: the admin APIs of SEO, analytics, redirect and shop plugins stop answering visitors.', 'helloadmin-guard' );
+		return __( 'The plugin closes the core routes (/wp-json/wp/v2/...) to visitors who are not logged in. Without this anyone can get the list of posts, pages and categories, and the addresses of uploaded files, even those that nothing on the site links to.<br>• <strong>Core protection:</strong> forms, the shop, statistics and embedding of posts work as usual.<br>• <strong>Core and plugin protection:</strong> plugin routes stop answering too, for example those of SEO, analytics and redirect plugins. What stays open is the ticked plugins and the routes that plugins made public themselves.<br>Logged-in users, the block editor and application passwords are not affected.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -186,7 +186,7 @@ class Rest_For_Users extends Feature {
 	 * @return string
 	 */
 	public function may_break() {
-		return __( 'A headless front end (Next.js, Gatsby, a mobile app) that reads posts through the API without logging in stops getting them, and so does a theme or plugin that loads posts in the visitor\'s browser through /wp/v2/ ("load more" buttons, live search, post sliders). If something on the site stops loading for visitors, add its route to "Open for visitors". In the first mode plugin routes are not closed, so a plugin with its own security hole is not covered by this.', 'helloadmin-guard' ) . ' ' . __( 'In the second mode a plugin feature that visitors use stops working when its namespace is not ticked: a form that does not send, a cart that does not update, a service that can no longer reach the site. After switching, try your forms, cart and checkout as a visitor.', 'helloadmin-guard' );
+		return __( '<br>• Everything that reads posts through the API without logging in stops working: headless sites (Next.js, Gatsby), your own mobile apps, live search, "Load more" buttons, sliders. Add the route they need to the "Open for visitors" field.<br>• "Core protection" does not close security holes in plugins themselves.<br>• In the "Core and plugin protection" mode forms, the cart and outside services may stop working if their plugin is not ticked. After turning it on, check the site as an ordinary visitor.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -195,7 +195,7 @@ class Rest_For_Users extends Feature {
 	 * @return string
 	 */
 	public function undo() {
-		return __( 'Turn this off. The routes answer visitors again at once.', 'helloadmin-guard' );
+		return __( 'Turn this setting off: the routes answer visitors again at once.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -241,8 +241,8 @@ class Rest_For_Users extends Feature {
 					self::MODE_ALL  => __( 'Core and plugin protection', 'helloadmin-guard' ),
 				),
 				'notes'   => array(
-					self::MODE_CORE => __( 'Closes the routes of the WordPress core. Recommended for most sites.', 'helloadmin-guard' ),
-					self::MODE_ALL  => __( 'Closes all routes, except the ones ticked below. For experienced admins.', 'helloadmin-guard' ),
+					self::MODE_CORE => __( 'Closes the standard WordPress routes. Suits most sites.', 'helloadmin-guard' ),
+					self::MODE_ALL  => __( 'Closes plugin routes too, except the ones ticked below. For experienced admins.', 'helloadmin-guard' ),
 				),
 			),
 		);
@@ -278,10 +278,9 @@ class Rest_For_Users extends Feature {
 				$field['group']      = __( 'Keep open in the second mode', 'helloadmin-guard' );
 				$field['show_when']  = array( 'mode' => self::MODE_ALL );
 				$field['group_hint'] = array(
-					__( 'Plugins have been found on this site whose REST API routes (the addresses through which the site exchanges data with the browser and outside services) may be needed by visitors who are not logged in or by outside services. The other plugin routes close in the second mode – they are listed below, under "Will close in the second mode". If one of them is still needed for the site to work, add the address of its route from the brackets to the "Open for visitors" field.', 'helloadmin-guard' ),
-					__( 'To make it easier for you to set up access, the plugins found are split into two groups:', 'helloadmin-guard' ),
-					array( __( 'Ticked:', 'helloadmin-guard' ), __( 'visitors who are not logged in, or outside services, use these namespaces, so they stay open whole.', 'helloadmin-guard' ) ),
-					array( __( 'Unticked:', 'helloadmin-guard' ), __( 'by default the plugin made only some routes public. Only those routes stay open; if you need the rest, tick to open the whole namespace.', 'helloadmin-guard' ) ),
+					__( 'Tick the plugins that visitors or outside services need.', 'helloadmin-guard' ),
+					array( __( 'Ticked:', 'helloadmin-guard' ), __( 'open in full.', 'helloadmin-guard' ) ),
+					array( __( 'Unticked:', 'helloadmin-guard' ), __( 'only the routes that the plugin made public itself are open.', 'helloadmin-guard' ) ),
 					self::total_line( self::candidates() ),
 				);
 				$field['rows_more']  = 5;
@@ -298,7 +297,7 @@ class Rest_For_Users extends Feature {
 			'description_more' => 1,
 			'description'      => array(
 				/* translators: keep the ** around the word: it is shown in bold. */
-				__( 'Routes **open** for every visitor of the site who is not logged in, whatever Mode is chosen above: Core protection or Core and plugin protection.', 'helloadmin-guard' ),
+				__( 'Routes **open** for everyone in any mode.', 'helloadmin-guard' ),
 				__( 'If there are several routes, separate them with commas.', 'helloadmin-guard' ),
 				__( '**For example:** /wp/v2/posts, /wp/v2/search, /yoast/v1/get_head, /contact-form-7/v1/contact-forms', 'helloadmin-guard' ),
 				__( 'A route **opens** every address under it as well, that is, the ones that continue it after a slash: /wp/v2/posts opens /wp/v2/posts/123 too, and /wp/v2 opens every core route with this start (that undoes the protection of the core routes). Only whole parts between slashes count: /wp/v2/post opens neither /wp/v2/posts nor anything else.', 'helloadmin-guard' ),
@@ -313,7 +312,7 @@ class Rest_For_Users extends Feature {
 			'description_more' => 1,
 			'description'      => array(
 				/* translators: keep the ** around the word: it is shown in bold. */
-				__( 'Routes **closed** for every visitor of the site who is not logged in, whatever Mode is chosen above: Core protection or Core and plugin protection.', 'helloadmin-guard' ),
+				__( 'Routes **closed** for visitors who are not logged in, in any mode.', 'helloadmin-guard' ),
 				__( 'If there are several routes, separate them with commas.', 'helloadmin-guard' ),
 				__( '**For example:** /wp/v2/posts, /wp/v2/search, /yoast/v1/get_head, /contact-form-7/v1/contact-forms', 'helloadmin-guard' ),
 				__( 'A route **closes** every address under it as well, that is, the ones that continue it after a slash: /yoast/v1/get_head closes /yoast/v1/get_head/123 too, and /yoast/v1 closes every route of the plugin under that prefix. Only whole parts between slashes count: /yoast/v1/get closes neither /yoast/v1/get_head nor anything else.', 'helloadmin-guard' ),
@@ -427,8 +426,8 @@ class Rest_For_Users extends Feature {
 			'type'       => 'info',
 			'show_when'  => array( 'mode' => self::MODE_ALL ),
 			'group_hint' => array(
-				__( 'Requests of visitors who are not logged in to closed plugin routes, newest first. If the list has something the site needs (a form, a filter, a chat), press "Keep open", then Save.', 'helloadmin-guard' ),
-				__( '"From the pages of the site" counts requests that carried the key a page of this site gives to its scripts: such requests came from a visitor\'s browser on your site, not from a scanner calling the address directly. Visitors are counted without storing IP addresses.', 'helloadmin-guard' ),
+				__( 'Requests of visitors to closed plugin routes, newest on top. If something the site needs is blocked (a form, a filter, a chat), press "Keep open", then "Save".', 'helloadmin-guard' ),
+				__( '"From the pages of the site" means requests with the key that the site gives to its scripts. Most likely these are ordinary visitors and not bots. IP addresses are not stored.', 'helloadmin-guard' ),
 			),
 			'rows'       => $rows,
 			'rows_more'  => 5,
@@ -524,10 +523,10 @@ class Rest_For_Users extends Feature {
 		$hint = array();
 		if ( $rows ) {
 			$hint = array(
-				__( 'Below are the plugins whose REST API routes all close for visitors who are not logged in. For logged-in users everything works as before, including the admin pages of these plugins.', 'helloadmin-guard' ),
+				__( 'The routes of these plugins close to visitors who are not logged in.', 'helloadmin-guard' ),
 				sprintf(
 					/* translators: %s: address of a REST API namespace from the list below, for example /yoast/v1. */
-					__( 'If one of them is still needed by visitors who are not logged in (for example, for a form, a filter or a chat) or by an outside service, add the address of its route from the brackets to the "Open for visitors" field below, with a slash at the start: for example, %s.', 'helloadmin-guard' ),
+					__( 'If the site needs one of them, add its address to the "Open for visitors" field, for example %s.', 'helloadmin-guard' ),
 					'/' . $rows[0]['label']
 				),
 				self::total_line( self::closing() ),
@@ -540,7 +539,7 @@ class Rest_For_Users extends Feature {
 			'group_hint' => $hint,
 			'rows'       => $rows,
 			'rows_more'  => 5,
-			'empty'      => __( 'No other plugin routes on this site: nothing else closes in the second mode.', 'helloadmin-guard' ),
+			'empty'      => __( 'There are no other plugin routes, nothing else closes.', 'helloadmin-guard' ),
 		);
 	}
 

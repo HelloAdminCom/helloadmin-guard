@@ -512,7 +512,7 @@ class Status_Tab {
 			'disable_xmlrpc'         => __( 'An old way of remote access that bots use to guess passwords. Do not turn it off if you use Jetpack or the WordPress app.', 'helloadmin-guard' ),
 			'disable_app_passwords'  => __( 'We turn off application passwords: they give access past two-factor authentication.', 'helloadmin-guard' ),
 			'hide_rest_index'        => __( 'We hide the list of API routes that tells bots which plugins are installed.', 'helloadmin-guard' ),
-			'rest_for_users'         => __( 'Strangers cannot get the lists of posts and of all uploaded files. In the first mode forms and the shop keep working.', 'helloadmin-guard' ),
+			'rest_for_users'         => __( 'We close the lists of posts and uploaded files to strangers.', 'helloadmin-guard' ),
 			'block_hidden_files'     => __( 'They may hold passwords, keys and the whole code of the site. Nobody can open them by a direct link.', 'helloadmin-guard' ),
 			'block_backups'          => __( 'One forgotten copy of the site or a database dump gives away all the code and data of the site. They can no longer be downloaded by a direct link.', 'helloadmin-guard' ),
 			'forgotten_copies'       => __( 'Nobody updates old copies in folders like /old/ and /test/, and the main site gets hacked through them.', 'helloadmin-guard' ),

@@ -1825,7 +1825,7 @@ msgstr "Увімкнути вхід"
 msgid "Turn off login"
 msgstr "Вимкнути вхід"
 
-#: includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:290 includes/class-monitor.php:156 includes/class-monitor.php:172 includes/class-monitor.php:275 includes/class-notify.php:322 includes/class-notify.php:363 includes/class-pause.php:406 includes/class-setting-panel.php:103 includes/class-status-tab.php:95 includes/class-status-tab.php:154 includes/class-tips.php:95 includes/class-tips.php:124 includes/class-transfer.php:293 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:275 includes/features/class-checksums.php:353 includes/features/class-outgoing.php:773 includes/features/class-rest-for-users.php:1060 includes/features/class-risky-logins.php:382 includes/features/class-risky-logins.php:442 includes/features/class-risky-logins.php:465
+#: includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:290 includes/class-monitor.php:156 includes/class-monitor.php:172 includes/class-monitor.php:275 includes/class-notify.php:322 includes/class-notify.php:363 includes/class-pause.php:406 includes/class-setting-panel.php:103 includes/class-status-tab.php:95 includes/class-status-tab.php:154 includes/class-tips.php:95 includes/class-tips.php:124 includes/class-transfer.php:293 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:275 includes/features/class-checksums.php:353 includes/features/class-outgoing.php:773 includes/features/class-rest-for-users.php:1059 includes/features/class-risky-logins.php:382 includes/features/class-risky-logins.php:442 includes/features/class-risky-logins.php:465
 msgid "Sorry, you are not allowed to do this."
 msgstr "Вибачте, вам не можна це робити."
 
@@ -3210,8 +3210,8 @@ msgid "We hide the list of API routes that tells bots which plugins are installe
 msgstr "Ховаємо список маршрутів API, за яким боти дізнаються про встановлені плагіни."
 
 #: includes/class-status-tab.php:515
-msgid "Strangers cannot get the lists of posts and of all uploaded files. In the first mode forms and the shop keep working."
-msgstr "Сторонні не зможуть отримати списки записів і всіх завантажених файлів. У першому режимі форми та магазин працюють далі."
+msgid "We close the lists of posts and uploaded files to strangers."
+msgstr "Закриваємо стороннім доступ до списків записів і завантажених файлів."
 
 #: includes/class-status-tab.php:516
 msgid "They may hold passwords, keys and the whole code of the site. Nobody can open them by a direct link."
@@ -4032,7 +4032,7 @@ msgid "The **\"Import settings\"** function applies the settings saved in a .jso
 msgstr "Функція **«Імпортувати налаштування»** дозволяє розгорнути налаштування, збережені у файлі .json, на іншому сайті з активним HelloAdmin Guard."
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:513 includes/features/class-rest-for-users.php:306 includes/features/class-rest-for-users.php:321
+#: includes/class-transfer.php:513 includes/features/class-rest-for-users.php:305 includes/features/class-rest-for-users.php:320
 msgid "Note:"
 msgstr "Увага:"
 
@@ -5901,7 +5901,7 @@ msgid "WP-CLI or a script"
 msgstr "WP-CLI або скрипт"
 
 #. translators: 1: date, 2: time.
-#: includes/features/class-outgoing.php:631 includes/features/class-rest-for-users.php:396
+#: includes/features/class-outgoing.php:631 includes/features/class-rest-for-users.php:395
 msgid "%1$s at %2$s"
 msgstr "%1$s о %2$s"
 
@@ -5934,24 +5934,16 @@ msgid "Allow the REST API only to logged-in users"
 msgstr "Дозволити REST API лише авторизованим"
 
 #: includes/features/class-rest-for-users.php:180
-msgid "Visitors who are not logged in get \"You are not currently logged in\" from the core REST API routes (/wp-json/wp/v2/...). Without this anyone can read the list of posts, pages and categories through the API, and /wp-json/wp/v2/media lists the address of every uploaded file, also files that no page links to, like a PDF you uploaded but never published. Fewer open routes also means fewer places where the next core bug can be used. In the first mode oEmbed and the routes of plugins stay open: forms, shops and statistics keep working. Logged-in users, the block editor and application passwords are not affected."
-msgstr "Відвідувачі, які не авторизувалися, отримують «Ви не авторизовані» від маршрутів REST API ядра (/wp-json/wp/v2/...). Без цього будь-хто може прочитати через API: список записів, сторінок і рубрик, а /wp-json/wp/v2/media показує адресу кожного завантаженого файлу, навіть того, на який не посилається жодна сторінка, наприклад PDF, який ви завантажили, але так і не опублікували. Менше відкритих маршрутів означає й менше місць, де можна використати наступну помилку ядра. У першому режимі oEmbed і маршрути плагінів лишаються відкритими: форми, магазини й статистика працюють. Авторизованих користувачів, редактор блоків і паролі застосунків це не зачіпає."
-
-#: includes/features/class-rest-for-users.php:180
-msgid "The second mode closes the routes of plugins too, except the ones you tick: the admin APIs of SEO, analytics, redirect and shop plugins stop answering visitors."
-msgstr "Другий режим закриває й маршрути плагінів, крім позначених: API адмінки SEO-плагінів, аналітики, переадресацій і магазинів перестають відповідати відвідувачам."
+msgid "The plugin closes the core routes (/wp-json/wp/v2/...) to visitors who are not logged in. Without this anyone can get the list of posts, pages and categories, and the addresses of uploaded files, even those that nothing on the site links to.<br>• <strong>Core protection:</strong> forms, the shop, statistics and embedding of posts work as usual.<br>• <strong>Core and plugin protection:</strong> plugin routes stop answering too, for example those of SEO, analytics and redirect plugins. What stays open is the ticked plugins and the routes that plugins made public themselves.<br>Logged-in users, the block editor and application passwords are not affected."
+msgstr "Плагін закриває неавторизованим відвідувачам маршрути ядра (/wp-json/wp/v2/...). Без цього будь-хто може отримати список записів, сторінок і рубрик, а також адреси завантажених файлів, навіть тих, на які немає посилань на сайті.<br>• <strong>Захист ядра:</strong> форми, магазин, статистика й вбудовування записів працюють як зазвичай.<br>• <strong>Захист ядра й плагінів:</strong> перестають відповідати й маршрути плагінів, наприклад SEO, аналітики та переадресацій. Відкритими лишаються позначені плагіни й маршрути, які плагіни самі зробили публічними.<br>Авторизованих користувачів, редактора блоків і паролів застосунків налаштування не зачіпає."
 
 #: includes/features/class-rest-for-users.php:189
-msgid "A headless front end (Next.js, Gatsby, a mobile app) that reads posts through the API without logging in stops getting them, and so does a theme or plugin that loads posts in the visitor's browser through /wp/v2/ (\"load more\" buttons, live search, post sliders). If something on the site stops loading for visitors, add its route to \"Open for visitors\". In the first mode plugin routes are not closed, so a plugin with its own security hole is not covered by this."
-msgstr "Headless-фронтенд (Next.js, Gatsby, мобільний застосунок), який читає записи через API без авторизації, перестане їх отримувати, як і тема чи плагін, що завантажує записи в браузері відвідувача через /wp/v2/ (кнопки «Завантажити ще», живий пошук, слайдери записів). Якщо щось на сайті перестало завантажуватися для відвідувачів, додайте його маршрут у поле «Відкрити для відвідувачів». У першому режимі маршрути плагінів не закриваються, тож від власної дірки плагіна це не захищає."
-
-#: includes/features/class-rest-for-users.php:189
-msgid "In the second mode a plugin feature that visitors use stops working when its namespace is not ticked: a form that does not send, a cart that does not update, a service that can no longer reach the site. After switching, try your forms, cart and checkout as a visitor."
-msgstr "У другому режимі функція плагіна, якою користуються відвідувачі, перестає працювати, якщо її простір імен не позначено: форма не надсилається, кошик не оновлюється, зовнішній сервіс більше не може зв’язатися із сайтом. Після перемикання перевірте форми, кошик і оформлення замовлення як відвідувач."
+msgid "<br>• Everything that reads posts through the API without logging in stops working: headless sites (Next.js, Gatsby), your own mobile apps, live search, \"Load more\" buttons, sliders. Add the route they need to the \"Open for visitors\" field.<br>• \"Core protection\" does not close security holes in plugins themselves.<br>• In the \"Core and plugin protection\" mode forms, the cart and outside services may stop working if their plugin is not ticked. After turning it on, check the site as an ordinary visitor."
+msgstr "<br>• Перестане працювати все, що читає записи через API без авторизації: headless-сайти (Next.js, Gatsby), власні мобільні застосунки, живий пошук, кнопки «Завантажити ще», слайдери. Додайте потрібний маршрут у поле «Відкрити для відвідувачів».<br>• «Захист ядра» не закриває вразливості в самих плагінах.<br>• У режимі «Захист ядра й плагінів» можуть перестати працювати форми, кошик і зовнішні сервіси, якщо їхній плагін не позначено. Після ввімкнення перевірте сайт як звичайний відвідувач."
 
 #: includes/features/class-rest-for-users.php:198
-msgid "Turn this off. The routes answer visitors again at once."
-msgstr "Вимкніть це налаштування. Маршрути одразу знову відповідатимуть відвідувачам."
+msgid "Turn this setting off: the routes answer visitors again at once."
+msgstr "Вимкніть це налаштування: маршрути одразу знову відповідатимуть відвідувачам."
 
 #: includes/features/class-rest-for-users.php:240
 msgid "Core protection"
@@ -5962,183 +5954,179 @@ msgid "Core and plugin protection"
 msgstr "Захист ядра й плагінів"
 
 #: includes/features/class-rest-for-users.php:244
-msgid "Closes the routes of the WordPress core. Recommended for most sites."
-msgstr "Закриває маршрути ядра WordPress. Рекомендовано для більшості сайтів."
+msgid "Closes the standard WordPress routes. Suits most sites."
+msgstr "Закриває стандартні маршрути WordPress. Підходить для більшості сайтів."
 
 #: includes/features/class-rest-for-users.php:245
-msgid "Closes all routes, except the ones ticked below. For experienced admins."
-msgstr "Закриває всі маршрути, крім позначених нижче. Для досвідчених адміністраторів."
+msgid "Closes plugin routes too, except the ones ticked below. For experienced admins."
+msgstr "Закриває й маршрути плагінів, крім позначених нижче. Для досвідчених адміністраторів."
 
 #: includes/features/class-rest-for-users.php:278
 msgid "Keep open in the second mode"
 msgstr "Лишити відкритими в другому режимі"
 
 #: includes/features/class-rest-for-users.php:281
-msgid "Plugins have been found on this site whose REST API routes (the addresses through which the site exchanges data with the browser and outside services) may be needed by visitors who are not logged in or by outside services. The other plugin routes close in the second mode – they are listed below, under \"Will close in the second mode\". If one of them is still needed for the site to work, add the address of its route from the brackets to the \"Open for visitors\" field."
-msgstr "На цьому сайті знайдено плагіни, маршрути REST API яких (адреси, через які сайт обмінюється даними з браузером і зовнішніми сервісами) можуть бути потрібні відвідувачам, які не авторизувалися, або зовнішнім сервісам. Решта маршрутів плагінів у другому режимі закриється – їх перелічено нижче, у блоці «Закриються в другому режимі». Якщо якийсь із них усе ж знадобиться для роботи сайту, додайте адресу його маршруту з дужок у поле «Відкрити для відвідувачів»."
+msgid "Tick the plugins that visitors or outside services need."
+msgstr "Позначте плагіни, які потрібні відвідувачам або зовнішнім сервісам."
 
 #: includes/features/class-rest-for-users.php:282
-msgid "To make it easier for you to set up access, the plugins found are split into two groups:"
-msgstr "Щоб вам було простіше налаштувати доступ, знайдені плагіни поділено на дві групи:"
-
-#: includes/features/class-rest-for-users.php:283
 msgid "Ticked:"
 msgstr "Позначені:"
 
-#: includes/features/class-rest-for-users.php:283
-msgid "visitors who are not logged in, or outside services, use these namespaces, so they stay open whole."
-msgstr "цими просторами імен користуються неавторизовані відвідувачі або зовнішні сервіси, тому вони лишаються відкритими повністю."
+#: includes/features/class-rest-for-users.php:282
+msgid "open in full."
+msgstr "відкриті повністю."
 
-#: includes/features/class-rest-for-users.php:284
+#: includes/features/class-rest-for-users.php:283
 msgid "Unticked:"
 msgstr "Непозначені:"
 
-#: includes/features/class-rest-for-users.php:284
-msgid "by default the plugin made only some routes public. Only those routes stay open; if you need the rest, tick to open the whole namespace."
-msgstr "плагін за замовчуванням зробив публічними лише деякі маршрути. Відкритими лишаються тільки вони; якщо потрібно, позначте, щоб відкрити весь простір імен."
+#: includes/features/class-rest-for-users.php:283
+msgid "only the routes that the plugin made public itself are open."
+msgstr "відкриті лише маршрути, які плагін сам зробив публічними."
 
-#: includes/features/class-rest-for-users.php:295
+#: includes/features/class-rest-for-users.php:294
 msgid "Open for visitors"
 msgstr "Відкрити для відвідувачів"
 
 #. translators: keep the ** around the word: it is shown in bold.
-#: includes/features/class-rest-for-users.php:301
-msgid "Routes **open** for every visitor of the site who is not logged in, whatever Mode is chosen above: Core protection or Core and plugin protection."
-msgstr "Маршрути, які буде **відкрито** для всіх неавторизованих відвідувачів сайту незалежно від вибраного вище режиму – «Захист ядра» або «Захист ядра й плагінів»."
+#: includes/features/class-rest-for-users.php:300
+msgid "Routes **open** for everyone in any mode."
+msgstr "Маршрути, **відкриті** для всіх у будь-якому режимі."
 
 #. translators: keep the ** around the word: it is shown in bold.
-#: includes/features/class-rest-for-users.php:302 includes/features/class-rest-for-users.php:317
+#: includes/features/class-rest-for-users.php:301 includes/features/class-rest-for-users.php:316
 msgid "If there are several routes, separate them with commas."
 msgstr "Якщо таких маршрутів кілька, запишіть їх через кому."
 
-#: includes/features/class-rest-for-users.php:303 includes/features/class-rest-for-users.php:318
+#: includes/features/class-rest-for-users.php:302 includes/features/class-rest-for-users.php:317
 msgid "**For example:** /wp/v2/posts, /wp/v2/search, /yoast/v1/get_head, /contact-form-7/v1/contact-forms"
 msgstr "**Наприклад:** /wp/v2/posts, /wp/v2/search, /yoast/v1/get_head, /contact-form-7/v1/contact-forms"
 
-#: includes/features/class-rest-for-users.php:304
+#: includes/features/class-rest-for-users.php:303
 msgid "A route **opens** every address under it as well, that is, the ones that continue it after a slash: /wp/v2/posts opens /wp/v2/posts/123 too, and /wp/v2 opens every core route with this start (that undoes the protection of the core routes). Only whole parts between slashes count: /wp/v2/post opens neither /wp/v2/posts nor anything else."
 msgstr "Маршрут **відкриває** і всі адреси, які під ним, тобто ті, що продовжують його після скісної риски: /wp/v2/posts відкриває і /wp/v2/posts/123, а /wp/v2 – усі маршрути ядра з цим початком (це скасовує захист маршрутів ядра). Враховуються лише цілі частини між скісними рисками: /wp/v2/post не відкриває ні /wp/v2/posts, ні щось інше."
 
-#: includes/features/class-rest-for-users.php:305
+#: includes/features/class-rest-for-users.php:304
 msgid "When the first mode is chosen, only core routes make sense in this field: plugin routes are not closed in that mode, so they are open anyway. When the second mode is chosen, any route can go in this field, both of the core and of a plugin."
 msgstr "Якщо вибрано перший режим, у поле має сенс вписувати лише маршрути ядра: маршрути плагінів у цьому режимі не закриваються, тож вони й так відкриті. Якщо вибрано другий режим, у поле можна додати будь-який маршрут, як ядра, так і плагіна."
 
-#: includes/features/class-rest-for-users.php:306
+#: includes/features/class-rest-for-users.php:305
 msgid "on most sites this field stays empty. It is filled in only when visitors who are not logged in read the site through the core API: a headless front end (Next.js, Gatsby, a mobile app), a theme or plugin that loads posts in the browser through /wp/v2/ (\"Load more\" buttons, infinite scroll, live search, post sliders and filters), or an outside service that reads posts through the REST API without logging in (an app, an aggregator, a newsletter service)."
 msgstr "на більшості сайтів це поле лишається порожнім. Поле заповнюють, лише якщо неавторизовані відвідувачі читають сайт через API ядра: headless-фронтенд (Next.js, Gatsby, мобільний застосунок), тема або плагін, що підвантажують записи в браузері через /wp/v2/ (кнопки «Завантажити ще», нескінченне прокручування, живий пошук, слайдери та фільтри записів), або зовнішній сервіс, який читає записи через REST API без авторизації (застосунок, агрегатор, сервіс розсилок)."
 
-#: includes/features/class-rest-for-users.php:310
+#: includes/features/class-rest-for-users.php:309
 msgid "Close for visitors"
 msgstr "Закрити для відвідувачів"
 
 #. translators: keep the ** around the word: it is shown in bold.
-#: includes/features/class-rest-for-users.php:316
-msgid "Routes **closed** for every visitor of the site who is not logged in, whatever Mode is chosen above: Core protection or Core and plugin protection."
-msgstr "Маршрути, які буде **закрито** для всіх неавторизованих відвідувачів сайту незалежно від вибраного вище режиму – «Захист ядра» або «Захист ядра й плагінів»."
+#: includes/features/class-rest-for-users.php:315
+msgid "Routes **closed** for visitors who are not logged in, in any mode."
+msgstr "Маршрути, **закриті** для неавторизованих у будь-якому режимі."
 
-#: includes/features/class-rest-for-users.php:319
+#: includes/features/class-rest-for-users.php:318
 msgid "A route **closes** every address under it as well, that is, the ones that continue it after a slash: /yoast/v1/get_head closes /yoast/v1/get_head/123 too, and /yoast/v1 closes every route of the plugin under that prefix. Only whole parts between slashes count: /yoast/v1/get closes neither /yoast/v1/get_head nor anything else."
 msgstr "Маршрут **закриває** і всі адреси, які під ним, тобто ті, що продовжують його після скісної риски: /yoast/v1/get_head закриває і /yoast/v1/get_head/123, а /yoast/v1 – усі маршрути плагіна з цим початком. Враховуються лише цілі частини між скісними рисками: /yoast/v1/get не закриває ні /yoast/v1/get_head, ні щось інше."
 
-#: includes/features/class-rest-for-users.php:320
+#: includes/features/class-rest-for-users.php:319
 msgid "A route in both fields, \"Open for visitors\" and \"Close for visitors\", stays closed."
 msgstr "Маршрут, указаний в обох полях – «Відкрити для відвідувачів» і «Закрити для відвідувачів», лишається закритим."
 
-#: includes/features/class-rest-for-users.php:321
+#: includes/features/class-rest-for-users.php:320
 msgid "by default this field is empty. It is used for a while only: as long as a hole found in a plugin route has no fix. All that time keep the potentially dangerous route closed. When the plugin developer releases the fix, update the plugin, then remove the route you added."
 msgstr "за замовчуванням це поле має бути порожнім. Поле використовується тимчасово – доки для діри, знайденої в маршруті плагіна, немає виправлення. Увесь цей час радимо тримати потенційно небезпечний маршрут закритим. Коли розробник плагіна випустить виправлення, оновіть плагін, а потім видаліть доданий раніше маршрут."
 
 #. translators: %s: name of an outside service, for example WordPress.com or PayPal.
-#: includes/features/class-rest-for-users.php:337
+#: includes/features/class-rest-for-users.php:336
 #, php-format
 msgid "%s connects to the site"
 msgstr "%s підключається до сайту"
 
-#: includes/features/class-rest-for-users.php:340
+#: includes/features/class-rest-for-users.php:339
 msgid "embedding your posts on other sites"
 msgstr "вбудовування ваших записів на інших сайтах"
 
-#: includes/features/class-rest-for-users.php:341
+#: includes/features/class-rest-for-users.php:340
 msgid "sends the form"
 msgstr "надсилає форму"
 
-#: includes/features/class-rest-for-users.php:342
+#: includes/features/class-rest-for-users.php:341
 msgid "cart and checkout"
 msgstr "кошик і оформлення замовлення"
 
-#: includes/features/class-rest-for-users.php:343
+#: includes/features/class-rest-for-users.php:342
 msgid "calendar navigation"
 msgstr "перехід календарем"
 
-#: includes/features/class-rest-for-users.php:344
+#: includes/features/class-rest-for-users.php:343
 msgid "PayPal payment notifications"
 msgstr "сповіщення PayPal про оплати"
 
-#: includes/features/class-rest-for-users.php:345
+#: includes/features/class-rest-for-users.php:344
 msgid "PayPal and Square payment notifications"
 msgstr "сповіщення PayPal і Square про оплати"
 
-#: includes/features/class-rest-for-users.php:346
+#: includes/features/class-rest-for-users.php:345
 msgid "payment through WooPay"
 msgstr "оплата через WooPay"
 
-#: includes/features/class-rest-for-users.php:347
+#: includes/features/class-rest-for-users.php:346
 msgid "Microsoft sign-in when connecting Outlook"
 msgstr "вхід Microsoft під час підключення Outlook"
 
 #. translators: 1: number of routes open to visitors, 2: number of all routes of the plugin namespace.
-#: includes/features/class-rest-for-users.php:363
+#: includes/features/class-rest-for-users.php:362
 msgid "open routes: %1$d of %2$d"
 msgstr "відкрито маршрутів: %1$d з %2$d"
 
-#: includes/features/class-rest-for-users.php:400
+#: includes/features/class-rest-for-users.php:399
 msgid "already open"
 msgstr "вже відкрито"
 
-#: includes/features/class-rest-for-users.php:402
+#: includes/features/class-rest-for-users.php:401
 msgid "closed by hand"
 msgstr "закрито вручну"
 
 #. translators: 1: date and time, 2: number of attempts, 3: number of visitors, 4: number of requests from the pages of this site.
-#: includes/features/class-rest-for-users.php:408
+#: includes/features/class-rest-for-users.php:407
 msgid "last time %1$s · attempts: %2$d · visitors: %3$d · from the pages of the site: %4$d"
 msgstr "востаннє %1$s · спроб: %2$d · відвідувачів: %3$d · зі сторінок сайту: %4$d"
 
-#: includes/features/class-rest-for-users.php:421
+#: includes/features/class-rest-for-users.php:420
 msgid "Clear the log"
 msgstr "Очистити журнал"
 
-#: includes/features/class-rest-for-users.php:422
+#: includes/features/class-rest-for-users.php:421
 msgid "The log of blocked requests is deleted. The settings do not change. Go on?"
 msgstr "Журнал заблокованих запитів буде видалено. Налаштування не зміняться. Продовжити?"
 
-#: includes/features/class-rest-for-users.php:426
+#: includes/features/class-rest-for-users.php:425
 msgid "Blocked requests"
 msgstr "Заблоковані запити"
 
+#: includes/features/class-rest-for-users.php:429
+msgid "Requests of visitors to closed plugin routes, newest on top. If something the site needs is blocked (a form, a filter, a chat), press \"Keep open\", then \"Save\"."
+msgstr "Звернення відвідувачів до закритих маршрутів плагінів, нові – зверху. Якщо заблоковано те, що потрібно сайту (форма, фільтр, чат), натисніть «Лишити відкритим», потім «Зберегти»."
+
 #: includes/features/class-rest-for-users.php:430
-msgid "Requests of visitors who are not logged in to closed plugin routes, newest first. If the list has something the site needs (a form, a filter, a chat), press \"Keep open\", then Save."
-msgstr "Запити відвідувачів, які не авторизувалися, до закритих маршрутів плагінів, нові – першими. Якщо в списку є те, що потрібно сайту (форма, фільтр, чат), натисніть «Лишити відкритим», потім «Зберегти»."
+msgid "\"From the pages of the site\" means requests with the key that the site gives to its scripts. Most likely these are ordinary visitors and not bots. IP addresses are not stored."
+msgstr "«Зі сторінок сайту» – запити з ключем, який сайт видає своїм скриптам. Найімовірніше, це звичайні відвідувачі, а не боти. IP-адрес не зберігаємо."
 
-#: includes/features/class-rest-for-users.php:431
-msgid "\"From the pages of the site\" counts requests that carried the key a page of this site gives to its scripts: such requests came from a visitor's browser on your site, not from a scanner calling the address directly. Visitors are counted without storing IP addresses."
-msgstr "«Зі сторінок сайту» – запити, у яких був ключ, що його сторінка цього сайту видає своїм скриптам: такі запити надійшли з браузера відвідувача на вашому сайті, а не від сканера, який звертається до адреси напряму. Відвідувачів рахують без збереження IP-адрес."
-
-#: includes/features/class-rest-for-users.php:436
+#: includes/features/class-rest-for-users.php:435
 msgid "Nothing has been blocked yet."
 msgstr "Поки нічого не заблоковано."
 
-#: includes/features/class-rest-for-users.php:491
+#: includes/features/class-rest-for-users.php:490
 msgid "In total:"
 msgstr "Усього:"
 
 #. translators: 1: number of plugins with the word, for example "5 plugins"; 2: number of routes with the word, for example "320 routes".
-#: includes/features/class-rest-for-users.php:494
+#: includes/features/class-rest-for-users.php:493
 msgid "%1$s, %2$s."
 msgstr "%1$s, %2$s."
 
 #. translators: %d: number of plugins.
-#: includes/features/class-rest-for-users.php:496
+#: includes/features/class-rest-for-users.php:495
 #, php-format
 msgid "%d plugin"
 msgid_plural "%d plugins"
@@ -6147,7 +6135,7 @@ msgstr[1] "%d плагіни"
 msgstr[2] "%d плагінів"
 
 #. translators: %d: number of REST API routes.
-#: includes/features/class-rest-for-users.php:498
+#: includes/features/class-rest-for-users.php:497
 #, php-format
 msgid "%d route"
 msgid_plural "%d routes"
@@ -6156,27 +6144,27 @@ msgstr[1] "%d маршрути"
 msgstr[2] "%d маршрутів"
 
 #. translators: 1: number of routes closed for visitors, 2: number of all routes of the plugin namespace.
-#: includes/features/class-rest-for-users.php:520
+#: includes/features/class-rest-for-users.php:519
 msgid "closed routes: %1$d of %2$d"
 msgstr "закрито маршрутів: %1$d з %2$d"
 
-#: includes/features/class-rest-for-users.php:527
-msgid "Below are the plugins whose REST API routes all close for visitors who are not logged in. For logged-in users everything works as before, including the admin pages of these plugins."
-msgstr "Нижче – плагіни, у яких закриються всі маршрути REST API для відвідувачів, які не авторизувалися. Для авторизованих користувачів усе працює як раніше, зокрема сторінки цих плагінів в адмінці."
+#: includes/features/class-rest-for-users.php:526
+msgid "The routes of these plugins close to visitors who are not logged in."
+msgstr "Маршрути цих плагінів закриються для неавторизованих відвідувачів."
 
 #. translators: %s: address of a REST API namespace from the list below, for example /yoast/v1.
-#: includes/features/class-rest-for-users.php:530
+#: includes/features/class-rest-for-users.php:529
 #, php-format
-msgid "If one of them is still needed by visitors who are not logged in (for example, for a form, a filter or a chat) or by an outside service, add the address of its route from the brackets to the \"Open for visitors\" field below, with a slash at the start: for example, %s."
-msgstr "Якщо якийсь із них усе ж потрібен відвідувачам, які не авторизувалися (наприклад, для форми, фільтра чи чату), або зовнішньому сервісу, додайте адресу його маршруту з дужок у поле «Відкрити для відвідувачів» нижче, зі слешем на початку: наприклад, %s."
+msgid "If the site needs one of them, add its address to the \"Open for visitors\" field, for example %s."
+msgstr "Якщо якийсь із них потрібен сайту, додайте його адресу в поле «Відкрити для відвідувачів», наприклад %s."
 
-#: includes/features/class-rest-for-users.php:537
+#: includes/features/class-rest-for-users.php:536
 msgid "Will close in the second mode"
 msgstr "Закриються в другому режимі"
 
-#: includes/features/class-rest-for-users.php:543
-msgid "No other plugin routes on this site: nothing else closes in the second mode."
-msgstr "Інших маршрутів плагінів на цьому сайті немає: у другому режимі більше нічого не закриється."
+#: includes/features/class-rest-for-users.php:542
+msgid "There are no other plugin routes, nothing else closes."
+msgstr "Інших маршрутів плагінів немає, більше нічого не закриється."
 
 #: includes/features/class-risky-logins.php:52
 msgid "Log in with the e-mail address only"
