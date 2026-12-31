@@ -893,7 +893,7 @@
 .hag2 .hag2-cron{display:flex;gap:12px;align-items:center;margin:0 0 16px;padding:10px 14px;background:#fff8e1;border:1px solid #ffe08a;border-radius:6px;font-size:12.5px}
 .hag2 .hag2-cron .button{margin-left:auto}
 .hag2 .hag2-save{margin:0 0 16px}
-.hag2 .hag2-drill{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:12px 18px;margin-bottom:16px}
+.hag2 .hag2-drill{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:12px 18px;margin:16px 0}
 .hag2 .hag2-drill .button{margin-left:auto}
 .hag2 .hag2-log{width:100%;border-collapse:collapse}
 .hag2 .hag2-log td{padding:8px 18px;border-bottom:1px solid #f0f0f1}
