@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-31 19:55+0000\n"
+"POT-Creation-Date: 2026-12-31 19:56+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -3444,22 +3444,22 @@ msgstr ""
 #. translators: %s: WordPress version.
 #: includes/class-tips.php:316
 #, php-format
-msgid "WordPress %s is waiting"
+msgid "WordPress %s is available"
 msgstr ""
 
 #. translators: %d: number of plugin updates waiting.
 #: includes/class-tips.php:321
 #, php-format
-msgid "%d plugin update waiting"
-msgid_plural "%d plugin updates waiting"
+msgid "an update is available for %d plugin"
+msgid_plural "updates are available for %d plugins"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of theme updates waiting.
 #: includes/class-tips.php:326
 #, php-format
-msgid "%d theme update waiting"
-msgid_plural "%d theme updates waiting"
+msgid "an update is available for %d theme"
+msgid_plural "updates are available for %d themes"
 msgstr[0] ""
 msgstr[1] ""
 

@@ -3457,26 +3457,26 @@ msgstr "Префикс %s"
 #. translators: %s: WordPress version.
 #: includes/class-tips.php:316
 #, php-format
-msgid "WordPress %s is waiting"
-msgstr "ждёт обновление WordPress до %s"
+msgid "WordPress %s is available"
+msgstr "доступно обновление WordPress до %s"
 
 #. translators: %d: number of plugin updates waiting.
 #: includes/class-tips.php:321
 #, php-format
-msgid "%d plugin update waiting"
-msgid_plural "%d plugin updates waiting"
-msgstr[0] "ждёт %d обновление плагина"
-msgstr[1] "ждут %d обновления плагинов"
-msgstr[2] "ждут %d обновлений плагинов"
+msgid "an update is available for %d plugin"
+msgid_plural "updates are available for %d plugins"
+msgstr[0] "доступны обновления для %d плагина"
+msgstr[1] "доступны обновления для %d плагинов"
+msgstr[2] "доступны обновления для %d плагинов"
 
 #. translators: %d: number of theme updates waiting.
 #: includes/class-tips.php:326
 #, php-format
-msgid "%d theme update waiting"
-msgid_plural "%d theme updates waiting"
-msgstr[0] "ждёт %d обновление темы"
-msgstr[1] "ждут %d обновления тем"
-msgstr[2] "ждут %d обновлений тем"
+msgid "an update is available for %d theme"
+msgid_plural "updates are available for %d themes"
+msgstr[0] "доступны обновления для %d темы"
+msgstr[1] "доступны обновления для %d тем"
+msgstr[2] "доступны обновления для %d тем"
 
 #: includes/class-tips.php:364
 msgid "inactive plugin"

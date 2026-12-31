@@ -313,17 +313,17 @@ class Tips {
 		$core = self::core_update();
 		if ( '' !== $core ) {
 			/* translators: %s: WordPress version. */
-			$out[] = sprintf( __( 'WordPress %s is waiting', 'helloadmin-guard' ), $core );
+			$out[] = sprintf( __( 'WordPress %s is available', 'helloadmin-guard' ), $core );
 		}
 		$plugins = self::update_count( 'update_plugins' );
 		if ( $plugins ) {
 			/* translators: %d: number of plugin updates waiting. */
-			$out[] = sprintf( _n( '%d plugin update waiting', '%d plugin updates waiting', $plugins, 'helloadmin-guard' ), $plugins );
+			$out[] = sprintf( _n( 'an update is available for %d plugin', 'updates are available for %d plugins', $plugins, 'helloadmin-guard' ), $plugins );
 		}
 		$themes = self::update_count( 'update_themes' );
 		if ( $themes ) {
 			/* translators: %d: number of theme updates waiting. */
-			$out[] = sprintf( _n( '%d theme update waiting', '%d theme updates waiting', $themes, 'helloadmin-guard' ), $themes );
+			$out[] = sprintf( _n( 'an update is available for %d theme', 'updates are available for %d themes', $themes, 'helloadmin-guard' ), $themes );
 		}
 		return $out;
 	}
