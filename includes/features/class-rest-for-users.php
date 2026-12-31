@@ -275,7 +275,7 @@ class Rest_For_Users extends Feature {
 			}
 			$reason = $known ? self::known_reason( strtolower( $namespace ) ) : null;
 			if ( $first ) {
-				$field['group']      = __( 'Keep open in the second mode', 'helloadmin-guard' );
+				$field['group']      = __( 'Plugins to keep open', 'helloadmin-guard' );
 				$field['show_when']  = array( 'mode' => self::MODE_ALL );
 				$field['group_hint'] = array(
 					__( 'Tick the plugins that visitors or outside services need.', 'helloadmin-guard' ),
@@ -301,7 +301,10 @@ class Rest_For_Users extends Feature {
 				__( 'If there are several routes, separate them with commas.', 'helloadmin-guard' ),
 				__( '**For example:** /wp/v2/posts, /wp/v2/search, /yoast/v1/get_head, /contact-form-7/v1/contact-forms', 'helloadmin-guard' ),
 				__( 'A route **opens** every address under it as well, that is, the ones that continue it after a slash: /wp/v2/posts opens /wp/v2/posts/123 too, and /wp/v2 opens every core route with this start (that undoes the protection of the core routes). Only whole parts between slashes count: /wp/v2/post opens neither /wp/v2/posts nor anything else.', 'helloadmin-guard' ),
-				__( 'When the first mode is chosen, only core routes make sense in this field: plugin routes are not closed in that mode, so they are open anyway. When the second mode is chosen, any route can go in this field, both of the core and of a plugin.', 'helloadmin-guard' ),
+				/* translators: keep the ** around the words: they are shown in bold. */
+				__( '**Core protection:** enter only core routes. Plugin routes are open in this mode anyway.', 'helloadmin-guard' ),
+				/* translators: keep the ** around the words: they are shown in bold. */
+				__( '**Core and plugin protection:** you can enter any route, of the core or of a plugin.', 'helloadmin-guard' ),
 				array( __( 'Note:', 'helloadmin-guard' ), __( 'on most sites this field stays empty. It is filled in only when visitors who are not logged in read the site through the core API: a headless front end (Next.js, Gatsby, a mobile app), a theme or plugin that loads posts in the browser through /wp/v2/ ("Load more" buttons, infinite scroll, live search, post sliders and filters), or an outside service that reads posts through the REST API without logging in (an app, an aggregator, a newsletter service).', 'helloadmin-guard' ) ),
 			),
 		);
@@ -316,7 +319,8 @@ class Rest_For_Users extends Feature {
 				__( 'If there are several routes, separate them with commas.', 'helloadmin-guard' ),
 				__( '**For example:** /wp/v2/posts, /wp/v2/search, /yoast/v1/get_head, /contact-form-7/v1/contact-forms', 'helloadmin-guard' ),
 				__( 'A route **closes** every address under it as well, that is, the ones that continue it after a slash: /yoast/v1/get_head closes /yoast/v1/get_head/123 too, and /yoast/v1 closes every route of the plugin under that prefix. Only whole parts between slashes count: /yoast/v1/get closes neither /yoast/v1/get_head nor anything else.', 'helloadmin-guard' ),
-				__( 'A route in both fields, "Open for visitors" and "Close for visitors", stays closed.', 'helloadmin-guard' ),
+				/* translators: keep the ** around the words: they are shown in bold. */
+				__( 'A route in both fields, "Open for visitors" and "Close for visitors", stays **closed**.', 'helloadmin-guard' ),
 				array( __( 'Note:', 'helloadmin-guard' ), __( 'by default this field is empty. It is used for a while only: as long as a hole found in a plugin route has no fix. All that time keep the potentially dangerous route closed. When the plugin developer releases the fix, update the plugin, then remove the route you added.', 'helloadmin-guard' ) ),
 			),
 		);
@@ -533,7 +537,7 @@ class Rest_For_Users extends Feature {
 			);
 		}
 		return array(
-			'label'      => __( 'Will close in the second mode', 'helloadmin-guard' ),
+			'label'      => __( 'The rest will close', 'helloadmin-guard' ),
 			'type'       => 'info',
 			'show_when'  => array( 'mode' => self::MODE_ALL ),
 			'group_hint' => $hint,
