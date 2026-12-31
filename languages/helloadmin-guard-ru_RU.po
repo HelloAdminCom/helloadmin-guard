@@ -179,11 +179,11 @@ msgstr[0] "%d открытая лазейка"
 msgstr[1] "%d открытые лазейки"
 msgstr[2] "%d открытых лазеек"
 
-#: includes/class-admin-page.php:373 includes/class-setting-panel.php:440
+#: includes/class-admin-page.php:373 includes/class-setting-panel.php:452
 msgid "Settings"
 msgstr "Настройки"
 
-#: includes/class-admin-page.php:392 includes/class-notify.php:412 includes/class-setting-panel.php:501
+#: includes/class-admin-page.php:392 includes/class-notify.php:412 includes/class-setting-panel.php:513
 msgid "Settings saved."
 msgstr "Настройки сохранены."
 
@@ -248,7 +248,7 @@ msgstr "Исходящие запросы"
 msgid "File check"
 msgstr "Проверка файлов"
 
-#: includes/class-admin-page.php:618 includes/class-monitor.php:677
+#: includes/class-admin-page.php:618 includes/class-monitor.php:689
 msgid "All monitors"
 msgstr "Все наблюдения"
 
@@ -1796,7 +1796,7 @@ msgstr "Краткое описание"
 msgid "No description"
 msgstr "Без описания"
 
-#: includes/class-card-view.php:101 includes/class-setting-fields.php:188 includes/class-setting-panel.php:652
+#: includes/class-card-view.php:101 includes/class-setting-fields.php:188 includes/class-setting-panel.php:664
 msgid "Details"
 msgstr "Подробнее"
 
@@ -1825,7 +1825,7 @@ msgstr "Включить вход"
 msgid "Turn off login"
 msgstr "Отключить вход"
 
-#: includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:290 includes/class-monitor.php:156 includes/class-monitor.php:172 includes/class-monitor.php:275 includes/class-notify.php:322 includes/class-notify.php:363 includes/class-pause.php:406 includes/class-setting-panel.php:103 includes/class-status-tab.php:95 includes/class-status-tab.php:154 includes/class-tips.php:95 includes/class-tips.php:124 includes/class-transfer.php:293 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:275 includes/features/class-checksums.php:353 includes/features/class-outgoing.php:773 includes/features/class-rest-for-users.php:1109 includes/features/class-risky-logins.php:382 includes/features/class-risky-logins.php:442 includes/features/class-risky-logins.php:465
+#: includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:290 includes/class-monitor.php:161 includes/class-monitor.php:177 includes/class-monitor.php:287 includes/class-notify.php:322 includes/class-notify.php:363 includes/class-pause.php:406 includes/class-setting-panel.php:103 includes/class-status-tab.php:95 includes/class-status-tab.php:154 includes/class-tips.php:95 includes/class-tips.php:124 includes/class-transfer.php:293 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:275 includes/features/class-checksums.php:353 includes/features/class-outgoing.php:773 includes/features/class-rest-for-users.php:1109 includes/features/class-risky-logins.php:382 includes/features/class-risky-logins.php:442 includes/features/class-risky-logins.php:465
 msgid "Sorry, you are not allowed to do this."
 msgstr "Извините, вам нельзя это делать."
 
@@ -2152,20 +2152,20 @@ msgstr "Данное письмо отправлено плагином HelloAdm
 msgid "Turn this setting off: the plugin puts everything back by itself. <br>If the site stopped opening, go to your hosting account through the file manager or SFTP, open the .htaccess file in the site root and delete everything between the lines # BEGIN HelloAdmin Guard and # END HelloAdmin Guard. After that log in to the admin area and turn this setting off at once."
 msgstr "Выключите эту настройку: плагин сам вернёт всё как было. <br>Если сайт перестал открываться, зайдите на хостинг через файловый менеджер или SFTP, откройте файл .htaccess в корне сайта и удалите всё между строками # BEGIN HelloAdmin Guard и # END HelloAdmin Guard. После этого войдите в админку и сразу выключите эту настройку."
 
-#: includes/class-monitor.php:197
-msgid "Unpin"
-msgstr "Открепить"
+#: includes/class-monitor.php:202
+msgid "Show the card only when something needs attention"
+msgstr "Показывать карточку, только когда нужно внимание"
 
-#: includes/class-monitor.php:197
-msgid "Pin: keep the panel open"
-msgstr "Закрепить: панель всегда открыта"
+#: includes/class-monitor.php:202
+msgid "Always show the card below the list"
+msgstr "Всегда показывать карточку под списком"
 
-#: includes/class-monitor.php:226
+#: includes/class-monitor.php:234
 msgid "Open →"
 msgstr "Открыть →"
 
 #. translators: %d: number of outside servers.
-#: includes/class-monitor.php:378
+#: includes/class-monitor.php:390
 #, php-format
 msgid "%d server outside WordPress.org"
 msgid_plural "%d servers outside WordPress.org"
@@ -2174,7 +2174,7 @@ msgstr[1] "%d сервера вне WordPress.org"
 msgstr[2] "%d серверов вне WordPress.org"
 
 #. translators: %d: number of servers.
-#: includes/class-monitor.php:382 includes/features/class-outgoing.php:609
+#: includes/class-monitor.php:394 includes/features/class-outgoing.php:609
 #, php-format
 msgid "%d of them without verified HTTPS."
 msgid_plural "%d of them without verified HTTPS."
@@ -2182,16 +2182,16 @@ msgstr[0] "Из них без проверенного HTTPS: %d."
 msgstr[1] "Из них без проверенного HTTPS: %d."
 msgstr[2] "Из них без проверенного HTTPS: %d."
 
-#: includes/class-monitor.php:390 includes/class-notify.php:307
+#: includes/class-monitor.php:402 includes/class-notify.php:307
 msgid "Nothing found"
 msgstr "Ничего не найдено"
 
-#: includes/class-monitor.php:404
+#: includes/class-monitor.php:416
 msgid "Login attacks"
 msgstr "Атаки на вход"
 
 #. translators: %d: failed logins in the last 7 days.
-#: includes/class-monitor.php:408
+#: includes/class-monitor.php:420
 #, php-format
 msgid "%d failed login in 7 days"
 msgid_plural "%d failed logins in 7 days"
@@ -2199,28 +2199,28 @@ msgstr[0] "%d неудачный вход за 7 дней"
 msgstr[1] "%d неудачных входа за 7 дней"
 msgstr[2] "%d неудачных входов за 7 дней"
 
-#: includes/class-monitor.php:418
+#: includes/class-monitor.php:430
 msgid "no updates waiting"
 msgstr "обновлений нет"
 
-#: includes/class-monitor.php:421
+#: includes/class-monitor.php:433
 msgid "Deadlines: PHP and updates"
 msgstr "Сроки: PHP и обновления"
 
 #. translators: %s: time of day.
-#: includes/class-monitor.php:473
+#: includes/class-monitor.php:485
 #, php-format
 msgid "today %s"
 msgstr "сегодня %s"
 
 #. translators: %s: time of day.
-#: includes/class-monitor.php:477
+#: includes/class-monitor.php:489
 #, php-format
 msgid "yesterday %s"
 msgstr "вчера %s"
 
 #. translators: %d: number of failed logins.
-#: includes/class-monitor.php:568
+#: includes/class-monitor.php:580
 #, php-format
 msgid "%d failed login"
 msgid_plural "%d failed logins"
@@ -2229,31 +2229,31 @@ msgstr[1] "%d неудачных входа"
 msgstr[2] "%d неудачных входов"
 
 #. translators: 1: monitor name, 2: number of days.
-#: includes/class-monitor.php:582
+#: includes/class-monitor.php:594
 msgid "%1$s: needed attention on %2$d day"
 msgid_plural "%1$s: needed attention on %2$d days"
 msgstr[0] "%1$s: требовало внимания %2$d день"
 msgstr[1] "%1$s: требовало внимания %2$d дня"
 msgstr[2] "%1$s: требовало внимания %2$d дней"
 
-#: includes/class-monitor.php:624
+#: includes/class-monitor.php:636
 msgid "Needs action"
 msgstr "Нужно действие"
 
-#: includes/class-monitor.php:625
+#: includes/class-monitor.php:637
 msgid "Attention"
 msgstr "Обратите внимание"
 
-#: includes/class-monitor.php:626
+#: includes/class-monitor.php:638
 msgid "Fine"
 msgstr "В порядке"
 
-#: includes/class-monitor.php:627
+#: includes/class-monitor.php:639
 msgid "Off"
 msgstr "Выключено"
 
 #. translators: %d: number of monitors that run.
-#: includes/class-monitor.php:633
+#: includes/class-monitor.php:645
 #, php-format
 msgid "%d monitor running"
 msgid_plural "%d monitors running"
@@ -2261,41 +2261,41 @@ msgstr[0] "%d наблюдение работает"
 msgstr[1] "%d наблюдения работают"
 msgstr[2] "%d наблюдений работают"
 
-#: includes/class-monitor.php:644
+#: includes/class-monitor.php:656
 msgid "List"
 msgstr "Список"
 
-#: includes/class-monitor.php:646
+#: includes/class-monitor.php:658
 msgid "Tiles"
 msgstr "Плитка"
 
 #. translators: 1: monitors running, 2: all monitors.
-#: includes/class-monitor.php:659
+#: includes/class-monitor.php:671
 msgid "%1$d of %2$d monitors running."
 msgstr "Работает наблюдений: %1$d из %2$d."
 
 #. translators: 1: monitors running, 2: all monitors.
-#: includes/class-monitor.php:660
+#: includes/class-monitor.php:672
 msgid "Turn the others on: they only watch and e-mail, nothing on the site changes."
 msgstr "Включите остальные: они только следят и пишут на почту, на сайте ничего не меняется."
 
-#: includes/class-monitor.php:661
+#: includes/class-monitor.php:673
 msgid "Turn all on"
 msgstr "Включить все"
 
-#: includes/class-monitor.php:677
+#: includes/class-monitor.php:689
 msgid "bars = last 30 days · what needs attention first"
 msgstr "полоски – последние 30 дней · сначала то, что требует внимания"
 
-#: includes/class-monitor.php:706
+#: includes/class-monitor.php:720
 msgid "Can be turned on"
 msgstr "Можно включить"
 
-#: includes/class-monitor.php:706
+#: includes/class-monitor.php:720
 msgid "new monitors arrive with plugin updates"
 msgstr "новые наблюдения появляются с обновлениями плагина"
 
-#: includes/class-monitor.php:714
+#: includes/class-monitor.php:728
 msgid "Turn on"
 msgstr "Включить"
 
@@ -2464,7 +2464,7 @@ msgstr "В меню админки"
 msgid "Show the number of open gaps next to HeAd Guard"
 msgstr "Показывать число открытых лазеек рядом с HeAd Guard"
 
-#: includes/class-notify.php:473 includes/class-setting-panel.php:477 includes/class-setting-panel.php:481
+#: includes/class-notify.php:473 includes/class-setting-panel.php:489 includes/class-setting-panel.php:493
 msgid "Save"
 msgstr "Сохранить"
 
@@ -2802,7 +2802,7 @@ msgstr "Правила, которые нужно добавить в .htaccess 
 msgid "Rules the plugin adds to .htaccess"
 msgstr "Правила, которые плагин добавляет в .htaccess"
 
-#: includes/class-setting-fields.php:546 includes/class-setting-panel.php:545
+#: includes/class-setting-fields.php:546 includes/class-setting-panel.php:557
 msgid "This setting needs Apache, LiteSpeed or Nginx."
 msgstr "Для этой настройки нужен Apache, LiteSpeed или Nginx."
 
@@ -2842,145 +2842,145 @@ msgstr "Риски"
 msgid "How to undo"
 msgstr "Как вернуть"
 
-#: includes/class-setting-panel.php:415
+#: includes/class-setting-panel.php:427
 msgid "Enter your own login address first, then the setting can be turned on."
 msgstr "Сначала введите свой адрес входа, тогда настройку можно будет включить."
 
-#: includes/class-setting-panel.php:453
+#: includes/class-setting-panel.php:465
 msgid "Your new login address:"
 msgstr "Ваш новый адрес входа:"
 
-#: includes/class-setting-panel.php:456
+#: includes/class-setting-panel.php:468
 msgid "Bookmark it."
 msgstr "Добавьте его в закладки."
 
-#: includes/class-setting-panel.php:468
+#: includes/class-setting-panel.php:480
 msgid "I do not need this on this site"
 msgstr "Мне это не нужно на этом сайте"
 
-#: includes/class-setting-panel.php:469
+#: includes/class-setting-panel.php:481
 msgid "It stops counting as an open gap, and its points come back to the score"
 msgstr "Лазейка перестанет считаться открытой, баллы вернутся в оценку"
 
-#: includes/class-setting-panel.php:476
+#: includes/class-setting-panel.php:488
 msgid "Save and turn on"
 msgstr "Сохранить и включить"
 
-#: includes/class-setting-panel.php:488
+#: includes/class-setting-panel.php:500
 msgid "Saved and turned on."
 msgstr "Сохранено и включено."
 
-#: includes/class-setting-panel.php:489
+#: includes/class-setting-panel.php:501
 msgid "Marked as not needed."
 msgstr "Отмечено как ненужное."
 
-#: includes/class-setting-panel.php:490
+#: includes/class-setting-panel.php:502
 msgid "Saved, the setting is off."
 msgstr "Сохранено, настройка выключена."
 
-#: includes/class-setting-panel.php:495
+#: includes/class-setting-panel.php:507
 msgid "Saved"
 msgstr "Сохранено"
 
-#: includes/class-setting-panel.php:540
+#: includes/class-setting-panel.php:552
 msgid "WordPress cannot write the .htaccess file on this site, so this setting cannot be switched on here. Copy the rules below into .htaccess by hand, or ask your host to make the file writable."
 msgstr "На этом сайте WordPress не может записать файл .htaccess, поэтому включить настройку здесь нельзя. Скопируйте правила ниже в .htaccess вручную или попросите службу поддержки хостинга разрешить запись в файл."
 
-#: includes/class-setting-panel.php:543
+#: includes/class-setting-panel.php:555
 msgid "This site runs on Nginx, which does not read .htaccess files. Copy the rules below into the server block of your site, or send them to your host."
 msgstr "Этот сайт работает на Nginx, а он не читает файлы .htaccess. Скопируйте правила ниже в блок server вашего сайта или отправьте их хостингу."
 
-#: includes/class-setting-panel.php:559
+#: includes/class-setting-panel.php:571
 msgid "high risk"
 msgstr "высокий риск"
 
-#: includes/class-setting-panel.php:560
+#: includes/class-setting-panel.php:572
 msgid "medium risk"
 msgstr "средний риск"
 
-#: includes/class-setting-panel.php:561
+#: includes/class-setting-panel.php:573
 msgid "low risk"
 msgstr "низкий риск"
 
-#: includes/class-setting-panel.php:565 includes/class-status-tab.php:330
+#: includes/class-setting-panel.php:577 includes/class-status-tab.php:330
 msgid "Closed by this plugin"
 msgstr "Закрыто этим плагином"
 
-#: includes/class-setting-panel.php:568
+#: includes/class-setting-panel.php:580
 msgid "Not working"
 msgstr "Не работает"
 
-#: includes/class-setting-panel.php:568
+#: includes/class-setting-panel.php:580
 msgid "The setting is on, but the last check still found this gap open. Server rules may not work on this server, or another plugin undoes the setting."
 msgstr "Настройка включена, но последняя проверка всё ещё находит эту лазейку открытой. Возможно, серверные правила не работают на этом сервере или другой плагин отменяет настройку."
 
 #. translators: %s: what closes the gap, for example "wp-config.php (DISALLOW_FILE_EDIT)".
-#: includes/class-setting-panel.php:576
+#: includes/class-setting-panel.php:588
 #, php-format
 msgid "Closed by %s. You can leave this off."
 msgstr "Закрыто: %s. Эту настройку можно не включать."
 
 #. translators: %s: names of active security plugins.
-#: includes/class-setting-panel.php:579
+#: includes/class-setting-panel.php:591
 #, php-format
 msgid "Probably by %s, the theme or the server settings. You can leave this off."
 msgstr "Вероятно, это делает %s, тема или настройки сервера. Эту настройку можно не включать."
 
-#: includes/class-setting-panel.php:581
+#: includes/class-setting-panel.php:593
 msgid "By the theme, the server settings or another plugin. You can leave this off."
 msgstr "Это делают тема, настройки сервера или другой плагин. Эту настройку можно не включать."
 
-#: includes/class-setting-panel.php:583
+#: includes/class-setting-panel.php:595
 msgid "Already closed"
 msgstr "Уже закрыто"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-setting-panel.php:586
+#: includes/class-setting-panel.php:598
 #, php-format
 msgid "Open, %s"
 msgstr "Открыто, %s"
 
-#: includes/class-setting-panel.php:588
+#: includes/class-setting-panel.php:600
 msgid "Not needed"
 msgstr "Не нужно"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-setting-panel.php:591
+#: includes/class-setting-panel.php:603
 #, php-format
 msgid "Off, %s"
 msgstr "Выключено, %s"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-setting-panel.php:594
+#: includes/class-setting-panel.php:606
 #, php-format
 msgid "Not checked yet, %s"
 msgstr "Ещё не проверено, %s"
 
 #. translators: %s: "high risk", "medium risk" or "low risk".
-#: includes/class-setting-panel.php:594
+#: includes/class-setting-panel.php:606
 #, php-format
 msgid "Cannot be checked, %s"
 msgstr "Не удаётся проверить, %s"
 
-#: includes/class-setting-panel.php:623
+#: includes/class-setting-panel.php:635
 msgid "How to notice it"
 msgstr "Как заметить"
 
-#: includes/class-setting-panel.php:624
+#: includes/class-setting-panel.php:636
 msgid "What stops it"
 msgstr "Что останавливает"
 
-#: includes/class-setting-panel.php:625
+#: includes/class-setting-panel.php:637
 msgid "What it does not stop"
 msgstr "От чего не спасает"
 
 #. translators: %s: setting title.
-#: includes/class-setting-panel.php:648
+#: includes/class-setting-panel.php:660
 #, php-format
 msgid "Open the setting \"%s\""
 msgstr "Открыть настройку «%s»"
 
-#: includes/class-setting-panel.php:650
+#: includes/class-setting-panel.php:662
 msgid "Learn more"
 msgstr "Подробнее"
 

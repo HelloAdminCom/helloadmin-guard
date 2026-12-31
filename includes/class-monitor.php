@@ -57,6 +57,11 @@ class Monitor {
 	const PIN_META = 'helloadmin_guard_monitor_pins';
 
 	/**
+	 * Monitors with something to show also when all is fine: only these have a star.
+	 */
+	const PINNABLE = array( 'attacks' );
+
+	/**
 	 * State order, worst first.
 	 */
 	const ORDER = array(
@@ -194,14 +199,14 @@ class Monitor {
 			esc_attr( $id ),
 			wp_nonce_field( 'helloadmin_guard_monitor_pin', '_wpnonce', true, false ),
 			$pinned ? ' on' : '',
-			esc_attr( $pinned ? __( 'Unpin', 'helloadmin-guard' ) : __( 'Pin: keep the panel open', 'helloadmin-guard' ) ),
+			esc_attr( $pinned ? __( 'Show the card only when something needs attention', 'helloadmin-guard' ) : __( 'Always show the card below the list', 'helloadmin-guard' ) ),
 			$pinned ? 'true' : 'false',
 			Icons::svg( $pinned ? 'star-fill' : 'star', 16, $pinned ? '#f5b800' : '#8c8f94' ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 		);
 	}
 
 	/**
-	 * Detail panels: monitors that need attention and the pinned ones, two per row.
+	 * Detail panels, two per row: monitors that need attention and have more to say than their row, and the pinned ones.
 	 *
 	 * @param array<string, array{time: int, name: string, group: string, state: string, line: string, link: string}> $monitors Monitors.
 	 * @param array<string, array{0: string, 1: string, 2: string, 3: string}>                                        $colors State colours.
@@ -211,8 +216,11 @@ class Monitor {
 		$pins  = (array) get_user_meta( get_current_user_id(), self::PIN_META, true );
 		$shown = array_filter(
 			$monitors,
-			static function ( $m, $id ) use ( $pins ) {
-				return 'off' !== $m['state'] && ( in_array( $m['state'], array( 'alert', 'warn' ), true ) || in_array( $id, $pins, true ) );
+			function ( $m, $id ) use ( $pins ) {
+				if ( in_array( $id, self::PINNABLE, true ) ) {
+					return 'ok' !== $m['state'] || in_array( $id, $pins, true );
+				}
+				return in_array( $m['state'], array( 'alert', 'warn' ), true ) && $this->says_more( $id, $m );
 			},
 			ARRAY_FILTER_USE_BOTH
 		);
@@ -221,11 +229,23 @@ class Monitor {
 		}
 		echo '<div class="hag2-panels">';
 		foreach ( $shown as $id => $m ) {
-			printf( '<div class="hag2-panel" id="hag-panel-%1$s" style="border-top-color:%2$s"><header>%3$s<h4>%4$s</h4>%5$s</header><div class="hag2-pbody">', esc_attr( $id ), esc_attr( $colors[ $m['state'] ][0] ), Status_Tab::shape( $colors[ $m['state'] ][3] ), esc_html( $m['name'] ), self::star( $id, in_array( $id, $pins, true ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG and escaped form.
+			printf( '<div class="hag2-panel" id="hag-panel-%1$s" style="border-top-color:%2$s"><header>%3$s<h4>%4$s</h4>%5$s</header><div class="hag2-pbody">', esc_attr( $id ), esc_attr( $colors[ $m['state'] ][0] ), Status_Tab::shape( $colors[ $m['state'] ][3] ), esc_html( $m['name'] ), in_array( $id, self::PINNABLE, true ) ? self::star( $id, in_array( $id, $pins, true ) ) : '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG and escaped form.
 			$this->panel_body( $id, $m );
 			printf( '</div><footer><a class="button" href="%1$s">%2$s</a></footer></div>', esc_url( $m['link'] ), esc_html__( 'Open →', 'helloadmin-guard' ) );
 		}
 		echo '</div>';
+	}
+
+	/**
+	 * Whether the findings of a monitor say more than its row in the list.
+	 *
+	 * @param string                                                                                   $id Monitor id.
+	 * @param array{time: int, name: string, group: string, state: string, line: string, link: string} $m  Monitor.
+	 * @return bool
+	 */
+	private function says_more( $id, array $m ) {
+		$found = isset( $this->features[ $id ] ) ? $this->findings( $id ) : array();
+		return $found && array( $m['line'] ) !== $found;
 	}
 
 	/**
@@ -252,16 +272,8 @@ class Monitor {
 			echo '</div><p class="hag2-mut">' . esc_html( $m['line'] ) . '</p>';
 			return;
 		}
-		$found = isset( $this->features[ $id ] ) ? $this->findings( $id ) : array();
-		if ( ! $found ) {
-			echo '<p>' . esc_html( $m['line'] ) . '</p>';
-			return;
-		}
-		echo '<ul class="hag2-found">';
-		foreach ( array_slice( $found, 0, 5 ) as $line ) {
-			echo '<li>' . esc_html( $line ) . '</li>';
-		}
-		echo '</ul>';
+		// Drawn like in the setting itself: commands on their own lines, a long list folded.
+		Setting_Panel::print_warnings( $id, 'outgoing' === $id ? array_map( 'esc_html', $this->findings( $id ) ) : $this->features[ $id ]->warnings() );
 	}
 
 	/**
@@ -309,7 +321,7 @@ class Monitor {
 	private static function plain_warnings( Feature $feature ) {
 		$out = array();
 		foreach ( (array) $feature->warnings() as $html ) {
-			$text = trim( html_entity_decode( wp_strip_all_tags( (string) $html ), ENT_QUOTES, 'UTF-8' ) );
+			$text = trim( html_entity_decode( wp_strip_all_tags( str_replace( '<br>', ' ', (string) $html ) ), ENT_QUOTES, 'UTF-8' ) );
 			if ( '' !== $text ) {
 				$out[] = $text;
 			}
@@ -676,6 +688,7 @@ class Monitor {
 
 		printf( '<section class="hag2-sec hag2-mon"><header><h3>%1$s</h3><span class="hag2-n">%2$d</span><span class="hag2-hint">%3$s</span></header>', esc_html__( 'All monitors', 'helloadmin-guard' ), count( $on ), esc_html__( 'bars = last 30 days · what needs attention first', 'helloadmin-guard' ) );
 		echo 'tiles' === $view ? '<div class="hag2-tiles">' : '';
+		$pins = (array) get_user_meta( get_current_user_id(), self::PIN_META, true );
 		foreach ( $on as $id => $m ) {
 			$bars = '';
 			foreach ( $days as $day ) {
@@ -684,7 +697,7 @@ class Monitor {
 			}
 			$c = $colors[ $m['state'] ];
 			printf(
-				'<a class="%1$s" href="%2$s">%3$s<span class="hag2-tx"><b>%4$s</b><small>%5$s</small></span><span class="hag2-chip">%6$s</span><span class="hag2-hist">%7$s</span><span class="hag2-when">%11$s</span><span class="hag2-ms" style="color:%8$s;background:%9$s">%10$s</span></a>',
+				'<div class="%1$s">%3$s<span class="hag2-tx"><a class="hag2-mlink" href="%2$s">%4$s</a>%12$s<small>%5$s</small></span><span class="hag2-chip">%6$s</span><span class="hag2-hist">%7$s</span><span class="hag2-when">%11$s</span><span class="hag2-ms" style="color:%8$s;background:%9$s">%10$s</span></div>',
 				'tiles' === $view ? 'hag2-tile' : 'hag2-row hag2-mrow',
 				esc_url( $m['link'] ),
 				Status_Tab::shape( $c[3] ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
@@ -695,7 +708,8 @@ class Monitor {
 				esc_attr( $c[1] ),
 				esc_attr( $c[2] ),
 				esc_html( $labels[ $m['state'] ] ),
-				esc_html( self::when( $m['time'] ) )
+				esc_html( self::when( $m['time'] ) ),
+				in_array( $id, self::PINNABLE, true ) ? self::star( $id, in_array( $id, $pins, true ) ) : '' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in star().
 			);
 		}
 		echo 'tiles' === $view ? '</div>' : '';

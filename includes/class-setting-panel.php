@@ -355,8 +355,32 @@ class Setting_Panel {
 			printf( '<p class="hag-warning">%s</p>', esc_html( self::manual_text() ) );
 		}
 		$feature->render_head();
-		$warnings = array_values( $feature->warnings() );
-		$more     = 'hag-' . str_replace( '_', '-', $feature->id() ) . '-warnings';
+		self::print_warnings( $feature->id(), $feature->warnings(), $note );
+		$top = (string) ob_get_clean();
+		if ( '' !== $top ) {
+			echo '<div class="hag2-set-w">' . $top . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+		}
+		ob_start();
+		$feature->render_extra();
+		$tools = (string) ob_get_clean();
+		if ( '' !== $tools ) {
+			// The buttons of the tools carry their own addresses and nonces. The first button is off, so Enter in a field
+			// does not press the button of the first row.
+			echo '<form method="post" class="hag2-set-w hag2-set-x"><button type="submit" disabled hidden></button>' . $tools . '</form>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in render_extra().
+		}
+	}
+
+	/**
+	 * The warnings of a setting: the first ones, the rest folded. Also used by the cards of the Monitoring tab.
+	 *
+	 * @param string   $id       Setting id.
+	 * @param string[] $warnings HTML lines, see Feature::warnings().
+	 * @param string   $note     Line that already stands above and is left out here.
+	 * @return void
+	 */
+	public static function print_warnings( $id, array $warnings, $note = '' ) {
+		$warnings = array_values( $warnings );
+		$more     = 'hag-' . str_replace( '_', '-', $id ) . '-warnings';
 		foreach ( $warnings as $n => $warning ) {
 			if ( self::WARNINGS_SHOWN === $n ) {
 				printf( '<div class="hag-help-more" id="%s">', esc_attr( $more ) );
@@ -375,18 +399,6 @@ class Setting_Panel {
 		if ( count( $warnings ) > self::WARNINGS_SHOWN ) {
 			echo '</div>';
 			Setting_Fields::print_full_list_link( $more );
-		}
-		$top = (string) ob_get_clean();
-		if ( '' !== $top ) {
-			echo '<div class="hag2-set-w">' . $top . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
-		}
-		ob_start();
-		$feature->render_extra();
-		$tools = (string) ob_get_clean();
-		if ( '' !== $tools ) {
-			// The buttons of the tools carry their own addresses and nonces. The first button is off, so Enter in a field
-			// does not press the button of the first row.
-			echo '<form method="post" class="hag2-set-w hag2-set-x"><button type="submit" disabled hidden></button>' . $tools . '</form>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in render_extra().
 		}
 	}
 

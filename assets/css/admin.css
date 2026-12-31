@@ -859,6 +859,14 @@
 .hag2 .hag2-hint{margin-left:auto;color:#6c757d;font-size:12px}
 .hag2 .hag2-mrow{color:inherit;text-decoration:none}
 .hag2 .hag2-mrow:hover{background:#f0f6fc!important}
+/* The link of a monitor covers its whole row or tile; the star and the bars (dates in their tips) lie above it. */
+.hag2 div.hag2-mrow,.hag2 .hag2-tile{position:relative}
+.hag2 .hag2-mlink{color:inherit;text-decoration:none;font-weight:600}
+.hag2 .hag2-mlink::after{content:"";position:absolute;inset:0}
+.hag2 .hag2-mlink:focus{box-shadow:none;outline:0}
+.hag2 .hag2-mlink:focus-visible::after{outline:2px solid #1a73e8;outline-offset:-2px}
+.hag2 .hag2-mrow .hag2-hist,.hag2 .hag2-tile .hag2-hist{position:relative;z-index:1}
+.hag2 .hag2-tx .hag2-pin-f{display:inline-block;position:relative;z-index:1;margin-left:4px;vertical-align:middle}
 .hag2 .hag2-hist{display:flex;gap:2px;flex:none}
 .hag2 .hag2-hist i{display:block;width:3px;height:20px;border-radius:1px}
 .hag2 .hag2-ms{width:120px;text-align:center;border-radius:12px;padding:2px 0;font-weight:600;font-size:12px;flex:none}
@@ -923,12 +931,11 @@
 .hag2 .hag2-panel h4{margin:0;font-size:14px;flex:1}
 .hag2 .hag2-pbody{padding:6px 16px 12px;flex:1}
 .hag2 .hag2-pbody p{margin:4px 0}
-.hag2 .hag2-panel footer{padding:10px 16px;border-top:1px solid #f0f0f1}
+.hag2 .hag2-panel footer{padding:10px 16px;border-top:1px solid #f0f0f1;text-align:right}
 .hag2 .hag2-pin-f{margin:0}
 .hag2 .hag2-pin{border:0;background:none;font-size:18px;color:#adb5bd;cursor:pointer;line-height:1}
 .hag2 .hag2-pin.on{color:#f5b800}
-.hag2 .hag2-found{margin:4px 0 0 18px;list-style:disc}
-.hag2 .hag2-found li{margin:4px 0}
+.hag2 .hag2-pbody .hag-warning{margin:0 0 10px;overflow-wrap:anywhere}
 .hag2 .hag2-chart{display:flex;align-items:flex-end;gap:10px;height:110px;border-bottom:1px solid #dee2e6;padding:0 4px}
 .hag2 .hag2-chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;font-size:11px;color:#6c757d}
 .hag2 .hag2-chart i{display:block;width:100%;background:#0cce6b;border-radius:3px 3px 0 0}
