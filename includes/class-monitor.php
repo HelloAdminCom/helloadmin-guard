@@ -447,6 +447,7 @@ class Monitor {
 
 		$php     = Tips::check( 'php' );
 		$level   = Tips::php_state();
+		$wp      = Tips::wp_state();
 		$waiting = Tips::updates_waiting();
 		$parts   = array();
 		if ( $php ) {
@@ -457,7 +458,7 @@ class Monitor {
 			'time'  => time(),
 			'name'  => __( 'Deadlines: PHP and updates', 'helloadmin-guard' ),
 			'group' => $groups['code'][0],
-			'state' => 'low' === $level ? 'alert' : ( $waiting || 'mid' === $level ? 'warn' : 'ok' ),
+			'state' => 'low' === $level || 'low' === $wp['level'] ? 'alert' : ( $waiting || 'mid' === $level ? 'warn' : 'ok' ),
 			'line'  => implode( ' · ', $parts ), // For e-mails; the page shows Tips::versions_line().
 			'link'  => Admin_Page::url( 'tips' ) . ( $waiting && ( ! $php || $php['done'] ) ? '#hag-tip-updates' : '#hag-tip-php' ),
 		);
@@ -567,6 +568,10 @@ class Monitor {
 			}
 			if ( 'deadlines' === $id ) {
 				$found = Tips::updates_keys();
+				$wp    = Tips::wp_state();
+				if ( 'low' === $wp['level'] ) {
+					$found[] = 'core-low';
+				}
 				$level = Tips::php_state();
 				if ( 'low' === $level || 'mid' === $level ) {
 					$found[] = 'low' === $level ? 'php' : 'php-soon'; // Told twice: half a year before the end and at the end.

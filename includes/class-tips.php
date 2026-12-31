@@ -76,6 +76,12 @@ class Tips {
 	const PHP_CACHE = 'helloadmin_guard_php_release';
 
 	/**
+	 * WordPress this many big versions behind is shown in red. Two or three come out in a year, so it is about a year
+	 * without updates.
+	 */
+	const WP_BEHIND = 3;
+
+	/**
 	 * Hooks the Done / Not for me handler.
 	 *
 	 * @return void
@@ -306,11 +312,12 @@ class Tips {
 	 * Updates WordPress knows about and has not installed: WordPress itself, plugins, themes. Read from what the last
 	 * update check stored, so it works in WP-Cron too (wp_get_update_data() answers only a user who may update).
 	 *
+	 * @param bool $rest Without WordPress and the theme of the site, see versions_line().
 	 * @return string[] One line per kind, empty when nothing waits.
 	 */
-	public static function updates_waiting() {
+	public static function updates_waiting( $rest = false ) {
 		$out  = array();
-		$core = self::core_update();
+		$core = $rest ? '' : self::core_update();
 		if ( '' !== $core ) {
 			/* translators: %s: WordPress version. */
 			$out[] = sprintf( __( 'WordPress %s is available', 'helloadmin-guard' ), $core );
@@ -320,7 +327,7 @@ class Tips {
 			/* translators: %d: number of plugin updates waiting. */
 			$out[] = sprintf( _n( 'an update is available for %d plugin', 'updates are available for %d plugins', $plugins, 'helloadmin-guard' ), $plugins );
 		}
-		$themes = self::update_count( 'update_themes' );
+		$themes = count( array_diff( self::update_names( 'update_themes' ), $rest ? array( get_template() ) : array() ) );
 		if ( $themes ) {
 			/* translators: %d: number of theme updates waiting. */
 			$out[] = sprintf( _n( 'an update is available for %d theme', 'updates are available for %d themes', $themes, 'helloadmin-guard' ), $themes );
@@ -452,8 +459,7 @@ class Tips {
 	 */
 	private static function update_state( $next, $known ) {
 		if ( '' !== $next ) {
-			/* translators: %s: version. */
-			return ' · ' . sprintf( esc_html__( 'needs an update to version %s', 'helloadmin-guard' ), '<strong>' . esc_html( $next ) . '</strong>' );
+			return ' · ' . esc_html__( 'update needed', 'helloadmin-guard' );
 		}
 		return $known ? ' · ' . esc_html__( 'no update needed', 'helloadmin-guard' ) : '';
 	}
@@ -465,36 +471,71 @@ class Tips {
 	 * @return string HTML with <strong> and <span>.
 	 */
 	public static function wp_line() {
-		$wp = self::wp_state();
-		return '<strong>WordPress ' . $wp['version'] . '</strong>' . self::update_state( $wp['next'], $wp['known'] );
+		$wp   = self::wp_state();
+		$line = '<strong>WordPress ' . $wp['version'] . '</strong>';
+		if ( $wp['behind'] >= self::WP_BEHIND ) {
+			/* translators: %d: number of WordPress versions. */
+			return $line . ' · ' . esc_html( sprintf( _n( '%d version behind, about a year or more without updates', '%d versions behind, about a year or more without updates', $wp['behind'], 'helloadmin-guard' ), $wp['behind'] ) );
+		}
+		if ( 'low' === $wp['level'] ) {
+			return $line . ' · ' . esc_html__( 'it will not update by itself, update it by hand', 'helloadmin-guard' );
+		}
+		return $line . self::update_state( $wp['next'], $wp['known'] );
 	}
 
 	/**
 	 * Version of WordPress and what the last update check says about it.
 	 *
-	 * @return array{version: string, next: string, known: bool} Version as HTML in the colour of its state, newer
-	 *               version, whether the check looked at this very version.
+	 * @return array{version: string, next: string, known: bool, level: string, behind: int} Version as HTML in the
+	 *               colour of its state, newer version, whether the check looked at this very version, the state (ok,
+	 *               mid, low or empty), how many big versions it is behind.
 	 */
-	private static function wp_state() {
+	public static function wp_state() {
 		$version = (string) get_bloginfo( 'version' );
 		$core    = get_site_transient( 'update_core' );
 		$offers  = is_object( $core ) && ! empty( $core->updates ) ? (array) $core->updates : array();
 		$first   = (array) reset( $offers );
 		$known   = isset( $first['response'], $core->version_checked ) && 'latest' === $first['response'] && $version === $core->version_checked;
 		$next    = self::core_update();
+		$behind  = '' === $next ? 0 : max( 0, self::branch_number( $next ) - self::branch_number( $version ) );
 		$level   = '' !== $next ? 'mid' : ( $known ? 'ok' : '' );
-		// Red: a fix release of the same branch is not installed (7.2 when 7.2.1 is out). WordPress offers it next to
-		// the newest version and normally installs it by itself. A step to 7.3 or 8.0 is an ordinary update.
-		foreach ( $offers as $offer ) {
-			if ( isset( $offer->current ) && self::branch( $version ) === self::branch( (string) $offer->current ) && version_compare( (string) $offer->current, $version, '>' ) ) {
-				$level = 'low';
+		if ( $behind >= self::WP_BEHIND ) {
+			$level = 'low';
+		} else {
+			// A fix release of the same branch (7.2.1 for 7.2) stands next to the newest version. WordPress normally
+			// installs it by itself, so it is red only when it will not.
+			foreach ( $offers as $offer ) {
+				if ( isset( $offer->current ) && self::branch_number( $version ) === self::branch_number( (string) $offer->current ) && version_compare( (string) $offer->current, $version, '>' ) && ! self::core_updates_itself( $offer ) ) {
+					$level = 'low';
+				}
 			}
 		}
 		return array(
-			'version' => self::version_html( $version, $level ),
+			'version' => self::version_html( $version, $level, $next ),
 			'next'    => $next,
 			'known'   => $known,
+			'level'   => $level,
+			'behind'  => $behind,
 		);
+	}
+
+	/**
+	 * Whether WordPress would install this release by itself. The checks of WP_Automatic_Updater::should_update()
+	 * that only read settings: that method also sends an e-mail when the answer is no, so it is not called.
+	 *
+	 * @param object $offer Update offer.
+	 * @return bool
+	 */
+	private static function core_updates_itself( $offer ) {
+		if ( ! class_exists( 'WP_Automatic_Updater' ) || ! class_exists( 'Core_Upgrader' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+		}
+		$updater = new \WP_Automatic_Updater();
+		if ( $updater->is_disabled() || $updater->is_vcs_checkout( ABSPATH ) ) {
+			return false;
+		}
+		/** This filter is documented in wp-admin/includes/class-wp-automatic-updater.php */
+		return (bool) apply_filters( 'auto_update_core', \Core_Upgrader::should_update_to_version( (string) $offer->current ), $offer ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core filter.
 	}
 
 	/**
@@ -513,8 +554,13 @@ class Tips {
 		if ( $theme ) {
 			$parts[] = esc_html( $theme['name'] ) . ' <strong>' . $theme['version'] . '</strong>';
 		}
-		$waiting = self::updates_waiting();
-		$parts[] = esc_html( $waiting ? implode( ' · ', $waiting ) : __( 'no updates waiting', 'helloadmin-guard' ) );
+		// WordPress and this theme show their update by the arrow; the rest is counted.
+		$waiting = self::updates_waiting( true );
+		if ( $waiting ) {
+			$parts[] = esc_html( implode( ' · ', $waiting ) );
+		} elseif ( ! self::updates_waiting() ) {
+			$parts[] = esc_html__( 'no updates waiting', 'helloadmin-guard' );
+		}
 		return implode( ' · ', $parts );
 	}
 
@@ -529,13 +575,15 @@ class Tips {
 	}
 
 	/**
-	 * Branch of a WordPress version: 7.2 for 7.2.1.
+	 * Branch of a WordPress version as a number: 72 for 7.2.1. After 7.9 comes 8.0, so the difference of two numbers is
+	 * how many big versions lie between them.
 	 *
 	 * @param string $version Version.
-	 * @return string
+	 * @return int
 	 */
-	private static function branch( $version ) {
-		return implode( '.', array_slice( explode( '.', $version ), 0, 2 ) );
+	private static function branch_number( $version ) {
+		$parts = array_map( 'intval', explode( '.', $version ) );
+		return 10 * $parts[0] + ( isset( $parts[1] ) ? $parts[1] : 0 );
 	}
 
 	/**
@@ -543,10 +591,12 @@ class Tips {
 	 *
 	 * @param string $version Version.
 	 * @param string $level   Either ok, mid, low, or empty when nothing is known.
+	 * @param string $next    Newer version, shown after an arrow in green.
 	 * @return string HTML.
 	 */
-	private static function version_html( $version, $level ) {
-		return '' === $level ? esc_html( $version ) : '<span class="hag2-v-' . esc_attr( $level ) . '">' . esc_html( $version ) . '</span>';
+	private static function version_html( $version, $level, $next = '' ) {
+		$html = '' === $level ? esc_html( $version ) : '<span class="hag2-v-' . esc_attr( $level ) . '">' . esc_html( $version ) . '</span>';
+		return '' === $next ? $html : $html . ' → ' . self::version_html( $next, 'ok' );
 	}
 
 	/**
@@ -606,7 +656,7 @@ class Tips {
 		$level = '' !== $next ? 'mid' : ( $known ? 'ok' : '' );
 		return array(
 			'name'    => html_entity_decode( wp_strip_all_tags( (string) $theme->get( 'Name' ) ), ENT_QUOTES, 'UTF-8' ),
-			'version' => '' === $version ? '' : self::version_html( $version, $level ),
+			'version' => '' === $version ? '' : self::version_html( $version, $level, $next ),
 			'next'    => $next,
 			'known'   => $known,
 		);
