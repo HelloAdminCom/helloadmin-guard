@@ -522,7 +522,7 @@ class Status_Tab {
 			'block_core_internals'   => __( 'Service PHP files cannot be opened directly to read server paths in their errors.', 'helloadmin-guard' ),
 			'disable_file_editor'    => __( 'Removes code editing from the admin area. It is harder for someone with a stolen admin password to add their own code.', 'helloadmin-guard' ),
 			'no_php_in_uploads'      => __( 'If someone uploads a malicious file through a hole in a plugin, it cannot be run from the service folders.', 'helloadmin-guard' ),
-			'block_inactive_plugins' => __( 'We close direct access to PHP files of inactive plugins: they can be attacked by a link.', 'helloadmin-guard' ),
+			'block_inactive_plugins' => __( 'We close direct access to PHP files of inactive plugins to prevent attacks by a link.', 'helloadmin-guard' ),
 			'checksums'              => __( 'We warn you about changed and missing files: we compare them with WordPress.org.', 'helloadmin-guard' ),
 			'mu_plugins_watch'       => __( 'We warn you about new and changed files in mu-plugins: malware is often hidden there.', 'helloadmin-guard' ),
 			'old_plugins'            => __( 'We warn you about abandoned plugins: nobody will fix the holes in them.', 'helloadmin-guard' ),

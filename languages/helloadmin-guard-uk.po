@@ -3250,8 +3250,8 @@ msgid "If someone uploads a malicious file through a hole in a plugin, it cannot
 msgstr "Якщо через діру в плагіні завантажать шкідливий файл, запустити його зі службових папок не вийде."
 
 #: includes/class-status-tab.php:525
-msgid "We close direct access to PHP files of inactive plugins: they can be attacked by a link."
-msgstr "Закриваємо доступ до PHP-файлів неактивних плагінів: їх можна атакувати за посиланням."
+msgid "We close direct access to PHP files of inactive plugins to prevent attacks by a link."
+msgstr "Закриваємо доступ до PHP-файлів неактивних плагінів, щоб запобігти атаці за посиланням."
 
 #: includes/class-status-tab.php:526
 msgid "We warn you about changed and missing files: we compare them with WordPress.org."
