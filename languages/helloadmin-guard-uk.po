@@ -3081,8 +3081,8 @@ msgid "Every open gap takes its points away from the perfect 100."
 msgstr "Кожна відкрита прогалина віднімає свої бали від еталонних 100."
 
 #: includes/class-status-tab.php:287
-msgid "What you skipped and what is done by hand takes nothing."
-msgstr "Пропущене вами та зроблене вручну нічого не віднімає."
+msgid "Items you skipped or did by hand take nothing."
+msgstr "Пропущені вами та зроблені вручну пункти нічого не віднімають."
 
 #. translators: %d: number of settings closed by the server or other plugins.
 #: includes/class-status-tab.php:296
