@@ -510,7 +510,7 @@ class Status_Tab {
 			'user_enumeration'       => __( 'Unless this setting is on, user names are easy to find out, and a bot only has to guess the password.', 'helloadmin-guard' ),
 			'admin_alert'            => __( 'We warn you about a new administrator and a changed administrator e-mail or password.', 'helloadmin-guard' ),
 			'disable_xmlrpc'         => __( 'An old way of remote access that bots use to guess passwords. Do not turn it off if you use Jetpack or the WordPress app.', 'helloadmin-guard' ),
-			'disable_app_passwords'  => __( 'We turn off application passwords: they get past two-factor authentication.', 'helloadmin-guard' ),
+			'disable_app_passwords'  => __( 'We turn off application passwords, which give access to the site past the login page and two-factor authentication.', 'helloadmin-guard' ),
 			'hide_rest_index'        => __( 'The list of API routes makes it easy to see which plugins are installed. When it is hidden, the API itself keeps working.', 'helloadmin-guard' ),
 			'rest_for_users'         => __( 'Strangers cannot get the lists of posts and of all uploaded files. In the first mode forms and the shop keep working.', 'helloadmin-guard' ),
 			'block_hidden_files'     => __( 'They may hold passwords, keys and the whole code of the site. Nobody can open them by a direct link.', 'helloadmin-guard' ),
