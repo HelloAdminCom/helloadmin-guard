@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-31 17:01+0000\n"
+"POT-Creation-Date: 2026-12-31 17:13+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -3258,7 +3258,7 @@ msgid "We warn you about files that strangers can change and suggest the right p
 msgstr ""
 
 #: includes/class-status-tab.php:530
-msgid "Removes the WordPress version number from the page code. This only slows bots down, you still need to install updates."
+msgid "We remove the WordPress version from the page code. This does not replace updates."
 msgstr ""
 
 #: includes/class-status-tab.php:531
@@ -5186,15 +5186,15 @@ msgid "Hide the WordPress version"
 msgstr ""
 
 #: includes/features/class-hide-wp-version.php:43
-msgid "Removes the WordPress version from the generator tag in the page source and feeds, and from ?ver= in the links to core scripts and styles. Also removes the X-Powered-By header with the PHP version and, on Apache and LiteSpeed, the server version on error pages. This only slows bots down; keeping WordPress and PHP updated is the real fix."
+msgid "The plugin removes the version numbers that bots use to pick known vulnerabilities:<br>• The WordPress version from the generator tag in the page code and RSS feeds.<br>• The same version from the links to core scripts and styles: the number in ?ver= is replaced with a short code.<br>• The PHP version from the X-Powered-By header.<br>• The server version from error pages on Apache and LiteSpeed.<br>The files that also tell the version are closed by the setting \"Hide files that show versions\"."
 msgstr ""
 
 #: includes/features/class-hide-wp-version.php:50
-msgid "Nothing changes on the site itself. Online scanners and some SEO tools no longer show your WordPress version. Plugin versions in their own file links stay as they are."
+msgid "This does not affect how the site works. Online scanners and some SEO tools may stop showing the WordPress version.<br>Plugin versions in the links to their files and the server version in the Server header stay visible."
 msgstr ""
 
 #: includes/features/class-hide-wp-version.php:57
-msgid "Turn this off. If a page looks broken right after that, clear the page cache once."
+msgid "Turn this setting off. If a page looks broken right after that, clear the site cache once."
 msgstr ""
 
 #: includes/features/class-hsts.php:51

@@ -3270,8 +3270,8 @@ msgid "We warn you about files that strangers can change and suggest the right p
 msgstr "Попереджаємо про файли, які можуть змінити сторонні, і підказуємо правильні права."
 
 #: includes/class-status-tab.php:530
-msgid "Removes the WordPress version number from the page code. This only slows bots down, you still need to install updates."
-msgstr "Прибирає номер версії WordPress з коду сторінок. Ботів це лише сповільнить, оновлення все одно необхідно встановлювати."
+msgid "We remove the WordPress version from the page code. This does not replace updates."
+msgstr "Прибираємо версію WordPress з коду сторінок. Оновлень це не замінить."
 
 #: includes/class-status-tab.php:531
 msgid "The files readme.html and readme.txt let bots find sites with known holes."
@@ -5214,16 +5214,16 @@ msgid "Hide the WordPress version"
 msgstr "Приховати версію WordPress"
 
 #: includes/features/class-hide-wp-version.php:43
-msgid "Removes the WordPress version from the generator tag in the page source and feeds, and from ?ver= in the links to core scripts and styles. Also removes the X-Powered-By header with the PHP version and, on Apache and LiteSpeed, the server version on error pages. This only slows bots down; keeping WordPress and PHP updated is the real fix."
-msgstr "Прибирає версію WordPress із тегу generator у коді сторінок і стрічках, а також із ?ver= у посиланнях на скрипти й стилі ядра. Також прибирає заголовок X-Powered-By з версією PHP, а на Apache та LiteSpeed ще й версію сервера на сторінках помилок. Це лише сповільнює ботів; справжній захист дають лише вчасні оновлення WordPress і PHP."
+msgid "The plugin removes the version numbers that bots use to pick known vulnerabilities:<br>• The WordPress version from the generator tag in the page code and RSS feeds.<br>• The same version from the links to core scripts and styles: the number in ?ver= is replaced with a short code.<br>• The PHP version from the X-Powered-By header.<br>• The server version from error pages on Apache and LiteSpeed.<br>The files that also tell the version are closed by the setting \"Hide files that show versions\"."
+msgstr "Плагін прибирає номери версій, за якими боти добирають відомі вразливості:<br>• Версію WordPress – з тегу generator у коді сторінок і RSS-стрічках.<br>• Її ж – з посилань на скрипти та стилі ядра: номер у ?ver= замінюється коротким кодом.<br>• Версію PHP – із заголовка X-Powered-By.<br>• Версію сервера – зі сторінок помилок на Apache і LiteSpeed.<br>Файли, за якими теж дізнаються версію, закриває налаштування «Сховати файли, що видають версії»."
 
 #: includes/features/class-hide-wp-version.php:50
-msgid "Nothing changes on the site itself. Online scanners and some SEO tools no longer show your WordPress version. Plugin versions in their own file links stay as they are."
-msgstr "На самому сайті нічого не зміниться. Онлайн-сканери й деякі SEO-інструменти більше не показуватимуть вашу версію WordPress. Версії плагінів у посиланнях на їхні файли залишаються."
+msgid "This does not affect how the site works. Online scanners and some SEO tools may stop showing the WordPress version.<br>Plugin versions in the links to their files and the server version in the Server header stay visible."
+msgstr "На роботі сайту це не позначиться. Онлайн-сканери й деякі SEO-інструменти можуть перестати показувати версію WordPress.<br>Версії плагінів у посиланнях на їхні файли й версія сервера в заголовку Server лишаються видимими."
 
 #: includes/features/class-hide-wp-version.php:57
-msgid "Turn this off. If a page looks broken right after that, clear the page cache once."
-msgstr "Вимкніть це налаштування. Якщо одразу після цього сторінка виглядає зламаною, один раз очистьте кеш сторінок."
+msgid "Turn this setting off. If a page looks broken right after that, clear the site cache once."
+msgstr "Вимкніть це налаштування. Якщо одразу після цього сторінка має зламаний вигляд, один раз очистьте кеш сайту."
 
 #: includes/features/class-hsts.php:51
 msgid "Open the site only over HTTPS (HSTS)"

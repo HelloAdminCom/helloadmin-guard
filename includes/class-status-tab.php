@@ -527,7 +527,7 @@ class Status_Tab {
 			'mu_plugins_watch'       => __( 'We warn you about new and changed files in mu-plugins: malware is often hidden there.', 'helloadmin-guard' ),
 			'old_plugins'            => __( 'We warn you about abandoned plugins: nobody will fix the holes in them.', 'helloadmin-guard' ),
 			'file_permissions'       => __( 'We warn you about files that strangers can change and suggest the right permissions.', 'helloadmin-guard' ),
-			'hide_wp_version'        => __( 'Removes the WordPress version number from the page code. This only slows bots down, you still need to install updates.', 'helloadmin-guard' ),
+			'hide_wp_version'        => __( 'We remove the WordPress version from the page code. This does not replace updates.', 'helloadmin-guard' ),
 			'hide_version_files'     => __( 'The files readme.html and readme.txt let bots find sites with known holes.', 'helloadmin-guard' ),
 			'https_redirect'         => __( 'Every visitor gets the secure version of the site, even when they use old links.', 'helloadmin-guard' ),
 			'hsts'                   => __( 'The browser remembers this rule for a whole year, and even public Wi-Fi cannot get around it.', 'helloadmin-guard' ),
