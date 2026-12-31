@@ -453,7 +453,7 @@ class Monitor {
 		if ( $php ) {
 			$parts[] = $php['line'];
 		}
-		$parts            = array_merge( $parts, $waiting ? $waiting : array( __( 'no updates waiting', 'helloadmin-guard' ) ) );
+		$parts            = array_merge( $parts, $waiting ? $waiting : array( __( 'no updates for WordPress, plugins and themes', 'helloadmin-guard' ) ) );
 		$out['deadlines'] = array(
 			'time'  => time(),
 			'name'  => __( 'Deadlines: PHP and updates', 'helloadmin-guard' ),

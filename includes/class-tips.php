@@ -555,14 +555,12 @@ class Tips {
 			$parts[] = esc_html( $theme['name'] ) . ' <strong>' . $theme['version'] . '</strong>';
 		}
 		// WordPress and this theme show their update by the arrow; the rest is counted.
-		$waiting = self::updates_waiting( true );
-		if ( $waiting ) {
-			// The number in yellow: it is why the row asks for attention.
-			foreach ( $waiting as $text ) {
-				$parts[] = preg_match( '/^(\D*)(\d+)(.*)$/su', $text, $m ) ? esc_html( $m[1] ) . '<strong>' . self::version_html( $m[2], 'mid' ) . '</strong>' . esc_html( $m[3] ) : esc_html( $text );
-			}
-		} elseif ( ! self::updates_waiting() ) {
-			$parts[] = esc_html__( 'no updates waiting', 'helloadmin-guard' );
+		if ( ! self::update_count( 'update_plugins' ) ) {
+			$parts[] = esc_html__( 'no plugin updates', 'helloadmin-guard' );
+		}
+		// The number in yellow: it is why the row asks for attention.
+		foreach ( self::updates_waiting( true ) as $text ) {
+			$parts[] = preg_match( '/^(\D*)(\d+)(.*)$/su', $text, $m ) ? esc_html( $m[1] ) . '<strong>' . self::version_html( $m[2], 'mid' ) . '</strong>' . esc_html( $m[3] ) : esc_html( $text );
 		}
 		return implode( ' · ', $parts );
 	}
