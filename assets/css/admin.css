@@ -852,7 +852,7 @@
 .hag2 .hag2-msum{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .hag2 .hag2-big{font-size:22px;font-weight:600;margin-bottom:6px}
 .hag2 .hag2-vs{display:flex;margin:0}
-.hag2 .hag2-vs button{padding:3px 10px;border:1px solid #c3c4c7;background:#fff;color:#50575e;margin-left:-1px;cursor:pointer}
+.hag2 .hag2-vs button{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid #c3c4c7;background:#fff;color:#50575e;margin-left:-1px;cursor:pointer}
 .hag2 .hag2-vs button:first-of-type{border-radius:4px 0 0 4px}.hag2 .hag2-vs button:last-of-type{border-radius:0 4px 4px 0}
 .hag2 .hag2-vs button.on{background:#1a73e8;border-color:#1a73e8;color:#fff;position:relative}
 .hag2 .hag2-sec>header{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid #dcdcde}
