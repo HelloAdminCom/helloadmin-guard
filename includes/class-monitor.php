@@ -282,10 +282,11 @@ class Monitor {
 				printf( '<p class="%1$s">%2$s</p>', $php && ! $php['done'] ? 'hag-warning' : 'hag2-php', wp_kses( $line, array( 'strong' => array() ) ) );
 			}
 			$list = Tips::updates_list();
-			foreach ( Tips::updates_text( $list ) as $text ) {
+			foreach ( array_merge( array( Tips::wp_line() ), Tips::updates_text( $list['blocked'] ) ) as $text ) {
 				printf( '<p class="hag2-php">%s</p>', wp_kses( $text, array( 'strong' => array() ) ) );
 			}
 			Setting_Panel::print_warnings( $id, $list['lines'] );
+			echo '<p class="hag2-mut">' . esc_html__( 'New versions fix errors and often close security holes. Before you update, we recommend making a backup and checking the updates on a test copy of the site.', 'helloadmin-guard' ) . '</p>';
 			return;
 		}
 		// Drawn like in the setting itself: commands on their own lines, a long list folded.

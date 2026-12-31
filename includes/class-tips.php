@@ -332,8 +332,7 @@ class Tips {
 	 * The waiting updates one by one: first those the site cannot install yet (they need a newer PHP or WordPress),
 	 * then WordPress, active plugins and the active theme, then what is not active.
 	 *
-	 * @return array{lines: string[], php: string, unknown: int, blocked: int} HTML lines; the lowest PHP that fits
-	 *               all of them; how many do not name one; how many cannot be installed yet.
+	 * @return array{lines: string[], blocked: int} HTML lines; how many cannot be installed yet.
 	 */
 	public static function updates_list() {
 		if ( ! function_exists( 'get_plugins' ) ) {
@@ -373,18 +372,12 @@ class Tips {
 			}
 		}
 		$sorted = array( array(), array(), array() );
-		$php    = '';
-		$no_php = 0;
 		foreach ( $items as $item ) {
 			$blocked = ! is_php_version_compatible( $item[3] ) || ! is_wp_version_compatible( $item[4] );
-			$no_php  = $no_php + ( '' === $item[3] ? 1 : 0 );
-			$php     = '' !== $item[3] && version_compare( $item[3], $php, '>' ) ? $item[3] : $php;
 			$sorted[ $blocked ? 0 : ( '' === $item[5] ? 1 : 2 ) ][] = self::update_line( $item );
 		}
 		return array(
 			'lines'   => array_merge( ...$sorted ),
-			'php'     => $php,
-			'unknown' => $no_php,
 			'blocked' => count( $sorted[0] ),
 		);
 	}
@@ -417,37 +410,59 @@ class Tips {
 	}
 
 	/**
-	 * What the list of waiting updates is, whether the PHP of the site fits, and what to know before a newer PHP.
+	 * How many plugins and themes have an update, and how many updates cannot be installed yet. WordPress itself has
+	 * its own line, see wp_line().
 	 *
-	 * @param array{lines: string[], php: string, unknown: int, blocked: int} $waiting See updates_list().
+	 * @param int $blocked See updates_list().
 	 * @return string[] Paragraphs, HTML with <strong> only.
 	 */
-	public static function updates_text( array $waiting ) {
-		$count = count( $waiting['lines'] );
-		if ( ! $count ) {
-			return array();
+	public static function updates_text( $blocked ) {
+		$out     = array();
+		$parts   = array();
+		$plugins = self::update_count( 'update_plugins' );
+		$themes  = self::update_count( 'update_themes' );
+		if ( $plugins ) {
+			/* translators: %d: number of plugins. */
+			$parts[] = sprintf( _n( 'An update is available for %d plugin.', 'Updates are available for %d plugins.', $plugins, 'helloadmin-guard' ), $plugins );
 		}
-		$out = array(
+		if ( $themes ) {
+			/* translators: %d: number of themes. */
+			$parts[] = sprintf( _n( 'An update is available for %d theme.', 'Updates are available for %d themes.', $themes, 'helloadmin-guard' ), $themes );
+		}
+		if ( $parts ) {
+			$out[] = '<strong>' . esc_html( implode( ' ', $parts ) ) . '</strong>';
+		}
+		if ( $blocked ) {
 			/* translators: %d: number of updates. */
-			'<strong>' . esc_html( sprintf( _n( '%d update is waiting.', '%d updates are waiting.', $count, 'helloadmin-guard' ), $count ) ) . '</strong> ' . esc_html__( 'New versions fix errors and often close security holes. Make a backup, then update in Dashboard → Updates.', 'helloadmin-guard' ),
-		);
-		$php = '';
-		if ( $waiting['blocked'] ) {
-			/* translators: %d: number of updates. */
-			$php = sprintf( _n( '%d update cannot be installed yet: it needs a newer PHP or WordPress. It stands first in the list.', '%d updates cannot be installed yet: they need a newer PHP or WordPress. They stand first in the list.', $waiting['blocked'], 'helloadmin-guard' ), $waiting['blocked'] );
-		} elseif ( '' !== $waiting['php'] ) {
-			/* translators: 1: lowest PHP version that is enough, 2: PHP version of the site. */
-			$php = sprintf( __( 'PHP %1$s is enough for these updates, the site has %2$s: no need to change PHP for them.', 'helloadmin-guard' ), $waiting['php'], self::php_release() );
+			$out[] = esc_html( sprintf( _n( '%d update cannot be installed yet: it needs a newer PHP or WordPress. It stands first in the list.', '%d updates cannot be installed yet: they need a newer PHP or WordPress. They stand first in the list.', $blocked, 'helloadmin-guard' ), $blocked ) );
 		}
-		if ( $waiting['unknown'] ) {
-			/* translators: %d: number of updates. */
-			$php .= ' ' . sprintf( _n( '%d update does not say which PHP it needs.', '%d updates do not say which PHP they need.', $waiting['unknown'], 'helloadmin-guard' ), $waiting['unknown'] );
-		}
-		if ( '' !== $php ) {
-			$out[] = esc_html( trim( $php ) );
-		}
-		$out[] = esc_html__( 'Before you switch to a newer PHP, check the site on a test copy: plugins name only the lowest PHP version they need, not the newest one they work with.', 'helloadmin-guard' );
 		return $out;
+	}
+
+	/**
+	 * One line about the WordPress of the site. WordPress versions have no end dates like PHP: wordpress.org names
+	 * only the newest one as actively maintained.
+	 *
+	 * @return string HTML with <strong> only.
+	 */
+	public static function wp_line() {
+		$version = (string) get_bloginfo( 'version' );
+		/* translators: %s: WordPress and its version, for example WordPress 7.2. */
+		$parts = array( sprintf( esc_html__( 'The site runs on %s', 'helloadmin-guard' ), '<strong>WordPress ' . esc_html( $version ) . '</strong>' ) );
+		$next  = self::core_update();
+		if ( '' !== $next ) {
+			/* translators: %s: WordPress version. */
+			$parts[] = sprintf( esc_html__( 'version %s is available', 'helloadmin-guard' ), '<strong>' . esc_html( $next ) . '</strong>' );
+			$parts[] = esc_html__( 'only the latest one is actively maintained', 'helloadmin-guard' );
+			return implode( ' · ', $parts );
+		}
+		// Said only when the last update check looked at this very version and found nothing newer.
+		$core  = get_site_transient( 'update_core' );
+		$offer = is_object( $core ) && ! empty( $core->updates ) ? (array) reset( $core->updates ) : array();
+		if ( isset( $offer['response'], $core->version_checked ) && 'latest' === $offer['response'] && $version === $core->version_checked ) {
+			$parts[] = esc_html__( 'this is the latest version', 'helloadmin-guard' );
+		}
+		return implode( ' · ', $parts );
 	}
 
 	/**
