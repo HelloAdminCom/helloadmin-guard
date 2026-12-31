@@ -34,6 +34,7 @@ A new admin area. The settings and what they do stay the same.
 - Nginx rules of the http to https redirect use the site's own host.
 
 ### Fixed
+- Hide the REST API index: visitors get empty lists of namespaces and routes instead of an answer without them, so the WordPress mobile app can read the index and find the login page. Plugin names stay hidden.
 - The score and the statuses are checked again after another plugin is switched on or off (before, the old result could stay for a day). The monthly report checks the site first when the results are old.
 - Application Passwords: the check no longer takes them for closed on an HTTPS site when it runs from the command line (server cron, WP-CLI).
 - While WordPress installs updates (.maintenance), settings and server rules are not changed (the save says to try again in a minute) and the .htaccess repair waits: before, the 503 of the update made the check put the old file back and remember the rules as breaking the site. WP-CLI turns wp_is_maintenance_mode() off, so the plugin reads the file itself.

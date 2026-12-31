@@ -50,7 +50,7 @@ class Hide_Rest_Index extends Feature {
 	 * @return string
 	 */
 	public function what() {
-		return __( 'The plugin hides the common list of the REST API at /wp-json/ from outsiders:<br>• This list easily tells bots which plugins are installed, for example yoast/v1, wc/v3, contact-form-7/v1.<br>• The addresses of the plugins themselves, like /wp-json/yoast/v1, answer 404, as if there were no such plugin. Testing names one by one gives nothing.<br>• The hints where to look for the API disappear from the page source and the server answers: the <link> tag and the Link header.<br>The API itself works as before. Plugin names still show in the page source (/wp-content/plugins/...). The files that tell their versions are closed by the setting "Hide files that show versions".', 'helloadmin-guard' );
+		return __( 'The plugin hides the common list of the REST API at /wp-json/ from outsiders:<br>• This list easily tells bots which plugins are installed, for example yoast/v1, wc/v3, contact-form-7/v1.<br>• The addresses of the plugins themselves, like /wp-json/yoast/v1, answer 404, as if there were no such plugin. Testing names one by one gives nothing.<br>• The hints where to look for the API disappear from the page source and the server answers: the <link> tag and the Link header.<br>The API itself keeps working in the standard way. Plugin names still show in the page source (/wp-content/plugins/...). The files that tell their versions are closed by the setting "Hide files that show versions".', 'helloadmin-guard' );
 	}
 
 	/**
@@ -59,7 +59,7 @@ class Hide_Rest_Index extends Feature {
 	 * @return string
 	 */
 	public function may_break() {
-		return __( 'Forms, shops and the block editor keep working: they use their routes directly. What may stop working is outside services that look for the API through /wp-json/ or the Link header without logging in: some headless sites, API explorers and a new login in the WordPress mobile app.', 'helloadmin-guard' );
+		return __( 'Forms, shops and the block editor keep working: they use their routes directly. What may stop working is outside services that look for the API through /wp-json/ or the Link header without logging in: some headless sites and API explorers.', 'helloadmin-guard' );
 	}
 
 	/**
@@ -245,7 +245,8 @@ class Hide_Rest_Index extends Feature {
 	}
 
 	/**
-	 * Keeps only the site name, URL and description in the index for visitors.
+	 * Keeps only the site name, URL and description in the index for visitors. The lists of namespaces and routes stay
+	 * in the answer, but empty: the WordPress mobile app cannot read an index without them and does not find the login page.
 	 *
 	 * @param \WP_REST_Response     $response Index response.
 	 * @param \WP_REST_Request|null $request  Request.
@@ -255,8 +256,14 @@ class Hide_Rest_Index extends Feature {
 		if ( is_user_logged_in() || ! $response instanceof \WP_REST_Response || ! self::for_visitor( $request ) ) {
 			return $response;
 		}
-		$data = (array) $response->get_data();
-		$response->set_data( array_intersect_key( $data, array_flip( array( 'name', 'description', 'url', 'home' ) ) ) );
+		$data  = (array) $response->get_data();
+		$index = array_intersect_key( $data, array_flip( array( 'name', 'description', 'url', 'home' ) ) );
+
+		$index['namespaces'] = array();
+		// An array, not an object: WordPress adds the address for application passwords to it after this filter.
+		$index['authentication'] = isset( $data['authentication'] ) ? (array) $data['authentication'] : array();
+		$index['routes']         = new \stdClass();
+		$response->set_data( $index );
 		return $response;
 	}
 
