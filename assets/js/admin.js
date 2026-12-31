@@ -1370,10 +1370,17 @@ document.querySelectorAll( '.hag2 .hag2-ring' ).forEach( function ( svg ) {
 		var row = to && document.getElementById( to.getAttribute( 'data-hag-goto' ) );
 		if ( row && ! event.metaKey && ! event.ctrlKey ) {
 			event.preventDefault();
-			go( row );
+			go( row, event.detail > 0 );
 		}
 	} );
-	function go( row ) {
+	[ 'focusout', 'keydown' ].forEach( function ( type ) {
+		document.addEventListener( type, function ( event ) {
+			if ( event.target.classList && event.target.classList.contains( 'hag2-quiet' ) ) {
+				event.target.classList.remove( 'hag2-quiet' );
+			}
+		} );
+	} );
+	function go( row, byMouse ) {
 		var arrow = row.querySelector( '.hag2-open' );
 		var panel = row.querySelector( '.hag2-set' );
 		var opens = panel.hidden || panel.classList.contains( 'hag2-set-out' );
@@ -1385,6 +1392,8 @@ document.querySelectorAll( '.hag2 .hag2-ring' ).forEach( function ( svg ) {
 		var low = row.getBoundingClientRect().top + window.pageYOffset + window.innerHeight > document.documentElement.scrollHeight;
 		window.setTimeout( function () {
 			hagScrollToTop( row, function () {
+				// Safari does not focus a clicked link and would draw the ring after a mouse click too.
+				arrow.classList.toggle( 'hag2-quiet', byMouse );
 				arrow.focus( { preventScroll: true } );
 			} );
 		}, opens && low ? 280 : 0 );
