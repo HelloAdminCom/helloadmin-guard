@@ -746,7 +746,7 @@
 
 /* ---- Tips tab (1.0) ---- */
 .hag2 .hag2-tips-hero h2{margin:0 0 6px;font-size:18px}
-.hag2 .hag2-tips-hero p{margin:0 0 8px;color:#50575e;max-width:760px}
+.hag2 .hag2-tips-hero p{margin:0 0 8px;color:#50575e}
 .hag2 .hag2-pb{height:8px;background:#e9ecef;border-radius:4px;overflow:hidden;max-width:420px;margin:6px 0 10px}
 .hag2 .hag2-pb i{display:block;height:100%;background:#0cce6b}
 .hag2 .hag2-pills{display:flex;gap:8px;flex-wrap:wrap}

@@ -3904,7 +3904,7 @@ msgstr "Десять минут в админке"
 
 #: includes/class-tips.php:1150
 msgid "Things any admin can do today, without hosting access."
-msgstr "То, что любой администратор может сделать сегодня, без доступа к хостингу."
+msgstr "То, что любой администратор может сделать уже сегодня, без доступа к хостингу."
 
 #: includes/class-tips.php:1153
 msgid "Turn on two-factor login for every admin"
