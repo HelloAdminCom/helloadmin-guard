@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-31 16:32+0000\n"
+"POT-Creation-Date: 2026-12-31 16:37+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -1825,7 +1825,7 @@ msgstr ""
 msgid "Turn off login"
 msgstr ""
 
-#: includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:290 includes/class-monitor.php:156 includes/class-monitor.php:172 includes/class-monitor.php:275 includes/class-notify.php:322 includes/class-notify.php:363 includes/class-pause.php:406 includes/class-setting-panel.php:103 includes/class-status-tab.php:95 includes/class-status-tab.php:154 includes/class-tips.php:95 includes/class-tips.php:124 includes/class-transfer.php:293 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:275 includes/features/class-checksums.php:353 includes/features/class-outgoing.php:773 includes/features/class-rest-for-users.php:1063 includes/features/class-risky-logins.php:382 includes/features/class-risky-logins.php:442 includes/features/class-risky-logins.php:465
+#: includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:290 includes/class-monitor.php:156 includes/class-monitor.php:172 includes/class-monitor.php:275 includes/class-notify.php:322 includes/class-notify.php:363 includes/class-pause.php:406 includes/class-setting-panel.php:103 includes/class-status-tab.php:95 includes/class-status-tab.php:154 includes/class-tips.php:95 includes/class-tips.php:124 includes/class-transfer.php:293 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:275 includes/features/class-checksums.php:353 includes/features/class-outgoing.php:773 includes/features/class-rest-for-users.php:1065 includes/features/class-risky-logins.php:382 includes/features/class-risky-logins.php:442 includes/features/class-risky-logins.php:465
 msgid "Sorry, you are not allowed to do this."
 msgstr ""
 
@@ -2753,13 +2753,13 @@ msgid "What the site does by itself"
 msgstr ""
 
 #. translators: %s: a route, for example /fluentform/v1/submit.
-#: includes/class-setting-fields.php:269
+#: includes/class-setting-fields.php:281
 #, php-format
 msgid "%s is added to \"Open for visitors\": press Save"
 msgstr ""
 
 #. translators: %s: a route, for example /fluentform/v1/submit.
-#: includes/class-setting-fields.php:270
+#: includes/class-setting-fields.php:282
 msgid "Keep open"
 msgstr ""
 
@@ -5930,7 +5930,7 @@ msgstr ""
 msgid "Plugins to keep open"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:281
+#: includes/features/class-rest-for-users.php:280
 msgid "Tick the plugins that visitors or outside services need."
 msgstr ""
 
@@ -6124,17 +6124,17 @@ msgstr ""
 msgid "The routes of these plugins close to visitors who are not logged in."
 msgstr ""
 
-#. translators: %s: address of a REST API namespace from the list below, for example /yoast/v1.
-#: includes/features/class-rest-for-users.php:533
+#. translators: %s: address of a REST API namespace from the list above, for example /yoast/v1.
+#: includes/features/class-rest-for-users.php:534
 #, php-format
 msgid "If the site needs one of them, add its address to the \"Open for visitors\" field, for example %s."
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:540
+#: includes/features/class-rest-for-users.php:541
 msgid "The rest will close"
 msgstr ""
 
-#: includes/features/class-rest-for-users.php:546
+#: includes/features/class-rest-for-users.php:548
 msgid "There are no other plugin routes, nothing else closes."
 msgstr ""
 

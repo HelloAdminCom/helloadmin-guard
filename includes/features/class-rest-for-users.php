@@ -275,16 +275,16 @@ class Rest_For_Users extends Feature {
 			}
 			$reason = $known ? self::known_reason( strtolower( $namespace ) ) : null;
 			if ( $first ) {
-				$field['group']      = __( 'Plugins to keep open', 'helloadmin-guard' );
-				$field['show_when']  = array( 'mode' => self::MODE_ALL );
-				$field['group_hint'] = array(
-					__( 'Tick the plugins that visitors or outside services need.', 'helloadmin-guard' ),
+				$field['group']       = __( 'Plugins to keep open', 'helloadmin-guard' );
+				$field['show_when']   = array( 'mode' => self::MODE_ALL );
+				$field['group_hint']  = __( 'Tick the plugins that visitors or outside services need.', 'helloadmin-guard' );
+				$field['group_after'] = array(
 					array( __( 'Ticked:', 'helloadmin-guard' ), __( 'open in full.', 'helloadmin-guard' ) ),
 					array( __( 'Unticked:', 'helloadmin-guard' ), __( 'only the routes that the plugin made public itself are open.', 'helloadmin-guard' ) ),
 					self::total_line( self::candidates() ),
 				);
-				$field['rows_more']  = 5;
-				$first               = false;
+				$field['rows_more']   = 5;
+				$first                = false;
 			}
 			$fields[ self::field_name( $namespace ) ] = $field;
 		}
@@ -524,12 +524,13 @@ class Rest_For_Users extends Feature {
 				'more'   => $more,
 			);
 		}
-		$hint = array();
+		$hint  = array();
+		$after = array();
 		if ( $rows ) {
-			$hint = array(
-				__( 'The routes of these plugins close to visitors who are not logged in.', 'helloadmin-guard' ),
+			$hint  = array( __( 'The routes of these plugins close to visitors who are not logged in.', 'helloadmin-guard' ) );
+			$after = array(
 				sprintf(
-					/* translators: %s: address of a REST API namespace from the list below, for example /yoast/v1. */
+					/* translators: %s: address of a REST API namespace from the list above, for example /yoast/v1. */
 					__( 'If the site needs one of them, add its address to the "Open for visitors" field, for example %s.', 'helloadmin-guard' ),
 					'/' . $rows[0]['label']
 				),
@@ -541,6 +542,7 @@ class Rest_For_Users extends Feature {
 			'type'       => 'info',
 			'show_when'  => array( 'mode' => self::MODE_ALL ),
 			'group_hint' => $hint,
+			'after'      => $after,
 			'rows'       => $rows,
 			'rows_more'  => 5,
 			'empty'      => __( 'There are no other plugin routes, nothing else closes.', 'helloadmin-guard' ),

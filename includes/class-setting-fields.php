@@ -210,6 +210,24 @@ class Setting_Fields {
 	}
 
 	/**
+	 * Hint lines above or under a list: one text or a list of lines, each on its own line. A line given as
+	 * array( label, text ) starts with the label in bold.
+	 *
+	 * @param mixed  $lines Text or list of lines.
+	 * @param string $css   CSS classes of a line.
+	 * @return void
+	 */
+	private static function hint_lines( $lines, $css = 'description' ) {
+		foreach ( '' === $lines ? array() : (array) $lines as $line ) {
+			if ( is_array( $line ) && 2 === count( $line ) ) {
+				printf( '<p class="%s"><strong>%s</strong> %s</p>', esc_attr( $css ), esc_html( (string) reset( $line ) ), esc_html( (string) end( $line ) ) );
+			} else {
+				printf( '<p class="%s">%s</p>', esc_attr( $css ), esc_html( is_scalar( $line ) ? (string) $line : '' ) );
+			}
+		}
+	}
+
+	/**
 	 * A field that only shows text: the label, hint lines and a numbered list under it.
 	 * 'rows' => list of array( 'strong' => name in bold, 'label' => text in brackets after it, 'note' => short note
 	 * after the row, 'more' => true for another row of the name above: it goes into the same list item).
@@ -235,13 +253,7 @@ class Setting_Fields {
 			esc_html( (string) $args['label'] ),
 			$when // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped by the caller.
 		);
-		foreach ( ! empty( $args['group_hint'] ) ? (array) $args['group_hint'] : array() as $line ) {
-			if ( is_array( $line ) && 2 === count( $line ) ) {
-				printf( '<p class="description"><strong>%s</strong> %s</p>', esc_html( (string) reset( $line ) ), esc_html( (string) end( $line ) ) );
-			} else {
-				printf( '<p class="description">%s</p>', esc_html( is_scalar( $line ) ? (string) $line : '' ) );
-			}
-		}
+		self::hint_lines( isset( $args['group_hint'] ) ? $args['group_hint'] : array() );
 		// One list item per name: the rows marked 'more' join the item above. Each row has the markup of a checkbox
 		// row without the box (name line, the note on the line under it), so both lists look the same.
 		$items = array();
@@ -325,9 +337,7 @@ class Setting_Fields {
 		if ( $controls ) {
 			echo '<p class="hag-info-toggle">' . implode( '<span class="hag-info-sep" aria-hidden="true"> · </span>', $controls ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
 		}
-		foreach ( ! empty( $args['after'] ) ? (array) $args['after'] : array() as $line ) {
-			printf( '<p class="description hag-info-after">%s</p>', esc_html( (string) $line ) );
-		}
+		self::hint_lines( isset( $args['after'] ) ? $args['after'] : array(), 'description hag-info-after' );
 		echo '</div></div>';
 	}
 
@@ -374,7 +384,7 @@ class Setting_Fields {
 		$names   = 0;
 		$folded  = false;
 		$more_id = $html . '-' . str_replace( '_', '-', $first ) . '-more';
-		$after   = isset( $fields[ $first ]['group_after'] ) ? (string) $fields[ $first ]['group_after'] : '';
+		$after   = isset( $fields[ $first ]['group_after'] ) ? $fields[ $first ]['group_after'] : array();
 		foreach ( $fields as $field => $args ) {
 			if ( $field === $first ) {
 				$started = true;
@@ -386,15 +396,7 @@ class Setting_Fields {
 					esc_html( $args['group'] ),
 					$when // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped above.
 				);
-				// A hint can be one text or a list of lines, each on its own line. A line given as array( label, text )
-				// starts with the label in bold.
-				foreach ( ! empty( $args['group_hint'] ) ? (array) $args['group_hint'] : array() as $line ) {
-					if ( is_array( $line ) && 2 === count( $line ) ) {
-						printf( '<p class="description"><strong>%s</strong> %s</p>', esc_html( (string) reset( $line ) ), esc_html( (string) end( $line ) ) );
-					} else {
-						printf( '<p class="description">%s</p>', esc_html( is_scalar( $line ) ? (string) $line : '' ) );
-					}
-				}
+				self::hint_lines( isset( $args['group_hint'] ) ? $args['group_hint'] : array() );
 			} elseif ( ! $started ) {
 				continue;
 			} elseif ( ! isset( $args['type'] ) || 'checkbox' !== $args['type'] || ! empty( $args['group'] ) ) {
@@ -457,9 +459,7 @@ class Setting_Fields {
 			echo '</div>';
 			self::print_full_list_link( $more_id );
 		}
-		if ( '' !== $after ) {
-			printf( '<p class="description hag-info-after">%s</p>', esc_html( $after ) );
-		}
+		self::hint_lines( $after, 'description hag-info-after' );
 		echo '</fieldset></div>';
 	}
 

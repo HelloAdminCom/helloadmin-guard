@@ -998,6 +998,7 @@
 .hag2 .hag2-set .hag-info-list,.hag2 .hag2-set .hag-checks{overflow-wrap:anywhere}
 .hag2 .hag2-set .hag-info-files{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(150px,40%),1fr));gap:4px 34px} /* Two columns, one in a narrow box. */
 .hag2 .hag2-set .hag-info-after{margin:10px 0 0}
+.hag2 .hag2-set .hag-info-after~.hag-info-after{margin-top:6px}
 .hag2 .hag2-set .hag-check-files{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(150px,40%),1fr));gap:8px 20px}
 .hag2 .hag2-set .hag-check-files p{margin:0;min-width:0}
 .hag2 .hag2-set .hag-check-files+.hag-help-more{margin-top:8px}
