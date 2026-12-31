@@ -1363,8 +1363,32 @@ document.querySelectorAll( '.hag2 .hag2-ring' ).forEach( function ( svg ) {
 		if ( link && ! event.metaKey && ! event.ctrlKey ) {
 			event.preventDefault();
 			toggle( link );
+			return;
+		}
+		// A text names another setting: it opens, and the page glides to it.
+		var to = event.target.closest( '.hag2-goto' );
+		var row = to && document.getElementById( to.getAttribute( 'data-hag-goto' ) );
+		if ( row && ! event.metaKey && ! event.ctrlKey ) {
+			event.preventDefault();
+			go( row );
 		}
 	} );
+	function go( row ) {
+		var arrow = row.querySelector( '.hag2-open' );
+		var panel = row.querySelector( '.hag2-set' );
+		var opens = panel.hidden || panel.classList.contains( 'hag2-set-out' );
+		row.closest( 'details' ).open = true;
+		if ( opens ) {
+			toggle( arrow );
+		}
+		// Near the end of the page there is room to scroll only after the setting has opened.
+		var low = row.getBoundingClientRect().top + window.pageYOffset + window.innerHeight > document.documentElement.scrollHeight;
+		window.setTimeout( function () {
+			hagScrollToTop( row, function () {
+				arrow.focus( { preventScroll: true } );
+			} );
+		}, opens && low ? 280 : 0 );
+	}
 	document.addEventListener( 'keydown', function ( event ) {
 		var link = event.target.closest( '.hag2-open' );
 		if ( link && ' ' === event.key ) {

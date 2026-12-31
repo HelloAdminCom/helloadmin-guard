@@ -293,7 +293,7 @@ class Setting_Panel {
 	}
 
 	/**
-	 * Text of a setting, escaped, with <strong> and <br> kept. Any other tag is shown as text: some descriptions name
+	 * Text of a setting, escaped, with <strong> and <br> kept and links to the settings it names. Any other tag is shown as text: some descriptions name
 	 * one (the <link> tag of the REST API).
 	 *
 	 * @param string $text Text.
@@ -301,8 +301,30 @@ class Setting_Panel {
 	 */
 	private static function text( $text ) {
 		$html = str_replace( array( '&lt;strong&gt;', '&lt;/strong&gt;', '&lt;br&gt;' ), array( '<strong>', '</strong>', '<br>' ), esc_html( $text ) );
+		$html = strtr( $html, self::title_links() );
 		// Lines that start with "• " are a list: moved to the right, a second line stands under the text and not the dot.
 		return (string) preg_replace( '/<br>\s*(•\s(?:(?!<br>).)*)(?:<br>(?!\s*•))?/us', '<span class="hag2-li">$1</span>', $html );
+	}
+
+	/**
+	 * Titles of other settings in quotes, as texts name them, with links that open these settings. The script opens the
+	 * setting on the same page and scrolls to it.
+	 *
+	 * @return array<string, string> Quoted title, escaped => the same with a link.
+	 */
+	private static function title_links() {
+		static $links = null;
+		if ( null === $links ) {
+			$links = array();
+			foreach ( Plugin::instance()->features() as $id => $feature ) {
+				$title = esc_html( $feature->title() );
+				$link  = '<a class="hag2-goto" href="' . esc_url( self::url( (string) $id ) ) . '" data-hag-goto="hag-row-' . esc_attr( str_replace( '_', '-', (string) $id ) ) . '">' . $title . '</a>';
+				foreach ( array( array( '«', '»' ), array( '&quot;', '&quot;' ) ) as $quotes ) {
+					$links[ $quotes[0] . $title . $quotes[1] ] = $quotes[0] . $link . $quotes[1];
+				}
+			}
+		}
+		return $links;
 	}
 
 	/**
