@@ -1355,21 +1355,10 @@ document.querySelectorAll( '.hag2 .hag2-ring' ).forEach( function ( svg ) {
 	hagRing( svg, 0 );
 } );
 
-/* Notifications tab: the next empty address field appears once the last visible one is filled; the weekday only
-   matters for a weekly digest. */
+/* Notifications tab: the weekday only matters for a weekly digest. */
 ( function () {
-	var mails = document.querySelector( '.hag2-mails' );
 	var digest = document.querySelector( '.hag2-notify select[name="digest"]' );
 	var weekday = document.querySelector( '.hag2-notify select[name="weekday"]' );
-	if ( mails ) {
-		mails.addEventListener( 'input', function () {
-			var shown = mails.querySelectorAll( 'input:not([hidden])' );
-			var next = mails.querySelector( 'input[hidden]' );
-			if ( next && shown[ shown.length - 1 ].value.trim() ) {
-				next.hidden = false;
-			}
-		} );
-	}
 	if ( digest && weekday ) {
 		var fit = function () {
 			weekday.hidden = 'weekly' !== digest.value;

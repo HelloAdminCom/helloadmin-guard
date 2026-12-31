@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
  * Important alerts go out at once, always (the settings send them as before). This class adds: up to five
  * addresses for every e-mail of the plugin (the first one prefilled with the admin address), a digest of what
  * needs attention (daily or weekly, at an hour the admin picks), a monthly report, a log of the last e-mails with
- * the delivery result, and a warning on the Status tab when an e-mail could not be sent. Messengers come later.
+ * the delivery result, and a warning on the Status tab when an e-mail could not be sent.
  */
 class Notify {
 
@@ -41,6 +41,11 @@ class Notify {
 	 * Hourly WP-Cron hook: sends the digest and the report when their time comes.
 	 */
 	const CRON = 'helloadmin_guard_digest';
+
+	/**
+	 * Transient with the addresses the last Save refused, plus the user ID.
+	 */
+	const REFUSED = 'helloadmin_guard_notify_refused_';
 
 	/**
 	 * Form actions.
@@ -322,18 +327,12 @@ class Notify {
 			wp_die( esc_html__( 'Sorry, you are not allowed to do this.', 'helloadmin-guard' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( self::SAVE );
-		$emails = array();
-		$raw    = isset( $_POST['emails'] ) ? (array) wp_unslash( $_POST['emails'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized one by one below.
-		foreach ( $raw as $email ) {
-			$email = sanitize_email( (string) $email );
-			if ( is_email( $email ) && count( $emails ) < Feature::MAX_EMAILS ) {
-				$emails[] = $email;
-			}
-		}
+		$raw   = isset( $_POST['emails'] ) && is_string( $_POST['emails'] ) ? wp_unslash( $_POST['emails'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- split_emails() keeps only valid addresses.
+		$split = Feature::split_emails( $raw );
 		update_option(
 			self::OPTION,
 			array(
-				'emails'  => self::unique( $emails ),
+				'emails'  => $split['good'],
 				'digest'  => isset( $_POST['digest'] ) && 'weekly' === $_POST['digest'] ? 'weekly' : 'daily',
 				'hour'    => isset( $_POST['hour'] ) ? min( 23, absint( $_POST['hour'] ) ) : 9,
 				'weekday' => isset( $_POST['weekday'] ) ? min( 7, max( 1, absint( $_POST['weekday'] ) ) ) : 1,
@@ -348,6 +347,9 @@ class Notify {
 		if ( Plugin::instance()->settings()->menu_count() !== $count ) {
 			$option['prefs'] = array( 'menu_count' => $count );
 			update_option( Settings::OPTION, $option );
+		}
+		if ( $split['bad'] || $split['over'] ) {
+			set_transient( self::REFUSED . get_current_user_id(), $split, MINUTE_IN_SECONDS );
 		}
 		wp_safe_redirect( Admin_Page::url( 'notifications', array( 'saved' => 1 ) ) );
 		exit;
@@ -401,6 +403,28 @@ class Notify {
 	}
 
 	/**
+	 * Says which addresses the last Save did not take, and why. Shown once.
+	 *
+	 * @return void
+	 */
+	private static function render_refused() {
+		$split = get_transient( self::REFUSED . get_current_user_id() );
+		if ( ! is_array( $split ) ) {
+			return;
+		}
+		delete_transient( self::REFUSED . get_current_user_id() );
+		$title = __( 'Where to notify', 'helloadmin-guard' );
+		if ( ! empty( $split['bad'] ) ) {
+			/* translators: 1: setting title, 2: what was entered and refused, comma-separated. */
+			wp_admin_notice( esc_html( sprintf( __( 'Settings saved, but in "%1$s" these are not e-mail addresses and were not saved: %2$s. Separate the addresses with commas.', 'helloadmin-guard' ), $title, implode( ', ', (array) $split['bad'] ) ) ), array( 'type' => 'warning' ) );
+		}
+		if ( ! empty( $split['over'] ) ) {
+			/* translators: 1: setting title, 2: the most addresses, 3: addresses not saved, comma-separated. */
+			wp_admin_notice( esc_html( sprintf( __( 'Settings saved, but "%1$s" keeps up to %2$d addresses. Not saved: %3$s.', 'helloadmin-guard' ), $title, Feature::MAX_EMAILS, implode( ', ', (array) $split['over'] ) ) ), array( 'type' => 'warning' ) );
+		}
+	}
+
+	/**
 	 * Renders the tab.
 	 *
 	 * @return void
@@ -411,6 +435,7 @@ class Notify {
 		if ( isset( $_GET['saved'] ) ) {
 			wp_admin_notice( esc_html__( 'Settings saved.', 'helloadmin-guard' ), array( 'type' => 'success', 'dismissible' => true ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- short.
 		}
+		self::render_refused();
 		if ( isset( $_GET['drill'] ) ) {
 			$ok = 'ok' === $_GET['drill'];
 			wp_admin_notice( esc_html( $ok ? __( 'Fire drill sent. Check the inbox (and the spam folder) of every address.', 'helloadmin-guard' ) : __( 'The test e-mail could not be sent: the site cannot send e-mail. Set up SMTP or ask your hosting provider.', 'helloadmin-guard' ) ), array( 'type' => $ok ? 'success' : 'error', 'dismissible' => true ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- short.
@@ -421,17 +446,18 @@ class Notify {
 		echo '<input type="hidden" name="action" value="' . esc_attr( self::SAVE ) . '">';
 		wp_nonce_field( self::SAVE );
 
-		printf( '<section class="hag2-sec"><header><h3>%1$s</h3><span class="hag2-hint">%2$s</span></header><div class="hag2-pad">', esc_html__( 'Where to notify', 'helloadmin-guard' ), esc_html__( 'e-mail, up to 5 addresses; messengers come later', 'helloadmin-guard' ) );
-		echo '<div class="hag2-mails">';
-		for ( $i = 0; $i < Feature::MAX_EMAILS; $i++ ) {
-			printf(
-				'<input type="email" name="emails[]" value="%1$s" placeholder="%2$s" class="regular-text"%3$s>',
-				esc_attr( isset( $o['emails'][ $i ] ) ? $o['emails'][ $i ] : '' ),
-				esc_attr__( '+ add an address', 'helloadmin-guard' ),
-				$i > count( $o['emails'] ) ? ' hidden' : ''
-			);
-		}
-		echo '</div><p class="description">' . esc_html__( 'Leave all fields empty to use the administration address from Settings → General.', 'helloadmin-guard' ) . '</p></div></section>';
+		// One form for the three blocks: each has its own button, any of them saves all.
+		$save = '<button type="submit" class="button button-primary">' . esc_html__( 'Save', 'helloadmin-guard' ) . '</button>';
+		printf(
+			'<section class="hag2-sec"><header><h3>%1$s</h3><span class="hag2-hint">%2$s</span></header><div class="hag2-pad"><div class="hag2-mails"><input type="text" name="emails" value="%3$s" aria-label="%4$s" aria-describedby="hag-notify-help">%5$s</div><p class="description" id="hag-notify-help">%6$s</p></div></section>',
+			esc_html__( 'Where to notify', 'helloadmin-guard' ),
+			/* translators: %d: the most addresses. */
+			esc_html( sprintf( __( 'up to %d addresses, separated by commas', 'helloadmin-guard' ), Feature::MAX_EMAILS ) ),
+			esc_attr( implode( ', ', $o['emails'] ) . ( count( $o['emails'] ) < Feature::MAX_EMAILS ? ', ' : '' ) ),
+			esc_attr__( 'E-mail addresses for notifications', 'helloadmin-guard' ),
+			$save, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+			esc_html__( 'All e-mails of the plugin go to these addresses. By default it is the administration address from Settings → General.', 'helloadmin-guard' )
+		);
 
 		global $wp_locale;
 		$days = array();
@@ -468,9 +494,8 @@ class Notify {
 			esc_url( Admin_Page::url( 'tips' ) . '#hag-tip-cron' ),
 			esc_html__( 'How to set it up →', 'helloadmin-guard' )
 		);
-		echo '</section>';
-		printf( '<section class="hag2-sec"><header><h3>%1$s</h3></header><div class="hag2-pad"><label><input type="checkbox" name="menu_count" value="1"%2$s> %3$s</label></div></section>', esc_html__( 'In the admin menu', 'helloadmin-guard' ), checked( Plugin::instance()->settings()->menu_count(), true, false ), esc_html__( 'Show the number of open gaps next to HeAd Guard', 'helloadmin-guard' ) );
-		echo '<p class="hag2-save"><button type="submit" class="button button-primary">' . esc_html__( 'Save', 'helloadmin-guard' ) . '</button></p>';
+		echo '<p class="hag2-notify-save">' . $save . '</p></section>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+		printf( '<section class="hag2-sec"><header><h3>%1$s</h3></header><div class="hag2-pad hag2-notify-menu"><label><input type="checkbox" name="menu_count" value="1"%2$s> %3$s</label>%4$s</div></section>', esc_html__( 'In the admin menu', 'helloadmin-guard' ), checked( Plugin::instance()->settings()->menu_count(), true, false ), esc_html__( 'Show the number of open gaps next to HeAd Guard', 'helloadmin-guard' ), $save ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 		echo '</form>';
 
 		printf(

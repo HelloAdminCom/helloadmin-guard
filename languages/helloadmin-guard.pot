@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2026-12-31 20:12+0000\n"
+"POT-Creation-Date: 2026-12-31 20:17+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -28,7 +28,7 @@ msgstr ""
 msgid "Turned on the first protection"
 msgstr ""
 
-#: includes/class-achievements.php:44 includes/class-notify.php:482
+#: includes/class-achievements.php:44 includes/class-notify.php:507
 msgid "Fire drill"
 msgstr ""
 
@@ -185,7 +185,7 @@ msgstr[1] ""
 msgid "Settings"
 msgstr ""
 
-#: includes/class-admin-page.php:392 includes/class-notify.php:412 includes/class-setting-panel.php:513
+#: includes/class-admin-page.php:392 includes/class-notify.php:436 includes/class-setting-panel.php:513
 msgid "Settings saved."
 msgstr ""
 
@@ -1825,7 +1825,7 @@ msgstr ""
 msgid "Turn off login"
 msgstr ""
 
-#: includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:290 includes/class-monitor.php:169 includes/class-monitor.php:185 includes/class-monitor.php:311 includes/class-notify.php:322 includes/class-notify.php:363 includes/class-pause.php:406 includes/class-setting-panel.php:103 includes/class-status-tab.php:95 includes/class-status-tab.php:154 includes/class-tips.php:101 includes/class-tips.php:130 includes/class-transfer.php:293 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:275 includes/features/class-checksums.php:353 includes/features/class-outgoing.php:773 includes/features/class-rest-for-users.php:1109 includes/features/class-risky-logins.php:382 includes/features/class-risky-logins.php:442 includes/features/class-risky-logins.php:465
+#: includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:290 includes/class-monitor.php:169 includes/class-monitor.php:185 includes/class-monitor.php:311 includes/class-notify.php:327 includes/class-notify.php:365 includes/class-pause.php:406 includes/class-setting-panel.php:103 includes/class-status-tab.php:95 includes/class-status-tab.php:154 includes/class-tips.php:101 includes/class-tips.php:130 includes/class-transfer.php:293 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:275 includes/features/class-checksums.php:353 includes/features/class-outgoing.php:773 includes/features/class-rest-for-users.php:1109 includes/features/class-risky-logins.php:382 includes/features/class-risky-logins.php:442 includes/features/class-risky-logins.php:465
 msgid "Sorry, you are not allowed to do this."
 msgstr ""
 
@@ -1953,7 +1953,7 @@ msgstr ""
 msgid "Everyone was logged out"
 msgstr ""
 
-#: includes/class-emergency.php:179 includes/class-notify.php:267 includes/class-notify.php:312 includes/class-notify.php:373 includes/class-pause.php:470 includes/class-pause.php:493 includes/class-plugin.php:390
+#: includes/class-emergency.php:179 includes/class-notify.php:272 includes/class-notify.php:317 includes/class-notify.php:375 includes/class-pause.php:470 includes/class-pause.php:493 includes/class-plugin.php:390
 msgid "This e-mail was sent by the HelloAdmin Guard plugin."
 msgstr ""
 
@@ -2093,7 +2093,7 @@ msgstr ""
 msgid "On a multisite network the button ends sessions on every site, so only a network administrator can press it."
 msgstr ""
 
-#: includes/class-feature.php:290
+#: includes/class-feature.php:290 includes/class-notify.php:457
 msgid "E-mail addresses for notifications"
 msgstr ""
 
@@ -2183,7 +2183,7 @@ msgid_plural "%d of them without verified HTTPS."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-monitor.php:426 includes/class-notify.php:307
+#: includes/class-monitor.php:426 includes/class-notify.php:312
 msgid "Nothing found"
 msgstr ""
 
@@ -2297,195 +2297,203 @@ msgid "Turn on"
 msgstr ""
 
 #. translators: %s: site name and address.
-#: includes/class-notify.php:262
+#: includes/class-notify.php:267
 #, php-format
 msgid "What needs attention on the site %s:"
 msgstr ""
 
-#: includes/class-notify.php:266
+#: includes/class-notify.php:271
 msgid "Open Monitoring"
 msgstr ""
 
-#: includes/class-notify.php:267
+#: includes/class-notify.php:272
 msgid "HelloAdmin Guard digest"
 msgstr ""
 
 #. translators: 1: site name and address, 2: score 0-100.
-#: includes/class-notify.php:295
+#: includes/class-notify.php:300
 msgid "The site %1$s: security score %2$s of 100."
 msgstr ""
 
-#: includes/class-notify.php:299
+#: includes/class-notify.php:304
 msgid "Not protected yet:"
 msgstr ""
 
-#: includes/class-notify.php:302
+#: includes/class-notify.php:307
 msgid "Every setting is closed. Keep it that way."
 msgstr ""
 
-#: includes/class-notify.php:306
+#: includes/class-notify.php:311
 msgid "In the last 30 days:"
 msgstr ""
 
-#: includes/class-notify.php:311
+#: includes/class-notify.php:316
 msgid "Open the Status tab"
 msgstr ""
 
-#: includes/class-notify.php:312
+#: includes/class-notify.php:317
 msgid "HelloAdmin Guard monthly report"
 msgstr ""
 
-#: includes/class-notify.php:368
+#: includes/class-notify.php:370
 msgid "Fire drill: a test message"
 msgstr ""
 
 #. translators: %s: site name and address.
-#: includes/class-notify.php:371
+#: includes/class-notify.php:373
 #, php-format
 msgid "This is a test message from HelloAdmin Guard on the site %s. If you read it, alerts reach you."
 msgstr ""
 
-#: includes/class-notify.php:395
+#: includes/class-notify.php:397
 msgid "Notifications do not reach your e-mail."
 msgstr ""
 
 #. translators: %s: date and time.
-#: includes/class-notify.php:397
+#: includes/class-notify.php:399
 #, php-format
 msgid "The e-mail of %s could not be sent. Until e-mail works, you may miss a problem."
 msgstr ""
 
-#: includes/class-notify.php:399
+#: includes/class-notify.php:401
 msgid "Check e-mail →"
 msgstr ""
 
-#: includes/class-notify.php:416
-msgid "Fire drill sent. Check the inbox (and the spam folder) of every address."
-msgstr ""
-
-#: includes/class-notify.php:416
-msgid "The test e-mail could not be sent: the site cannot send e-mail. Set up SMTP or ask your hosting provider."
-msgstr ""
-
-#: includes/class-notify.php:424
+#: includes/class-notify.php:416 includes/class-notify.php:453
 msgid "Where to notify"
 msgstr ""
 
-#: includes/class-notify.php:424
-msgid "e-mail, up to 5 addresses; messengers come later"
+#. translators: 1: setting title, 2: what was entered and refused, comma-separated.
+#: includes/class-notify.php:419 includes/class-setting-panel.php:213
+msgid "Settings saved, but in \"%1$s\" these are not e-mail addresses and were not saved: %2$s. Separate the addresses with commas."
 msgstr ""
 
-#: includes/class-notify.php:430
-msgid "+ add an address"
-msgstr ""
-
-#: includes/class-notify.php:434
-msgid "Leave all fields empty to use the administration address from Settings → General."
+#. translators: 1: setting title, 2: the most addresses, 3: addresses not saved, comma-separated.
+#: includes/class-notify.php:423 includes/class-setting-panel.php:222
+msgid "Settings saved, but \"%1$s\" keeps up to %2$d addresses. Not saved: %3$s."
 msgstr ""
 
 #: includes/class-notify.php:441
+msgid "Fire drill sent. Check the inbox (and the spam folder) of every address."
+msgstr ""
+
+#: includes/class-notify.php:441
+msgid "The test e-mail could not be sent: the site cannot send e-mail. Set up SMTP or ask your hosting provider."
+msgstr ""
+
+#: includes/class-notify.php:450 includes/class-setting-panel.php:489 includes/class-setting-panel.php:493
+msgid "Save"
+msgstr ""
+
+#. translators: %d: the most addresses.
+#: includes/class-notify.php:455
+#, php-format
+msgid "up to %d addresses, separated by commas"
+msgstr ""
+
+#: includes/class-notify.php:459
+msgid "All e-mails of the plugin go to these addresses. By default it is the administration address from Settings → General."
+msgstr ""
+
+#: includes/class-notify.php:467
 msgid "How often"
 msgstr ""
 
-#: includes/class-notify.php:441
+#: includes/class-notify.php:467
 msgid "one message per problem – no repeats until you fix it"
 msgstr ""
 
-#: includes/class-notify.php:442
+#: includes/class-notify.php:468
 msgid "Important"
 msgstr ""
 
-#: includes/class-notify.php:442
+#: includes/class-notify.php:468
 msgid "Admin, foreign file, attack, SSL"
 msgstr ""
 
-#: includes/class-notify.php:442
+#: includes/class-notify.php:468
 msgid "at once, always"
 msgstr ""
 
-#: includes/class-notify.php:443
+#: includes/class-notify.php:469
 msgid "Digest"
 msgstr ""
 
-#: includes/class-notify.php:443
+#: includes/class-notify.php:469
 msgid "Everything else in one message"
 msgstr ""
 
-#: includes/class-notify.php:444
+#: includes/class-notify.php:470
 msgid "daily"
 msgstr ""
 
-#: includes/class-notify.php:444
+#: includes/class-notify.php:470
 msgid "weekly"
 msgstr ""
 
-#: includes/class-notify.php:454
+#: includes/class-notify.php:480
 msgid "Monthly report"
 msgstr ""
 
-#: includes/class-notify.php:454
+#: includes/class-notify.php:480
 msgid "Score, what is open, what happened"
 msgstr ""
 
-#: includes/class-notify.php:455
+#: includes/class-notify.php:481
 msgid "send"
 msgstr ""
 
 #. translators: %d: day of the month.
-#: includes/class-notify.php:459
+#: includes/class-notify.php:485
 #, php-format
 msgid "day %d"
 msgstr ""
 
-#: includes/class-notify.php:466 includes/class-tips.php:257
+#: includes/class-notify.php:492 includes/class-tips.php:257
 msgid "System cron: working"
 msgstr ""
 
-#: includes/class-notify.php:466
+#: includes/class-notify.php:492
 msgid "The time is not exact: WP-Cron runs only when someone visits the site."
 msgstr ""
 
-#: includes/class-notify.php:467
+#: includes/class-notify.php:493
 msgid "On a quiet site the digest may come hours late. A system cron fixes it."
 msgstr ""
 
-#: includes/class-notify.php:469
+#: includes/class-notify.php:495
 msgid "How to set it up →"
 msgstr ""
 
-#: includes/class-notify.php:472
+#: includes/class-notify.php:498
 msgid "In the admin menu"
 msgstr ""
 
-#: includes/class-notify.php:472
+#: includes/class-notify.php:498
 msgid "Show the number of open gaps next to HeAd Guard"
 msgstr ""
 
-#: includes/class-notify.php:473 includes/class-setting-panel.php:489 includes/class-setting-panel.php:493
-msgid "Save"
-msgstr ""
-
-#: includes/class-notify.php:481
+#: includes/class-notify.php:506
 msgid "Check that alerts reach you: a test e-mail to every address."
 msgstr ""
 
-#: includes/class-notify.php:486
+#: includes/class-notify.php:511
 msgid "Recent notifications"
 msgstr ""
 
-#: includes/class-notify.php:486
+#: includes/class-notify.php:511
 msgid "kept 90 days"
 msgstr ""
 
-#: includes/class-notify.php:488
+#: includes/class-notify.php:513
 msgid "No e-mails yet."
 msgstr ""
 
-#: includes/class-notify.php:498
+#: includes/class-notify.php:523
 msgid "delivered to the mail server"
 msgstr ""
 
-#: includes/class-notify.php:498
+#: includes/class-notify.php:523
 msgid "not sent"
 msgstr ""
 
@@ -2805,16 +2813,6 @@ msgstr ""
 
 #: includes/class-setting-fields.php:557
 msgid "Before every change the plugin keeps a copy of the file and then opens your home page; if the page answers with a server error, the old file is put back."
-msgstr ""
-
-#. translators: 1: setting title, 2: what was entered and refused, comma-separated.
-#: includes/class-setting-panel.php:213
-msgid "Settings saved, but in \"%1$s\" these are not e-mail addresses and were not saved: %2$s. Separate the addresses with commas."
-msgstr ""
-
-#. translators: 1: setting title, 2: the most addresses, 3: addresses not saved, comma-separated.
-#: includes/class-setting-panel.php:222
-msgid "Settings saved, but \"%1$s\" keeps up to %2$d addresses. Not saved: %3$s."
 msgstr ""
 
 #. translators: %s: setting title.
