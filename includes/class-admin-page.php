@@ -449,25 +449,23 @@ class Admin_Page {
 				continue;
 			}
 			$active = $slug === $nav;
-			$fixed  = array(
-				'emergency' => '#ff4e42',
-				'tips'      => '#ffa400',
-				'info'      => '#1a73e8',
-				'transfer'  => '#0cce6b',
-				'pause'     => '#ffa400',
-				'about'     => '#ff4e42',
+			$colors = array(
+				'monitoring'    => '#1a73e8',
+				'notifications' => '#ffa400',
+				'info'          => '#1a73e8',
+				'tips'          => '#ffa400',
+				'transfer'      => '#0cce6b',
+				'pause'         => '#ffa400',
+				'emergency'     => '#ff4e42',
+				'about'         => '#ff4e42',
 			);
-			$color  = isset( $fixed[ $slug ] ) ? $fixed[ $slug ] : '#50575e';
-			if ( 'status' === $slug ) {
-				$band  = Score::band( ( new Score( $this->status, $this->features ) )->total() );
-				$color = Status_Tab::COLORS[ $band ][0];
-			}
+			$color  = isset( $colors[ $slug ] ) ? $colors[ $slug ] : Status_Tab::COLORS[ Score::band( ( new Score( $this->status, $this->features ) )->total() ) ][0];
 			printf(
 				'<a href="%1$s" class="%2$s"%3$s>%4$s<span>%5$s</span></a>',
 				esc_url( self::url( $slug ) ),
 				$active ? 'hag2-act' : '',
 				$active ? ' aria-current="page"' : '',
-				Icons::svg( $item[1], 18, $active && 'status' !== $slug && ! isset( $fixed[ $slug ] ) ? '#1a73e8' : $color ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+				Icons::svg( $item[1], 18, $color ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 				esc_html( $item[0] )
 			);
 		}
