@@ -268,8 +268,8 @@ class Emergency {
 			echo '</div></div>';
 		}
 		echo '</div><aside class="hag2-hk-side">';
-		echo '<div class="hag2-card"><b>' . esc_html__( 'What not to do', 'helloadmin-guard' ) . '</b><p>' . esc_html__( 'Do not restore a backup or delete files before you have saved everything for analysis: the evidence will be gone.', 'helloadmin-guard' ) . '</p></div>';
-		printf( '<div class="hag2-card"><b>%1$s</b><p>%2$s</p><a href="%3$s" target="_blank" rel="noopener">helloadmin.com →</a></div>', esc_html__( 'Need help?', 'helloadmin-guard' ), esc_html__( 'Cleanup, finding the hole and protection after a hack.', 'helloadmin-guard' ), esc_url( 'https://helloadmin.com/#contact' ) );
+		echo '<div class="hag2-card"><b class="hag2-ic">' . Icons::svg( 'x-octagon', 18, '#ff4e42' ) . esc_html__( 'What not to do', 'helloadmin-guard' ) . '</b><p>' . esc_html__( 'Do not restore a backup or delete files before you have saved everything for analysis: the evidence will be gone.', 'helloadmin-guard' ) . '</p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+		printf( '<div class="hag2-card"><b class="hag2-ic">%4$s%1$s</b><p>%2$s</p><a href="%3$s" target="_blank" rel="noopener">helloadmin.com →</a></div>', esc_html__( 'Need help?', 'helloadmin-guard' ), esc_html__( 'Cleanup, finding the hole and protection after a hack.', 'helloadmin-guard' ), esc_url( 'https://helloadmin.com/#contact' ), Icons::svg( 'life-preserver', 18, '#1a73e8' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 		echo '</aside></div>';
 	}
 

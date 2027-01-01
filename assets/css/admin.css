@@ -810,6 +810,8 @@
 .hag2 .hag2-hk{display:flex;gap:16px;align-items:flex-start}
 .hag2 .hag2-hk-main{flex:1;min-width:0}
 .hag2 .hag2-hk-side{width:260px;flex:none}
+.hag2 .hag2-ic{display:flex;align-items:center;gap:8px}
+.hag2 .hag2-ic svg{flex:none}
 .hag2 .hag2-hk-side p{margin:4px 0 8px;color:#50575e}
 .hag2 .hag2-hk-h{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:18px}
 .hag2 .hag2-prog{display:flex;align-items:center;gap:10px}
