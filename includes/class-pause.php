@@ -374,8 +374,8 @@ class Pause {
 			) as $hours => $label ) {
 				printf( '<label><input type="radio" name="hag_hours" value="%d"%s><span>%s</span></label>', (int) $hours, checked( 24, $hours, false ), esc_html( $label ) );
 			}
-			echo '</span><span class="hag2-mut">' . esc_html__( 'then protection turns on by itself and e-mails you', 'helloadmin-guard' ) . '</span></fieldset>';
-			echo '<p class="hag2-cf"><label><input type="checkbox" name="hag_confirm" value="1" required> ' . esc_html__( 'I understand that this plugin does not protect the site until the pause ends', 'helloadmin-guard' ) . '</label>';
+			echo '</span><span class="hag2-mut">' . esc_html__( 'when this time is over, protection turns on by itself and sends a notification about it', 'helloadmin-guard' ) . '</span></fieldset>';
+			echo '<p class="hag2-cf"><label><input type="checkbox" name="hag_confirm" value="1" required> ' . esc_html__( 'I understand that this plugin stops protecting the site until the pause ends', 'helloadmin-guard' ) . '</label>';
 			echo '<button type="submit" class="button hag2-btn-warn">' . esc_html__( 'Pause the plugin', 'helloadmin-guard' ) . '</button></p>';
 			echo '</form>';
 		}

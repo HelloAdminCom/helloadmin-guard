@@ -8,7 +8,7 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #. Plugin Name of the plugin
-#: helloadmin-guard.php includes/class-admin-page.php:157 includes/class-admin-page.php:405 includes/class-admin-page.php:433 includes/class-site-health.php:51
+#: helloadmin-guard.php includes/class-admin-page.php:157 includes/class-admin-page.php:401 includes/class-admin-page.php:429 includes/class-site-health.php:51
 msgid "HelloAdmin Guard"
 msgstr "HelloAdmin Guard"
 
@@ -77,7 +77,7 @@ msgstr "100 зі 100 і жодного пропуску"
 msgid "\"Security is a process, not a product.\" – Bruce Schneier"
 msgstr "«Безпека – це процес, а не продукт» – Брюс Шнайєр"
 
-#: includes/class-achievements.php:137 includes/class-admin-page.php:663
+#: includes/class-achievements.php:137 includes/class-admin-page.php:661
 msgid "\"Complexity is the worst enemy of security.\" – Bruce Schneier"
 msgstr "«Складність – найлютіший ворог безпеки» – Брюс Шнайєр"
 
@@ -223,7 +223,7 @@ msgstr "Це останній лист плагіна на: %s."
 msgid "The change of addresses for notifications was confirmed"
 msgstr "Підтверджено зміну адрес для сповіщень"
 
-#: includes/class-address.php:362 includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:291 includes/class-monitor.php:169 includes/class-monitor.php:185 includes/class-monitor.php:311 includes/class-notify.php:360 includes/class-notify.php:413 includes/class-pause.php:406 includes/class-setting-panel.php:103 includes/class-status-tab.php:95 includes/class-status-tab.php:154 includes/class-tips.php:101 includes/class-tips.php:130 includes/class-transfer.php:293 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:275 includes/features/class-checksums.php:353 includes/features/class-outgoing.php:773 includes/features/class-rest-for-users.php:1109 includes/features/class-risky-logins.php:382 includes/features/class-risky-logins.php:442 includes/features/class-risky-logins.php:465
+#: includes/class-address.php:362 includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:291 includes/class-monitor.php:169 includes/class-monitor.php:185 includes/class-monitor.php:311 includes/class-notify.php:360 includes/class-notify.php:413 includes/class-pause.php:406 includes/class-setting-panel.php:103 includes/class-status-tab.php:95 includes/class-status-tab.php:154 includes/class-tips.php:101 includes/class-tips.php:130 includes/class-transfer.php:316 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:275 includes/features/class-checksums.php:353 includes/features/class-outgoing.php:773 includes/features/class-rest-for-users.php:1109 includes/features/class-risky-logins.php:382 includes/features/class-risky-logins.php:442 includes/features/class-risky-logins.php:465
 msgid "Sorry, you are not allowed to do this."
 msgstr "Вибачте, вам не можна це робити."
 
@@ -306,56 +306,60 @@ msgstr[0] "%d відкрита прогалина"
 msgstr[1] "%d відкриті прогалини"
 msgstr[2] "%d відкритих прогалин"
 
-#: includes/class-admin-page.php:373 includes/class-setting-panel.php:463
+#: includes/class-admin-page.php:369 includes/class-setting-panel.php:463
 msgid "Settings"
 msgstr "Налаштування"
 
-#: includes/class-admin-page.php:392 includes/class-notify.php:495 includes/class-setting-panel.php:524
+#: includes/class-admin-page.php:388 includes/class-notify.php:495 includes/class-setting-panel.php:524
 msgid "Settings saved."
 msgstr "Налаштування збережено."
 
-#: includes/class-admin-page.php:444 includes/class-pause.php:338
+#: includes/class-admin-page.php:441
+msgid "Protection is paused"
+msgstr "Захист на паузі"
+
+#: includes/class-admin-page.php:441 includes/class-pause.php:338
 msgid "Something broke? Pause the plugin"
 msgstr "Щось зламалося? Візьміть паузу"
 
-#: includes/class-admin-page.php:447
+#: includes/class-admin-page.php:445
 msgid "HelloAdmin Guard sections"
 msgstr "Розділи HelloAdmin Guard"
 
-#: includes/class-admin-page.php:534
+#: includes/class-admin-page.php:532
 msgid "Find an attack or a setting…"
 msgstr "Знайти атаку або налаштування…"
 
-#: includes/class-admin-page.php:536
+#: includes/class-admin-page.php:534
 msgid "Group"
 msgstr "Група"
 
-#: includes/class-admin-page.php:536
+#: includes/class-admin-page.php:534
 msgid "All groups"
 msgstr "Усі групи"
 
-#: includes/class-admin-page.php:542
+#: includes/class-admin-page.php:540
 msgid "All"
 msgstr "Усі"
 
-#: includes/class-admin-page.php:543 includes/class-status-tab.php:327
+#: includes/class-admin-page.php:541 includes/class-status-tab.php:327
 msgid "Not protected"
 msgstr "Не захищено"
 
-#: includes/class-admin-page.php:544
+#: includes/class-admin-page.php:542
 msgid "Skipped"
 msgstr "Пропущено"
 
-#: includes/class-admin-page.php:545
+#: includes/class-admin-page.php:543
 msgid "Closed"
 msgstr "Закрито"
 
-#: includes/class-admin-page.php:561
+#: includes/class-admin-page.php:559
 msgid "How each attack works, how to notice it and what stops it. The settings themselves are on the Status tab."
 msgstr "Як працює кожна атака, як її помітити та що її зупиняє. Самі налаштування – на вкладці «Стан»."
 
 #. translators: %d: number of settings in the group.
-#: includes/class-admin-page.php:581
+#: includes/class-admin-page.php:579
 #, php-format
 msgid "%d setting"
 msgid_plural "%d settings"
@@ -363,57 +367,57 @@ msgstr[0] "%d налаштування"
 msgstr[1] "%d налаштування"
 msgstr[2] "%d налаштувань"
 
-#: includes/class-admin-page.php:594
+#: includes/class-admin-page.php:592
 msgid "Nothing found. Try another word or show all settings."
 msgstr "Нічого не знайдено. Спробуйте інше слово або покажіть усі налаштування."
 
-#: includes/class-admin-page.php:607
+#: includes/class-admin-page.php:605
 msgid "Outgoing requests"
 msgstr "Вихідні запити"
 
-#: includes/class-admin-page.php:610
+#: includes/class-admin-page.php:608
 msgid "File check"
 msgstr "Перевірка файлів"
 
-#: includes/class-admin-page.php:618 includes/class-monitor.php:719
+#: includes/class-admin-page.php:616 includes/class-monitor.php:719
 msgid "All monitors"
 msgstr "Усі спостереження"
 
-#: includes/class-admin-page.php:639
+#: includes/class-admin-page.php:637
 msgid "Checking what your site answers to visitors..."
 msgstr "Перевіряю, що ваш сайт відповідає відвідувачам..."
 
 #. translators: %s: time since the last check, for example "5 minutes".
-#: includes/class-admin-page.php:642
+#: includes/class-admin-page.php:640
 #, php-format
 msgid "Last check: %s ago."
 msgstr "Остання перевірка: %s тому."
 
-#: includes/class-admin-page.php:647
+#: includes/class-admin-page.php:645
 msgid "Check again"
 msgstr "Перевірити знову"
 
-#: includes/class-admin-page.php:661
+#: includes/class-admin-page.php:659
 msgid "Free, and will stay free"
 msgstr "Безкоштовний і залишиться безкоштовним"
 
-#: includes/class-admin-page.php:662
+#: includes/class-admin-page.php:660
 msgid "No paid version, no locked settings, no ads, no calls to outside servers."
 msgstr "Без платної версії, без заблокованих налаштувань, без реклами, без запитів до сторонніх серверів."
 
 #. translators: %s: plugin version.
-#: includes/class-admin-page.php:665
+#: includes/class-admin-page.php:663
 #, php-format
 msgid "version %s"
 msgstr "версія %s"
 
 #. translators: %s: plugin version.
-#: includes/class-admin-page.php:666
+#: includes/class-admin-page.php:664
 msgid "talks only to WordPress.org"
 msgstr "зв’язується лише з WordPress.org"
 
 #. translators: %d: number of protection settings.
-#: includes/class-admin-page.php:668
+#: includes/class-admin-page.php:666
 #, php-format
 msgid "%d protection setting"
 msgid_plural "%d protection settings"
@@ -421,51 +425,51 @@ msgstr[0] "%d налаштування захисту"
 msgstr[1] "%d налаштування захисту"
 msgstr[2] "%d налаштувань захисту"
 
-#: includes/class-admin-page.php:671
+#: includes/class-admin-page.php:669
 msgid "Clear"
 msgstr "Зрозумілий"
 
-#: includes/class-admin-page.php:671
+#: includes/class-admin-page.php:669
 msgid "Every setting tells you what it changes, what may break and how to turn it back. A security setting you do not understand is a risk too."
 msgstr "Кожне налаштування каже, що змінює, що може зламатися і як повернути. Незрозуміле налаштування безпеки – теж ризик."
 
-#: includes/class-admin-page.php:672
+#: includes/class-admin-page.php:670
 msgid "Light"
 msgstr "Легкий"
 
-#: includes/class-admin-page.php:672
+#: includes/class-admin-page.php:670
 msgid "Does not slow the site: checks run at night, pages load only what is needed that second."
 msgstr "Не гальмує сайт: перевірки йдуть уночі, на сторінках – лише те, що потрібно цієї секунди."
 
-#: includes/class-admin-page.php:673
+#: includes/class-admin-page.php:671
 msgid "Reversible"
 msgstr "Оборотний"
 
-#: includes/class-admin-page.php:673
+#: includes/class-admin-page.php:671
 msgid "Any protection can be undone with one button, the whole plugin can be paused."
 msgstr "Будь-який захист можна скасувати однією кнопкою, увесь плагін – поставити на паузу."
 
-#: includes/class-admin-page.php:682
+#: includes/class-admin-page.php:680
 msgid "Need help with your site?"
 msgstr "Потрібна допомога із сайтом?"
 
-#: includes/class-admin-page.php:683
+#: includes/class-admin-page.php:681
 msgid "This plugin was built and is maintained by a developer with more than 10 years of experience with WordPress and WooCommerce. Is your site slow, showing errors, broken after an update or hacked? Need someone to look after it? Write."
 msgstr "Плагін створив і підтримує розробник із понад 10-річним досвідом роботи з WordPress і WooCommerce. Сайт гальмує, видає помилки, зламався після оновлення або його зламали? Потрібен хтось, хто за ним стежитиме? Напишіть."
 
-#: includes/class-admin-page.php:685
+#: includes/class-admin-page.php:683
 msgid "Contact HelloAdmin"
 msgstr "Написати HelloAdmin"
 
-#: includes/class-admin-page.php:687
+#: includes/class-admin-page.php:685
 msgid "Report a problem"
 msgstr "Повідомити про проблему"
 
-#: includes/class-admin-page.php:691
+#: includes/class-admin-page.php:689
 msgid "Show the welcome message again"
 msgstr "Показати привітання ще раз"
 
-#: includes/class-admin-page.php:693
+#: includes/class-admin-page.php:691
 msgid "Rate on WordPress.org"
 msgstr "Оцінити на WordPress.org"
 
@@ -2760,12 +2764,12 @@ msgid "until I resume"
 msgstr "доки не ввімкну"
 
 #: includes/class-pause.php:377
-msgid "then protection turns on by itself and e-mails you"
-msgstr "потім захист увімкнеться сам і надішле лист"
+msgid "when this time is over, protection turns on by itself and sends a notification about it"
+msgstr "після закінчення вказаного проміжку часу захист увімкнеться сам і надішле сповіщення про це"
 
 #: includes/class-pause.php:378
-msgid "I understand that this plugin does not protect the site until the pause ends"
-msgstr "Розумію, що до кінця паузи цей плагін сайт не захищає"
+msgid "I understand that this plugin stops protecting the site until the pause ends"
+msgstr "Розумію, що до кінця паузи цей плагін перестане захищати сайт"
 
 #: includes/class-pause.php:379
 msgid "Pause the plugin"
@@ -4260,7 +4264,7 @@ msgstr "Сервер не зміг запитати в DNS частину зап
 msgid "DMARC is in watch mode (p=none): it reports fake mail but does not stop it. Once the reports look clean, move to p=quarantine."
 msgstr "DMARC у режимі спостереження (p=none): він повідомляє про підроблені листи, але не зупиняє їх. Коли звіти виглядатимуть чистими, переходьте на p=quarantine."
 
-#: includes/class-transfer.php:119 includes/class-transfer.php:338
+#: includes/class-transfer.php:119 includes/class-transfer.php:361
 msgid "The file is too big for a settings export of this plugin."
 msgstr "Файл завеликий для експорту налаштувань цього плагіна."
 
@@ -4288,201 +4292,201 @@ msgstr "Сторінка входу переїде на %s."
 msgid "The login page stays at %s."
 msgstr "Сторінка входу лишиться на %s."
 
-#: includes/class-transfer.php:315
+#: includes/class-transfer.php:338
 msgid "Import cancelled: nothing changed."
 msgstr "Імпорт скасовано: нічого не змінилося."
 
-#: includes/class-transfer.php:335
+#: includes/class-transfer.php:358
 msgid "Nothing was imported: choose the exported .json file first."
 msgstr "Нічого не імпортовано: спершу виберіть файл .json з експортом."
 
-#: includes/class-transfer.php:353
+#: includes/class-transfer.php:376
 msgid "Nothing was imported:"
 msgstr "Нічого не імпортовано:"
 
-#: includes/class-transfer.php:390
+#: includes/class-transfer.php:413
 msgid "Nothing was imported: tick the box to confirm first."
 msgstr "Нічого не імпортовано: спершу поставте позначку для підтвердження."
 
-#: includes/class-transfer.php:393
+#: includes/class-transfer.php:416
 msgid "Nothing was imported: the checked file is no longer kept (15 minutes). Check the file again."
 msgstr "Нічого не імпортовано: перевірений файл зберігається лише 15 хвилин. Перевірте файл ще раз."
 
-#: includes/class-transfer.php:423
+#: includes/class-transfer.php:446
 msgid "Settings imported, but not all of them could be applied: see the error below."
 msgstr "Налаштування імпортовано, але не всі вдалося застосувати: дивіться помилку нижче."
 
-#: includes/class-transfer.php:424
+#: includes/class-transfer.php:447
 msgid "Settings imported."
 msgstr "Налаштування імпортовано."
 
 #. translators: %s: names of settings.
-#: includes/class-transfer.php:441
+#: includes/class-transfer.php:464
 #, php-format
 msgid "On in the file, but stayed off here: %s."
 msgstr "У файлі увімкнені, але на цьому сайті залишилися вимкненими: %s."
 
 #. translators: %s: names of settings.
-#: includes/class-transfer.php:445
+#: includes/class-transfer.php:468
 #, php-format
 msgid "Off in the file, but stayed on here: %s."
 msgstr "У файлі вимкнені, але на цьому сайті залишилися увімкненими: %s."
 
-#: includes/class-transfer.php:449
+#: includes/class-transfer.php:472
 msgid "The file has \"Change the default login address\" on, but there was no address for this site, so it stays off. Turn it on on the Status tab with an address for this site."
 msgstr "У файлі ввімкнено налаштування «Змінити стандартну адресу входу в адмінку», але адреси для цього сайту немає, тому воно залишається вимкненим. Увімкніть його на вкладці «Стан» і вкажіть адресу для цього сайту."
 
 #. translators: %s: login page URL.
-#: includes/class-transfer.php:453
+#: includes/class-transfer.php:476
 #, php-format
 msgid "Login page of this site: %s. Bookmark it."
 msgstr "Сторінка входу цього сайту: %s. Додайте її в закладки."
 
 #. translators: %s: file name.
-#: includes/class-transfer.php:469
+#: includes/class-transfer.php:492
 #, php-format
 msgid "What the file %s changes on this site"
 msgstr "Що файл %s змінить на цьому сайті"
 
-#: includes/class-transfer.php:471
+#: includes/class-transfer.php:494
 msgid "Turns off (the protection gets weaker):"
 msgstr "Вимкне (захист стане слабшим):"
 
-#: includes/class-transfer.php:472
+#: includes/class-transfer.php:495
 msgid "Turns on:"
 msgstr "Увімкне:"
 
-#: includes/class-transfer.php:473
+#: includes/class-transfer.php:496
 msgid "Stays on with other values inside:"
 msgstr "Лишиться ввімкненим, але з іншими значеннями всередині:"
 
-#: includes/class-transfer.php:490
+#: includes/class-transfer.php:513
 msgid "The settings in the file are the same as on this site."
 msgstr "Налаштування у файлі такі самі, як на цьому сайті."
 
-#: includes/class-transfer.php:490
+#: includes/class-transfer.php:513
 msgid "The other settings in the file are the same as on this site."
 msgstr "Решта налаштувань у файлі такі самі, як на цьому сайті."
 
-#: includes/class-transfer.php:493
+#: includes/class-transfer.php:516
 msgid "Login address:"
 msgstr "Адреса входу:"
 
-#: includes/class-transfer.php:503
+#: includes/class-transfer.php:526
 msgid "Score:"
 msgstr "Оцінка:"
 
-#: includes/class-transfer.php:514
+#: includes/class-transfer.php:537
 msgid "I understand that the settings of this site are replaced by the ones in the file."
 msgstr "Я розумію, що налаштування цього сайту заміняться налаштуваннями з файлу."
 
-#: includes/class-transfer.php:515 includes/class-transfer.php:627
+#: includes/class-transfer.php:538 includes/class-transfer.php:661
 msgid "Import settings"
 msgstr "Імпортувати налаштування"
 
-#: includes/class-transfer.php:516
+#: includes/class-transfer.php:539
 msgid "Cancel"
 msgstr "Скасувати"
 
 #. translators: 1: link start, 2: link end.
-#: includes/class-transfer.php:540
+#: includes/class-transfer.php:563
 msgid "This site does not use the %1$sfeature%2$s that masks the WordPress login."
 msgstr "На цьому сайті %1$sфункція%2$s маскування входу в WordPress не використовується."
 
-#: includes/class-transfer.php:543 includes/class-transfer.php:563
+#: includes/class-transfer.php:566 includes/class-transfer.php:586
 msgid "Masked WordPress login address"
 msgstr "Замаскована адреса входу в WordPress"
 
 #. translators: %s: title of the setting, a link.
-#: includes/class-transfer.php:545
+#: includes/class-transfer.php:568
 #, php-format
 msgid "The setting \"%s\" is on for this site."
 msgstr "На цьому сайті активовано налаштування «%s»."
 
 #. translators: %s: title of the setting, a link.
-#: includes/class-transfer.php:545 includes/features/class-login-url.php:65
+#: includes/class-transfer.php:568 includes/features/class-login-url.php:65
 msgid "Change the default login address"
 msgstr "Змінити стандартну адресу входу в адмінку"
 
 #. translators: %s: login page URL.
-#: includes/class-transfer.php:547
+#: includes/class-transfer.php:570
 #, php-format
 msgid "The WordPress admin panel is entered at the new address: %s"
 msgstr "Для входу в адмінпанель WordPress використовується нова адреса: %s"
 
 #. translators: %s: login page URL.
-#: includes/class-transfer.php:566
+#: includes/class-transfer.php:589
 #, php-format
 msgid "Current address: %s"
 msgstr "Поточна адреса: %s"
 
-#: includes/class-transfer.php:570
+#: includes/class-transfer.php:593
 msgid "The address in the file differs from the current one:"
 msgstr "Адреса у файлі імпорту відрізняється від поточної:"
 
 #. translators: %s: login page URL.
-#: includes/class-transfer.php:573
+#: includes/class-transfer.php:596
 #, php-format
 msgid "Address in the file: %s"
 msgstr "Адреса у файлі імпорту: %s"
 
-#: includes/class-transfer.php:576
+#: includes/class-transfer.php:599
 msgid "The address in the file cannot be used on this site:"
 msgstr "Адресу з файлу імпорту не можна використати на цьому сайті:"
 
-#: includes/class-transfer.php:579
+#: includes/class-transfer.php:602
 msgid "Use the login address from the file"
 msgstr "Використати адресу входу з файлу імпорту"
 
-#: includes/class-transfer.php:579
+#: includes/class-transfer.php:602
 msgid "Turn on the masked login with the address from the file"
 msgstr "Увімкнути маскування входу з адресою з файлу імпорту"
 
-#: includes/class-transfer.php:580
+#: includes/class-transfer.php:603
 msgid "If you leave the box empty, the current address stays."
 msgstr "Якщо не позначати, залишиться поточна адреса."
 
-#: includes/class-transfer.php:580
+#: includes/class-transfer.php:603
 msgid "If you leave the box empty, the masked login stays off."
 msgstr "Якщо не позначати, маскування входу залишиться вимкненим."
 
-#: includes/class-transfer.php:613
+#: includes/class-transfer.php:647
 msgid "Copy the settings to another site"
 msgstr "Перенести налаштування на інший сайт"
 
-#: includes/class-transfer.php:617 includes/class-transfer.php:625
+#: includes/class-transfer.php:651 includes/class-transfer.php:659
 msgid "Export settings"
 msgstr "Експортувати налаштування"
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:619
+#: includes/class-transfer.php:653
 msgid "The **\"Export settings\"** function saves the current settings of the plugin to a .json file."
 msgstr "Функція **«Експортувати налаштування»** дозволяє зберегти поточні налаштування плагіна у файл .json."
 
-#: includes/class-transfer.php:623
+#: includes/class-transfer.php:657
 msgid "Add the masked WordPress login address to the export file. This option speeds up setting up a site, because the settings move in two clicks, but keeping the masked login address in a file is not safe: whoever gets the file learns where the login page of the site is."
 msgstr "Додати замасковану адресу входу в WordPress до файлу експорту. Ця опція прискорює розгортання сайту, оскільки налаштування переносяться у два кліки, але зберігати замасковану адресу входу у файлі небезпечно – той, до кого потрапить файл, дізнається, де розташована сторінка входу сайту."
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:629
+#: includes/class-transfer.php:663
 msgid "The **\"Import settings\"** function applies the settings saved in a .json file on another site with HelloAdmin Guard active."
 msgstr "Функція **«Імпортувати налаштування»** дозволяє розгорнути налаштування, збережені у файлі .json, на іншому сайті з активним HelloAdmin Guard."
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:630
+#: includes/class-transfer.php:664
 msgid "The import goes in two steps: first the plugin shows what the file turns off, turns on and changes on this site, and only then you import it."
 msgstr "Імпорт відбувається у два кроки: спершу плагін показує, що файл вимкне, увімкне та змінить на цьому сайті, і лише потім ви його імпортуєте."
 
 #. translators: keep the ** around the words: they are shown in bold.
-#: includes/class-transfer.php:631 includes/features/class-rest-for-users.php:311 includes/features/class-rest-for-users.php:327
+#: includes/class-transfer.php:665 includes/features/class-rest-for-users.php:311 includes/features/class-rest-for-users.php:327
 msgid "Note:"
 msgstr "Увага:"
 
-#: includes/class-transfer.php:631
+#: includes/class-transfer.php:665
 msgid "on import the server rules are checked on that server, so whatever cannot work on the site stays off."
 msgstr "під час імпорту налаштувань перевіряються серверні правила середовища, тож усе, що на сайті працювати не може, лишається вимкненим."
 
-#: includes/class-transfer.php:641
+#: includes/class-transfer.php:676
 msgid "Check the file"
 msgstr "Перевірити файл"
 

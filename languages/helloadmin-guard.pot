@@ -4,14 +4,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2027-01-01 12:27+0000\n"
+"POT-Creation-Date: 2027-01-01 12:32+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: helloadmin-guard\n"
 
 #. Plugin Name of the plugin
-#: helloadmin-guard.php includes/class-admin-page.php:157 includes/class-admin-page.php:405 includes/class-admin-page.php:433 includes/class-site-health.php:51
+#: helloadmin-guard.php includes/class-admin-page.php:157 includes/class-admin-page.php:401 includes/class-admin-page.php:429 includes/class-site-health.php:51
 msgid "HelloAdmin Guard"
 msgstr ""
 
@@ -80,7 +80,7 @@ msgstr ""
 msgid "\"Security is a process, not a product.\" – Bruce Schneier"
 msgstr ""
 
-#: includes/class-achievements.php:137 includes/class-admin-page.php:663
+#: includes/class-achievements.php:137 includes/class-admin-page.php:661
 msgid "\"Complexity is the worst enemy of security.\" – Bruce Schneier"
 msgstr ""
 
@@ -308,164 +308,168 @@ msgid_plural "%d open gaps"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-admin-page.php:373 includes/class-setting-panel.php:463
+#: includes/class-admin-page.php:369 includes/class-setting-panel.php:463
 msgid "Settings"
 msgstr ""
 
-#: includes/class-admin-page.php:392 includes/class-notify.php:495 includes/class-setting-panel.php:524
+#: includes/class-admin-page.php:388 includes/class-notify.php:495 includes/class-setting-panel.php:524
 msgid "Settings saved."
 msgstr ""
 
-#: includes/class-admin-page.php:444 includes/class-pause.php:338
+#: includes/class-admin-page.php:441
+msgid "Protection is paused"
+msgstr ""
+
+#: includes/class-admin-page.php:441 includes/class-pause.php:338
 msgid "Something broke? Pause the plugin"
 msgstr ""
 
-#: includes/class-admin-page.php:447
+#: includes/class-admin-page.php:445
 msgid "HelloAdmin Guard sections"
 msgstr ""
 
-#: includes/class-admin-page.php:534
+#: includes/class-admin-page.php:532
 msgid "Find an attack or a setting…"
 msgstr ""
 
-#: includes/class-admin-page.php:536
+#: includes/class-admin-page.php:534
 msgid "Group"
 msgstr ""
 
-#: includes/class-admin-page.php:536
+#: includes/class-admin-page.php:534
 msgid "All groups"
 msgstr ""
 
-#: includes/class-admin-page.php:542
+#: includes/class-admin-page.php:540
 msgid "All"
 msgstr ""
 
-#: includes/class-admin-page.php:543 includes/class-status-tab.php:327
+#: includes/class-admin-page.php:541 includes/class-status-tab.php:327
 msgid "Not protected"
 msgstr ""
 
-#: includes/class-admin-page.php:544
+#: includes/class-admin-page.php:542
 msgid "Skipped"
 msgstr ""
 
-#: includes/class-admin-page.php:545
+#: includes/class-admin-page.php:543
 msgid "Closed"
 msgstr ""
 
-#: includes/class-admin-page.php:561
+#: includes/class-admin-page.php:559
 msgid "How each attack works, how to notice it and what stops it. The settings themselves are on the Status tab."
 msgstr ""
 
 #. translators: %d: number of settings in the group.
-#: includes/class-admin-page.php:581
+#: includes/class-admin-page.php:579
 #, php-format
 msgid "%d setting"
 msgid_plural "%d settings"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-admin-page.php:594
+#: includes/class-admin-page.php:592
 msgid "Nothing found. Try another word or show all settings."
 msgstr ""
 
-#: includes/class-admin-page.php:607
+#: includes/class-admin-page.php:605
 msgid "Outgoing requests"
 msgstr ""
 
-#: includes/class-admin-page.php:610
+#: includes/class-admin-page.php:608
 msgid "File check"
 msgstr ""
 
-#: includes/class-admin-page.php:618 includes/class-monitor.php:719
+#: includes/class-admin-page.php:616 includes/class-monitor.php:719
 msgid "All monitors"
 msgstr ""
 
-#: includes/class-admin-page.php:639
+#: includes/class-admin-page.php:637
 msgid "Checking what your site answers to visitors..."
 msgstr ""
 
 #. translators: %s: time since the last check, for example "5 minutes".
-#: includes/class-admin-page.php:642
+#: includes/class-admin-page.php:640
 #, php-format
 msgid "Last check: %s ago."
 msgstr ""
 
-#: includes/class-admin-page.php:647
+#: includes/class-admin-page.php:645
 msgid "Check again"
 msgstr ""
 
-#: includes/class-admin-page.php:661
+#: includes/class-admin-page.php:659
 msgid "Free, and will stay free"
 msgstr ""
 
-#: includes/class-admin-page.php:662
+#: includes/class-admin-page.php:660
 msgid "No paid version, no locked settings, no ads, no calls to outside servers."
 msgstr ""
 
 #. translators: %s: plugin version.
-#: includes/class-admin-page.php:665
+#: includes/class-admin-page.php:663
 #, php-format
 msgid "version %s"
 msgstr ""
 
 #. translators: %s: plugin version.
-#: includes/class-admin-page.php:666
+#: includes/class-admin-page.php:664
 msgid "talks only to WordPress.org"
 msgstr ""
 
 #. translators: %d: number of protection settings.
-#: includes/class-admin-page.php:668
+#: includes/class-admin-page.php:666
 #, php-format
 msgid "%d protection setting"
 msgid_plural "%d protection settings"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-admin-page.php:671
+#: includes/class-admin-page.php:669
 msgid "Clear"
 msgstr ""
 
-#: includes/class-admin-page.php:671
+#: includes/class-admin-page.php:669
 msgid "Every setting tells you what it changes, what may break and how to turn it back. A security setting you do not understand is a risk too."
 msgstr ""
 
-#: includes/class-admin-page.php:672
+#: includes/class-admin-page.php:670
 msgid "Light"
 msgstr ""
 
-#: includes/class-admin-page.php:672
+#: includes/class-admin-page.php:670
 msgid "Does not slow the site: checks run at night, pages load only what is needed that second."
 msgstr ""
 
-#: includes/class-admin-page.php:673
+#: includes/class-admin-page.php:671
 msgid "Reversible"
 msgstr ""
 
-#: includes/class-admin-page.php:673
+#: includes/class-admin-page.php:671
 msgid "Any protection can be undone with one button, the whole plugin can be paused."
 msgstr ""
 
-#: includes/class-admin-page.php:682
+#: includes/class-admin-page.php:680
 msgid "Need help with your site?"
 msgstr ""
 
-#: includes/class-admin-page.php:683
+#: includes/class-admin-page.php:681
 msgid "This plugin was built and is maintained by a developer with more than 10 years of experience with WordPress and WooCommerce. Is your site slow, showing errors, broken after an update or hacked? Need someone to look after it? Write."
 msgstr ""
 
-#: includes/class-admin-page.php:685
+#: includes/class-admin-page.php:683
 msgid "Contact HelloAdmin"
 msgstr ""
 
-#: includes/class-admin-page.php:687
+#: includes/class-admin-page.php:685
 msgid "Report a problem"
 msgstr ""
 
-#: includes/class-admin-page.php:691
+#: includes/class-admin-page.php:689
 msgid "Show the welcome message again"
 msgstr ""
 
-#: includes/class-admin-page.php:693
+#: includes/class-admin-page.php:691
 msgid "Rate on WordPress.org"
 msgstr ""
 
@@ -2753,11 +2757,11 @@ msgid "until I resume"
 msgstr ""
 
 #: includes/class-pause.php:377
-msgid "then protection turns on by itself and e-mails you"
+msgid "when this time is over, protection turns on by itself and sends a notification about it"
 msgstr ""
 
 #: includes/class-pause.php:378
-msgid "I understand that this plugin does not protect the site until the pause ends"
+msgid "I understand that this plugin stops protecting the site until the pause ends"
 msgstr ""
 
 #: includes/class-pause.php:379

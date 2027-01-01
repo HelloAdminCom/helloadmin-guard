@@ -200,8 +200,8 @@ class Admin_Page {
 	}
 
 	/**
-	 * Menu icon as SVG: the head with the score dot in place of the gears (red, yellow or green), or an orange
-	 * pause sign while the plugin is paused. The head takes the icon colour of the admin colour scheme.
+	 * Menu icon as SVG: the head with the score dot in place of the gears (red, yellow or green; orange while the
+	 * plugin is paused, the pause sign stands after the name). The head takes the icon colour of the admin colour scheme.
 	 *
 	 * @return string
 	 */
@@ -222,23 +222,19 @@ class Admin_Page {
 	}
 
 	/**
-	 * The dot in the score colour (or the pause sign) as a layer over the menu icon. WordPress repaints every colour
+	 * The dot in the score colour (orange while paused) as a layer over the menu icon. WordPress repaints every colour
 	 * of an SVG menu icon after the page loads (svg-painter.js), so the dot cannot live inside the icon.
 	 *
 	 * @return string CSS.
 	 */
 	private function menu_dot_css() {
-		$sel = '#adminmenu #toplevel_page_' . self::SLUG . ' .wp-menu-image';
-		if ( Pause::active() ) {
-			$pause = str_replace( '<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', Icons::svg( 'pause-circle-fill', 20, '#ffa400' ) );
-			return $sel . '{position:relative;background:none!important}' . $sel . '::after{content:"";position:absolute;left:8px;top:7px;width:20px;height:20px;background:url("data:image/svg+xml;base64,' . base64_encode( $pause ) . '") no-repeat center/20px}'; // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- data URI.
-		}
+		$sel  = '#adminmenu #toplevel_page_' . self::SLUG . ' .wp-menu-image';
 		$dot  = array(
 			'low'  => '#ff4e42',
 			'mid'  => '#ffa400',
 			'high' => '#0cce6b',
 		);
-		$band = Score::band( ( new Score( $this->status, $this->features ) )->total() );
+		$band = Pause::active() ? 'mid' : Score::band( ( new Score( $this->status, $this->features ) )->total() );
 		return $sel . '{position:relative}' . $sel . '::after{content:"";position:absolute;left:15px;top:11px;width:5px;height:5px;border-radius:50%;background:' . $dot[ $band ] . '}';
 	}
 
@@ -349,7 +345,7 @@ class Admin_Page {
 	public function enqueue( $hook_suffix ) {
 		// The open gaps number in the menu stays red in every admin color scheme, also on the plugin's own page.
 		wp_add_inline_style( 'admin-menu', '#adminmenu #toplevel_page_' . self::SLUG . ' .awaiting-mod{background:#ff4e42;color:#fff}#adminmenu #toplevel_page_' . self::SLUG . ' .awaiting-mod.hag-paused-mark{background:#ffa400;color:#1d2327}#adminmenu .hag-paused-mark .hag-bars{display:inline-block;width:8px;height:8px;border-left:3px solid currentColor;border-right:3px solid currentColor;box-sizing:border-box;vertical-align:-.5px}.hag-paused-notice{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.hag-paused-notice .hag-inline-form{margin:6px 0}' );
-		// Menu icon on every admin page: head with the score dot, or a pause sign.
+		// Menu icon on every admin page: head with the score dot.
 		wp_add_inline_style( 'admin-menu', '#adminmenu #toplevel_page_' . self::SLUG . ' .wp-menu-image{background:url("data:image/svg+xml;base64,' . base64_encode( $this->menu_svg() ) . '") no-repeat center;background-size:20px 20px}' . $this->menu_dot_css() ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- data URI for the menu icon.
 		if ( ! in_array( $hook_suffix, array( 'toplevel_page_' . self::SLUG ), true ) ) {
 			return;
@@ -437,11 +433,13 @@ class Admin_Page {
 		if ( 'status' === $tab ) {
 			Status_Tab::header_switch();
 		}
+		$paused = Pause::active();
 		printf(
-			'<a class="hag2-pause" href="%1$s">%2$s %3$s</a></div>',
+			'<a class="hag2-pause%4$s" href="%1$s">%3$s %2$s</a></div>',
 			esc_url( self::url( 'pause' ) ),
-			Icons::svg( 'pause-circle', 15, '#ff4e42' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
-			esc_html__( 'Something broke? Pause the plugin', 'helloadmin-guard' )
+			Icons::svg( 'pause-circle', 15, $paused ? '#000' : '#ff4e42' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+			$paused ? esc_html__( 'Protection is paused', 'helloadmin-guard' ) : esc_html__( 'Something broke? Pause the plugin', 'helloadmin-guard' ),
+			$paused ? ' hag2-paused' : ''
 		);
 
 		echo '<div class="hag2-lay"><nav class="hag2-nav" aria-label="' . esc_attr__( 'HelloAdmin Guard sections', 'helloadmin-guard' ) . '">';

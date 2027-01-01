@@ -619,6 +619,7 @@
 .hag2 .hag2-ver{font-size:13px;line-height:1;color:#646970;font-weight:400}
 .hag2 .hag2-pause{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid #ff4e42;color:#ff4e42;background:#fff;border-radius:4px;padding:6px 12px;font-weight:600;text-decoration:none}
 .hag2 .hag2-pause:hover,.hag2 .hag2-pause:focus{background:#fcf0f1;color:#b32d2e}
+.hag2 .hag2-pause.hag2-paused,.hag2 .hag2-pause.hag2-paused:hover,.hag2 .hag2-pause.hag2-paused:focus{background:#ffa400;border-color:#ffa400;color:#000}
 .hag2 .hag2-lay{display:flex;gap:20px;align-items:flex-start}
 /* 1.0 layout: the welcome message is as wide as the cards, its top in line with the menu, 16px gap below as between the cards. */
 .hag2 .hag-welcome-wrap{max-width:none;margin:0 0 16px}
@@ -787,9 +788,12 @@
 .hag2 .hag2-fact{display:flex;gap:10px;align-items:flex-start;background:#f8f9fa;border-radius:6px;padding:10px 12px}
 .hag2 .hag2-fact svg{flex:none;margin-top:2px}
 .hag2 .hag2-fact small{display:block;color:#6c757d;font-size:12.5px}
-.hag2 .hag2-len{display:flex;align-items:center;gap:10px;margin:14px 0 10px;border:0;padding:0}
-.hag2 .hag2-len legend{float:left;font-weight:600;margin-right:10px;padding:0}
-.hag2 .hag2-seg{display:inline-flex}
+.hag2 .hag2-len{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 10px;border:0;padding:0}
+/* "Until I resume" has no end: nothing turns on by itself. */
+.hag2 .hag2-len:has(input[value="0"]:checked) .hag2-mut{display:none}
+.hag2 .hag2-len .hag2-mut{flex:1 1 300px;min-width:0}
+.hag2 .hag2-len legend{white-space:nowrap;float:left;font-weight:600;margin-right:10px;padding:0}
+.hag2 .hag2-seg{display:inline-flex;flex:none;white-space:nowrap}
 .hag2 .hag2-seg label{display:block;margin-left:-1px}
 .hag2 .hag2-seg input{position:absolute;opacity:0}
 .hag2 .hag2-seg span{display:block;line-height:20px;padding:4px 12px;border:1px solid #c3c4c7;background:#fff;color:#50575e;cursor:pointer}
