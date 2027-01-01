@@ -82,7 +82,7 @@ class Icons {
 			(int) $size,
 			esc_attr( $color ),
 			self::PATHS[ $name ],
-			-(int) $pad,
+			- (int) $pad,
 			16 + 2 * (int) $pad
 		);
 	}
