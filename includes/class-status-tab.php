@@ -220,11 +220,10 @@ class Status_Tab {
 				continue;
 			}
 			printf(
-				'<details class="hag2-sec" open><summary><h3>%1$s</h3><span class="hag2-sub-t">%2$s</span><span class="hag2-cnt"%4$s>%3$s</span></summary>',
+				'<details class="hag2-sec" open><summary>%1$s<h3>%2$s</h3><span class="hag2-sub-t">%3$s</span></summary>',
+				$score->counted( $key ) ? self::ring( $score->of_group( $key ), 36, 2.5, 12 ) : self::ring_empty( 36, 2.5, 12 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG built from numbers.
 				esc_html( $group[0] ),
-				esc_html( $group[1] ),
-				$score->counted( $key ) ? (int) $score->of_group( $key ) . '%' : '–',
-				$score->counted( $key ) ? ' style="color:' . esc_attr( self::text_color( $score->of_group( $key ) ) ) . ';font-weight:600"' : ''
+				esc_html( $group[1] )
 			);
 			foreach ( $ids as $id ) {
 				$this->render_row( $id );

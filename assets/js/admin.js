@@ -1004,14 +1004,20 @@ document.addEventListener( 'click', function ( event ) {
 			var same = sections.filter( function ( other ) {
 				return heading( other ) === heading( section );
 			} )[ 0 ];
-			[ '.hag2-n', '.hag2-cnt' ].forEach( function ( selector ) {
-				var now = section.querySelector( 'summary ' + selector );
-				var then = same && same.querySelector( 'summary ' + selector );
-				if ( now ) {
-					now.textContent = then ? then.textContent : '0';
-					now.style.cssText = then ? then.style.cssText : ''; // The colour of the level in the classic view.
-				}
-			} );
+			var now = section.querySelector( 'summary .hag2-n' );
+			var then = same && same.querySelector( 'summary .hag2-n' );
+			if ( now ) {
+				now.textContent = then ? then.textContent : '0';
+			}
+			// The ring of the group in the classic view.
+			var ring = section.querySelector( 'summary .hag2-ring' );
+			var fill = same && same.querySelector( 'summary .hag2-ring' );
+			if ( ring && fill ) {
+				var was = parseInt( ring.textContent, 10 ) || 0;
+				fill = document.importNode( fill, true );
+				ring.replaceWith( fill );
+				hagRing( fill, was );
+			}
 		} );
 		var scores = Array.prototype.map.call( document.querySelectorAll( '.hag2-score .hag2-ring text:not(.hag2-unit)' ), function ( text ) {
 			return parseInt( text.textContent, 10 ) || 0;
