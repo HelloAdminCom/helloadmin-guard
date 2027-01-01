@@ -7,6 +7,7 @@
 # Not done here on purpose: svn ci, GitHub Release, translations import (they need the maintainer's accounts).
 # Paths can be changed with the environment variables below.
 set -euo pipefail
+# In a pipe grep runs without -q: it would stop reading at the first match and pipefail would take that for an error.
 
 VER="${1:?version, for example 0.14.0}"
 PUSH="${2:-}"
@@ -50,7 +51,7 @@ say "Zip"
 mkdir -p "$OUT"
 git archive --format=zip --prefix="$SLUG/" -o "$ZIP" "$BRANCH"
 ( cd "$OUT" && shasum -a 256 "$(basename "$ZIP")" > "$(basename "$ZIP").sha256" )
-unzip -p "$ZIP" "$SLUG/$SLUG.php" | grep -q "Version: *$VER" || fail "zip has another version"
+unzip -p "$ZIP" "$SLUG/$SLUG.php" | grep "Version: *$VER" >/dev/null || fail "zip has another version"
 echo "$(unzip -l "$ZIP" | tail -1 | awk '{print $2}') files, sha256 $(cut -d' ' -f1 "$ZIP.sha256")"
 
 say "Plugin Check on the zip ($CHECK_SITE)"
@@ -61,12 +62,12 @@ cp "$ZIP" "$CHECK_SITE/.release-check.zip"
   || fail "zip not installed in $CHECK_SITE"
 CHECK="$(cd "$CHECK_SITE" && ddev wp plugin check "$SLUG" 2>&1)" || true
 echo "$CHECK" | tail -3
-echo "$CHECK" | grep -q "No errors found" || fail "Plugin Check found problems (zip removed, no tag made)"
+echo "$CHECK" | grep "No errors found" >/dev/null || fail "Plugin Check found problems (zip removed, no tag made)"
 
 say "Signed tag v$VER, main -> $BRANCH"
 # The tag first: if signing fails, main has not moved.
 git tag -s "v$VER" -m "HelloAdmin Guard $VER" "$BRANCH" || fail "tag not signed"
-git tag -v "v$VER" 2>&1 | grep -q "Good" || { git tag -d "v$VER" >/dev/null; fail "tag signature not good (tag removed)"; }
+git tag -v "v$VER" 2>&1 | grep "Good" >/dev/null || { git tag -d "v$VER" >/dev/null; fail "tag signature not good (tag removed)"; }
 git switch -q main
 git merge --ff-only -q "$BRANCH"
 git switch -q "$BRANCH"
