@@ -376,7 +376,7 @@ class Pause {
 			}
 			echo '</span><span class="hag2-mut">' . esc_html__( 'when this time is over, protection turns on by itself and sends a notification about it', 'helloadmin-guard' ) . '</span></fieldset>';
 			echo '<p class="hag2-cf"><label><input type="checkbox" name="hag_confirm" value="1" required> ' . esc_html__( 'I understand that this plugin stops protecting the site until the pause ends', 'helloadmin-guard' ) . '</label>';
-			echo '<button type="submit" class="button hag2-btn-warn">' . esc_html__( 'Pause the plugin', 'helloadmin-guard' ) . '</button></p>';
+			echo '<button type="submit" class="button hag2-btn-warn">' . Icons::svg( 'pause-circle', 16, '#000' ) . esc_html__( 'Pause the plugin', 'helloadmin-guard' ) . '</button></p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 			echo '</form>';
 		}
 		echo '</div>';

@@ -802,7 +802,7 @@
 .hag2 .hag2-seg input:checked+span{background:#1a73e8;border-color:#1a73e8;color:#fff;position:relative}
 .hag2 .hag2-seg input:focus-visible+span{outline:2px solid #1a73e8;outline-offset:2px}
 .hag2 .hag2-cf{display:flex;align-items:center;gap:10px;border-top:1px solid #f0f0f1;padding-top:14px;margin:6px 0 0}
-.hag2 .hag2-btn-warn{margin-left:auto!important;background:#ffa400!important;border-color:#ffa400!important;color:#1d2327!important;font-weight:600}
+.hag2 .hag2-btn-warn{display:inline-flex;align-items:center;gap:6px;margin-left:auto!important;background:#ffa400!important;border-color:#ffa400!important;color:#1d2327!important;font-weight:600}
 
 /* ---- If hacked tab (1.0) ---- */
 .hag2 .hag2-hk{display:flex;gap:16px;align-items:flex-start}
