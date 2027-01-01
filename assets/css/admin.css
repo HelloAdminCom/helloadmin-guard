@@ -848,6 +848,7 @@
 .hag2 .hag-import-off+ul,.hag2 .hag-import-on+ul{margin:0 0 8px;padding:2px 12px 8px 32px;border-radius:0 0 6px 6px}
 .hag2 .hag-import-off strong{color:#cc0000}.hag2 .hag-import-on strong{color:#018642}
 .hag2 .hag2-diff{font-size:14px;background:#f8f9fa;border-radius:6px;padding:8px 12px}
+.hag2 .hag-import-check .hag2-diff{background:none;padding:0}
 
 /* ---- About tab (1.0) ---- */
 .hag2 .hag2-about-hero{display:flex;gap:24px;align-items:center;padding:20px 24px}
