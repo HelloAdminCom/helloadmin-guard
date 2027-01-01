@@ -272,6 +272,29 @@ class Transfer {
 	 */
 	public static function register() {
 		add_action( 'admin_post_' . self::ACTION, array( __CLASS__, 'handle' ) );
+		add_action( 'admin_head', array( __CLASS__, 'hold_first_paint' ) );
+	}
+
+	/**
+	 * The tab is painted once admin.js has put it back where it was; otherwise the first frame showed the top of the
+	 * page. Browsers without rel="expect" skip it.
+	 *
+	 * @return void
+	 */
+	public static function hold_first_paint() {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- only which page is shown.
+		if ( ! isset( $_GET['page'], $_GET['tab'] ) || Admin_Page::SLUG !== $_GET['page'] || 'transfer' !== $_GET['tab'] ) {
+			return;
+		}
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+		echo '<link rel="expect" href="#hag-painted" blocking="render">';
+		add_action(
+			'admin_print_footer_scripts',
+			static function () {
+				echo '<span id="hag-painted" hidden></span>';
+			},
+			PHP_INT_MAX
+		);
 	}
 
 	/**
@@ -307,7 +330,7 @@ class Transfer {
 				'tab'  => 'transfer',
 			),
 			admin_url( 'admin.php' )
-		) . '#hag-transfer';
+		) . ( empty( $_POST['hag_js'] ) ? '#hag-import' : '' ); // With JavaScript the page stays where it was (admin.js).
 		if ( 'apply' === $do ) {
 			$messages = self::apply_pending();
 		} elseif ( 'cancel' === $do ) {
@@ -581,27 +604,38 @@ class Transfer {
 	}
 
 	/**
+	 * What the last check or import said, in the import section and not at the top: the page does not move, and the
+	 * text stands where the button was pressed ("inline" keeps WordPress from moving it under the title).
+	 *
+	 * @return void
+	 */
+	private static function render_messages() {
+		$key      = self::RESULT . get_current_user_id();
+		$messages = get_transient( $key );
+		if ( ! is_array( $messages ) ) {
+			return;
+		}
+		delete_transient( $key );
+		foreach ( $messages as $message ) {
+			if ( is_array( $message ) && 2 === count( $message ) ) {
+				wp_admin_notice(
+					esc_html( (string) $message[1] ),
+					array(
+						'type'               => in_array( $message[0], array( 'error', 'warning', 'info', 'success' ), true ) ? (string) $message[0] : 'info',
+						'dismissible'        => true,
+						'additional_classes' => array( 'inline' ),
+					)
+				);
+			}
+		}
+	}
+
+	/**
 	 * The block on the Advanced tab.
 	 *
 	 * @return void
 	 */
 	public static function render_block() {
-		$key      = self::RESULT . get_current_user_id();
-		$messages = get_transient( $key );
-		if ( is_array( $messages ) ) {
-			delete_transient( $key );
-			foreach ( $messages as $message ) {
-				if ( is_array( $message ) && 2 === count( $message ) ) {
-					wp_admin_notice(
-						esc_html( (string) $message[1] ),
-						array(
-							'type'        => in_array( $message[0], array( 'error', 'warning', 'info', 'success' ), true ) ? (string) $message[0] : 'info',
-							'dismissible' => true,
-						)
-					);
-				}
-			}
-		}
 		if ( ! self::allowed() ) {
 			return;
 		}
@@ -624,12 +658,13 @@ class Transfer {
 		}
 		echo '<p><button type="submit" class="button">' . esc_html__( 'Export settings', 'helloadmin-guard' ) . '</button></p>';
 		echo '</form>';
-		echo '<h3 class="hag-transfer-next">' . esc_html__( 'Import settings', 'helloadmin-guard' ) . '</h3>';
+		echo '<h3 class="hag-transfer-next" id="hag-import">' . esc_html__( 'Import settings', 'helloadmin-guard' ) . '</h3>';
 		/* translators: keep the ** around the button name: it is shown in bold. */
 		echo '<p>' . self::bold( __( 'The **"Import settings"** function applies the settings saved in a .json file on another site with HelloAdmin Guard active.', 'helloadmin-guard' ) ) . '</p>';
 		echo '<p>' . esc_html__( 'The import goes in two steps: first the plugin shows what the file turns off, turns on and changes on this site, and only then you import it.', 'helloadmin-guard' ) . '</p>';
 		echo '<p><strong>' . esc_html__( 'Note:', 'helloadmin-guard' ) . '</strong> ' . esc_html__( 'on import the server rules are checked on that server, so whatever cannot work on the site stays off.', 'helloadmin-guard' ) . '</p>';
 		echo $state;
+		self::render_messages();
 		$pending = get_transient( self::PENDING . get_current_user_id() );
 		if ( is_array( $pending ) ) {
 			self::render_check( $pending, $form );

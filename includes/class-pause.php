@@ -412,7 +412,7 @@ class Pause {
 				'tab'  => 'pause',
 			),
 			admin_url( 'admin.php' )
-		) . '#hag-pause';
+		);
 		$key  = self::RESULT . get_current_user_id();
 		$do   = isset( $_POST['hag_do'] ) ? sanitize_key( wp_unslash( $_POST['hag_do'] ) ) : '';
 		if ( 'pause' === $do ) {

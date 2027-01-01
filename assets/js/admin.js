@@ -1569,3 +1569,51 @@ document.querySelectorAll( '.hag2 .hag2-ring' ).forEach( function ( svg ) {
 		window.addEventListener( 'load', glide );
 	}
 }() );
+
+/* Import: the page comes back where it was when a button was pressed, then glides to the answer if it is not in sight. */
+( function () {
+	var KEY = 'helloadminGuardImport';
+	var block = document.getElementById( 'hag-transfer' );
+	if ( ! block ) {
+		return;
+	}
+	block.addEventListener( 'submit', function ( event ) {
+		var action = event.target.querySelector( '[name="hag_do"]' );
+		if ( ! action || 'export' === action.value ) {
+			return;
+		}
+		try {
+			window.sessionStorage.setItem( KEY, String( block.getBoundingClientRect().top ) );
+		} catch ( error ) {
+			return; // No storage: the anchor of the server answer leads to the import section.
+		}
+		var mark = document.createElement( 'input' );
+		mark.type = 'hidden';
+		mark.name = 'hag_js';
+		mark.value = '1';
+		event.target.appendChild( mark );
+	} );
+	var top = null;
+	try {
+		top = window.sessionStorage.getItem( KEY );
+		window.sessionStorage.removeItem( KEY );
+	} catch ( error ) {
+		return;
+	}
+	if ( null === top || window.location.hash ) {
+		return;
+	}
+	window.scrollBy( 0, block.getBoundingClientRect().top - parseFloat( top ) );
+	var answer = block.querySelector( '.notice, .hag-import-check' );
+	if ( ! answer ) {
+		return;
+	}
+	window.addEventListener( 'load', function () {
+		window.setTimeout( function () {
+			var place = answer.getBoundingClientRect();
+			if ( place.top < 46 || place.bottom > window.innerHeight ) {
+				hagScrollToTop( answer );
+			}
+		}, 250 );
+	} );
+}() );
