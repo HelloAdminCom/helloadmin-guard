@@ -4296,195 +4296,193 @@ msgstr "Імпорт скасовано: нічого не змінилося."
 msgid "Nothing was imported: choose the exported .json file first."
 msgstr "Нічого не імпортовано: спершу виберіть файл .json з експортом."
 
-#: includes/class-transfer.php:352
+#: includes/class-transfer.php:353
 msgid "Nothing was imported:"
 msgstr "Нічого не імпортовано:"
 
-#: includes/class-transfer.php:389
+#: includes/class-transfer.php:390
 msgid "Nothing was imported: tick the box to confirm first."
 msgstr "Нічого не імпортовано: спершу поставте позначку для підтвердження."
 
-#: includes/class-transfer.php:392
+#: includes/class-transfer.php:393
 msgid "Nothing was imported: the checked file is no longer kept (15 minutes). Check the file again."
 msgstr "Нічого не імпортовано: перевірений файл зберігається лише 15 хвилин. Перевірте файл ще раз."
 
-#: includes/class-transfer.php:422
+#: includes/class-transfer.php:423
 msgid "Settings imported, but not all of them could be applied: see the error below."
 msgstr "Налаштування імпортовано, але не всі вдалося застосувати: дивіться помилку нижче."
 
-#: includes/class-transfer.php:423
+#: includes/class-transfer.php:424
 msgid "Settings imported."
 msgstr "Налаштування імпортовано."
 
 #. translators: %s: names of settings.
-#: includes/class-transfer.php:440
+#: includes/class-transfer.php:441
 #, php-format
 msgid "On in the file, but stayed off here: %s."
 msgstr "У файлі увімкнені, але на цьому сайті залишилися вимкненими: %s."
 
 #. translators: %s: names of settings.
-#: includes/class-transfer.php:444
+#: includes/class-transfer.php:445
 #, php-format
 msgid "Off in the file, but stayed on here: %s."
 msgstr "У файлі вимкнені, але на цьому сайті залишилися увімкненими: %s."
 
-#: includes/class-transfer.php:448
+#: includes/class-transfer.php:449
 msgid "The file has \"Change the default login address\" on, but there was no address for this site, so it stays off. Turn it on on the Status tab with an address for this site."
 msgstr "У файлі ввімкнено налаштування «Змінити стандартну адресу входу в адмінку», але адреси для цього сайту немає, тому воно залишається вимкненим. Увімкніть його на вкладці «Стан» і вкажіть адресу для цього сайту."
 
 #. translators: %s: login page URL.
-#: includes/class-transfer.php:452
+#: includes/class-transfer.php:453
 #, php-format
 msgid "Login page of this site: %s. Bookmark it."
 msgstr "Сторінка входу цього сайту: %s. Додайте її в закладки."
 
 #. translators: %s: file name.
-#: includes/class-transfer.php:468
+#: includes/class-transfer.php:469
 #, php-format
 msgid "What the file %s changes on this site"
 msgstr "Що файл %s змінить на цьому сайті"
 
-#: includes/class-transfer.php:470
+#: includes/class-transfer.php:471
 msgid "Turns off (the protection gets weaker):"
 msgstr "Вимкне (захист стане слабшим):"
 
-#: includes/class-transfer.php:471
+#: includes/class-transfer.php:472
 msgid "Turns on:"
 msgstr "Увімкне:"
 
-#: includes/class-transfer.php:472
+#: includes/class-transfer.php:473
 msgid "Stays on with other values inside:"
 msgstr "Лишиться ввімкненим, але з іншими значеннями всередині:"
 
-#: includes/class-transfer.php:489
+#: includes/class-transfer.php:490
 msgid "The settings in the file are the same as on this site."
 msgstr "Налаштування у файлі такі самі, як на цьому сайті."
 
-#: includes/class-transfer.php:489
+#: includes/class-transfer.php:490
 msgid "The other settings in the file are the same as on this site."
 msgstr "Решта налаштувань у файлі такі самі, як на цьому сайті."
 
-#: includes/class-transfer.php:492
+#: includes/class-transfer.php:493
 msgid "Login address:"
 msgstr "Адреса входу:"
 
-#: includes/class-transfer.php:502
+#: includes/class-transfer.php:503
 msgid "Score:"
 msgstr "Оцінка:"
 
-#: includes/class-transfer.php:513
+#: includes/class-transfer.php:514
 msgid "I understand that the settings of this site are replaced by the ones in the file."
 msgstr "Я розумію, що налаштування цього сайту заміняться налаштуваннями з файлу."
 
-#: includes/class-transfer.php:514 includes/class-transfer.php:622
+#: includes/class-transfer.php:515 includes/class-transfer.php:627
 msgid "Import settings"
 msgstr "Імпортувати налаштування"
 
-#: includes/class-transfer.php:515
+#: includes/class-transfer.php:516
 msgid "Cancel"
 msgstr "Скасувати"
 
 #. translators: 1: link start, 2: link end.
-#: includes/class-transfer.php:539
+#: includes/class-transfer.php:540
 msgid "This site does not use the %1$sfeature%2$s that masks the WordPress login."
 msgstr "На цьому сайті %1$sфункція%2$s маскування входу в WordPress не використовується."
 
-#: includes/class-transfer.php:542 includes/class-transfer.php:562
+#: includes/class-transfer.php:543 includes/class-transfer.php:563
 msgid "Masked WordPress login address"
 msgstr "Замаскована адреса входу в WordPress"
 
 #. translators: %s: title of the setting, a link.
-#: includes/class-transfer.php:544
+#: includes/class-transfer.php:545
 #, php-format
 msgid "The setting \"%s\" is on for this site."
 msgstr "На цьому сайті активовано налаштування «%s»."
 
 #. translators: %s: title of the setting, a link.
-#: includes/class-transfer.php:544 includes/features/class-login-url.php:65
+#: includes/class-transfer.php:545 includes/features/class-login-url.php:65
 msgid "Change the default login address"
 msgstr "Змінити стандартну адресу входу в адмінку"
 
 #. translators: %s: login page URL.
-#: includes/class-transfer.php:546
+#: includes/class-transfer.php:547
 #, php-format
 msgid "The WordPress admin panel is entered at the new address: %s"
 msgstr "Для входу в адмінпанель WordPress використовується нова адреса: %s"
 
 #. translators: %s: login page URL.
-#: includes/class-transfer.php:565
+#: includes/class-transfer.php:566
 #, php-format
 msgid "Current address: %s"
 msgstr "Поточна адреса: %s"
 
-#. translators: %s: login page URL.
-#: includes/class-transfer.php:568
-#, php-format
-msgid "Address in the file: %s (differs from the current one)"
-msgstr "Адреса у файлі імпорту: %s (відрізняється від поточної)"
+#: includes/class-transfer.php:570
+msgid "The address in the file differs from the current one:"
+msgstr "Адреса у файлі імпорту відрізняється від поточної:"
 
 #. translators: %s: login page URL.
-#: includes/class-transfer.php:568
+#: includes/class-transfer.php:573
 #, php-format
 msgid "Address in the file: %s"
 msgstr "Адреса у файлі імпорту: %s"
 
-#: includes/class-transfer.php:571
+#: includes/class-transfer.php:576
 msgid "The address in the file cannot be used on this site:"
 msgstr "Адресу з файлу імпорту не можна використати на цьому сайті:"
 
-#: includes/class-transfer.php:574
+#: includes/class-transfer.php:579
 msgid "Use the login address from the file"
 msgstr "Використати адресу входу з файлу імпорту"
 
-#: includes/class-transfer.php:574
+#: includes/class-transfer.php:579
 msgid "Turn on the masked login with the address from the file"
 msgstr "Увімкнути маскування входу з адресою з файлу імпорту"
 
-#: includes/class-transfer.php:575
+#: includes/class-transfer.php:580
 msgid "If you leave the box empty, the current address stays."
 msgstr "Якщо не позначати, залишиться поточна адреса."
 
-#: includes/class-transfer.php:575
+#: includes/class-transfer.php:580
 msgid "If you leave the box empty, the masked login stays off."
 msgstr "Якщо не позначати, маскування входу залишиться вимкненим."
 
-#: includes/class-transfer.php:608
+#: includes/class-transfer.php:613
 msgid "Copy the settings to another site"
 msgstr "Перенести налаштування на інший сайт"
 
-#: includes/class-transfer.php:612 includes/class-transfer.php:620
+#: includes/class-transfer.php:617 includes/class-transfer.php:625
 msgid "Export settings"
 msgstr "Експортувати налаштування"
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:614
+#: includes/class-transfer.php:619
 msgid "The **\"Export settings\"** function saves the current settings of the plugin to a .json file."
 msgstr "Функція **«Експортувати налаштування»** дозволяє зберегти поточні налаштування плагіна у файл .json."
 
-#: includes/class-transfer.php:618
+#: includes/class-transfer.php:623
 msgid "Add the masked WordPress login address to the export file. This option speeds up setting up a site, because the settings move in two clicks, but keeping the masked login address in a file is not safe: whoever gets the file learns where the login page of the site is."
 msgstr "Додати замасковану адресу входу в WordPress до файлу експорту. Ця опція прискорює розгортання сайту, оскільки налаштування переносяться у два кліки, але зберігати замасковану адресу входу у файлі небезпечно – той, до кого потрапить файл, дізнається, де розташована сторінка входу сайту."
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:624
+#: includes/class-transfer.php:629
 msgid "The **\"Import settings\"** function applies the settings saved in a .json file on another site with HelloAdmin Guard active."
 msgstr "Функція **«Імпортувати налаштування»** дозволяє розгорнути налаштування, збережені у файлі .json, на іншому сайті з активним HelloAdmin Guard."
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:625
+#: includes/class-transfer.php:630
 msgid "The import goes in two steps: first the plugin shows what the file turns off, turns on and changes on this site, and only then you import it."
 msgstr "Імпорт відбувається у два кроки: спершу плагін показує, що файл вимкне, увімкне та змінить на цьому сайті, і лише потім ви його імпортуєте."
 
 #. translators: keep the ** around the words: they are shown in bold.
-#: includes/class-transfer.php:626 includes/features/class-rest-for-users.php:311 includes/features/class-rest-for-users.php:327
+#: includes/class-transfer.php:631 includes/features/class-rest-for-users.php:311 includes/features/class-rest-for-users.php:327
 msgid "Note:"
 msgstr "Увага:"
 
-#: includes/class-transfer.php:626
+#: includes/class-transfer.php:631
 msgid "on import the server rules are checked on that server, so whatever cannot work on the site stays off."
 msgstr "під час імпорту налаштувань перевіряються серверні правила середовища, тож усе, що на сайті працювати не може, лишається вимкненим."
 
-#: includes/class-transfer.php:636
+#: includes/class-transfer.php:641
 msgid "Check the file"
 msgstr "Перевірити файл"
 

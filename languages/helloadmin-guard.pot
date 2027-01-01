@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2027-01-01 12:09+0000\n"
+"POT-Creation-Date: 2027-01-01 12:17+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -4354,7 +4354,7 @@ msgstr ""
 msgid "I understand that the settings of this site are replaced by the ones in the file."
 msgstr ""
 
-#: includes/class-transfer.php:515 includes/class-transfer.php:623
+#: includes/class-transfer.php:515 includes/class-transfer.php:627
 msgid "Import settings"
 msgstr ""
 
@@ -4394,75 +4394,73 @@ msgstr ""
 msgid "Current address: %s"
 msgstr ""
 
-#. translators: %s: login page URL.
-#: includes/class-transfer.php:569
-#, php-format
-msgid "Address in the file: %s (differs from the current one)"
+#: includes/class-transfer.php:570
+msgid "The address in the file differs from the current one:"
 msgstr ""
 
 #. translators: %s: login page URL.
-#: includes/class-transfer.php:569
+#: includes/class-transfer.php:573
 #, php-format
 msgid "Address in the file: %s"
 msgstr ""
 
-#: includes/class-transfer.php:572
+#: includes/class-transfer.php:576
 msgid "The address in the file cannot be used on this site:"
 msgstr ""
 
-#: includes/class-transfer.php:575
+#: includes/class-transfer.php:579
 msgid "Use the login address from the file"
 msgstr ""
 
-#: includes/class-transfer.php:575
+#: includes/class-transfer.php:579
 msgid "Turn on the masked login with the address from the file"
 msgstr ""
 
-#: includes/class-transfer.php:576
+#: includes/class-transfer.php:580
 msgid "If you leave the box empty, the current address stays."
 msgstr ""
 
-#: includes/class-transfer.php:576
+#: includes/class-transfer.php:580
 msgid "If you leave the box empty, the masked login stays off."
 msgstr ""
 
-#: includes/class-transfer.php:609
+#: includes/class-transfer.php:613
 msgid "Copy the settings to another site"
 msgstr ""
 
-#: includes/class-transfer.php:613 includes/class-transfer.php:621
+#: includes/class-transfer.php:617 includes/class-transfer.php:625
 msgid "Export settings"
 msgstr ""
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:615
+#: includes/class-transfer.php:619
 msgid "The **\"Export settings\"** function saves the current settings of the plugin to a .json file."
 msgstr ""
 
-#: includes/class-transfer.php:619
+#: includes/class-transfer.php:623
 msgid "Add the masked WordPress login address to the export file. This option speeds up setting up a site, because the settings move in two clicks, but keeping the masked login address in a file is not safe: whoever gets the file learns where the login page of the site is."
 msgstr ""
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:625
+#: includes/class-transfer.php:629
 msgid "The **\"Import settings\"** function applies the settings saved in a .json file on another site with HelloAdmin Guard active."
 msgstr ""
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:626
+#: includes/class-transfer.php:630
 msgid "The import goes in two steps: first the plugin shows what the file turns off, turns on and changes on this site, and only then you import it."
 msgstr ""
 
 #. translators: keep the ** around the words: they are shown in bold.
-#: includes/class-transfer.php:627 includes/features/class-rest-for-users.php:311 includes/features/class-rest-for-users.php:327
+#: includes/class-transfer.php:631 includes/features/class-rest-for-users.php:311 includes/features/class-rest-for-users.php:327
 msgid "Note:"
 msgstr ""
 
-#: includes/class-transfer.php:627
+#: includes/class-transfer.php:631
 msgid "on import the server rules are checked on that server, so whatever cannot work on the site stays off."
 msgstr ""
 
-#: includes/class-transfer.php:637
+#: includes/class-transfer.php:641
 msgid "Check the file"
 msgstr ""
 

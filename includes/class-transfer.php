@@ -565,9 +565,13 @@ class Transfer {
 			/* translators: %s: login page URL. */
 			$html .= esc_html( sprintf( __( 'Current address: %s', 'helloadmin-guard' ), home_url( '/' . $now . '/' ) ) ) . '<br>';
 		}
-		/* translators: %s: login page URL. */
-		$in_file = '' !== $now ? __( 'Address in the file: %s (differs from the current one)', 'helloadmin-guard' ) : __( 'Address in the file: %s', 'helloadmin-guard' );
-		$html   .= esc_html( sprintf( $in_file, home_url( '/' . $slug . '/' ) ) );
+		$in_file = home_url( '/' . $slug . '/' );
+		if ( '' !== $now ) {
+			$html .= Icons::svg( 'exclamation-triangle-fill', 16, '#ffc107' ) . ' <strong>' . esc_html__( 'The address in the file differs from the current one:', 'helloadmin-guard' ) . '</strong> ' . esc_html( $in_file );
+		} else {
+			/* translators: %s: login page URL. */
+			$html .= esc_html( sprintf( __( 'Address in the file: %s', 'helloadmin-guard' ), $in_file ) );
+		}
 		if ( empty( $pending['from_file'] ) ) {
 			return $html . '<br>' . esc_html__( 'The address in the file cannot be used on this site:', 'helloadmin-guard' ) . ' ' . esc_html( isset( $pending['file_problem'] ) ? (string) $pending['file_problem'] : '' ) . '</div>';
 		}
