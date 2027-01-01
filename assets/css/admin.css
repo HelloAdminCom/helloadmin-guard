@@ -828,6 +828,9 @@
 .hag2 .hag-transfer .hag-transfer-next{margin-top:24px;padding-top:20px;border-top:1px solid #e3e4e6}
 .hag2 .hag-transfer-login{margin:12px 0;padding:10px 12px;border:1px solid #9fd8b5;border-radius:6px;background:#edfaef;color:#1d2327;line-height:1.7;overflow-wrap:anywhere}
 .hag2 .hag-transfer-off{border-color:#dcdcde;background:#f6f7f7}
+.hag2 .hag-transfer input[type="file"]::file-selector-button,.hag2 .hag-transfer .hag-file-check{box-sizing:border-box;min-width:180px;text-align:center}
+.hag2 .hag-transfer input[type="file"]::file-selector-button{margin:0 10px 0 0}
+.hag2 .hag-transfer input[type="file"]{margin:0;padding:0}
 .hag2 .hag-transfer-check{display:flex;align-items:flex-start;gap:8px;margin:12px 0}
 .hag2 .hag-transfer-check input{flex:none;margin:2px 0 0}
 .hag2 .hag-import-check{border-top:3px solid #1a73e8;margin-top:14px;padding-top:10px}

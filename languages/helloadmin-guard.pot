@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2027-01-01 12:01+0000\n"
+"POT-Creation-Date: 2027-01-01 12:08+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -4286,173 +4286,179 @@ msgstr ""
 msgid "Nothing was imported: the checked file is no longer kept (15 minutes). Check the file again."
 msgstr ""
 
-#: includes/class-transfer.php:420
+#: includes/class-transfer.php:422
 msgid "Settings imported, but not all of them could be applied: see the error below."
 msgstr ""
 
-#: includes/class-transfer.php:421
+#: includes/class-transfer.php:423
 msgid "Settings imported."
 msgstr ""
 
 #. translators: %s: names of settings.
-#: includes/class-transfer.php:438
+#: includes/class-transfer.php:440
 #, php-format
 msgid "On in the file, but stayed off here: %s."
 msgstr ""
 
 #. translators: %s: names of settings.
-#: includes/class-transfer.php:442
+#: includes/class-transfer.php:444
 #, php-format
 msgid "Off in the file, but stayed on here: %s."
 msgstr ""
 
-#: includes/class-transfer.php:446
+#: includes/class-transfer.php:448
 msgid "The file has \"Change the default login address\" on, but there was no address for this site, so it stays off. Turn it on on the Status tab with an address for this site."
 msgstr ""
 
 #. translators: %s: login page URL.
-#: includes/class-transfer.php:450
+#: includes/class-transfer.php:452
 #, php-format
 msgid "Login page of this site: %s. Bookmark it."
 msgstr ""
 
 #. translators: %s: file name.
-#: includes/class-transfer.php:466
+#: includes/class-transfer.php:468
 #, php-format
 msgid "What the file %s changes on this site"
 msgstr ""
 
-#: includes/class-transfer.php:468
+#: includes/class-transfer.php:470
 msgid "Turns off (the protection gets weaker):"
 msgstr ""
 
-#: includes/class-transfer.php:469
+#: includes/class-transfer.php:471
 msgid "Turns on:"
 msgstr ""
 
-#: includes/class-transfer.php:470
+#: includes/class-transfer.php:472
 msgid "Stays on with other values inside:"
 msgstr ""
 
-#: includes/class-transfer.php:486
+#: includes/class-transfer.php:488
 msgid "The settings in the file are the same as on this site."
 msgstr ""
 
-#: includes/class-transfer.php:490
+#: includes/class-transfer.php:492
 msgid "Login address:"
 msgstr ""
 
-#: includes/class-transfer.php:500
+#: includes/class-transfer.php:502
 msgid "Score:"
 msgstr ""
 
-#: includes/class-transfer.php:511
+#: includes/class-transfer.php:513
 msgid "I understand that the settings of this site are replaced by the ones in the file."
 msgstr ""
 
-#: includes/class-transfer.php:512 includes/class-transfer.php:619
+#: includes/class-transfer.php:514 includes/class-transfer.php:622
 msgid "Import settings"
 msgstr ""
 
-#: includes/class-transfer.php:513
+#: includes/class-transfer.php:515
 msgid "Cancel"
 msgstr ""
 
 #. translators: 1: link start, 2: link end.
-#: includes/class-transfer.php:537
+#: includes/class-transfer.php:539
 msgid "This site does not use the %1$sfeature%2$s that masks the WordPress login."
 msgstr ""
 
-#: includes/class-transfer.php:540 includes/class-transfer.php:560
+#: includes/class-transfer.php:542 includes/class-transfer.php:562
 msgid "Masked WordPress login address"
 msgstr ""
 
 #. translators: %s: title of the setting, a link.
-#: includes/class-transfer.php:542
+#: includes/class-transfer.php:544
 #, php-format
 msgid "The setting \"%s\" is on for this site."
 msgstr ""
 
 #. translators: %s: title of the setting, a link.
-#: includes/class-transfer.php:542 includes/features/class-login-url.php:65
+#: includes/class-transfer.php:544 includes/features/class-login-url.php:65
 msgid "Change the default login address"
 msgstr ""
 
 #. translators: %s: login page URL.
-#: includes/class-transfer.php:544
+#: includes/class-transfer.php:546
 #, php-format
 msgid "The WordPress admin panel is entered at the new address: %s"
 msgstr ""
 
 #. translators: %s: login page URL.
-#: includes/class-transfer.php:563
+#: includes/class-transfer.php:565
 #, php-format
 msgid "Current address: %s"
 msgstr ""
 
 #. translators: %s: login page URL.
-#: includes/class-transfer.php:566
+#: includes/class-transfer.php:568
+#, php-format
+msgid "Address in the file: %s (differs from the current one)"
+msgstr ""
+
+#. translators: %s: login page URL.
+#: includes/class-transfer.php:568
 #, php-format
 msgid "Address in the file: %s"
 msgstr ""
 
-#: includes/class-transfer.php:568
+#: includes/class-transfer.php:571
 msgid "The address in the file cannot be used on this site:"
 msgstr ""
 
-#: includes/class-transfer.php:571
+#: includes/class-transfer.php:574
 msgid "Use the login address from the file"
 msgstr ""
 
-#: includes/class-transfer.php:571
+#: includes/class-transfer.php:574
 msgid "Turn on the masked login with the address from the file"
 msgstr ""
 
-#: includes/class-transfer.php:572
+#: includes/class-transfer.php:575
 msgid "If you leave the box empty, the current address stays."
 msgstr ""
 
-#: includes/class-transfer.php:572
+#: includes/class-transfer.php:575
 msgid "If you leave the box empty, the masked login stays off."
 msgstr ""
 
-#: includes/class-transfer.php:605
+#: includes/class-transfer.php:608
 msgid "Copy the settings to another site"
 msgstr ""
 
-#: includes/class-transfer.php:609 includes/class-transfer.php:617
+#: includes/class-transfer.php:612 includes/class-transfer.php:620
 msgid "Export settings"
 msgstr ""
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:611
+#: includes/class-transfer.php:614
 msgid "The **\"Export settings\"** function saves the current settings of the plugin to a .json file."
 msgstr ""
 
-#: includes/class-transfer.php:615
+#: includes/class-transfer.php:618
 msgid "Add the masked WordPress login address to the export file. This option speeds up setting up a site, because the settings move in two clicks, but keeping the masked login address in a file is not safe: whoever gets the file learns where the login page of the site is."
 msgstr ""
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:621
+#: includes/class-transfer.php:624
 msgid "The **\"Import settings\"** function applies the settings saved in a .json file on another site with HelloAdmin Guard active."
 msgstr ""
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:622
+#: includes/class-transfer.php:625
 msgid "The import goes in two steps: first the plugin shows what the file turns off, turns on and changes on this site, and only then you import it."
 msgstr ""
 
 #. translators: keep the ** around the words: they are shown in bold.
-#: includes/class-transfer.php:623 includes/features/class-rest-for-users.php:311 includes/features/class-rest-for-users.php:327
+#: includes/class-transfer.php:626 includes/features/class-rest-for-users.php:311 includes/features/class-rest-for-users.php:327
 msgid "Note:"
 msgstr ""
 
-#: includes/class-transfer.php:623
+#: includes/class-transfer.php:626
 msgid "on import the server rules are checked on that server, so whatever cannot work on the site stays off."
 msgstr ""
 
-#: includes/class-transfer.php:633
+#: includes/class-transfer.php:636
 msgid "Check the file"
 msgstr ""
 

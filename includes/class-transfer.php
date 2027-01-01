@@ -565,7 +565,8 @@ class Transfer {
 			$html .= esc_html( sprintf( __( 'Current address: %s', 'helloadmin-guard' ), home_url( '/' . $now . '/' ) ) ) . '<br>';
 		}
 		/* translators: %s: login page URL. */
-		$html .= esc_html( sprintf( __( 'Address in the file: %s', 'helloadmin-guard' ), home_url( '/' . $slug . '/' ) ) );
+		$in_file = '' !== $now ? __( 'Address in the file: %s (differs from the current one)', 'helloadmin-guard' ) : __( 'Address in the file: %s', 'helloadmin-guard' );
+		$html   .= esc_html( sprintf( $in_file, home_url( '/' . $slug . '/' ) ) );
 		if ( empty( $pending['from_file'] ) ) {
 			return $html . '<br>' . esc_html__( 'The address in the file cannot be used on this site:', 'helloadmin-guard' ) . ' ' . esc_html( isset( $pending['file_problem'] ) ? (string) $pending['file_problem'] : '' ) . '</div>';
 		}
@@ -632,7 +633,7 @@ class Transfer {
 		// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '<input type="hidden" name="hag_do" value="check">';
 		echo '<p><input type="file" name="hag_file" accept=".json,application/json" required></p>';
-		echo '<p><button type="submit" class="button">' . esc_html__( 'Check the file', 'helloadmin-guard' ) . '</button></p>';
+		echo '<p><button type="submit" class="button hag-file-check">' . esc_html__( 'Check the file', 'helloadmin-guard' ) . '</button></p>';
 		echo '</form>';
 		echo '</div>';
 	}
