@@ -164,7 +164,7 @@ class Tips {
 	 * and a short line with what was found.
 	 *
 	 * @param string $key Tip key.
-	 * @return array{done: bool, line: string}|null
+	 * @return array{done: bool, line: string, html?: string}|null
 	 */
 	public static function check( $key ) {
 		// One answer per tip per request: the Tips tab, the Status rows, Monitoring and the achievements all ask,
@@ -178,7 +178,7 @@ class Tips {
 	/**
 	 * Answers of check() in this request.
 	 *
-	 * @var array<string, array{done: bool, line: string}|null>
+	 * @var array<string, array{done: bool, line: string, html?: string}|null>
 	 */
 	private static $checked = array();
 
@@ -186,7 +186,7 @@ class Tips {
 	 * The work of check().
 	 *
 	 * @param string $key Tip key.
-	 * @return array{done: bool, line: string}|null
+	 * @return array{done: bool, line: string, html?: string}|null
 	 */
 	private static function look( $key ) {
 		switch ( $key ) {
@@ -207,14 +207,23 @@ class Tips {
 				$themes           = wp_get_themes();
 				$used             = array_unique( array( get_stylesheet(), get_template() ) );
 				$inactive_themes  = max( 0, count( $themes ) - count( $used ) );
-				$parts            = self::updates_waiting();
-				if ( $inactive_plugins || $inactive_themes ) {
-					/* translators: 1: inactive plugins, 2: inactive themes. */
-					$parts[] = sprintf( __( '%1$d inactive plugins and %2$d inactive themes are still on the server', 'helloadmin-guard' ), $inactive_plugins, $inactive_themes );
+				$parts            = array( self::versions_line() );
+				// Counts in yellow: they are why the tip is not done.
+				foreach ( array(
+					/* translators: %s: number of plugins. */
+					array( $inactive_plugins, esc_html__( 'inactive plugins: %s', 'helloadmin-guard' ) ),
+					/* translators: %s: number of themes. */
+					array( $inactive_themes, esc_html__( 'inactive themes: %s', 'helloadmin-guard' ) ),
+				) as $row ) {
+					if ( $row[0] ) {
+						$parts[] = sprintf( str_replace( ' %s', '&nbsp;%s', $row[1] ), '<strong>' . self::version_html( (string) $row[0], 'mid' ) . '</strong>' );
+					}
 				}
+				$html = implode( ' · ', $parts );
 				return array(
-					'done' => ! $parts,
-					'line' => $parts ? implode( '; ', $parts ) : __( 'Everything updated, nothing inactive', 'helloadmin-guard' ),
+					'done' => 1 === count( $parts ) && ! self::updates_waiting() && 'low' !== self::php_state(),
+					'line' => html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' ),
+					'html' => $html,
 				);
 			case 'roles':
 				$count = count( Features\Admin_Alert::admin_ids() );
@@ -243,11 +252,11 @@ class Tips {
 				if ( ! isset( self::PHP_DATES[ $version ] ) ) {
 					return null;
 				}
-				$end = self::PHP_DATES[ $version ][2];
+				$fixes = self::php_support( self::PHP_DATES[ $version ][2], true, time() );
 				return array(
-					'done' => strtotime( $end . ' 23:59:59 UTC' ) > time(),
-					/* translators: 1: PHP version, 2: date. */
-					'line' => sprintf( __( 'PHP %1$s – security fixes until %2$s', 'helloadmin-guard' ), $version, self::day( $end ) ),
+					'done' => 'low' !== self::php_state(),
+					'line' => 'PHP ' . self::php_release() . ' · ' . html_entity_decode( wp_strip_all_tags( $fixes ), ENT_QUOTES, 'UTF-8' ), // For e-mails; the pages show php_line().
+					'html' => self::php_line(),
 				);
 			case 'cron':
 				if ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ) {
@@ -546,7 +555,7 @@ class Tips {
 	public static function versions_line() {
 		$wp    = self::wp_state();
 		$parts = array(
-			'PHP <strong>' . self::version_html( self::php_release(), self::php_state() ) . '</strong>',
+			'PHP <strong>' . self::version_html( self::php_release(), self::php_color() ) . '</strong>',
 			'WordPress <strong>' . $wp['version'] . '</strong>',
 		);
 		// With a child theme its parent: the updates come out for the parent, the child is the developer's own.
@@ -573,6 +582,18 @@ class Tips {
 	public static function php_state() {
 		$version = PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION;
 		return isset( self::PHP_DATES[ $version ] ) ? self::php_level( self::PHP_DATES[ $version ][2], time() ) : '';
+	}
+
+	/**
+	 * Colour of the PHP release of the site: its state, yellow also when php.net told about a newer release. Only the
+	 * number changes its colour: a missed release is not a reason for an alert or an open step.
+	 *
+	 * @return string
+	 */
+	private static function php_color() {
+		$state  = self::php_state();
+		$latest = self::php_latest();
+		return 'ok' === $state && '' !== $latest && version_compare( self::php_release(), $latest, '<' ) ? 'mid' : $state;
 	}
 
 	/**
@@ -924,7 +945,7 @@ class Tips {
 		if ( ! isset( self::PHP_DATES[ $version ] ) ) {
 			return '';
 		}
-		$php    = '<strong>PHP ' . self::version_html( self::php_release(), self::php_state() ) . '</strong>';
+		$php    = '<strong>PHP ' . self::version_html( self::php_release(), self::php_color() ) . '</strong>';
 		$parts  = array(
 			$php,
 			self::php_support( self::PHP_DATES[ $version ][1], false, time() ),
@@ -965,19 +986,19 @@ class Tips {
 	private static function render_php( $ask ) {
 		$version = PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION;
 		$latest  = self::php_latest( $ask );
-		$rows    = array( array( __( 'The site runs on', 'helloadmin-guard' ), 'PHP ' . self::php_release() ) );
+		$rows    = array( array( __( 'The site runs on', 'helloadmin-guard' ), 'PHP ' . self::php_release(), self::php_color() ) );
 		if ( isset( self::PHP_DATES[ $version ] ) ) {
 			/* translators: %s: PHP version, for example 8.4. */
-			$rows[] = array( sprintf( __( 'PHP %s came out', 'helloadmin-guard' ), $version ), self::day( self::PHP_DATES[ $version ][0] ) );
-			$rows[] = array( __( 'End of active support', 'helloadmin-guard' ), self::day( self::PHP_DATES[ $version ][1] ) );
-			$rows[] = array( __( 'End of security support (EOL)', 'helloadmin-guard' ), self::day( self::PHP_DATES[ $version ][2] ) );
+			$rows[] = array( sprintf( __( 'PHP %s came out', 'helloadmin-guard' ), $version ), self::day( self::PHP_DATES[ $version ][0] ), '' );
+			$rows[] = array( __( 'End of active support', 'helloadmin-guard' ), self::day( self::PHP_DATES[ $version ][1] ), strtotime( self::PHP_DATES[ $version ][1] . ' 23:59:59 UTC' ) > time() ? 'ok' : 'mid' );
+			$rows[] = array( __( 'End of security support (EOL)', 'helloadmin-guard' ), self::day( self::PHP_DATES[ $version ][2] ), self::php_state() );
 		}
 		if ( '' !== $latest ) {
-			$rows[] = array( __( 'Latest release', 'helloadmin-guard' ), 'PHP ' . $latest );
+			$rows[] = array( __( 'Latest release', 'helloadmin-guard' ), 'PHP ' . $latest, 'ok' );
 		}
 		echo '<dl class="hag2-php">';
 		foreach ( $rows as $row ) {
-			printf( '<div><dt>%s</dt><dd>%s</dd></div>', esc_html( $row[0] ), esc_html( $row[1] ) );
+			printf( '<div><dt>%s</dt><dd>%s</dd></div>', esc_html( $row[0] ), self::version_html( $row[1], $row[2] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
 		}
 		echo '</dl>';
 		if ( '' === $latest ) {
@@ -1042,7 +1063,7 @@ class Tips {
 			esc_html( $tip['title'] ),
 			$auto ? 'hag2-who-auto' : '',
 			esc_html( $auto ? __( 'checked by the plugin', 'helloadmin-guard' ) : __( 'tick it yourself', 'helloadmin-guard' ) ),
-			esc_html( $line )
+			isset( $check['html'] ) ? wp_kses( $check['html'], Monitor::TAGS ) : esc_html( $line )
 		);
 		if ( 'done' !== $state || ! $auto ) {
 			self::mark_buttons( $key, $state, $auto );
@@ -1054,7 +1075,11 @@ class Tips {
 			self::render_php( $dns );
 		}
 		foreach ( $tip['text'] as $paragraph ) {
-			echo '<p>' . wp_kses( $paragraph, self::KSES ) . '</p>';
+			if ( is_array( $paragraph ) ) {
+				echo '<pre><code>' . esc_html( implode( "\n", $paragraph ) ) . '</code></pre>';
+				continue;
+			}
+			echo '<p>' . Setting_Panel::menu_links( wp_kses( $paragraph, self::KSES ) ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped here, the link inside.
 		}
 		if ( ! empty( $tip['code'] ) ) {
 			echo '<pre><code>' . esc_html( $tip['code'] ) . '</code></pre>';
@@ -1141,7 +1166,7 @@ class Tips {
 	/**
 	 * The three groups with their tips.
 	 *
-	 * @return array<string, array{title: string, text: string, tips: array<string, array{title: string, text: string[], code?: string, limit?: string}>}>
+	 * @return array<string, array{title: string, text: string, tips: array<string, array{title: string, text: array<int, string|string[]>, code?: string, limit?: string}>}>
 	 */
 	public static function groups() {
 		return array(
@@ -1152,20 +1177,25 @@ class Tips {
 					'two-factor' => array(
 						'title' => __( 'Turn on two-factor login for every admin', 'helloadmin-guard' ),
 						'text'  => array(
-							__( 'A second step at login, a code from an app on your phone, stops someone who guessed, bought or phished an admin password. Stolen and reused passwords are one of the most common ways into a WordPress site.', 'helloadmin-guard' ),
+							__( 'Two-factor authentication puts one more barrier in front of an attacker at the login form. The first barrier is the e-mail address instead of the login. The second is a strong password. The third is a changing code from an app on your phone.', 'helloadmin-guard' ),
+							__( 'The code stops someone who guessed, bought or phished your login and password. Stolen and reused passwords are one of the most common ways into any site, and WordPress is no exception.', 'helloadmin-guard' ),
 							/* translators: 1: link start, 2: link end. */
 							sprintf( __( 'Free options: the %1$sTwo Factor%2$s plugin, made by WordPress core contributors, or the login security part of a security plugin you already use.', 'helloadmin-guard' ), '<a href="https://wordpress.org/plugins/two-factor/" target="_blank" rel="noopener">', '</a>' ),
 						),
-						'limit' => __( 'holes in plugins and themes: they let an attacker in without logging in at all.', 'helloadmin-guard' ),
+						'limit' => __( 'holes in plugins and themes. They let an attacker in without logging in at all.', 'helloadmin-guard' ),
 					),
 					'updates'    => array(
-						'title' => __( 'Keep plugins and themes updated, delete the ones you do not use', 'helloadmin-guard' ),
+						'title' => __( 'Keep PHP, WordPress, plugins and themes updated, delete what you do not use', 'helloadmin-guard' ),
 						'text'  => array(
-							__( 'Most break-ins go through a known hole in an old plugin or theme. Turn on auto-updates for plugins you trust (the Auto-updates column on the Plugins screen); minor WordPress releases update themselves by default.', 'helloadmin-guard' ),
-							__( 'Delete plugins and themes you have switched off: their files stay on the server and can still be opened directly. Until you delete them, the <strong>Block PHP files of inactive plugins</strong> setting on the Status tab keeps them shut.', 'helloadmin-guard' ),
+							__( 'Many people think that an inactive plugin does not need updates, because it cannot be used for an attack. It can: its files stay on the server, and a hole in them can be used by a direct link.', 'helloadmin-guard' ),
+							__( 'So we recommend deleting all plugins and themes the site does not use. Do not delete the parent theme: a child theme does not work without it. If you need some of them for any reason, update them too, even the inactive ones.', 'helloadmin-guard' ),
+							__( 'A default WordPress theme is sometimes kept in case the main one breaks. But it usually does not show custom post types the way your theme does, so for the time of the repair maintenance mode is the better choice.', 'helloadmin-guard' ),
+							/* translators: %s: title of a setting, a link. */
+							sprintf( __( 'Also turn on the "%s" setting: it closes them from direct links. It works for plugins only, not for themes.', 'helloadmin-guard' ), '<a href="' . esc_url( Setting_Panel::url( 'block_inactive_plugins' ) ) . '">' . esc_html__( 'Block PHP files of inactive plugins', 'helloadmin-guard' ) . '</a>' ),
+							__( 'WordPress, plugins and themes can update themselves, if your host or developer has not turned this off. PHP is switched in the hosting panel.', 'helloadmin-guard' ),
 							__( 'Never install "nulled" copies of paid plugins from unofficial sites. Many of them come with a backdoor already inside.', 'helloadmin-guard' ),
 						),
-						'limit' => __( 'a site that is already hacked: an update replaces the plugin files, but not the backdoors an attacker left elsewhere.', 'helloadmin-guard' ),
+						'limit' => __( 'a site that is already hacked. An update replaces the plugin files, but does not remove the backdoors an attacker left elsewhere.', 'helloadmin-guard' ),
 					),
 					'roles'      => array(
 						'title' => __( 'Keep the number of admins small', 'helloadmin-guard' ),
@@ -1184,9 +1214,12 @@ class Tips {
 					'register'   => array(
 						'title' => __( 'Keep registration closed unless you need it', 'helloadmin-guard' ),
 						'text'  => array(
-							__( 'In Settings → General, leave "Anyone can register" off unless the site needs accounts, and keep "New User Default Role" at Subscriber or Customer. A role with more rights there gives it to everyone who signs up.', 'helloadmin-guard' ),
-							__( 'The <strong>E-mail me about new administrators</strong> setting on the Status tab also e-mails you when registration opens with a risky role.', 'helloadmin-guard' ),
+							__( 'Turn on "Anyone can register" (Settings → General) only if visitors really need accounts.', 'helloadmin-guard' ),
+							__( 'If they do, check "New User Default Role" in the same place: everyone who signs up gets this role at once. Keep it at Subscriber, or Customer for a shop. With the Author role, for example, any stranger can publish posts on your site.', 'helloadmin-guard' ),
+							/* translators: %s: title of a setting, a link. */
+							sprintf( __( 'Attackers do this on purpose: through a hole in a plugin they open registration, set the role of new users to administrator and create an account for themselves. The "%s" setting watches for this too: when registration is opened or the role of new users is changed, the plugin sends an e-mail.', 'helloadmin-guard' ), '<a href="' . esc_url( Setting_Panel::url( 'admin_alert' ) ) . '">' . esc_html__( 'E-mail me about new administrators', 'helloadmin-guard' ) . '</a>' ),
 						),
+						'limit' => __( 'registration forms of other plugins, for example WooCommerce. They can create accounts even when registration in WordPress is closed.', 'helloadmin-guard' ),
 					),
 				),
 			),
@@ -1203,18 +1236,20 @@ class Tips {
 						'limit' => __( 'the hole that let the attacker in. After a restore, close it, or the site gets hacked again.', 'helloadmin-guard' ),
 					),
 					'panel'    => array(
-						'title' => __( 'Two-factor login for the hosting panel, SFTP or SSH instead of FTP', 'helloadmin-guard' ),
+						'title' => __( 'Turn on two-factor login for the hosting panel, use SFTP or SSH instead of FTP', 'helloadmin-guard' ),
 						'text'  => array(
 							__( 'Whoever gets into the hosting panel or FTP gets every file and the database, and no WordPress setting can stop them. Turn on two-factor login in the hosting panel and at your domain registrar.', 'helloadmin-guard' ),
 							__( 'Plain FTP sends the password unencrypted. Use SFTP or SSH, with a key instead of a password if your host allows it.', 'helloadmin-guard' ),
 						),
+						'limit' => __( 'malware on your own computer. It steals saved passwords, keys and open sessions.', 'helloadmin-guard' ),
 					),
 					'isolate'  => array(
 						'title' => __( 'One site, one hosting user', 'helloadmin-guard' ),
 						'text'  => array(
 							__( 'When several sites run under one hosting user, a hole in one of them lets the attacker change the files of all the others. Cleaning one site and leaving the rest infected is a common reason a site gets hacked again a week later.', 'helloadmin-guard' ),
-							__( 'Ask your host for a separate user, or at least a separate PHP pool, for each site.', 'helloadmin-guard' ),
+							__( 'Ask the support of your host whether each site can have a separate user, or at least a separate PHP pool.', 'helloadmin-guard' ),
 						),
+						'limit' => __( 'a break-in of the site itself. A separate user protects only its neighbours.', 'helloadmin-guard' ),
 					),
 					'firewall' => array(
 						'title' => __( 'A firewall in front of the site', 'helloadmin-guard' ),
@@ -1226,24 +1261,28 @@ class Tips {
 					'php'      => array(
 						'title' => __( 'A PHP version that still gets security fixes', 'helloadmin-guard' ),
 						'text'  => array(
-							__( 'Your host can switch the version in the panel.', 'helloadmin-guard' ),
+							__( 'You can usually change the PHP version in the hosting control panel, for example in cPanel.', 'helloadmin-guard' ),
 							__( '<strong>Attention:</strong> a new PHP version can break the site if its code, themes or plugins are not compatible with it. Before you update, make a backup and check the site on a test copy.', 'helloadmin-guard' ),
 						),
+						'limit' => __( 'holes in plugins and themes. A new PHP version closes only the holes in PHP itself.', 'helloadmin-guard' ),
 					),
 					'cron'     => array(
 						'title' => __( 'A system cron instead of WP-Cron', 'helloadmin-guard' ),
 						'text'  => array(
-							__( 'WP-Cron runs only when someone opens the site. On a quiet site the night file check may run in the morning, and e-mails of this plugin come late. A system cron runs the tasks on the clock, with no visitors.', 'helloadmin-guard' ),
-							__( 'In cPanel: open <strong>Cron Jobs</strong>, choose <strong>Once Per Five Minutes</strong> and paste the command below with your address. Other panels (Plesk, DirectAdmin, ISPmanager) usually call it Scheduled Tasks. Then add the second line to wp-config.php, above "That\'s all, stop editing!".', 'helloadmin-guard' ),
+							__( 'WP-Cron runs only when someone opens the site. On a site without visitors the night file check may run in the morning, and e-mails of this plugin are sent late. A system cron runs the tasks on the clock and does not need visitors.', 'helloadmin-guard' ),
+							__( 'In <strong>cPanel</strong>: open <strong>Cron Jobs</strong>, choose <strong>Once Per Five Minutes</strong> and paste the command below:', 'helloadmin-guard' ),
+							array( 'wget -q -O - ' . site_url( 'wp-cron.php?doing_wp_cron' ) . ' >/dev/null 2>&1' ),
+							__( '<strong>Note:</strong> other panels (Plesk, DirectAdmin, ISPmanager) usually call this section Scheduled Tasks.', 'helloadmin-guard' ),
+							__( 'Then add this line to <strong>wp-config.php</strong>, above "That\'s all, stop editing!":', 'helloadmin-guard' ),
+							array( "define( 'DISABLE_WP_CRON', true );" ),
 						),
-						'code'  => 'wget -q -O - ' . site_url( 'wp-cron.php?doing_wp_cron' ) . " >/dev/null 2>&1\ndefine( 'DISABLE_WP_CRON', true );",
-						'limit' => __( 'a site that is down: cron does not run there either.', 'helloadmin-guard' ),
+						'limit' => __( 'failures of the site itself. While it does not open, its tasks do not run either.', 'helloadmin-guard' ),
 					),
 					'mail'     => array(
 						'title' => __( 'SPF, DKIM and DMARC records for your domain', 'helloadmin-guard' ),
 						'text'  => array(
 							__( 'These DNS records tell mail servers which servers may send mail for your domain. Without them, password reset e-mails and this plugin\'s alerts often land in spam, and anyone can send mail that looks like it comes from your domain.', 'helloadmin-guard' ),
-							__( 'Your host or mail provider gives you the exact values; you add them at your DNS provider.', 'helloadmin-guard' ),
+							__( 'Ask the support of your host or mail service for the exact values. Add them where you manage the DNS of the domain: usually at the registrar, at the host or in Cloudflare.', 'helloadmin-guard' ),
 						),
 						'limit' => __( 'look-alike domains. DMARC stops fake mail from your exact domain only.', 'helloadmin-guard' ),
 					),
@@ -1256,7 +1295,11 @@ class Tips {
 					'file-mods' => array(
 						'title' => __( 'Lock file changes on sites deployed with Git', 'helloadmin-guard' ),
 						'text'  => array(
-							__( 'When code reaches the site only through your deploy, turn off installing, updating and editing from the admin area. Then a stolen admin password alone cannot upload a plugin with a backdoor. Updates then come only through your deploy too. Add this line to wp-config.php:', 'helloadmin-guard' ),
+							sprintf(
+								/* translators: %s: title of the setting, a link. */
+								__( 'When code reaches the site only through your deploy, turn off installing, updating and editing from the admin area. Then a stolen admin password alone cannot upload a plugin with a backdoor. Updates then come only through your deploy too. The "%s" setting removes only code editing, installing and updating keep working with it. Add this line to <strong>wp-config.php</strong>:', 'helloadmin-guard' ),
+								'<strong><a href="' . esc_url( Setting_Panel::url( 'disable_file_editor' ) ) . '">' . esc_html__( 'Turn off the file editor', 'helloadmin-guard' ) . '</a></strong>'
+							),
 						),
 						'code'  => "define( 'DISALLOW_FILE_MODS', true );",
 						'limit' => __( 'holes in the plugins that are already installed.', 'helloadmin-guard' ),
@@ -1267,7 +1310,7 @@ class Tips {
 							__( 'WP-CLI checks WordPress and plugin files against the copies on WordPress.org and lists every changed or extra file. On sites deployed with Git, git status does the same for your own code. Run it from cron and send yourself the output.', 'helloadmin-guard' ),
 						),
 						'code'  => "wp core verify-checksums\nwp plugin verify-checksums --all",
-						'limit' => __( 'premium plugins and themes: they are not on WordPress.org, so there is nothing to compare them with.', 'helloadmin-guard' ),
+						'limit' => __( 'premium plugins and themes. They are not on WordPress.org, so there is nothing to compare them with.', 'helloadmin-guard' ),
 					),
 					'config'    => array(
 						'title' => __( 'Protect wp-config.php', 'helloadmin-guard' ),
@@ -1275,25 +1318,31 @@ class Tips {
 							__( 'It holds the database password and the secret keys. Set its permissions to 400 or 440, so only the owner can read it, or move it one folder above the site root: WordPress finds it there by itself.', 'helloadmin-guard' ),
 						),
 						'code'  => 'chmod 440 wp-config.php',
+						'limit' => __( 'holes that run an attacker\'s code on the site. That code reads the file with the rights of WordPress.', 'helloadmin-guard' ),
 					),
 					'salts'     => array(
 						'title' => __( 'New secret keys after a break-in', 'helloadmin-guard' ),
 						'text'  => array(
-							__( 'New keys and salts in wp-config.php log everyone out, and login cookies made with the old keys stop working, even if the attacker read wp-config.php. The <strong>Log out everyone</strong> button on the If hacked tab ends all sessions and deletes application passwords, but keeps the keys. Do both, and give every admin a new password.', 'helloadmin-guard' ),
+							sprintf(
+								/* translators: %s: name of the tab, a link. */
+								__( 'New keys and salts in <strong>wp-config.php</strong> end the sessions of all users: login cookies made with the old keys stop working, even if the attacker read this file. The <strong>End sessions and delete application passwords</strong> button on the "%s" tab does not change the keys. Do both, and give every admin a new password.', 'helloadmin-guard' ),
+								'<strong><a href="' . esc_url( Admin_Page::url( 'emergency' ) . '#hag-step-3' ) . '">' . esc_html__( 'If hacked', 'helloadmin-guard' ) . '</a></strong>'
+							),
 						),
 						'code'  => 'wp config shuffle-salts',
+						'limit' => __( 'backdoors. Until you delete them, the attacker can come back without a password.', 'helloadmin-guard' ),
 					),
 					'admin-ip'  => array(
 						'title' => __( 'Limit the login page by IP address or a second password', 'helloadmin-guard' ),
 						'text'  => array(
-							__( 'An IP allow list or HTTP Basic Auth on wp-login.php and wp-admin stops password guessing before WordPress even starts. Leave wp-admin/admin-ajax.php open: forms and plugins on the public pages use it.', 'helloadmin-guard' ),
+							__( 'An IP allow list or HTTP Basic Auth on <strong>wp-login.php</strong> and <strong>wp-admin</strong> stops password guessing before WordPress even starts. Leave <strong>wp-admin/admin-ajax.php</strong> open: forms and plugins on the public pages use it.', 'helloadmin-guard' ),
 						),
-						'limit' => __( 'plugin holes reached through admin-ajax.php or the REST API, which stay open to everyone.', 'helloadmin-guard' ),
+						'limit' => __( 'plugin holes reached through <strong>admin-ajax.php</strong> or the <strong>REST API</strong>, which stay open to everyone.', 'helloadmin-guard' ),
 					),
 					'db-user'   => array(
 						'title' => __( 'A database user with only the rights WordPress needs', 'helloadmin-guard' ),
 						'text'  => array(
-							__( 'A separate database user for each site keeps one hacked site out of the others\' databases. Taking away more rights helps less than it seems: updates and plugin activation need CREATE and ALTER, and without them updates fail quietly.', 'helloadmin-guard' ),
+							__( 'A separate database user for each site keeps one hacked site out of the others\' databases. Taking away more rights helps less than it seems: updates and plugin activation need <strong>CREATE</strong> and <strong>ALTER</strong>, and without them updates fail quietly.', 'helloadmin-guard' ),
 						),
 					),
 					'prefix'    => array(

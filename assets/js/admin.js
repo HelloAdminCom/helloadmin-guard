@@ -1513,3 +1513,59 @@ document.querySelectorAll( '.hag2 .hag2-ring' ).forEach( function ( svg ) {
 		tip.scrollIntoView();
 	}
 }() );
+
+/* A link from one tab to a place on another (a setting, a tip, a step of If hacked): the page opens at its top and then
+   glides to the place. With the anchor in the address the browser would jump there before the page is seen, so the
+   anchor travels in sessionStorage. Without it the link works the usual way. */
+( function () {
+	var KEY = 'helloadminGuardGlide';
+	document.addEventListener( 'click', function ( event ) {
+		var link = event.target.closest( 'a[href*="#hag-"]' );
+		if ( ! link || link.target || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ) {
+			return;
+		}
+		var page = link.href.split( '#' )[ 0 ];
+		if ( ! /^#hag-(row|tip|step)-/.test( link.hash ) || page === window.location.href.split( '#' )[ 0 ] ) {
+			return;
+		}
+		try {
+			window.sessionStorage.setItem( KEY, link.hash.slice( 1 ) );
+		} catch ( error ) {
+			return;
+		}
+		event.preventDefault();
+		window.location.href = page;
+	} );
+	var id = '';
+	try {
+		id = window.sessionStorage.getItem( KEY ) || '';
+		window.sessionStorage.removeItem( KEY );
+	} catch ( error ) {
+		return;
+	}
+	var place = id && ! window.location.hash && document.getElementById( id );
+	if ( ! place ) {
+		return;
+	}
+	if ( 'DETAILS' === place.tagName ) {
+		place.open = true;
+	}
+	var group = place.parentElement.closest( 'details' );
+	if ( group ) {
+		group.open = true;
+	}
+	var glide = function () {
+		window.setTimeout( function () {
+			hagScrollToTop( place );
+			// The setting is open by its own argument; a tip or a step keeps its anchor for a reload.
+			if ( 0 !== id.indexOf( 'hag-row-' ) ) {
+				window.history.replaceState( window.history.state, '', '#' + id );
+			}
+		}, 250 );
+	};
+	if ( 'complete' === document.readyState ) {
+		glide();
+	} else {
+		window.addEventListener( 'load', glide );
+	}
+}() );

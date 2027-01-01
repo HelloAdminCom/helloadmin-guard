@@ -391,7 +391,7 @@ class Address {
 			esc_html__( 'The address for the e-mails of the plugin was changed.', 'helloadmin-guard' ),
 			/* translators: 1: addresses before, 2: addresses now. */
 			esc_html( sprintf( __( 'Before: %1$s. Now: %2$s. Until the change is confirmed, e-mails are sent to all of them.', 'helloadmin-guard' ), self::text( self::trusted() ), self::text( $now ) ) ),
-			esc_html( self::saved() ? __( 'If it was not you, set your addresses back in the field on the Notifications tab and check the list of administrators.', 'helloadmin-guard' ) : __( 'If it was not you, set your address back in Settings → General and check the list of administrators.', 'helloadmin-guard' ) )
+			Setting_Panel::menu_links( esc_html( self::saved() ? __( 'If it was not you, set your addresses back in the field on the Notifications tab and check the list of administrators.', 'helloadmin-guard' ) : __( 'If it was not you, set your address back in Settings → General and check the list of administrators.', 'helloadmin-guard' ) ) ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped here, the link inside.
 		);
 		if ( $now ) {
 			echo '<button type="submit" class="button">' . esc_html__( 'Confirm the change', 'helloadmin-guard' ) . '</button>';

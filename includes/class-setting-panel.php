@@ -301,9 +301,20 @@ class Setting_Panel {
 	 */
 	private static function text( $text ) {
 		$html = str_replace( array( '&lt;strong&gt;', '&lt;/strong&gt;', '&lt;br&gt;' ), array( '<strong>', '</strong>', '<br>' ), esc_html( $text ) );
-		$html = strtr( $html, self::title_links() );
+		$html = self::menu_links( strtr( $html, self::title_links() ) );
 		// Lines that start with "• " are a list: moved to the right, a second line stands under the text and not the dot.
 		return (string) preg_replace( '/<br>\s*(•\s(?:(?!<br>).)*)(?:<br>(?!\s*•))?/us', '<span class="hag2-li">$1</span>', $html );
+	}
+
+	/**
+	 * Makes "Settings → General" in a text a link to that screen.
+	 *
+	 * @param string $html Escaped text.
+	 * @return string HTML.
+	 */
+	public static function menu_links( $html ) {
+		$path = esc_html__( 'Settings → General', 'helloadmin-guard' );
+		return str_replace( $path, '<a href="' . esc_url( admin_url( 'options-general.php' ) ) . '">' . $path . '</a>', $html );
 	}
 
 	/**
@@ -394,7 +405,7 @@ class Setting_Panel {
 				'code'   => array(),
 				'br'     => array(),
 			);
-			printf( '<p class="hag-warning">%s</p>', wp_kses( $warning, $tags ) );
+			printf( '<p class="hag-warning">%s</p>', self::menu_links( wp_kses( $warning, $tags ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped here, the link inside.
 		}
 		if ( count( $warnings ) > self::WARNINGS_SHOWN ) {
 			echo '</div>';
@@ -647,7 +658,7 @@ class Setting_Panel {
 				if ( isset( $part[2] ) ) {
 					echo '<ul>';
 					foreach ( $part[2] as $item ) {
-						printf( '<li><b>%1$s</b> %2$s</li>', esc_html( $item[0] ), esc_html( $item[1] ) );
+						printf( '<li><b>%1$s</b> %2$s</li>', esc_html( $item[0] ), self::menu_links( esc_html( $item[1] ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped here, the link inside.
 					}
 					echo '</ul>';
 				}

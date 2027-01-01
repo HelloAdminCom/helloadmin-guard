@@ -239,7 +239,7 @@ I wrote this plugin to close security holes and fix the weak spots in WordPress 
 == Changelog ==
 
 = 1.0.0 =
-* A new admin area with vertical tabs: Status, Monitoring, Notifications, Info, Tips, Transfer settings, Something broke?, If hacked and About. The settings and what they do stay the same; old links open the new tabs.
+* A new admin area with vertical tabs: Status, Monitoring, Notifications, Info, Tips, Transfer settings, Something broke?, If hacked and About. Old links open the new tabs. Your settings are kept.
 * Every setting opens under its row on the Status tab. The Info tab is a reference now: how each attack works, how to notice it and what stops it.
 * Security score from 0 to 100 in seven groups, weighted by risk; the dot on the menu icon has its colour.
 * Status: one switch per setting with Undo, a warning on the risky ones, Modern and Classic views.
@@ -248,6 +248,10 @@ I wrote this plugin to close security holes and fix the weak spots in WordPress 
 * Tips: the plugin checks two-factor login of every administrator, updates, registration, PHP, wp-config.php, keys and the table prefix; Done and Not for me for the rest; Remind by e-mail.
 * Pause for 1 hour, 24 hours or until resumed; If hacked as a five-step checklist; the import preview shows the score before and after.
 * Achievements and quotes; the Classic view hides them.
+* HSTS: a second choice, "Cancel the rule", sends max-age=0, so browsers forget the rule on their next HTTPS visit. Turning the setting off alone does not do that.
+* When the address for the plugin's e-mails changes, the e-mails also go to the previous address until you confirm the change, and every change is reported.
+* On a site with http://, HSTS and the SSL certificate check cannot be turned on, and a setting that is on but does nothing there is shown as not working.
+* REST API index: the WordPress mobile app can find the login page again while plugin names stay hidden.
 * Locks and "send once" marks are safe with two requests at once.
 * While WordPress installs updates, Guard does not change settings or .htaccess, and the repair waits.
 * Custom login URL warns when one of 15 other plugins also moves the login page.

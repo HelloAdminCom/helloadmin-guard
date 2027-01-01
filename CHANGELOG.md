@@ -4,7 +4,7 @@ All notable changes to this project are documented here. Versions follow [Semant
 
 ## [1.0.0] - 2027-01-01
 
-A new admin area. The settings and what they do stay the same.
+A new admin area, and the protection behind it reworked. Saved settings are kept.
 
 ### Added
 - Vertical tabs: Status, Monitoring, Notifications, Info, Tips, then Transfer settings, Something broke?, If hacked and About. A pause button in the header of every tab. Old links to the General, Advanced, Outgoing requests and File check tabs open the new ones.
@@ -23,6 +23,10 @@ A new admin area. The settings and what they do stay the same.
 - About tab: free forever, the principles of the plugin, where to get help.
 - Bootstrap Icons (MIT) inside the plugin, no outside requests.
 
+- HSTS: "Cancel the rule" sends max-age=0 (also from .htaccess) while the setting is off, so browsers forget the rule on their next HTTPS visit.
+- Notifications: the plugin remembers the confirmed addresses. When they change, every e-mail also goes to the previous ones until the change is confirmed on the tab; any change is reported to the old and the new addresses. Works always.
+- Monitoring: the card of PHP and updates lists waiting updates with versions, in the colour of their state, with a warning half a year before PHP security support ends.
+
 ### Changed
 - The number in the admin menu is the number of settings in the "Not protected" list, with alerts that are off; it is switched on the Notifications tab.
 - Settings stand in the lists by their points in the score, the riskiest first.
@@ -34,6 +38,9 @@ A new admin area. The settings and what they do stay the same.
 - Nginx rules of the http to https redirect use the site's own host.
 
 ### Fixed
+- Sites with http://: HSTS and the SSL certificate check cannot be turned on there (the card and WP-CLI say why). These two and the redirect to https are shown as "On, but not working" when they are on and the site address is http://.
+- WP-CLI: `disable` no longer says "Not enabled" when the server rules could not be written.
+- Import: the messages follow what was really saved and name the settings that stayed as they were.
 - Hide the REST API index: visitors get empty lists of namespaces and routes instead of an answer without them, so the WordPress mobile app can read the index and find the login page. Plugin names stay hidden.
 - The score and the statuses are checked again after another plugin is switched on or off (before, the old result could stay for a day). The monthly report checks the site first when the results are old.
 - Application Passwords: the check no longer takes them for closed on an HTTPS site when it runs from the command line (server cron, WP-CLI).

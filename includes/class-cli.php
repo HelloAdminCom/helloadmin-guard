@@ -338,7 +338,7 @@ class Cli {
 		if ( ! $done ) {
 			// The settings are saved above either way (Settings_Apply already rolled back what it could not apply);
 			// "Nothing changed" would be wrong when the rules failed: say why nothing was enabled.
-			\WP_CLI::error( $failed ? 'Not enabled: the server rules were not written (see the error above).' : 'Nothing changed.' );
+			\WP_CLI::error( $failed ? ( $on ? 'Not enabled' : 'Not disabled' ) . ': the server rules were not written (see the error above).' : 'Nothing changed.' );
 		}
 		\WP_CLI::success( ( $on ? 'Enabled: ' : 'Disabled: ' ) . implode( ', ', $done ) );
 		if ( $on && in_array( 'login_url', $done, true ) ) {

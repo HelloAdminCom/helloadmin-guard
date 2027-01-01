@@ -112,7 +112,8 @@ class Https_Redirect extends Htaccess_Feature {
 	 */
 	public function probe() {
 		if ( ! self::https_site() ) {
-			return null;
+			// Off, it is not a gap this site can close; on, no rule is written and it must not look like protection.
+			return \HelloAdmin\Guard\Plugin::instance()->settings()->is_enabled( $this->id() ) ? false : null;
 		}
 		$answer = Probe::request( set_url_scheme( home_url( '/' ), 'http' ) );
 		if ( null === $answer ) {

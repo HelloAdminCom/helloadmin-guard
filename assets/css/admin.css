@@ -747,7 +747,7 @@
 /* ---- Tips tab (1.0) ---- */
 .hag2 .hag2-tips-hero h2{margin:0 0 6px;font-size:18px}
 .hag2 .hag2-tips-hero p{margin:0 0 8px;color:#50575e}
-.hag2 .hag2-pb{height:8px;background:#e9ecef;border-radius:4px;overflow:hidden;max-width:420px;margin:6px 0 10px}
+.hag2 .hag2-pb{height:8px;background:#e9ecef;border-radius:4px;overflow:hidden;margin:10px 0 12px}
 .hag2 .hag2-pb i{display:block;height:100%;background:#0cce6b}
 .hag2 .hag2-pills{display:flex;gap:8px;flex-wrap:wrap}
 .hag2 .hag2-pl{display:inline-flex;align-items:center;gap:6px;border-radius:14px;padding:2px 10px;font-weight:600;font-size:12px}
@@ -765,12 +765,13 @@
 .hag2 .hag2-mk-done{border-color:#0cce6b;color:#018642}
 .hag2 .hag2-state{width:104px;text-align:center;border-radius:12px;padding:2px 0;font-weight:600;font-size:12px;flex:none}
 .hag2 .hag2-state-done{background:#e6faf0;color:#018642}.hag2 .hag2-state-todo{background:#fff4e0;color:#c33300}.hag2 .hag2-state-skip{background:#e9ecef;color:#495057}
-.hag2 .hag2-tip .hag-tip-body{padding:6px 20px 16px 46px}
+.hag2 .hag2-tip .hag-tip-body{padding:16px 20px 16px 46px}
+.hag2 .hag2-tip .hag-tip-body>:first-child{margin-top:0}
+.hag2 .hag2-tip .hag-tip-body>:last-child{margin-bottom:0}
 .hag2 .hag2-admins{list-style:none;margin:0 0 10px;padding:0}
 .hag2 .hag2-admins li{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:32px;margin:0;line-height:1.4}
 .hag2 .hag-tip-body .button{display:inline-flex;align-items:center;justify-content:center;padding-top:0;padding-bottom:0}
 .hag2 .hag2-php{margin:0 0 12px}
-.hag2 #hag-tip-php .hag-tip-body>*{max-width:560px}
 .hag2 .hag2-php div{display:flex;flex-wrap:wrap;gap:2px 12px;padding:4px 0;border-bottom:1px solid #f0f0f1;max-width:560px}
 .hag2 .hag2-php dt{flex:1 1 240px;color:#50575e}
 .hag2 .hag2-php dd{margin:0;font-weight:600}

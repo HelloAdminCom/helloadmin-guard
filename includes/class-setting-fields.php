@@ -96,7 +96,7 @@ class Setting_Fields {
 			$url  = $settings->is_enabled( $id ) ? '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html( $url ) . '</a>' : '<strong>' . esc_html( $url ) . '</strong>';
 			$tail = '<span class="hag2-hint-link">' . sprintf( esc_html( (string) $args['link'][0] ), $url ) . '</span>';
 		}
-		$small = is_string( $hint ) && '' !== $hint ? '<small id="' . esc_attr( $field_id . '-help' ) . '">' . nl2br( esc_html( $hint ) ) . $tail . '</small>' : '';
+		$small = is_string( $hint ) && '' !== $hint ? '<small id="' . esc_attr( $field_id . '-help' ) . '">' . nl2br( Setting_Panel::menu_links( esc_html( $hint ) ) ) . $tail . '</small>' : '';
 		$type  = isset( $args['type'] ) ? $args['type'] : 'text';
 		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- $when, $help and $small are escaped above.
 		if ( 'checkbox' === $type ) {

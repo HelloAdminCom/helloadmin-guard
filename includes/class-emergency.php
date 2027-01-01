@@ -220,13 +220,14 @@ class Emergency {
 		foreach ( $steps as $n => $step ) {
 			$is_done = ! empty( $done[ $n ] );
 			printf(
-				'<div class="hag2-st%1$s"><span class="hag2-num%2$s">%3$s</span><div class="hag2-sb"><div class="hag2-sh"><b>%4$s</b>%5$s</div>%6$s',
+				'<div class="hag2-st%1$s" id="hag-step-%7$d"><span class="hag2-num%2$s">%3$s</span><div class="hag2-sb"><div class="hag2-sh"><b>%4$s</b>%5$s</div>%6$s',
 				$is_done ? ' hag2-sd' : '',
 				$is_done ? ' hag2-num-done' : '',
 				$is_done ? '✓' : (int) $n,
 				esc_html( $step[0] ),
 				3 === $n ? '' : self::step_button( $n, $is_done ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.
-				'' !== $step[1] ? '<p>' . esc_html( $step[1] ) . '</p>' : ''
+				'' !== $step[1] ? '<p>' . esc_html( $step[1] ) . '</p>' : '',
+				(int) $n
 			);
 			if ( 3 === $n ) {
 				self::render_logout();
