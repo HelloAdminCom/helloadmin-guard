@@ -484,10 +484,10 @@ class Transfer {
 			}
 			echo '</ul>';
 		}
-		if ( ! $any ) {
-			echo '<p>' . esc_html__( 'The settings in the file are the same as on this site.', 'helloadmin-guard' ) . '</p>';
-		}
 		$choice = self::login_choice( $pending );
+		if ( ! $any ) {
+			echo '<p>' . ( '' === $choice ? esc_html__( 'The settings in the file are the same as on this site.', 'helloadmin-guard' ) : esc_html__( 'The other settings in the file are the same as on this site.', 'helloadmin-guard' ) ) . '</p>';
+		}
 		if ( '' === $choice && ! empty( $changes['login'] ) ) {
 			echo '<p><strong>' . esc_html__( 'Login address:', 'helloadmin-guard' ) . '</strong> ' . esc_html( (string) $changes['login'] ) . '</p>';
 		}

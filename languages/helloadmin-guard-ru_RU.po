@@ -4356,9 +4356,13 @@ msgstr "Включит:"
 msgid "Stays on with other values inside:"
 msgstr "Останется включённым, но с другими значениями внутри:"
 
-#: includes/class-transfer.php:488
+#: includes/class-transfer.php:489
 msgid "The settings in the file are the same as on this site."
 msgstr "Настройки в файле такие же, как на этом сайте."
+
+#: includes/class-transfer.php:489
+msgid "The other settings in the file are the same as on this site."
+msgstr "Остальные настройки в файле такие же, как на этом сайте."
 
 #: includes/class-transfer.php:492
 msgid "Login address:"
