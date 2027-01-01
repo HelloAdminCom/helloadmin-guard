@@ -117,7 +117,7 @@ Tips
 
 Transfer settings
 
-* Export saves the switches and their fields to a .json file. Import first shows what the file turns off, turns on and changes, and the score before and after, then applies it with the same checks as a normal save. The custom login URL goes into the file only if you tick it; on import you keep the address of the site or type one.
+* Export saves the switches and their fields to a .json file. Import first shows what the file turns off, turns on and changes, and the score before and after, then applies it with the same checks as a normal save. The custom login URL goes into the file only if you tick it; on import the address of the site stays, and the one from the file is taken only if you tick it after the check.
 
 Something broke?
 
@@ -125,7 +125,7 @@ Something broke?
 
 If hacked
 
-* Five steps as a checklist. One button ends every session of every user except yours and deletes all application passwords: changing a password alone does not log out someone who is already in.
+* Five steps as a checklist, the fourth one opens after the third. One button ends every session of every user except yours and deletes all application passwords: changing a password alone does not log out someone who is already in.
 * The live list of administrators and must-use plugins, links to the file check and outgoing requests.
 
 Users screen
@@ -221,7 +221,7 @@ No. The only outside server it contacts by itself is WordPress.org, and only whi
 
 = How do I copy the settings to another site? =
 
-Transfer settings tab: Export on one site, Import on the other (or wp helloadmin-guard export > guard.json and wp helloadmin-guard import guard.json). The file holds the switches and their fields, no user data. The custom login URL stays out of the file unless you tick "Add the custom login URL to the export file": handy from a local copy to the live site, but whoever gets the file then knows where the login page is. On import the field "Custom login URL of this site" shows the address of that site; keep it, type another one, or take the one from the file.
+Transfer settings tab: Export on one site, Import on the other (or wp helloadmin-guard export > guard.json and wp helloadmin-guard import guard.json). The file holds the switches and their fields, no user data. The custom login URL stays out of the file unless you tick the box next to the Export button: handy from a local copy to the live site, but whoever gets the file then knows where the login page is. On import the address of that site stays. If the file has another one, the check shows both, and a box takes the address from the file.
 
 = A plugin has a hole in one of its REST routes and no fix yet. Can I close it? =
 
@@ -250,7 +250,7 @@ I wrote this plugin to close security holes and fix the weak spots in WordPress 
 * Monitoring: every watching setting with its state, last check, 30-day history and a panel with the findings; failed logins per day; PHP and update deadlines.
 * Notifications: up to 5 addresses for every e-mail, a daily or weekly digest, a monthly report, a test e-mail and a log of sent e-mails.
 * Tips: the plugin checks two-factor login of every administrator, updates, registration, PHP, wp-config.php, keys and the table prefix; Done and Not for me for the rest; Remind by e-mail.
-* Pause for 1 hour, 24 hours or until resumed; If hacked as a five-step checklist; the import preview shows the score before and after.
+* Pause for 1 hour, 24 hours or until resumed; If hacked as a five-step checklist; the import preview shows the score before and after, and the login address of both sites when they differ.
 * Achievements and quotes; the Classic view hides them.
 * HSTS: a second choice, "Cancel the rule", sends max-age=0, so browsers forget the rule on their next HTTPS visit. Turning the setting off alone does not do that.
 * When the address for the plugin's e-mails changes, the e-mails also go to the previous address until you confirm the change, and every change is reported.

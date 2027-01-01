@@ -189,7 +189,7 @@ class Status_Tab {
 	}
 
 	/**
-	 * Classic view: no rings, ranks or quotes; a table of every setting by group.
+	 * Classic view: no ranks or quotes, a small ring per group; a table of every setting by group.
 	 *
 	 * @param Score $score Score.
 	 * @param int   $total Total score.
