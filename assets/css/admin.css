@@ -824,6 +824,10 @@
 
 /* ---- Transfer tab (1.0) ---- */
 .hag2 .hag-transfer h2{margin-top:0}
+.hag2 .hag-transfer h3{margin:20px 0 8px;font-size:15px}
+.hag2 .hag-transfer .hag-transfer-next{margin-top:24px;padding-top:20px;border-top:1px solid #e3e4e6}
+.hag2 .hag-transfer-check{display:flex;align-items:flex-start;gap:8px;margin:12px 0}
+.hag2 .hag-transfer-check input{flex:none;margin:2px 0 0}
 .hag2 .hag-import-check{border-top:3px solid #1a73e8;margin-top:14px;padding-top:10px}
 .hag2 .hag-import-off,.hag2 .hag-import-off+ul{background:#ffedeb}
 .hag2 .hag-import-on,.hag2 .hag-import-on+ul{background:#e6faf0}

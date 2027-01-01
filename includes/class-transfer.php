@@ -429,7 +429,7 @@ class Transfer {
 			}
 		}
 		if ( ! empty( $prepared['login_off'] ) ) {
-			$messages[] = array( 'warning', __( 'The file has "Change the default login address" on, but the login address field was empty, so it stays off. Turn it on on the Status tab with an address for this site.', 'helloadmin-guard' ) );
+			$messages[] = array( 'warning', __( 'The file has "Change the default login address" on, but there was no address for this site, so it stays off. Turn it on on the Status tab with an address for this site.', 'helloadmin-guard' ) );
 		} elseif ( ! empty( $saved['enabled']['login_url'] ) && isset( $saved['fields']['login_url']['slug'] ) ) {
 			// From what was saved, not from the file: a server rule that was not written can change the result.
 			/* translators: %s: login page URL. */
@@ -540,32 +540,48 @@ class Transfer {
 		$form  = $open . $inner;
 		echo '<div class="hag2-card hag-transfer" id="hag-transfer">';
 		echo '<h2>' . esc_html__( 'Copy the settings to another site', 'helloadmin-guard' ) . '</h2>';
+		$masked = Plugin::instance()->settings()->is_enabled( 'login_url' );
+		/* translators: 1: link start, 2: link end. */
+		$state = $masked ? esc_html__( 'The %1$smasked WordPress login address%2$s is in use on this site.', 'helloadmin-guard' ) : esc_html__( 'This site does not use the %1$sfeature%2$s that masks the WordPress login.', 'helloadmin-guard' );
+		$state = '<p>' . sprintf( $state, '<a href="' . esc_url( Setting_Panel::url( 'login_url' ) ) . '">', '</a>' ) . '</p>';
+		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.
+		echo '<h3>' . esc_html__( 'Export settings', 'helloadmin-guard' ) . '</h3>';
 		/* translators: keep the ** around the button name: it is shown in bold. */
-		echo '<p>' . self::bold( __( 'The **"Export settings"** function saves the current settings of the plugin to a .json file.', 'helloadmin-guard' ) ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- bold() escapes.
+		echo '<p>' . self::bold( __( 'The **"Export settings"** function saves the current settings of the plugin to a .json file.', 'helloadmin-guard' ) ) . '</p>';
+		echo $state . $form;
+		echo '<input type="hidden" name="hag_do" value="export">';
+		if ( $masked ) {
+			echo '<label class="hag-transfer-check"><input type="checkbox" name="hag_with_login" value="1"><span>' . esc_html__( 'Add the masked WordPress login address to the export file. This option speeds up setting up a site: the settings move in two clicks, for example from a local copy to the live website.', 'helloadmin-guard' ) . '<br><strong>' . esc_html__( 'Careful:', 'helloadmin-guard' ) . '</strong> ' . esc_html__( 'keeping the masked login address in a file is not safe: whoever gets the file learns where the login page of the site is.', 'helloadmin-guard' ) . '</span></label>';
+		}
+		echo '<p><button type="submit" class="button">' . esc_html__( 'Export settings', 'helloadmin-guard' ) . '</button></p>';
+		echo '</form>';
+		echo '<h3 class="hag-transfer-next">' . esc_html__( 'Import settings', 'helloadmin-guard' ) . '</h3>';
 		/* translators: keep the ** around the button name: it is shown in bold. */
-		echo '<p>' . self::bold( __( 'The **"Import settings"** function applies the settings saved in a .json file on another site with HelloAdmin Guard active.', 'helloadmin-guard' ) ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- bold() escapes.
-		echo '<p><strong>' . esc_html__( 'Note:', 'helloadmin-guard' ) . '</strong> ' . esc_html__( 'on import the server rules are checked on that server, so whatever cannot work on the site stays off.', 'helloadmin-guard' ) . '</p>';
+		echo '<p>' . self::bold( __( 'The **"Import settings"** function applies the settings saved in a .json file on another site with HelloAdmin Guard active.', 'helloadmin-guard' ) ) . '</p>';
 		echo '<p>' . esc_html__( 'The import goes in two steps: first the plugin shows what the file turns off, turns on and changes on this site, and only then you import it.', 'helloadmin-guard' ) . '</p>';
+		echo '<p><strong>' . esc_html__( 'Note:', 'helloadmin-guard' ) . '</strong> ' . esc_html__( 'on import the server rules are checked on that server, so whatever cannot work on the site stays off.', 'helloadmin-guard' ) . '</p>';
+		echo $state;
 		$pending = get_transient( self::PENDING . get_current_user_id() );
 		if ( is_array( $pending ) ) {
 			self::render_check( $pending, $form );
 		}
-		echo $form; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
-		echo '<input type="hidden" name="hag_do" value="export">';
-		echo '<p><label><input type="checkbox" name="hag_with_login" value="1"> ' . esc_html__( 'Add the custom login URL to the export file. This option speeds up setting up a site: the settings move in two clicks, for example from a local copy to the live website.', 'helloadmin-guard' ) . ' <strong>' . esc_html__( 'Careful:', 'helloadmin-guard' ) . '</strong> ' . esc_html__( 'keeping the custom login URL in a file is not safe: whoever gets the file learns where the login page of the site is.', 'helloadmin-guard' ) . '</label></p>';
-		echo '<p><button type="submit" class="button">' . esc_html__( 'Export settings', 'helloadmin-guard' ) . '</button></p>';
-		echo '</form>';
-		echo $open . ' enctype="multipart/form-data"' . $inner; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
+		echo $open . ' enctype="multipart/form-data"' . $inner;
+		// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '<input type="hidden" name="hag_do" value="check">';
 		echo '<p><input type="file" name="hag_file" accept=".json,application/json" required></p>';
+		if ( $masked ) {
+			printf(
+				'<p><label for="hag-import-slug">%1$s</label><br><input type="text" id="hag-import-slug" name="hag_slug" class="hag-input" value="%2$s" autocomplete="off" spellcheck="false"><br><span class="description">%3$s</span></p>',
+				esc_html__( 'Masked WordPress login address of this site', 'helloadmin-guard' ),
+				esc_attr( self::current_slug() ),
+				esc_html__( 'If the masked login is on in the file, this site uses this address. You can type another one. If the field is empty, the masked login is off after the import.', 'helloadmin-guard' )
+			);
+		}
 		printf(
-			'<p><label for="hag-import-slug">%1$s</label><br><input type="text" id="hag-import-slug" name="hag_slug" class="hag-input" value="%2$s" placeholder="%4$s" autocomplete="off" spellcheck="false"><br><span class="description">%3$s</span></p>',
-			esc_html__( 'Custom login URL of this site', 'helloadmin-guard' ),
-			esc_attr( self::current_slug() ),
-			esc_html__( 'Used when the file turns "Change the default login address" on. Filled with the current address of this site. Empty: the setting stays off; to turn it on, type an address. Note it before importing.', 'helloadmin-guard' ),
-			esc_attr__( 'No custom login URL set', 'helloadmin-guard' )
+			'<label class="hag-transfer-check"><input type="checkbox" name="hag_login_from_file" value="1"><span>%1$s<br><span class="description">%2$s</span></span></label>',
+			$masked ? esc_html__( 'Use the masked login address from the file, not the one in the field above', 'helloadmin-guard' ) : esc_html__( 'Turn on the masked login with the address from the file', 'helloadmin-guard' ),
+			$masked ? esc_html__( 'Works if the address was added to the file on export. If the file has none, the address in the field stays.', 'helloadmin-guard' ) : esc_html__( 'Works if the masked login is on in the file and the address was added to it on export. Otherwise it stays off on this site.', 'helloadmin-guard' )
 		);
-		echo '<p><label><input type="checkbox" name="hag_login_from_file" value="1"> ' . esc_html__( 'Take the custom login URL from the file instead, if the file has one', 'helloadmin-guard' ) . '</label></p>';
 		echo '<p><button type="submit" class="button">' . esc_html__( 'Check the file', 'helloadmin-guard' ) . '</button></p>';
 		echo '</form>';
 		echo '</div>';

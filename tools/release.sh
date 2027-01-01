@@ -2,7 +2,7 @@
 # Release steps after review and translations are done:
 #   checks -> main fast-forward -> signed tag -> zip + .sha256 -> Plugin Check on that zip -> SVN trunk + tag staged.
 # Usage: bash tools/release.sh 0.14.0 [--push]
-#   --push   also pushes main, the version branch and the tag to every remote (bitbucket, origin).
+#   --push   also pushes main, the version branch and the tag to bitbucket (the backup). GitHub and SVN are production: only by hand.
 #   --check  only the checks, changes nothing.
 # Not done here on purpose: svn ci, GitHub Release, translations import (they need the maintainer's accounts).
 # Paths can be changed with the environment variables below.
@@ -90,11 +90,12 @@ rm -rf "$TMP"
 
 if [ "$PUSH" = "--push" ]; then
   say "Push"
-  for r in $(git remote); do git push -q "$r" main "$BRANCH" "v$VER"; echo "$r ok"; done
+  git push -q bitbucket main "$BRANCH" "v$VER"; echo "bitbucket ok"
 fi
 
 say "Done. Left by hand:"
-[ "$PUSH" = "--push" ] || echo "- git push <remote> main $BRANCH v$VER (bitbucket, origin)"
+[ "$PUSH" = "--push" ] || echo "- git push bitbucket main $BRANCH v$VER"
+echo "- git push origin main $BRANCH v$VER (GitHub)"
 echo "- cd $SVN && svn ci -m \"Version $VER\""
 echo "- GitHub Release v$VER: text $OUT/github-release-$VER.md, attach the zip and .sha256"
 echo "- translate.wordpress.org: import uk and ru from the $VER .po files"
