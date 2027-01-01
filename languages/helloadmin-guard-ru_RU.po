@@ -2085,8 +2085,8 @@ msgid "If you think the site was hacked"
 msgstr "Если вы думаете, что сайт взломали"
 
 #: includes/class-emergency.php:208
-msgid "No panic – step by step, in this order. Your ticks are saved, you can come back later."
-msgstr "Без паники – по шагам, в этом порядке. Отметки сохраняются, можно вернуться позже."
+msgid "No panic – follow these tips step by step, without changing the order. Your ticks are saved, you can come back later."
+msgstr "Без паники – выполните следующие советы пошагово, не меняя порядка. Отметки сохраняются, можно вернуться позже."
 
 #: includes/class-emergency.php:214
 msgid "Save a copy before cleaning"
