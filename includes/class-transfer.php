@@ -342,8 +342,9 @@ class Transfer {
 		if ( is_wp_error( $settings ) ) {
 			return array( array( 'error', $settings->get_error_message() ) );
 		}
+		// Only shown, never a path; sanitize_file_name() would put "_" between the dots of a host name.
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in handle().
-		$name     = isset( $_FILES['hag_file']['name'] ) && is_string( $_FILES['hag_file']['name'] ) ? sanitize_file_name( wp_unslash( $_FILES['hag_file']['name'] ) ) : '';
+		$name     = isset( $_FILES['hag_file']['name'] ) && is_string( $_FILES['hag_file']['name'] ) ? sanitize_text_field( wp_unslash( $_FILES['hag_file']['name'] ) ) : '';
 		$plugin   = Plugin::instance();
 		$features = $plugin->features();
 		// The login page stays where it is; the address of the file is taken only by the box in the check.

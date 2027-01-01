@@ -833,7 +833,8 @@
 .hag2 .hag-transfer input[type="file"]{width:100%;margin:0;padding:0}
 .hag2 .hag-transfer-check{display:flex;align-items:flex-start;gap:8px;margin:12px 0}
 .hag2 .hag-transfer-check input{flex:none;margin:2px 0 0}
-.hag2 .hag-import-check{border-top:3px solid #1a73e8;margin-top:14px;padding-top:10px}
+.hag2 .hag-import-check{border:1px solid #1a73e8;border-radius:6px;margin-top:14px;padding:14px 16px;overflow-wrap:anywhere}
+.hag2 .hag-transfer .hag-import-check h3{margin-top:0}
 .hag2 .hag-import-off,.hag2 .hag-import-off+ul{background:#ffedeb}
 .hag2 .hag-import-on,.hag2 .hag-import-on+ul{background:#e6faf0}
 .hag2 .hag-import-off,.hag2 .hag-import-on{margin:8px 0 0;padding:8px 12px 2px;border-radius:6px 6px 0 0}
