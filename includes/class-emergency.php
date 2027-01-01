@@ -129,6 +129,10 @@ class Emergency {
 				}
 			}
 		}
+		// Step 3 of "If hacked" has no "Mark done" button: doing it is the tick.
+		$done    = (array) get_option( self::STEPS, array() );
+		$done[3] = true;
+		update_option( self::STEPS, $done, false );
 		return $counts;
 	}
 
@@ -202,13 +206,14 @@ class Emergency {
 		$count = count( array_intersect( array( 1, 2, 3, 4, 5 ), array_map( 'intval', array_keys( array_filter( $done ) ) ) ) );
 		echo '<div class="hag2-hk"><div class="hag2-hk-main">';
 		printf(
-			'<div class="hag2-card"><h2 class="hag2-hk-h">%1$s %2$s</h2><p>%3$s</p><div class="hag2-prog"><div class="hag2-pb"><i style="width:%4$d%%"></i></div><span>%5$s</span></div></div>',
+			'<div class="hag2-card"><h2 class="hag2-hk-h">%1$s %2$s</h2><p>%3$s</p><div class="hag2-prog"><div class="hag2-pb"><i style="width:%4$d%%"></i></div><span>%5$s</span>%6$s</div></div>',
 			Icons::svg( 'exclamation-octagon', 22, '#ff4e42' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 			esc_html__( 'If you think the site was hacked', 'helloadmin-guard' ),
 			esc_html__( 'No panic – follow these tips step by step, without changing the order. Your ticks are saved, you can come back later.', 'helloadmin-guard' ),
 			(int) round( 100 * $count / 5 ),
 			/* translators: 1: steps done, 2: all steps. */
-			esc_html( sprintf( __( '%1$d of %2$d', 'helloadmin-guard' ), $count, 5 ) )
+			esc_html( sprintf( __( '%1$d of %2$d', 'helloadmin-guard' ), $count, 5 ) ),
+			$count ? self::reset_button() : '' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.
 		);
 		$steps = array(
 			1 => array( __( 'Save a copy before cleaning', 'helloadmin-guard' ), __( 'Files, database and server logs. They show later how the attackers got in.', 'helloadmin-guard' ) ),
@@ -282,7 +287,18 @@ class Emergency {
 	}
 
 	/**
-	 * Stores the tick of one step.
+	 * Link-like button that clears the ticks of all steps.
+	 *
+	 * @return string
+	 */
+	private static function reset_button() {
+		return '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="' . esc_attr( self::STEP ) . '"><input type="hidden" name="reset" value="1">'
+			. wp_nonce_field( self::STEP, '_wpnonce', true, false )
+			. '<button type="submit" class="button-link">' . esc_html__( 'Reset', 'helloadmin-guard' ) . '</button></form>';
+	}
+
+	/**
+	 * Stores the tick of one step, or clears them all.
 	 *
 	 * @return void
 	 */
@@ -291,6 +307,11 @@ class Emergency {
 			wp_die( esc_html__( 'Sorry, you are not allowed to do this.', 'helloadmin-guard' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( self::STEP );
+		if ( ! empty( $_POST['reset'] ) ) {
+			delete_option( self::STEPS );
+			wp_safe_redirect( Admin_Page::url( 'emergency' ) );
+			exit;
+		}
 		$n    = isset( $_POST['step'] ) ? absint( $_POST['step'] ) : 0;
 		$done = (array) get_option( self::STEPS, array() );
 		if ( $n >= 1 && $n <= 5 ) {
