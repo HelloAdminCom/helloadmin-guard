@@ -98,7 +98,7 @@ class Admin_Page {
 			'transfer'      => array( __( 'Transfer settings', 'helloadmin-guard' ), 'arrow-left-right' ),
 			'pause'         => array( __( 'Something broke?', 'helloadmin-guard' ), 'pause-circle' ),
 			'emergency'     => array( __( 'If hacked', 'helloadmin-guard' ), 'exclamation-octagon' ),
-			'about'         => array( __( 'About', 'helloadmin-guard' ), 'heart' ),
+			'about'         => array( __( 'About', 'helloadmin-guard' ), 'heart-fill' ),
 		);
 	}
 
@@ -453,6 +453,9 @@ class Admin_Page {
 				'emergency' => '#ff4e42',
 				'tips'      => '#ffa400',
 				'info'      => '#1a73e8',
+				'transfer'  => '#0cce6b',
+				'pause'     => '#ffa400',
+				'about'     => '#ff4e42',
 			);
 			$color  = isset( $fixed[ $slug ] ) ? $fixed[ $slug ] : '#50575e';
 			if ( 'status' === $slug ) {
@@ -464,7 +467,7 @@ class Admin_Page {
 				esc_url( self::url( $slug ) ),
 				$active ? 'hag2-act' : '',
 				$active ? ' aria-current="page"' : '',
-				Icons::svg( $item[1], 18, $active && ! in_array( $slug, array( 'status', 'emergency', 'tips', 'info' ), true ) ? '#1a73e8' : $color ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+				Icons::svg( $item[1], 18, $active && 'status' !== $slug && ! isset( $fixed[ $slug ] ) ? '#1a73e8' : $color ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 				esc_html( $item[0] )
 			);
 		}
