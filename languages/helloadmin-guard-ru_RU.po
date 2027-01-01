@@ -4273,8 +4273,8 @@ msgid "The file was made by a newer version of HelloAdmin Guard. Update the plug
 msgstr "Файл создан более новой версией HelloAdmin Guard. Сначала обновите плагин на этом сайте."
 
 #: includes/class-transfer.php:233
-msgid "The file turns \"Change the default login address\" on, but the login address field is empty, so it stays off."
-msgstr "Файл включает «Изменить стандартный адрес входа в админку», но поле адреса входа пустое, поэтому настройка останется выключенной."
+msgid "The file turns \"Change the default login address\" on, but there is no login address for this site, so it stays off."
+msgstr "Файл включает настройку «Изменить стандартный адрес входа в админку», но адреса входа для этого сайта нет, поэтому она остаётся выключенной."
 
 #. translators: %s: login page URL.
 #: includes/class-transfer.php:236
@@ -4296,169 +4296,185 @@ msgstr "Импорт отменён: ничего не изменилось."
 msgid "Nothing was imported: choose the exported .json file first."
 msgstr "Ничего не импортировано: сначала выберите файл .json с экспортом."
 
-#: includes/class-transfer.php:353
+#: includes/class-transfer.php:352
 msgid "Nothing was imported:"
 msgstr "Ничего не импортировано:"
 
-#: includes/class-transfer.php:380
+#: includes/class-transfer.php:389
 msgid "Nothing was imported: tick the box to confirm first."
 msgstr "Ничего не импортировано: сначала поставьте галочку для подтверждения."
 
-#: includes/class-transfer.php:383
+#: includes/class-transfer.php:392
 msgid "Nothing was imported: the checked file is no longer kept (15 minutes). Check the file again."
 msgstr "Ничего не импортировано: проверенный файл хранится только 15 минут. Проверьте файл ещё раз."
 
-#: includes/class-transfer.php:406
+#: includes/class-transfer.php:420
 msgid "Settings imported, but not all of them could be applied: see the error below."
 msgstr "Настройки импортированы, но не все удалось применить: смотрите ошибку ниже."
 
-#: includes/class-transfer.php:407
+#: includes/class-transfer.php:421
 msgid "Settings imported."
 msgstr "Настройки импортированы."
 
 #. translators: %s: names of settings.
-#: includes/class-transfer.php:424
+#: includes/class-transfer.php:438
 #, php-format
 msgid "On in the file, but stayed off here: %s."
 msgstr "В файле включены, но на этом сайте остались выключенными: %s."
 
 #. translators: %s: names of settings.
-#: includes/class-transfer.php:428
+#: includes/class-transfer.php:442
 #, php-format
 msgid "Off in the file, but stayed on here: %s."
 msgstr "В файле выключены, но на этом сайте остались включёнными: %s."
 
-#: includes/class-transfer.php:432
+#: includes/class-transfer.php:446
 msgid "The file has \"Change the default login address\" on, but there was no address for this site, so it stays off. Turn it on on the Status tab with an address for this site."
 msgstr "В файле включена настройка «Изменить стандартный адрес входа в админку», но адреса для этого сайта нет, поэтому она остаётся выключенной. Включите её на вкладке «Состояние» и укажите адрес для этого сайта."
 
 #. translators: %s: login page URL.
-#: includes/class-transfer.php:436
+#: includes/class-transfer.php:450
 #, php-format
 msgid "Login page of this site: %s. Bookmark it."
 msgstr "Страница входа этого сайта: %s. Добавьте её в закладки."
 
 #. translators: %s: file name.
-#: includes/class-transfer.php:452
+#: includes/class-transfer.php:466
 #, php-format
 msgid "What the file %s changes on this site"
 msgstr "Что файл %s изменит на этом сайте"
 
-#: includes/class-transfer.php:454
+#: includes/class-transfer.php:468
 msgid "Turns off (the protection gets weaker):"
 msgstr "Выключит (защита станет слабее):"
 
-#: includes/class-transfer.php:455
+#: includes/class-transfer.php:469
 msgid "Turns on:"
 msgstr "Включит:"
 
-#: includes/class-transfer.php:456
+#: includes/class-transfer.php:470
 msgid "Stays on with other values inside:"
 msgstr "Останется включённым, но с другими значениями внутри:"
 
-#: includes/class-transfer.php:472
+#: includes/class-transfer.php:486
 msgid "The settings in the file are the same as on this site."
 msgstr "Настройки в файле такие же, как на этом сайте."
 
-#: includes/class-transfer.php:475
+#: includes/class-transfer.php:490
 msgid "Login address:"
 msgstr "Адрес входа:"
 
-#: includes/class-transfer.php:485
+#: includes/class-transfer.php:500
 msgid "Score:"
 msgstr "Оценка:"
 
-#: includes/class-transfer.php:496
+#: includes/class-transfer.php:511
 msgid "I understand that the settings of this site are replaced by the ones in the file."
 msgstr "Я понимаю, что настройки этого сайта заменятся настройками из файла."
 
-#: includes/class-transfer.php:497 includes/class-transfer.php:558
+#: includes/class-transfer.php:512 includes/class-transfer.php:619
 msgid "Import settings"
 msgstr "Импортировать настройки"
 
-#: includes/class-transfer.php:498
+#: includes/class-transfer.php:513
 msgid "Cancel"
 msgstr "Отмена"
 
-#: includes/class-transfer.php:542
-msgid "Copy the settings to another site"
-msgstr "Перенести настройки на другой сайт"
-
 #. translators: 1: link start, 2: link end.
-#: includes/class-transfer.php:545
-msgid "The %1$smasked WordPress login address%2$s is in use on this site."
-msgstr "На этом сайте используется %1$sзамаскированный адрес входа в WordPress%2$s."
-
-#. translators: 1: link start, 2: link end.
-#: includes/class-transfer.php:545
+#: includes/class-transfer.php:537
 msgid "This site does not use the %1$sfeature%2$s that masks the WordPress login."
 msgstr "На данном сайте %1$sфункция%2$s маскировки входа в WordPress не используется."
 
-#: includes/class-transfer.php:548 includes/class-transfer.php:556
+#: includes/class-transfer.php:540 includes/class-transfer.php:560
+msgid "Masked WordPress login address"
+msgstr "Замаскированный адрес входа в WordPress"
+
+#. translators: %s: title of the setting, a link.
+#: includes/class-transfer.php:542
+#, php-format
+msgid "The setting \"%s\" is on for this site."
+msgstr "На этом сайте активирована настройка «%s»."
+
+#. translators: %s: title of the setting, a link.
+#: includes/class-transfer.php:542 includes/features/class-login-url.php:65
+msgid "Change the default login address"
+msgstr "Изменить стандартный адрес входа в админку"
+
+#. translators: %s: login page URL.
+#: includes/class-transfer.php:544
+#, php-format
+msgid "The WordPress admin panel is entered at the new address: %s"
+msgstr "Для входа в админ-панель WordPress используется новый адрес: %s"
+
+#. translators: %s: login page URL.
+#: includes/class-transfer.php:563
+#, php-format
+msgid "Current address: %s"
+msgstr "Текущий адрес: %s"
+
+#. translators: %s: login page URL.
+#: includes/class-transfer.php:566
+#, php-format
+msgid "Address in the file: %s"
+msgstr "Адрес в файле импорта: %s"
+
+#: includes/class-transfer.php:568
+msgid "The address in the file cannot be used on this site:"
+msgstr "Адрес из файла импорта нельзя использовать на этом сайте:"
+
+#: includes/class-transfer.php:571
+msgid "Use the login address from the file"
+msgstr "Использовать адрес входа из файла импорта"
+
+#: includes/class-transfer.php:571
+msgid "Turn on the masked login with the address from the file"
+msgstr "Включить маскировку входа с адресом из файла импорта"
+
+#: includes/class-transfer.php:572
+msgid "If you leave the box empty, the current address stays."
+msgstr "Если не отмечать, останется текущий адрес."
+
+#: includes/class-transfer.php:572
+msgid "If you leave the box empty, the masked login stays off."
+msgstr "Если не отмечать, маскировка входа останется выключенной."
+
+#: includes/class-transfer.php:605
+msgid "Copy the settings to another site"
+msgstr "Перенести настройки на другой сайт"
+
+#: includes/class-transfer.php:609 includes/class-transfer.php:617
 msgid "Export settings"
 msgstr "Экспортировать настройки"
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:550
+#: includes/class-transfer.php:611
 msgid "The **\"Export settings\"** function saves the current settings of the plugin to a .json file."
 msgstr "Функция **«Экспортировать настройки»** позволяет сохранить текущие настройки плагина в файл .json."
 
-#: includes/class-transfer.php:554
-msgid "Add the masked WordPress login address to the export file. This option speeds up setting up a site: the settings move in two clicks, for example from a local copy to the live website."
-msgstr "Добавить замаскированный адрес входа в WordPress в файл экспорта. Данная опция ускоряет развёртывание сайта, поскольку настройки переносятся в два клика, например с локальной копии на рабочий веб-сайт."
-
-#: includes/class-transfer.php:554
-msgid "Careful:"
-msgstr "Внимание:"
-
-#: includes/class-transfer.php:554
-msgid "keeping the masked login address in a file is not safe: whoever gets the file learns where the login page of the site is."
-msgstr "хранить замаскированный адрес входа в файле небезопасно – тот, к кому попадёт файл, узнает, где находится страница входа сайта."
+#: includes/class-transfer.php:615
+msgid "Add the masked WordPress login address to the export file. This option speeds up setting up a site, because the settings move in two clicks, but keeping the masked login address in a file is not safe: whoever gets the file learns where the login page of the site is."
+msgstr "Добавить замаскированный адрес входа в WordPress в файл экспорта. Данная опция ускоряет развёртывание сайта, поскольку настройки переносятся в два клика, но хранить замаскированный адрес входа в файле небезопасно – тот, к кому попадёт файл, узнает, где находится страница входа сайта."
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:560
+#: includes/class-transfer.php:621
 msgid "The **\"Import settings\"** function applies the settings saved in a .json file on another site with HelloAdmin Guard active."
 msgstr "Функция **«Импортировать настройки»** позволяет развернуть настройки, сохранённые в файле .json, на другом сайте с активным HelloAdmin Guard."
 
 #. translators: keep the ** around the button name: it is shown in bold.
-#: includes/class-transfer.php:561
+#: includes/class-transfer.php:622
 msgid "The import goes in two steps: first the plugin shows what the file turns off, turns on and changes on this site, and only then you import it."
 msgstr "Импорт идёт в два шага: сначала плагин показывает, что файл выключит, включит и изменит на этом сайте, и только потом вы его импортируете."
 
 #. translators: keep the ** around the words: they are shown in bold.
-#: includes/class-transfer.php:562 includes/features/class-rest-for-users.php:311 includes/features/class-rest-for-users.php:327
+#: includes/class-transfer.php:623 includes/features/class-rest-for-users.php:311 includes/features/class-rest-for-users.php:327
 msgid "Note:"
 msgstr "Внимание:"
 
-#: includes/class-transfer.php:562
+#: includes/class-transfer.php:623
 msgid "on import the server rules are checked on that server, so whatever cannot work on the site stays off."
 msgstr "при импорте настроек выполняется проверка серверных правил окружения, таким образом всё, что на сайте работать не может, остаётся выключенным."
 
-#: includes/class-transfer.php:575
-msgid "Masked WordPress login address of this site"
-msgstr "Замаскированный адрес входа в WordPress на этом сайте"
-
-#: includes/class-transfer.php:577
-msgid "If the masked login is on in the file, this site uses this address. You can type another one. If the field is empty, the masked login is off after the import."
-msgstr "Если в файле маскировка входа включена, сайт будет использовать этот адрес. Можно указать другой. Если поле пустое, после импорта маскировка входа будет выключена."
-
-#: includes/class-transfer.php:582
-msgid "Use the masked login address from the file, not the one in the field above"
-msgstr "Использовать замаскированный адрес входа из файла, а не из поля выше"
-
-#: includes/class-transfer.php:582
-msgid "Turn on the masked login with the address from the file"
-msgstr "Включить маскировку входа с адресом из файла"
-
-#: includes/class-transfer.php:583
-msgid "Works if the address was added to the file on export. If the file has none, the address in the field stays."
-msgstr "Работает, если при экспорте адрес добавили в файл. Если его там нет, останется адрес из поля."
-
-#: includes/class-transfer.php:583
-msgid "Works if the masked login is on in the file and the address was added to it on export. Otherwise it stays off on this site."
-msgstr "Работает, если в файле маскировка входа включена и при экспорте в него добавили адрес. Иначе на этом сайте она останется выключенной."
-
-#: includes/class-transfer.php:585
+#: includes/class-transfer.php:633
 msgid "Check the file"
 msgstr "Проверить файл"
 
@@ -5753,10 +5769,6 @@ msgstr "**Стоит сделать сейчас:** проверьте, что �
 #: includes/features/class-limit-login.php:623
 msgid "Login attack from many addresses"
 msgstr "Атака на вход с многих адресов"
-
-#: includes/features/class-login-url.php:65
-msgid "Change the default login address"
-msgstr "Изменить стандартный адрес входа в админку"
 
 #: includes/features/class-login-url.php:72
 msgid "Moves the login page to your own address. /wp-login.php and /wp-admin/ show a 404 page to visitors who are not logged in, so bots stop finding the login form."

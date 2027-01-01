@@ -230,7 +230,7 @@ class Transfer {
 		$old_slug = self::current_slug();
 		$new_slug = isset( $incoming['fields']['login_url']['slug'] ) ? (string) $incoming['fields']['login_url']['slug'] : '';
 		if ( $login_off ) {
-			$out['login'] = __( 'The file turns "Change the default login address" on, but the login address field is empty, so it stays off.', 'helloadmin-guard' );
+			$out['login'] = __( 'The file turns "Change the default login address" on, but there is no login address for this site, so it stays off.', 'helloadmin-guard' );
 		} elseif ( ! empty( $incoming['enabled']['login_url'] ) && $new_slug !== $old_slug ) {
 			/* translators: %s: login page URL. */
 			$out['login'] = sprintf( __( 'The login page moves to %s.', 'helloadmin-guard' ), home_url( '/' . $new_slug . '/' ) );
@@ -342,19 +342,28 @@ class Transfer {
 		if ( is_wp_error( $settings ) ) {
 			return array( array( 'error', $settings->get_error_message() ) );
 		}
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- checked in handle().
-		$slug      = isset( $_POST['hag_slug'] ) ? sanitize_text_field( wp_unslash( $_POST['hag_slug'] ) ) : '';
-		$from_file = ! empty( $_POST['hag_login_from_file'] );
-		$name      = isset( $file['name'] ) && is_string( $file['name'] ) ? sanitize_file_name( $file['name'] ) : '';
-		// phpcs:enable WordPress.Security.NonceVerification.Missing
-		$features = Plugin::instance()->features();
-		$prepared = self::prepare( $settings, $features, $slug, $from_file );
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in handle().
+		$name     = isset( $_FILES['hag_file']['name'] ) && is_string( $_FILES['hag_file']['name'] ) ? sanitize_file_name( wp_unslash( $_FILES['hag_file']['name'] ) ) : '';
+		$plugin   = Plugin::instance();
+		$features = $plugin->features();
+		// The login page stays where it is; the address of the file is taken only by the box in the check.
+		$prepared = self::prepare( $settings, $features, $plugin->settings()->is_enabled( 'login_url' ) ? self::current_slug() : '' );
 		if ( is_wp_error( $prepared ) ) {
 			return array( array( 'error', __( 'Nothing was imported:', 'helloadmin-guard' ) . ' ' . $prepared->get_error_message() ) );
 		}
+		$extra = array();
+		if ( ! empty( $settings['enabled']['login_url'] ) && isset( $settings['fields']['login_url']['slug'] ) && is_string( $settings['fields']['login_url']['slug'] ) ) {
+			$extra['file_slug'] = Features\Login_Url::clean_slug( $settings['fields']['login_url']['slug'] );
+			$other              = '' !== $extra['file_slug'] ? self::prepare( $settings, $features, '', true ) : null;
+			if ( is_wp_error( $other ) ) {
+				$extra['file_problem'] = $other->get_error_message();
+			} elseif ( $other ) {
+				$extra['from_file'] = $other['settings'];
+			}
+		}
 		set_transient(
 			self::PENDING . get_current_user_id(),
-			$prepared + array(
+			$prepared + $extra + array(
 				'file'    => $name,
 				'changes' => self::changes( $prepared['settings'], $features, $prepared['login_off'] ),
 			),
@@ -381,6 +390,13 @@ class Transfer {
 		}
 		if ( ! is_array( $prepared ) || ! isset( $prepared['settings'] ) || ! is_array( $prepared['settings'] ) ) {
 			return array( array( 'error', __( 'Nothing was imported: the checked file is no longer kept (15 minutes). Check the file again.', 'helloadmin-guard' ) ) );
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in handle().
+		if ( ! empty( $_POST['hag_login_from_file'] ) && isset( $prepared['from_file'] ) && is_array( $prepared['from_file'] ) ) {
+			$prepared['settings'] = $prepared['from_file'];
+		}
+		if ( isset( $prepared['from_file'] ) ) {
+			$prepared['login_off'] = false; // The admin saw the address of the file and chose: nothing to warn about.
 		}
 		// Through the registered sanitize callback (Admin_Page::sanitize, full option): server rules written and checked
 		// like a save of the settings page; its messages are collected below.
@@ -471,7 +487,8 @@ class Transfer {
 		if ( ! $any ) {
 			echo '<p>' . esc_html__( 'The settings in the file are the same as on this site.', 'helloadmin-guard' ) . '</p>';
 		}
-		if ( ! empty( $changes['login'] ) ) {
+		$choice = self::login_choice( $pending );
+		if ( '' === $choice && ! empty( $changes['login'] ) ) {
 			echo '<p><strong>' . esc_html__( 'Login address:', 'helloadmin-guard' ) . '</strong> ' . esc_html( (string) $changes['login'] ) . '</p>';
 		}
 		if ( isset( $pending['settings'] ) && is_array( $pending['settings'] ) ) {
@@ -492,7 +509,7 @@ class Transfer {
 			);
 		}
 		echo $form; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts in render_block().
-		echo '<input type="hidden" name="hag_do" value="apply">';
+		echo '<input type="hidden" name="hag_do" value="apply">' . $choice; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.
 		echo '<p><label><input type="checkbox" name="hag_confirm" value="1" required> ' . esc_html__( 'I understand that the settings of this site are replaced by the ones in the file.', 'helloadmin-guard' ) . '</label></p>';
 		echo '<p class="hag-import-buttons"><button type="submit" class="button button-primary">' . esc_html__( 'Import settings', 'helloadmin-guard' ) . '</button> ';
 		echo '<button type="submit" class="button" name="hag_do" value="cancel" formnovalidate>' . esc_html__( 'Cancel', 'helloadmin-guard' ) . '</button></p>';
@@ -507,6 +524,54 @@ class Transfer {
 	 */
 	private static function bold( $text ) {
 		return (string) preg_replace( '/\*\*(.+?)\*\*/u', '<strong>$1</strong>', esc_html( $text ) );
+	}
+
+	/**
+	 * Whether the login page of this site has its own address, as a box: the setting and the address are links.
+	 *
+	 * @param bool $masked The setting is on.
+	 * @return string HTML.
+	 */
+	private static function login_state( $masked ) {
+		$setting = '<a href="' . esc_url( Setting_Panel::url( 'login_url' ) ) . '">';
+		if ( ! $masked ) {
+			/* translators: 1: link start, 2: link end. */
+			return '<div class="hag-transfer-login hag-transfer-off">' . sprintf( esc_html__( 'This site does not use the %1$sfeature%2$s that masks the WordPress login.', 'helloadmin-guard' ), $setting, '</a>' ) . '</div>';
+		}
+		$url = home_url( '/' . self::current_slug() . '/' );
+		return '<div class="hag-transfer-login"><strong>' . esc_html__( 'Masked WordPress login address', 'helloadmin-guard' ) . '</strong><br>'
+			/* translators: %s: title of the setting, a link. */
+			. sprintf( esc_html__( 'The setting "%s" is on for this site.', 'helloadmin-guard' ), $setting . esc_html__( 'Change the default login address', 'helloadmin-guard' ) . '</a>' ) . '<br>'
+			/* translators: %s: login page URL. */
+			. sprintf( esc_html__( 'The WordPress admin panel is entered at the new address: %s', 'helloadmin-guard' ), '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html( $url ) . '</a>' ) . '</div>';
+	}
+
+	/**
+	 * The login address in the check of a file: the one of this site, the one in the file and the box that takes it,
+	 * empty by default. Nothing when the file has no address or the same one.
+	 *
+	 * @param array<string, mixed> $pending Kept check.
+	 * @return string HTML.
+	 */
+	private static function login_choice( array $pending ) {
+		$slug = isset( $pending['file_slug'] ) ? (string) $pending['file_slug'] : '';
+		$now  = Plugin::instance()->settings()->is_enabled( 'login_url' ) ? self::current_slug() : '';
+		if ( '' === $slug || $slug === $now ) {
+			return '';
+		}
+		$html = '<div class="hag-transfer-login"><strong>' . esc_html__( 'Masked WordPress login address', 'helloadmin-guard' ) . '</strong><br>';
+		if ( '' !== $now ) {
+			/* translators: %s: login page URL. */
+			$html .= esc_html( sprintf( __( 'Current address: %s', 'helloadmin-guard' ), home_url( '/' . $now . '/' ) ) ) . '<br>';
+		}
+		/* translators: %s: login page URL. */
+		$html .= esc_html( sprintf( __( 'Address in the file: %s', 'helloadmin-guard' ), home_url( '/' . $slug . '/' ) ) );
+		if ( empty( $pending['from_file'] ) ) {
+			return $html . '<br>' . esc_html__( 'The address in the file cannot be used on this site:', 'helloadmin-guard' ) . ' ' . esc_html( isset( $pending['file_problem'] ) ? (string) $pending['file_problem'] : '' ) . '</div>';
+		}
+		return $html . '<label class="hag-transfer-check"><input type="checkbox" name="hag_login_from_file" value="1"><span>'
+			. ( '' !== $now ? esc_html__( 'Use the login address from the file', 'helloadmin-guard' ) : esc_html__( 'Turn on the masked login with the address from the file', 'helloadmin-guard' ) ) . '<br><small>'
+			. ( '' !== $now ? esc_html__( 'If you leave the box empty, the current address stays.', 'helloadmin-guard' ) : esc_html__( 'If you leave the box empty, the masked login stays off.', 'helloadmin-guard' ) ) . '</small></span></label></div>';
 	}
 
 	/**
@@ -541,9 +606,7 @@ class Transfer {
 		echo '<div class="hag2-card hag-transfer" id="hag-transfer">';
 		echo '<h2>' . esc_html__( 'Copy the settings to another site', 'helloadmin-guard' ) . '</h2>';
 		$masked = Plugin::instance()->settings()->is_enabled( 'login_url' );
-		/* translators: 1: link start, 2: link end. */
-		$state = $masked ? esc_html__( 'The %1$smasked WordPress login address%2$s is in use on this site.', 'helloadmin-guard' ) : esc_html__( 'This site does not use the %1$sfeature%2$s that masks the WordPress login.', 'helloadmin-guard' );
-		$state = '<p>' . sprintf( $state, '<a href="' . esc_url( Setting_Panel::url( 'login_url' ) ) . '">', '</a>' ) . '</p>';
+		$state  = self::login_state( $masked );
 		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.
 		echo '<h3>' . esc_html__( 'Export settings', 'helloadmin-guard' ) . '</h3>';
 		/* translators: keep the ** around the button name: it is shown in bold. */
@@ -551,7 +614,7 @@ class Transfer {
 		echo $state . $form;
 		echo '<input type="hidden" name="hag_do" value="export">';
 		if ( $masked ) {
-			echo '<label class="hag-transfer-check"><input type="checkbox" name="hag_with_login" value="1"><span>' . esc_html__( 'Add the masked WordPress login address to the export file. This option speeds up setting up a site: the settings move in two clicks, for example from a local copy to the live website.', 'helloadmin-guard' ) . '<br><strong>' . esc_html__( 'Careful:', 'helloadmin-guard' ) . '</strong> ' . esc_html__( 'keeping the masked login address in a file is not safe: whoever gets the file learns where the login page of the site is.', 'helloadmin-guard' ) . '</span></label>';
+			echo '<label class="hag-transfer-check"><input type="checkbox" name="hag_with_login" value="1"><span>' . esc_html__( 'Add the masked WordPress login address to the export file. This option speeds up setting up a site, because the settings move in two clicks, but keeping the masked login address in a file is not safe: whoever gets the file learns where the login page of the site is.', 'helloadmin-guard' ) . '</span></label>';
 		}
 		echo '<p><button type="submit" class="button">' . esc_html__( 'Export settings', 'helloadmin-guard' ) . '</button></p>';
 		echo '</form>';
@@ -569,19 +632,6 @@ class Transfer {
 		// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '<input type="hidden" name="hag_do" value="check">';
 		echo '<p><input type="file" name="hag_file" accept=".json,application/json" required></p>';
-		if ( $masked ) {
-			printf(
-				'<p><label for="hag-import-slug">%1$s</label><br><input type="text" id="hag-import-slug" name="hag_slug" class="hag-input" value="%2$s" autocomplete="off" spellcheck="false"><br><span class="description">%3$s</span></p>',
-				esc_html__( 'Masked WordPress login address of this site', 'helloadmin-guard' ),
-				esc_attr( self::current_slug() ),
-				esc_html__( 'If the masked login is on in the file, this site uses this address. You can type another one. If the field is empty, the masked login is off after the import.', 'helloadmin-guard' )
-			);
-		}
-		printf(
-			'<label class="hag-transfer-check"><input type="checkbox" name="hag_login_from_file" value="1"><span>%1$s<br><span class="description">%2$s</span></span></label>',
-			$masked ? esc_html__( 'Use the masked login address from the file, not the one in the field above', 'helloadmin-guard' ) : esc_html__( 'Turn on the masked login with the address from the file', 'helloadmin-guard' ),
-			$masked ? esc_html__( 'Works if the address was added to the file on export. If the file has none, the address in the field stays.', 'helloadmin-guard' ) : esc_html__( 'Works if the masked login is on in the file and the address was added to it on export. Otherwise it stays off on this site.', 'helloadmin-guard' )
-		);
 		echo '<p><button type="submit" class="button">' . esc_html__( 'Check the file', 'helloadmin-guard' ) . '</button></p>';
 		echo '</form>';
 		echo '</div>';
