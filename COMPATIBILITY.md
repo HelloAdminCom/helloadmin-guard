@@ -12,6 +12,8 @@ HelloAdmin Guard is tested together with each of the 100 most installed WordPres
 
 **Rechecked in full (23 December 2026, Guard 1.0.0):** all 100, the same checks, the same plugin versions: the same results as with 0.10.1 for all of them.
 
+**Rechecked (1 January 2027, final Guard 1.0.0):** ten plugins with features closest to Guard's, the same checks, the same results.
+
 | # | Plugin | Active installs | Version tested | Result | Note |
 |---|---|---|---|---|---|
 | 1 | [Wordfence Security – Firewall, Malware Scan, and Login Security](https://wordpress.org/plugins/wordfence/) | 5,000,000+ | 9.2.1 | Works |  |
