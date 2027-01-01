@@ -765,6 +765,7 @@
 .hag2 .hag2-marks{display:flex;gap:6px}
 .hag2 .hag2-marks form{margin:0}
 .hag2 .hag2-mk{border:1px solid #c3c4c7;color:#50575e;border-radius:4px;padding:2px 9px;font-size:12px;background:#fff;cursor:pointer;white-space:nowrap}
+.hag2 .hag2-wait{font-size:12px}
 .hag2 .hag2-mk-done{border-color:#0cce6b;color:#018642}
 .hag2 .hag2-state{width:104px;text-align:center;border-radius:12px;padding:2px 0;font-weight:600;font-size:12px;flex:none}
 .hag2 .hag2-state-done{background:#e6faf0;color:#018642}.hag2 .hag2-state-todo{background:#fff4e0;color:#c33300}.hag2 .hag2-state-skip{background:#e9ecef;color:#495057}

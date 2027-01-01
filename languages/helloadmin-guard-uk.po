@@ -223,7 +223,7 @@ msgstr "Це останній лист плагіна на: %s."
 msgid "The change of addresses for notifications was confirmed"
 msgstr "Підтверджено зміну адрес для сповіщень"
 
-#: includes/class-address.php:362 includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:307 includes/class-monitor.php:169 includes/class-monitor.php:185 includes/class-monitor.php:311 includes/class-notify.php:360 includes/class-notify.php:413 includes/class-pause.php:406 includes/class-setting-panel.php:103 includes/class-status-tab.php:95 includes/class-status-tab.php:154 includes/class-tips.php:101 includes/class-tips.php:130 includes/class-transfer.php:316 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:275 includes/features/class-checksums.php:353 includes/features/class-outgoing.php:773 includes/features/class-rest-for-users.php:1109 includes/features/class-risky-logins.php:382 includes/features/class-risky-logins.php:442 includes/features/class-risky-logins.php:465
+#: includes/class-address.php:362 includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:322 includes/class-monitor.php:169 includes/class-monitor.php:185 includes/class-monitor.php:311 includes/class-notify.php:360 includes/class-notify.php:413 includes/class-pause.php:406 includes/class-setting-panel.php:103 includes/class-status-tab.php:95 includes/class-status-tab.php:154 includes/class-tips.php:101 includes/class-tips.php:130 includes/class-transfer.php:316 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:275 includes/features/class-checksums.php:353 includes/features/class-outgoing.php:773 includes/features/class-rest-for-users.php:1109 includes/features/class-risky-logins.php:382 includes/features/class-risky-logins.php:442 includes/features/class-risky-logins.php:465
 msgid "Sorry, you are not allowed to do this."
 msgstr "Вибачте, вам не можна це робити."
 
@@ -1942,7 +1942,7 @@ msgstr "Вигляд карток"
 #. translators: 1: number of sessions, 2: number of users, 3: number of application passwords.
 #: includes/class-cli.php:436
 msgid "Done. Sessions ended: %1$d (users: %2$d). Application passwords deleted: %3$d."
-msgstr "Готово. Завершено сесій: %1$d (користувачів: %2$d). Видалено паролів застосунків: %3$d."
+msgstr "Готово. Завершено сеансів: %1$d (користувачів: %2$d). Видалено паролів застосунків: %3$d."
 
 #: includes/class-disable-users.php:83 includes/class-disable-users.php:115
 msgid "This account is turned off. Ask the site administrator."
@@ -1964,7 +1964,7 @@ msgstr "Нічого не змінено."
 #: includes/class-disable-users.php:236
 #, php-format
 msgid "The login of %s is turned off and every open session of this user is ended. The account and its posts stay."
-msgstr "Вхід для %s вимкнено, усі відкриті сесії цього користувача завершено. Обліковий запис і його записи залишаються."
+msgstr "Вхід для %s вимкнено, усі відкриті сеанси цього користувача завершено. Обліковий запис і його записи залишаються."
 
 #. translators: %s: user login.
 #: includes/class-disable-users.php:238
@@ -2054,23 +2054,23 @@ msgstr "Нічого не зроблено: спершу поставте поз
 #. translators: 1: number of sessions, 2: number of users, 3: number of application passwords.
 #: includes/class-emergency.php:87
 msgid "Done. Sessions ended: %1$d (users: %2$d). Application passwords deleted: %3$d. Your session in this browser is kept."
-msgstr "Готово. Завершено сесій: %1$d (користувачів: %2$d). Видалено паролів застосунків: %3$d. Ваша сесія в цьому браузері залишилася."
+msgstr "Готово. Завершено сеансів: %1$d (користувачів: %2$d). Видалено паролів застосунків: %3$d. Ваш сеанс у цьому браузері залишився."
 
 #. translators: 1: site name and address, 2: user name.
 #: includes/class-emergency.php:164
-msgid "On the site %1$s, \"**Log out everyone**\" of the HelloAdmin Guard plugin was run from WP-CLI as user %2$s."
-msgstr "На сайті %1$s «**Завершити всі сесії**» плагіна HelloAdmin Guard запустили з WP-CLI від імені користувача %2$s."
+msgid "On the site %1$s, \"**End sessions and delete application passwords**\" of the HelloAdmin Guard plugin was run from WP-CLI as user %2$s."
+msgstr "На сайті %1$s «**Завершити сеанси й видалити паролі застосунків**» плагіна HelloAdmin Guard запустили з WP-CLI від імені користувача %2$s."
 
 #. translators: 1: site name and address, 2: user name.
 #: includes/class-emergency.php:167
-msgid "On the site %1$s, user %2$s pressed \"**Log out everyone**\" in the HelloAdmin Guard plugin."
-msgstr "На сайті %1$s користувач %2$s натиснув «**Завершити всі сесії**» у плагіні HelloAdmin Guard."
+msgid "On the site %1$s, user %2$s pressed \"**End sessions and delete application passwords**\" in the HelloAdmin Guard plugin."
+msgstr "На сайті %1$s користувач %2$s натиснув «**Завершити сеанси й видалити паролі застосунків**» у плагіні HelloAdmin Guard."
 
 #. translators: %s: site name and address.
 #: includes/class-emergency.php:170
 #, php-format
-msgid "On the site %s, \"**Log out everyone**\" in the HelloAdmin Guard plugin was run without a login to WordPress (WP-CLI, a scheduled task or code)."
-msgstr "На сайті %s «**Завершити всі сесії**» у плагіні HelloAdmin Guard запустили без авторизації у WordPress (WP-CLI, заплановане завдання або код)."
+msgid "On the site %s, \"**End sessions and delete application passwords**\" in the HelloAdmin Guard plugin was run without a login to WordPress (WP-CLI, a scheduled task or code)."
+msgstr "На сайті %s «**Завершити сеанси й видалити паролі застосунків**» у плагіні HelloAdmin Guard запустили без авторизації у WordPress (WP-CLI, заплановане завдання або код)."
 
 #: includes/class-emergency.php:179
 msgid "If this was not you or your team, someone else has administrator access: log in, change your password and check the list of administrators."
@@ -2078,7 +2078,7 @@ msgstr "Якщо це не ви і не ваша команда, хтось ін
 
 #: includes/class-emergency.php:183
 msgid "Everyone was logged out"
-msgstr "Усі сесії завершено"
+msgstr "Усі сеанси завершено"
 
 #: includes/class-emergency.php:211
 msgid "If you think the site was hacked"
@@ -2185,39 +2185,43 @@ msgstr "Потрібна допомога?"
 msgid "Cleanup, finding the hole and protection after a hack."
 msgstr "Чищення, пошук діри і захист після зламу."
 
-#: includes/class-emergency.php:286 includes/class-tips.php:1108
+#: includes/class-emergency.php:297
+msgid "Do step 3 first"
+msgstr "Спочатку виконайте крок 3"
+
+#: includes/class-emergency.php:301 includes/class-tips.php:1108
 msgid "✓ Done"
 msgstr "✓ Зроблено"
 
-#: includes/class-emergency.php:286
+#: includes/class-emergency.php:301
 msgid "Mark done"
 msgstr "Позначити"
 
-#: includes/class-emergency.php:297
+#: includes/class-emergency.php:312
 msgid "Reset"
 msgstr "Скинути"
 
-#: includes/class-emergency.php:331
+#: includes/class-emergency.php:346
 msgid "Ends every session of every user except yours in this browser, and deletes all application passwords. Everyone else has to log in again, and apps and services with an application password stop working until you create new ones."
 msgstr "Завершує всі сеанси всіх користувачів, крім вашого в цьому браузері, і видаляє всі паролі застосунків. Решті доведеться увійти знову, а застосунки й сервіси з паролем застосунку перестануть працювати, доки ви не створите нові."
 
-#: includes/class-emergency.php:332
+#: includes/class-emergency.php:347
 msgid "Even stronger: new secret keys in wp-config.php. Old login cookies stop working, even if the attacker read wp-config.php."
 msgstr "Ще надійніше – нові секретні ключі у wp-config.php: старі cookie входу перестануть працювати, навіть якщо зловмисник читав wp-config.php."
 
-#: includes/class-emergency.php:332
+#: includes/class-emergency.php:347
 msgid "How to →"
 msgstr "Як зробити →"
 
-#: includes/class-emergency.php:337
+#: includes/class-emergency.php:352
 msgid "I understand that all other users are logged out and application passwords are deleted"
 msgstr "Розумію, що всі інші користувачі вийдуть з акаунтів, а паролі застосунків видаляться"
 
-#: includes/class-emergency.php:338
+#: includes/class-emergency.php:353
 msgid "End sessions and delete application passwords"
 msgstr "Завершити сеанси й видалити паролі застосунків"
 
-#: includes/class-emergency.php:341
+#: includes/class-emergency.php:356
 msgid "On a multisite network the button ends sessions on every site, so only a network administrator can press it."
 msgstr "У мультисайті кнопка завершує сеанси на всіх сайтах мережі, тому її може натиснути лише адміністратор мережі."
 
@@ -4063,7 +4067,7 @@ msgstr "Звичайний FTP передає пароль без шифрува
 
 #: includes/class-tips.php:1244
 msgid "malware on your own computer. It steals saved passwords, keys and open sessions."
-msgstr "шкідливих програм на вашому комп’ютері. Вони крадуть збережені паролі, ключі та відкриті сесії."
+msgstr "шкідливих програм на вашому комп’ютері. Вони крадуть збережені паролі, ключі та відкриті сеанси."
 
 #: includes/class-tips.php:1247
 msgid "One site, one hosting user"
@@ -4732,7 +4736,7 @@ msgstr "Якщо зміну зробили ви або цей адміністр
 
 #: includes/features/class-admin-alert.php:541
 msgid "**If not:** someone may have taken over this account. Set a new password for it (\"**Users → Profile**\", or \"**Lost your password?**\" with an address you control), use \"**If hacked**\" in the settings of the HelloAdmin Guard plugin to log everyone out, and check the other administrators."
-msgstr "**Якщо ні:** хтось міг захопити цей обліковий запис. Задайте для нього новий пароль («**Користувачі → Профіль**» або «**Забули пароль?**» з адресою, яку ви контролюєте), натисніть «**Якщо зламали**» в налаштуваннях плагіна HelloAdmin Guard, щоб завершити всі сесії, і перевірте інших адміністраторів."
+msgstr "**Якщо ні:** хтось міг захопити цей обліковий запис. Задайте для нього новий пароль («**Користувачі → Профіль**» або «**Забули пароль?**» з адресою, яку ви контролюєте), натисніть «**Якщо зламали**» в налаштуваннях плагіна HelloAdmin Guard, щоб завершити всі сеанси, і перевірте інших адміністраторів."
 
 #: includes/features/class-admin-alert.php:543
 msgid "User profile"

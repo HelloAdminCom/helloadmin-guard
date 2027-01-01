@@ -408,7 +408,7 @@ class Cli {
 	}
 
 	/**
-	 * Logs out every user and deletes every application password, like "Log out everyone" on the If hacked tab.
+	 * Logs out every user and deletes every application password, like step 3 on the If hacked tab.
 	 * From the command line no browser session is kept: everyone has to log in again, you too.
 	 *
 	 * Use it when the admin area cannot be trusted or reached. Change the passwords next (wp user update <user>

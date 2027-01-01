@@ -161,13 +161,13 @@ class Emergency {
 		$user = wp_get_current_user();
 		if ( $cli && $user->exists() ) {
 			/* translators: 1: site name and address, 2: user name. */
-			$first = sprintf( __( 'On the site %1$s, "**Log out everyone**" of the HelloAdmin Guard plugin was run from WP-CLI as user %2$s.', 'helloadmin-guard' ), Mail::site(), Mail::b( $user->user_login ) );
+			$first = sprintf( __( 'On the site %1$s, "**End sessions and delete application passwords**" of the HelloAdmin Guard plugin was run from WP-CLI as user %2$s.', 'helloadmin-guard' ), Mail::site(), Mail::b( $user->user_login ) );
 		} elseif ( $user->exists() ) {
 			/* translators: 1: site name and address, 2: user name. */
-			$first = sprintf( __( 'On the site %1$s, user %2$s pressed "**Log out everyone**" in the HelloAdmin Guard plugin.', 'helloadmin-guard' ), Mail::site(), Mail::b( $user->user_login ) );
+			$first = sprintf( __( 'On the site %1$s, user %2$s pressed "**End sessions and delete application passwords**" in the HelloAdmin Guard plugin.', 'helloadmin-guard' ), Mail::site(), Mail::b( $user->user_login ) );
 		} else {
 			/* translators: %s: site name and address. */
-			$first = sprintf( __( 'On the site %s, "**Log out everyone**" in the HelloAdmin Guard plugin was run without a login to WordPress (WP-CLI, a scheduled task or code).', 'helloadmin-guard' ), Mail::site() );
+			$first = sprintf( __( 'On the site %s, "**End sessions and delete application passwords**" in the HelloAdmin Guard plugin was run without a login to WordPress (WP-CLI, a scheduled task or code).', 'helloadmin-guard' ), Mail::site() );
 		}
 		$lines   = array(
 			$first,
@@ -230,7 +230,7 @@ class Emergency {
 				$is_done ? ' hag2-num-done' : '',
 				$is_done ? '✓' : (int) $n,
 				esc_html( $step[0] ),
-				3 === $n ? '' : self::step_button( $n, $is_done ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.
+				3 === $n ? '' : self::step_button( $n, $is_done, 4 === $n && self::step_4_waits( $done ) ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.
 				'' !== $step[1] ? '<p>' . esc_html( $step[1] ) . '</p>' : '',
 				(int) $n
 			);
@@ -274,13 +274,28 @@ class Emergency {
 	}
 
 	/**
+	 * Step 4 can be ticked after step 3: with the sessions still open the attacker can add an administrator again.
+	 * Not for those who may not press the button of step 3 (the admin of one site of a network): they would be stuck.
+	 *
+	 * @param array<int|string, mixed> $done Ticks.
+	 * @return bool
+	 */
+	private static function step_4_waits( array $done ) {
+		return empty( $done[3] ) && empty( $done[4] ) && self::allowed();
+	}
+
+	/**
 	 * Mark / Unmark button of a step.
 	 *
 	 * @param int  $n    Step number.
 	 * @param bool $done Whether it is marked.
+	 * @param bool $wait Whether step 3 has to be done first.
 	 * @return string
 	 */
-	private static function step_button( $n, $done ) {
+	private static function step_button( $n, $done, $wait ) {
+		if ( $wait ) {
+			return '<span class="hag2-mut hag2-wait">' . esc_html__( 'Do step 3 first', 'helloadmin-guard' ) . '</span>';
+		}
 		return '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="' . esc_attr( self::STEP ) . '"><input type="hidden" name="step" value="' . (int) $n . '"><input type="hidden" name="done" value="' . ( $done ? 0 : 1 ) . '">'
 			. wp_nonce_field( self::STEP, '_wpnonce', true, false )
 			. '<button type="submit" class="hag2-mk' . ( $done ? ' hag2-mk-done' : '' ) . '">' . esc_html( $done ? __( '✓ Done', 'helloadmin-guard' ) : __( 'Mark done', 'helloadmin-guard' ) ) . '</button></form>';
@@ -314,7 +329,7 @@ class Emergency {
 		}
 		$n    = isset( $_POST['step'] ) ? absint( $_POST['step'] ) : 0;
 		$done = (array) get_option( self::STEPS, array() );
-		if ( $n >= 1 && $n <= 5 ) {
+		if ( $n >= 1 && $n <= 5 && 3 !== $n && ! ( 4 === $n && self::step_4_waits( $done ) ) ) {
 			$done[ $n ] = ! empty( $_POST['done'] );
 			update_option( self::STEPS, $done, false );
 		}
@@ -323,7 +338,7 @@ class Emergency {
 	}
 
 	/**
-	 * Step 3: the Log out everyone button.
+	 * Step 3: the button that ends all sessions.
 	 *
 	 * @return void
 	 */

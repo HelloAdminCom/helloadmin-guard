@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HelloAdmin Guard\n"
 "Report-Msgid-Bugs-To: https://github.com/HelloAdminCom/helloadmin-guard/issues\n"
-"POT-Creation-Date: 2027-01-01 12:42+0000\n"
+"POT-Creation-Date: 2027-01-01 12:45+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -226,7 +226,7 @@ msgstr ""
 msgid "The change of addresses for notifications was confirmed"
 msgstr ""
 
-#: includes/class-address.php:362 includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:307 includes/class-monitor.php:169 includes/class-monitor.php:185 includes/class-monitor.php:311 includes/class-notify.php:360 includes/class-notify.php:413 includes/class-pause.php:406 includes/class-setting-panel.php:103 includes/class-status-tab.php:95 includes/class-status-tab.php:154 includes/class-tips.php:101 includes/class-tips.php:130 includes/class-transfer.php:316 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:275 includes/features/class-checksums.php:353 includes/features/class-outgoing.php:773 includes/features/class-rest-for-users.php:1109 includes/features/class-risky-logins.php:382 includes/features/class-risky-logins.php:442 includes/features/class-risky-logins.php:465
+#: includes/class-address.php:362 includes/class-disable-users.php:177 includes/class-emergency.php:66 includes/class-emergency.php:322 includes/class-monitor.php:169 includes/class-monitor.php:185 includes/class-monitor.php:311 includes/class-notify.php:360 includes/class-notify.php:413 includes/class-pause.php:406 includes/class-setting-panel.php:103 includes/class-status-tab.php:95 includes/class-status-tab.php:154 includes/class-tips.php:101 includes/class-tips.php:130 includes/class-transfer.php:316 includes/class-user-names.php:93 includes/class-user-names.php:367 includes/features/class-checksums.php:275 includes/features/class-checksums.php:353 includes/features/class-outgoing.php:773 includes/features/class-rest-for-users.php:1109 includes/features/class-risky-logins.php:382 includes/features/class-risky-logins.php:442 includes/features/class-risky-logins.php:465
 msgid "Sorry, you are not allowed to do this."
 msgstr ""
 
@@ -2058,18 +2058,18 @@ msgstr ""
 
 #. translators: 1: site name and address, 2: user name.
 #: includes/class-emergency.php:164
-msgid "On the site %1$s, \"**Log out everyone**\" of the HelloAdmin Guard plugin was run from WP-CLI as user %2$s."
+msgid "On the site %1$s, \"**End sessions and delete application passwords**\" of the HelloAdmin Guard plugin was run from WP-CLI as user %2$s."
 msgstr ""
 
 #. translators: 1: site name and address, 2: user name.
 #: includes/class-emergency.php:167
-msgid "On the site %1$s, user %2$s pressed \"**Log out everyone**\" in the HelloAdmin Guard plugin."
+msgid "On the site %1$s, user %2$s pressed \"**End sessions and delete application passwords**\" in the HelloAdmin Guard plugin."
 msgstr ""
 
 #. translators: %s: site name and address.
 #: includes/class-emergency.php:170
 #, php-format
-msgid "On the site %s, \"**Log out everyone**\" in the HelloAdmin Guard plugin was run without a login to WordPress (WP-CLI, a scheduled task or code)."
+msgid "On the site %s, \"**End sessions and delete application passwords**\" in the HelloAdmin Guard plugin was run without a login to WordPress (WP-CLI, a scheduled task or code)."
 msgstr ""
 
 #: includes/class-emergency.php:179
@@ -2184,39 +2184,43 @@ msgstr ""
 msgid "Cleanup, finding the hole and protection after a hack."
 msgstr ""
 
-#: includes/class-emergency.php:286 includes/class-tips.php:1108
+#: includes/class-emergency.php:297
+msgid "Do step 3 first"
+msgstr ""
+
+#: includes/class-emergency.php:301 includes/class-tips.php:1108
 msgid "✓ Done"
 msgstr ""
 
-#: includes/class-emergency.php:286
+#: includes/class-emergency.php:301
 msgid "Mark done"
 msgstr ""
 
-#: includes/class-emergency.php:297
+#: includes/class-emergency.php:312
 msgid "Reset"
 msgstr ""
 
-#: includes/class-emergency.php:331
+#: includes/class-emergency.php:346
 msgid "Ends every session of every user except yours in this browser, and deletes all application passwords. Everyone else has to log in again, and apps and services with an application password stop working until you create new ones."
 msgstr ""
 
-#: includes/class-emergency.php:332
+#: includes/class-emergency.php:347
 msgid "Even stronger: new secret keys in wp-config.php. Old login cookies stop working, even if the attacker read wp-config.php."
 msgstr ""
 
-#: includes/class-emergency.php:332
+#: includes/class-emergency.php:347
 msgid "How to →"
 msgstr ""
 
-#: includes/class-emergency.php:337
+#: includes/class-emergency.php:352
 msgid "I understand that all other users are logged out and application passwords are deleted"
 msgstr ""
 
-#: includes/class-emergency.php:338
+#: includes/class-emergency.php:353
 msgid "End sessions and delete application passwords"
 msgstr ""
 
-#: includes/class-emergency.php:341
+#: includes/class-emergency.php:356
 msgid "On a multisite network the button ends sessions on every site, so only a network administrator can press it."
 msgstr ""
 
