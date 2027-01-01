@@ -829,7 +829,14 @@
 .hag2 .hag-transfer-login{margin:12px 0;padding:10px 12px;border:1px solid #9fd8b5;border-radius:6px;background:#edfaef;color:#1d2327;line-height:1.7;overflow-wrap:anywhere}
 .hag2 .hag-transfer-off{border-color:#dcdcde;background:#f6f7f7}
 .hag2 .hag-transfer input[type="file"]::file-selector-button,.hag2 .hag-transfer .hag-file-check{box-sizing:border-box;min-width:180px;text-align:center}
-.hag2 .hag-transfer input[type="file"]::file-selector-button{margin:0 10px 0 0}
+/* The button inside the file field is drawn by the browser and takes no .button class: the look of .button by hand, WordPress 7 first, then 6.x. */
+.hag2 .hag-transfer input[type="file"]::file-selector-button{height:40px;margin:0 10px 0 0;padding:0 16px;border:1px solid var(--wp-admin-theme-color,#3858e9);border-radius:2px;background:transparent;color:var(--wp-admin-theme-color,#3858e9);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.hag2 .hag-transfer input[type="file"]::file-selector-button:hover{border-color:var(--wp-admin-theme-color-darker-20,#183ad6);background:rgba(var(--wp-admin-theme-color--rgb,56,88,233),.04);color:var(--wp-admin-theme-color-darker-20,#183ad6)}
+.hag2 .hag-transfer input[type="file"]:focus{outline:0;box-shadow:none}
+.hag2 .hag-transfer input[type="file"]:focus-visible::file-selector-button{box-shadow:inset 0 0 0 1.5px var(--wp-admin-theme-color,#3858e9);outline:2px solid transparent}
+[class*="branch-6-"] .hag2 .hag-transfer input[type="file"]::file-selector-button{height:30px;padding:0 10px;border-color:#2271b1;border-radius:3px;background:#f6f7f7;color:#2271b1;font-weight:400}
+[class*="branch-6-"] .hag2 .hag-transfer input[type="file"]::file-selector-button:hover{border-color:#0a4b78;background:#f0f0f1;color:#0a4b78}
+@media (max-width:782px){.hag2 .hag-transfer input[type="file"]::file-selector-button,[class*="branch-6-"] .hag2 .hag-transfer input[type="file"]::file-selector-button{height:40px;padding:0 14px;font-size:14px}}
 .hag2 .hag-transfer input[type="file"]{width:100%;margin:0;padding:0}
 .hag2 .hag-transfer-check{display:flex;align-items:flex-start;gap:8px;margin:12px 0}
 .hag2 .hag-transfer-check input{flex:none;margin:2px 0 0}
