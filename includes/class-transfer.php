@@ -565,19 +565,19 @@ class Transfer {
 			/* translators: %s: login page URL. */
 			$html .= esc_html( sprintf( __( 'Current address: %s', 'helloadmin-guard' ), home_url( '/' . $now . '/' ) ) ) . '<br>';
 		}
-		$in_file = home_url( '/' . $slug . '/' );
+		$in_file = esc_html( home_url() ) . '<strong>/' . esc_html( $slug ) . '/</strong>';
 		if ( '' !== $now ) {
-			$html .= Icons::svg( 'exclamation-triangle-fill', 16, '#ffc107' ) . ' <strong>' . esc_html__( 'The address in the file differs from the current one:', 'helloadmin-guard' ) . '</strong> ' . esc_html( $in_file );
+			$html .= Icons::svg( 'exclamation-triangle-fill', 16, '#ffc107' ) . ' <strong>' . esc_html__( 'The address in the file differs from the current one:', 'helloadmin-guard' ) . '</strong> ' . $in_file;
 		} else {
 			/* translators: %s: login page URL. */
-			$html .= esc_html( sprintf( __( 'Address in the file: %s', 'helloadmin-guard' ), $in_file ) );
+			$html .= sprintf( esc_html__( 'Address in the file: %s', 'helloadmin-guard' ), $in_file );
 		}
 		if ( empty( $pending['from_file'] ) ) {
 			return $html . '<br>' . esc_html__( 'The address in the file cannot be used on this site:', 'helloadmin-guard' ) . ' ' . esc_html( isset( $pending['file_problem'] ) ? (string) $pending['file_problem'] : '' ) . '</div>';
 		}
 		return $html . '<label class="hag-transfer-check"><input type="checkbox" name="hag_login_from_file" value="1"><span>'
-			. ( '' !== $now ? esc_html__( 'Use the login address from the file', 'helloadmin-guard' ) : esc_html__( 'Turn on the masked login with the address from the file', 'helloadmin-guard' ) ) . '<br><small>'
-			. ( '' !== $now ? esc_html__( 'If you leave the box empty, the current address stays.', 'helloadmin-guard' ) : esc_html__( 'If you leave the box empty, the masked login stays off.', 'helloadmin-guard' ) ) . '</small></span></label></div>';
+			. ( '' !== $now ? esc_html__( 'Use the login address from the file', 'helloadmin-guard' ) : esc_html__( 'Turn on the masked login with the address from the file', 'helloadmin-guard' ) ) . '. '
+			. ( '' !== $now ? esc_html__( 'If you leave the box empty, the current address stays.', 'helloadmin-guard' ) : esc_html__( 'If you leave the box empty, the masked login stays off.', 'helloadmin-guard' ) ) . '</span></label></div>';
 	}
 
 	/**
