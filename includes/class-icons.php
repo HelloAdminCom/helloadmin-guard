@@ -69,17 +69,21 @@ class Icons {
 	 * @param string $name  Icon name from PATHS.
 	 * @param int    $size  Width and height in pixels.
 	 * @param string $color Fill colour, currentColor by default.
+	 * @param int    $pad   Empty space around the drawing, in its own units of 1/16: a circle touches the edge of its
+	 *                      box, and a browser may cut the line there.
 	 * @return string SVG markup, empty for an unknown name.
 	 */
-	public static function svg( $name, $size = 18, $color = 'currentColor' ) {
+	public static function svg( $name, $size = 18, $color = 'currentColor', $pad = 0 ) {
 		if ( ! isset( self::PATHS[ $name ] ) ) {
 			return '';
 		}
 		return sprintf(
-			'<svg xmlns="http://www.w3.org/2000/svg" width="%1$d" height="%1$d" viewBox="0 0 16 16" fill="%2$s" aria-hidden="true" focusable="false">%3$s</svg>',
+			'<svg xmlns="http://www.w3.org/2000/svg" width="%1$d" height="%1$d" viewBox="%4$d %4$d %5$d %5$d" fill="%2$s" aria-hidden="true" focusable="false">%3$s</svg>',
 			(int) $size,
 			esc_attr( $color ),
-			self::PATHS[ $name ]
+			self::PATHS[ $name ],
+			-(int) $pad,
+			16 + 2 * (int) $pad
 		);
 	}
 }

@@ -437,7 +437,7 @@ class Admin_Page {
 		printf(
 			'<a class="hag2-pause%4$s" href="%1$s">%2$s%3$s</a></div>',
 			esc_url( self::url( 'pause' ) ),
-			$paused ? Icons::svg( 'pause-circle', 15, '#000' ) : '', // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+			$paused ? Icons::svg( 'pause-circle', 17, '#000', 1 ) : '', // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
 			$paused ? esc_html__( 'Protection is paused', 'helloadmin-guard' ) : esc_html__( 'Something broke? Pause the plugin', 'helloadmin-guard' ),
 			$paused ? ' hag2-paused' : ''
 		);
